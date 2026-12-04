@@ -36,7 +36,7 @@ docker network create --internal "$net" >/dev/null
 docker run -d --name "$fixture" --network "$net" --network-alias fixture \
   --mount "type=bind,src=$scratch,dst=/test,readonly" \
   "$run_id-fixture" /bin/sh -eu -c '
-    /test/fixture-go2rtc -config /test/fixture-go2rtc.yml &
+    /test/go2rtc -config /test/fixture-go2rtc.yml &
     sleep 2
     exec ffmpeg -hide_banner -loglevel warning -re \
       -f lavfi -i "testsrc2=size=320x180:rate=15" \

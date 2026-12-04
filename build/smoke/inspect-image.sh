@@ -6,17 +6,19 @@ archive=${2:?Pass the saved image archive}
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 
-config=$(docker image inspect --format '{{.Id}}' "$image")
+image_id=$(docker image inspect --format '{{.Id}}' "$image")
+layers=$(docker image inspect --format '{{json .RootFS.Layers}}' "$image")
 revision=$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")
 test "$revision" = "$(git rev-parse HEAD)"
-python3 - "$archive" "$config" "$revision" <<'PY'
+python3 - "$archive" "$image_id" "$revision" "$layers" <<'PY'
 import hashlib
 import json
 import sys
 import tarfile
 
 with tarfile.open(sys.argv[1], "r:") as archive:
-    config, revision = sys.argv[2:]
+    image_id, revision, layers = sys.argv[2:]
+    diff_ids = json.loads(layers)
 
     def read_digest(digest):
         algorithm, value = digest.split(":", 1)
@@ -26,7 +28,7 @@ with tarfile.open(sys.argv[1], "r:") as archive:
         return json.loads(raw)
 
     index = json.load(archive.extractfile("index.json"))
-    manifests = []
+    manifests = set()
     descriptors = list(index["manifests"])
     while descriptors:
         digest = descriptors.pop()["digest"]
@@ -34,16 +36,19 @@ with tarfile.open(sys.argv[1], "r:") as archive:
         if "manifests" in manifest:
             descriptors.extend(manifest["manifests"])
             continue
-        config_digest = manifest.get("config", {}).get("digest")
-        if config not in (config_digest, digest):
-            continue
+        config_digest = manifest["config"]["digest"]
         metadata = read_digest(config_digest)
-        if (metadata["os"], metadata["architecture"]) == ("linux", "amd64"):
-            assert metadata["config"]["Labels"]["org.opencontainers.image.revision"] == revision
-            manifests.append((digest, config_digest))
-    assert len(manifests) == 1, f"Expected one manifest for tested config {config}"
+        if (metadata.get("os"), metadata.get("architecture")) != ("linux", "amd64"):
+            continue
+        if metadata["rootfs"]["diff_ids"] != diff_ids:
+            continue
+        if metadata["config"]["Labels"]["org.opencontainers.image.revision"] != revision:
+            continue
+        manifests.add((digest, config_digest))
+    assert len(manifests) == 1, f"Expected one linux/amd64 manifest for the tested image {image_id}"
     print(f"Commit {revision}")
-    digest, config_digest = manifests[0]
+    print(f"Loaded Docker image ID {image_id}")
+    [(digest, config_digest)] = manifests
     print(f"Linux/amd64 image manifest {digest}")
     print(f"Image config {config_digest}")
 PY
