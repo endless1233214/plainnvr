@@ -64,9 +64,8 @@ docker run --rm --entrypoint sh "$image" -ec '
   for entry in busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 libssl3=3.5.10-r0 libcrypto3=3.5.10-r0 zlib=1.4-r0; do
     name=${entry%=*}
     minimum=${entry#*=}
-    installed=$(apk info -v "$name")
-    printf "%s\n" "$installed"
-    test "$(apk version -t "${installed#"$name"-}" "$minimum")" != "<"
+    installed=$(apk info -v --exists "$name>=$minimum")
+    printf "%s\n" "$installed" | grep -E "^$name-[0-9]"
   done
   ffmpeg -version
   ffprobe -version
