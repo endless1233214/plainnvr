@@ -27,8 +27,8 @@ FROM alpine:3.24 AS ffmpeg-build
 RUN apk add --no-cache build-base curl nasm pkgconf openssl-dev \
     && curl --fail --location --retry 5 --retry-delay 2 --retry-all-errors \
       --output /tmp/ffmpeg.tar.xz \
-      https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz \
-    && echo "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e  /tmp/ffmpeg.tar.xz" | sha256sum -c - \
+      https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz \
+    && echo "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da  /tmp/ffmpeg.tar.xz" | sha256sum -c - \
     && mkdir /src && tar -xJf /tmp/ffmpeg.tar.xz -C /src --strip-components=1
 WORKDIR /src
 COPY build/ffmpeg/configure.sh /configure.sh
