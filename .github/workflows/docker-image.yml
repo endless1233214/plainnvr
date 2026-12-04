@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Check shared-source links
         run: |
           python3 - <<'PY'
@@ -39,8 +40,11 @@ jobs:
       - name: Run JavaScript tests
         run: node --test tests/*.test.cjs
       - name: Build and test release runtime
+        id: runtime
         run: |
-          docker build --pull -t plainnvr-ci .
+          test "$(uname -m)" = x86_64
+          docker build --pull --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t plainnvr-ci .
+          test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' plainnvr-ci)" = linux/amd64
           docker run --rm -v "$PWD/tests:/tests:ro" -e PYTHONPATH=/app plainnvr-ci python -m unittest discover -s /tests -v
 
           docker run -d --name plainnvr-startup-smoke -p 127.0.0.1::8787 plainnvr-ci
@@ -80,11 +84,33 @@ jobs:
           docker rm -f plainnvr-startup-smoke
           trap - EXIT
           docker save -o plainnvr-image.tar plainnvr-ci
+      - name: Verify candidate identity and bundled versions
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: bash build/smoke/inspect-image.sh plainnvr-ci plainnvr-image.tar | tee candidate-versions.txt
       - name: Scan the image
+        if: "!cancelled() && steps.runtime.outcome == 'success'"
+        shell: bash
         run: |
           docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969 \
             image --input /scan/plainnvr-image.tar --scanners vuln --exit-code 1 \
-            --vex /scan/build/security/go2rtc.openvex.json
+            --vex /scan/build/security/go2rtc.openvex.json | tee trivy-scan.txt
+      - name: Smoke-test live view, recording, playback and seeking
+        if: "!cancelled() && github.event_name == 'pull_request' && steps.runtime.outcome == 'success'"
+        shell: bash
+        run: bash build/smoke/media.sh plainnvr-ci | tee media-smoke.txt
+      - name: Save candidate and validation evidence
+        if: "!cancelled() && github.event_name == 'pull_request' && steps.runtime.outcome == 'success'"
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: candidate-linux-amd64-${{ github.event.pull_request.head.sha }}
+          path: |
+            plainnvr-image.tar
+            candidate-versions.txt
+            trivy-scan.txt
+            media-smoke.txt
+          compression-level: 1
+          retention-days: 7
       - name: Save verified image for publication
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
