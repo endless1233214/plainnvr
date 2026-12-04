@@ -82,10 +82,10 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
 )
 
 curl --fail --location --silent --show-error \
-    https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz \
+    https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz \
     -o "$work_dir/ffmpeg.tar.xz"
 printf '%s  %s\n' \
-    8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e \
+    ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da \
     "$work_dir/ffmpeg.tar.xz" | sha256sum -c -
 mkdir "$work_dir/ffmpeg"
 tar -xJf "$work_dir/ffmpeg.tar.xz" -C "$work_dir/ffmpeg" --strip-components=1
