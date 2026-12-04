@@ -37,7 +37,7 @@ COPY build/ffmpeg/test-mov-seek-bounds.sh /test-mov-seek-bounds.sh
 RUN patch -p1 < /mov-seek-bounds.patch && sh /test-mov-seek-bounds.sh
 RUN sh /configure.sh
 
-FROM python:3.14-alpine3.24
+FROM python:3.15-alpine3.24
 RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc
