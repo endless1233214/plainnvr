@@ -60,7 +60,7 @@ for binary in go2rtc plainnvr-tapoctl; do
 done
 grep -Eq 'github\.com/pion/dtls/v3[[:space:]]+v3\.1\.14[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'golang\.org/x/net[[:space:]]+v0\.62\.0[[:space:]]' "$scratch/go2rtc.buildinfo"
-grep -Eq 'golang\.org/x/crypto[[:space:]]+v0\.58\.1-0\.20261009181718-2f1f834330b2[[:space:]]' \"$scratch/go2rtc.buildinfo\"
+grep -Eq 'golang\.org/x/crypto[[:space:]]+v0\.58\.1-0\.20261009181718-2f1f834330b2[[:space:]]' "$scratch/go2rtc.buildinfo"
 docker run --rm --entrypoint sh "$image" -ec '
   cat /etc/alpine-release /etc/apk/repositories
   test "$(wc -l </etc/apk/repositories)" -eq 2

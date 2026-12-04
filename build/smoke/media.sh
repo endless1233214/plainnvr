@@ -36,7 +36,7 @@ docker network create --internal "$net" >/dev/null
 docker run -d --name "$fixture" --network "$net" --network-alias fixture \
   --mount "type=bind,src=$scratch,dst=/test,readonly" \
   "$run_id-fixture" /bin/sh -eu -c '
-    /test/go2rtc -config /test/fixture-go2rtc.yml &
+    /test/go2rtc -config /test/go2rtc.yml &
     sleep 2
     exec ffmpeg -hide_banner -loglevel warning -re \
       -f lavfi -i "testsrc2=size=320x180:rate=15" \
@@ -57,13 +57,20 @@ for try in $(seq 1 30); do
   sleep 1
 done
 n() { docker exec "$nvr" "$@"; }
-n timeout 30 ffprobe -v error -rtsp_transport tcp -timeout 10000000 \
-  -read_intervals '%+2' -count_packets -show_entries stream=codec_name,nb_read_packets \
-  -of json rtsp://fixture:8554/fixture | tee "$scratch/rtsp-rtp-streams.json"
-jq -e '
-  (.streams | any(.codec_name=="h264" and (.nb_read_packets|tonumber)>0)) and
-  (.streams | any(.codec_name=="opus" and (.nb_read_packets|tonumber)>0))
-' "$scratch/rtsp-rtp-streams.json" >/dev/null
+for try in $(seq 1 12); do
+  if n timeout 15 ffprobe -v error -rtsp_transport tcp -timeout 10000000 \
+    -read_intervals '%+2' -count_packets -show_entries stream=codec_name,nb_read_packets \
+    -of json rtsp://fixture:8554/fixture > "$scratch/rtsp-rtp-streams.json" &&
+    jq -e '
+      (.streams | any(.codec_name=="h264" and (.nb_read_packets|tonumber)>0)) and
+      (.streams | any(.codec_name=="opus" and (.nb_read_packets|tonumber)>0))
+    ' "$scratch/rtsp-rtp-streams.json" >/dev/null; then
+    break
+  fi
+  if [ "$try" = 12 ]; then printf '%s\n' 'No H.264/Opus RTP from the disposable fixture' >&2; exit 1; fi
+  sleep 1
+done
+cat "$scratch/rtsp-rtp-streams.json"
 printf '%s\n' 'Bundled ffprobe received ordinary H.264 and Opus RTP over RTSP/TCP'
 n timeout 30 ffmpeg -hide_banner -loglevel error -xerror -rtsp_transport tcp -timeout 10000000 \
   -i rtsp://fixture:8554/fixture -map 0:v:0 -map 0:a:0 \
