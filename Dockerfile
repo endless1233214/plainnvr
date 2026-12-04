@@ -1,12 +1,12 @@
 # Build media dependencies from pinned source with an auditable dependency lock.
-FROM golang:1.27.3-alpine3.24 AS tapoctl-build
+FROM golang:1.27.4-alpine3.24 AS tapoctl-build
 WORKDIR /src
 COPY build/tapoctl/ ./
 RUN go test ./... \
     && go list -deps . > /compiled-packages.txt \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /plainnvr-tapoctl .
 
-FROM golang:1.27.3-alpine3.24 AS go2rtc-build
+FROM golang:1.27.4-alpine3.24 AS go2rtc-build
 RUN apk add --no-cache curl \
     && curl --fail --location --retry 5 --retry-delay 2 --retry-all-errors \
       --output /tmp/go2rtc.tar.gz \
@@ -27,8 +27,8 @@ FROM alpine:3.24 AS ffmpeg-build
 RUN apk add --no-cache build-base curl nasm pkgconf openssl-dev \
     && curl --fail --location --retry 5 --retry-delay 2 --retry-all-errors \
       --output /tmp/ffmpeg.tar.xz \
-      https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz \
-    && echo "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e  /tmp/ffmpeg.tar.xz" | sha256sum -c - \
+      https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz \
+    && echo "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da  /tmp/ffmpeg.tar.xz" | sha256sum -c - \
     && mkdir /src && tar -xJf /tmp/ffmpeg.tar.xz -C /src --strip-components=1
 WORKDIR /src
 COPY build/ffmpeg/configure.sh /configure.sh
@@ -38,7 +38,7 @@ RUN patch -p1 < /mov-seek-bounds.patch && sh /test-mov-seek-bounds.sh
 RUN sh /configure.sh
 
 FROM python:3.14-alpine3.24
-RUN apk add --no-cache 'zlib>=1.3.2-r1' ca-certificates tzdata libssl3 libcrypto3 \
+RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc
 COPY --from=tapoctl-build /plainnvr-tapoctl /usr/local/bin/plainnvr-tapoctl
