@@ -7,6 +7,6 @@ permissions:
   contents: read
 jobs:
   exact-head:
-    uses: endless1233214/plainnvr/.github/workflows/security-trivy.yml@05aa4481ae8f65c1b995d61b856c823c82a6102a
+    uses: endless1233214/plainnvr/.github/workflows/security-trivy.yml@d9d2d53ceda680bdeab946d231b1f3deac8c414c
     with:
-      monitoring_commit: 05aa4481ae8f65c1b995d61b856c823c82a6102a
+      monitoring_commit: d9d2d53ceda680bdeab946d231b1f3deac8c414c
