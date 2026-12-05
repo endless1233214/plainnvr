@@ -6,6 +6,11 @@ on:
     - cron: '0 7 * * *'
       timezone: 'America/Detroit'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      monitoring_commit:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,6 +21,7 @@ concurrency:
 
 jobs:
   scan:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: Trivy - CVEs, IaC and secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -46,35 +52,57 @@ jobs:
       run:
         shell: bash
     env:
-      IMAGE: ghcr.io/endless1233214/plainnvr@sha256:9acf708b9d668b7bee4087ab7bfa106ccac756fe10a36ae035bc83b2e7a2706b
       TRIVY: aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
     steps:
       - name: Check out monitoring scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Scan the published image with current vulnerability data
-        id: image
+          ref: ${{ inputs.monitoring_commit || github.sha }}
+      - name: Resolve immutable image and review manifest
+        id: release
         run: |
           mkdir -p evidence
-          docker run --rm --mount "type=bind,source=$PWD/evidence,target=/evidence" "$TRIVY" \
-            image --image-src remote --platform linux/amd64 --scanners vuln --list-all-pkgs \
-            --severity HIGH,CRITICAL --ignore-unfixed=false --exit-code 1 \
-            --format json --output /evidence/trivy.json "$IMAGE"
+          git rev-parse HEAD | tee evidence/monitoring-commit.txt
+          cp build/security/published-release.json evidence/
+          python3 build/security/published-image.py manifest build/security/published-release.json | tee -a "$GITHUB_OUTPUT"
+      - name: Run monitoring regression tests
+        run: python3 -m unittest discover -s build/security -p 'test_*.py' -v
+      - name: Scan the published image with current vulnerability data
+        id: image
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          if ! docker run --rm --mount "type=bind,source=$PWD/evidence,target=/evidence" "$TRIVY" \
+            image --image-src remote --platform "$PLATFORM" --scanners vuln --list-all-pkgs \
+            --severity HIGH,CRITICAL --ignore-unfixed=false --exit-code 0 \
+            --format json --output /evidence/trivy.json "$IMAGE"; then
+            echo '**Image scan unavailable.** Inspect the scanner and database download log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - name: Check Alpine and embedded Go inventory coverage
-        if: ${{ !cancelled() && steps.image.outcome != 'skipped' }}
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
         run: |
           python3 build/security/published-image.py trivy "$IMAGE" evidence/trivy.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check source-built FFmpeg against NVD applicability data
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+          REVIEW: ${{ steps.release.outputs.review }}
         run: |
-          docker pull --platform linux/amd64 "$IMAGE"
-          docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
-            --entrypoint /usr/local/bin/ffmpeg "$IMAGE" -version > evidence/ffmpeg-version.txt
-          docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
-            --entrypoint /bin/cat "$IMAGE" /usr/share/plainnvr/ffmpeg-config-components.h > evidence/ffmpeg-config-components.h
+          runtime=(docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges)
+          if ! docker pull --platform "$PLATFORM" "$IMAGE" ||
+             ! "${runtime[@]}" --entrypoint /usr/local/bin/ffmpeg "$IMAGE" -version > evidence/ffmpeg-version.txt ||
+             ! "${runtime[@]}" --entrypoint /bin/cat "$IMAGE" /usr/share/plainnvr/ffmpeg-config-components.h > evidence/ffmpeg-config-components.h; then
+            echo '**Incomplete FFmpeg inventory.** Check the image pull and runtime inventory commands.' >> "$GITHUB_STEP_SUMMARY"
+            exit 2
+          fi
           python3 build/security/published-image.py ffmpeg "$IMAGE" evidence/ffmpeg-version.txt \
-            evidence/ffmpeg-config-components.h build/security/ffmpeg-0.1.7-decisions.json evidence/nvd-ffmpeg.json \
+            evidence/ffmpeg-config-components.h "$REVIEW" evidence/nvd-ffmpeg.json \
             | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save image inventory and FFmpeg review inputs
         if: ${{ !cancelled() }}

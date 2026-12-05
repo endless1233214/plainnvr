@@ -5,11 +5,11 @@
   "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
   "decisions": {
     "CVE-2025-25468": {
-      "status": "confirmed-fixed",
+      "status": "insufficient-evidence",
       "nvd_last_modified": "2026-06-17T09:00:48.583",
       "severity": "MEDIUM",
-      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d5873be583ada9e1fb887e2fe8dcfd4b12e0efcd",
-      "basis": "Fix verified in signed 9.0.3 source. IAMF parameter error cleanup per the cited fix. The CVE description instead names libavutil/mem.c.."
+      "reference": "https://www.cve.org/CVERecord?id=CVE-2025-25468",
+      "basis": "The referenced commit fixes IAMF parameter cleanup in libavformat, and upstream lists it for CVE-2025-25469. It does not establish a fix for the separately described libavutil/mem.c issue. Excluding the standalone IAMF demuxer does not establish an exclusion for libavutil/mem.c."
     },
     "CVE-2025-25469": {
       "status": "confirmed-fixed",
