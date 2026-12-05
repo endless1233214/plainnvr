@@ -37,3 +37,48 @@ jobs:
       - name: Explain security findings
         if: ${{ failure() }}
         run: echo 'Review the Trivy step for actionable findings; this workflow never changes dependencies or deploys software.'
+
+  published-image:
+    name: Published Linux/amd64 image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      IMAGE: ghcr.io/endless1233214/plainnvr@sha256:9acf708b9d668b7bee4087ab7bfa106ccac756fe10a36ae035bc83b2e7a2706b
+      TRIVY: aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+    steps:
+      - name: Check out monitoring scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scan the published image with current vulnerability data
+        id: image
+        run: |
+          mkdir -p evidence
+          docker run --rm --mount "type=bind,source=$PWD/evidence,target=/evidence" "$TRIVY" \
+            image --image-src remote --platform linux/amd64 --scanners vuln --list-all-pkgs \
+            --severity HIGH,CRITICAL --ignore-unfixed=false --exit-code 1 \
+            --format json --output /evidence/trivy.json "$IMAGE"
+      - name: Check Alpine and embedded Go inventory coverage
+        if: ${{ !cancelled() && steps.image.outcome != 'skipped' }}
+        run: |
+          python3 build/security/published-image.py trivy "$IMAGE" evidence/trivy.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check source-built FFmpeg against NVD applicability data
+        if: ${{ !cancelled() }}
+        run: |
+          docker pull --platform linux/amd64 "$IMAGE"
+          docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+            --entrypoint /usr/local/bin/ffmpeg "$IMAGE" -version > evidence/ffmpeg-version.txt
+          docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+            --entrypoint /bin/cat "$IMAGE" /usr/share/plainnvr/ffmpeg-config-components.h > evidence/ffmpeg-config-components.h
+          python3 build/security/published-image.py ffmpeg evidence/ffmpeg-version.txt evidence/nvd-ffmpeg.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save image inventory and FFmpeg review inputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: published-image-security
+          path: evidence/
+          if-no-files-found: error
