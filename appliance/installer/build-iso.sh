@@ -100,10 +100,21 @@ if [ "$live_kernel" != 6.12.118+deb13-amd64 ] || [ "$live_kernel" != "$installer
     echo "Update the installer kernel pin before distributing this ISO." >&2
     exit 1
 fi
-for package in binary/pool-udeb/main/l/linux/*.udeb; do
-    test "$(dpkg-deb -f "$package" Version)" = 6.12.118-1
+cmp binary/install/vmlinuz binary/install/gtk/vmlinuz
+gtk_kernel=$(gzip -dc binary/install/gtk/initrd.gz | cpio -t 2>/dev/null |
+    sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)
+test "$gtk_kernel" = "$live_kernel"
+for package in config/packages.binary/*.udeb; do
+    published_package=$(find binary/pool-udeb -type f -name "$(basename "$package")")
+    test -n "$published_package"
+    cmp "$package" "$published_package"
 done
-test -s binary/pool-udeb/main/l/linux/kernel-image-6.12.118+deb13-amd64-di_*.udeb
+for package in $(find binary/pool-udeb -type f -name '*-6.*+deb*-amd64-di_*.udeb'); do
+    case "$(basename "$package")" in
+        *-"$live_kernel"-di_6.12.118-1_amd64.udeb) ;;
+        *) printf 'Mismatched offline kernel udeb %s\n' "$package" >&2; exit 1 ;;
+    esac
+done
 for file in server.py storage.py seed-admin.py index.html; do
     unsquashfs -cat binary/live/filesystem.squashfs "usr/lib/plainnvr/setup/$file" |
         cmp - "$repo_dir/appliance/setup/$file"
