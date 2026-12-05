@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 7ee62b98160e7d09de50e5d02857f8833853c3ea
+          ref: d1c29ee19af7c714c545bcbbc2f829d6f643b866
           persist-credentials: false
       - name: Build native qualification candidate
         env:
@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(uname -m)" = x86_64
-          test "$(git rev-parse HEAD)" = 7ee62b98160e7d09de50e5d02857f8833853c3ea
+          test "$(git rev-parse HEAD)" = d1c29ee19af7c714c545bcbbc2f829d6f643b866
           test "$(cat appliance/update/VERSION)" = 0.2.4
           mkdir -p qualification
           git rev-parse HEAD > qualification/source-commit.txt
