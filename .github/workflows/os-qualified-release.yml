@@ -65,9 +65,12 @@ jobs:
           QUALIFICATION_RUN: ${{ inputs.qualification_run }}
           STAGE: ${{ inputs.stage }}
           OWNER: ${{ github.repository_owner }}
+          ISO_SHA256: ${{ inputs.installer_sha256 }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
         run: |
           [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$QUALIFICATION_RUN" =~ ^[0-9]+$ ]]
+          [[ "$ISO_SHA256" =~ ^[0-9a-f]{64}$ && "$BUNDLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
           case "$STAGE" in
             sign) target=plainnvr-os-official-signing ;;
             publish) target=plainnvr-os-publication ;;
@@ -85,6 +88,16 @@ jobs:
             exit 1
           fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN" --jq .conclusion)" = success
+          evidence_name="plainnvr-os-$VERSION-$STAGE-evidence"
+          evidence_id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN/artifacts?per_page=100" |
+            jq -r --arg name "$evidence_name" '.artifacts[] | select(.name == $name and .expired == false) | .id')"
+          [[ "$evidence_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$evidence_id/zip" > evidence.zip
+          unzip -p evidence.zip qualification.json |
+            jq -e --arg stage "$STAGE" --arg source "$SOURCE" --arg iso "$ISO_SHA256" --arg bundle "$BUNDLE_SHA256" '
+              .result == "pass" and .stage == $stage and .source_commit == $source
+              and .installer_sha256 == $iso and .bundle_sha256 == $bundle
+            ' > /dev/null
           source_file() {
             gh api -X GET "repos/$GITHUB_REPOSITORY/contents/$1" -f "ref=$SOURCE" --jq .content | base64 -d
           }
