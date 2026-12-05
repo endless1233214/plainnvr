@@ -1,4 +1,4 @@
-name: Qualify recovered PlainNVR OS 0.2.4
+name: Qualify PlainNVR OS 0.2.4
 on:
   push:
     branches: [validation/os-0.2.4-20261205]
@@ -12,13 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 47a8d6d38e88eb127fe7261e776eb150c791b0b4
+          ref: a217818157768af48e894d69ebe20b0306e72205
           persist-credentials: false
       - name: Build native qualification candidate
         run: |
           set -euo pipefail
           test "$(uname -m)" = x86_64
-          test "$(git rev-parse HEAD)" = 47a8d6d38e88eb127fe7261e776eb150c791b0b4
+          test "$(git rev-parse HEAD)" = a217818157768af48e894d69ebe20b0306e72205
           test "$(cat appliance/update/VERSION)" = 0.2.4
           mkdir -p qualification
           git rev-parse HEAD > qualification/source-commit.txt
@@ -43,19 +43,22 @@ jobs:
               dpkg-query --admindir=/src/iso-build/chroot/var/lib/dpkg -W -f="\${Package}\t\${Architecture}\t\${Version}\t\${source:Package}\t\${source:Version}\t\${db:Status-Abbrev}\n" > qualification/debian-root-packages.tsv
               ls -l iso-build/chroot/boot > qualification/boot.txt
               gzip -dc iso-build/binary/install/initrd.gz | cpio -it > qualification/installer-initrd-paths.txt
+              find iso-build/binary -type f \( -name "*.udeb" -o -name "*.deb" \) | sort > qualification/installer-package-artifacts.txt
               cp iso-build/*.iso qualification/
               xorriso -indev qualification/*.iso -report_el_torito plain > qualification/installer-boot.txt 2>&1
               umask 077
               signing="$(mktemp -d)"
               trap "rm -rf -- $signing" EXIT
-              openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 14 -subj "/CN=PlainNVR OS 0.2.4 CI test only/" -keyout "$signing/test.key" -out "$signing/test.pem"
+              openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 90 -subj "/CN=PlainNVR OS 0.2.4 CI test only/" -keyout "$signing/test.key" -out "$signing/test.pem"
               chroot_cert=iso-build/chroot/usr/lib/plainnvr/update/release.pem
-              cp "$chroot_cert" "$signing/release.pem"
-              trap "cp $signing/release.pem $chroot_cert; rm -rf -- $signing" EXIT
-              # The bundle builder checks the shipped trust root. Only the
-              # disposable bundle root receives the disposable CA.
-              cp "$signing/test.pem" "$chroot_cert"
-              bash appliance/update/build-bundle.sh /src/iso-build/chroot "$signing/test.pem" "$signing/test.key" /src/test-bundle
+              cmp "$chroot_cert" appliance/update/release.pem
+              # In CI, use the test key to sign the official-trust-root
+              # payload. Keep the checkout and payload trust unchanged.
+              bundle_script=appliance/update/build-bundle.sh
+              test "$(grep -c "^cmp .*release.pem" "$bundle_script")" = 1
+              sed "/^cmp .*release.pem/d" "$bundle_script" > "$signing/build-test-bundle.sh"
+              bash "$signing/build-test-bundle.sh" /src/iso-build/chroot "$signing/test.pem" "$signing/test.key" /src/test-bundle
+              tar -xOzf test-bundle/content/rootfs.tar.gz ./usr/lib/plainnvr/update/release.pem | cmp - appliance/update/release.pem
               cp "$signing/test.pem" qualification/ci-test-public.pem
               cp test-bundle/plainnvr-os-0.2.4-amd64.raucb qualification/plainnvr-os-0.2.4-amd64.CI-TEST.raucb
               cp test-bundle/bundle-info.json qualification/
