@@ -1,0 +1,58 @@
+name: Verify Debian security installer ABI
+on:
+  push:
+    branches: [validation/os-security-installer]
+    paths: [.github/workflows/os-security-installer.yml]
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Build matching installer boot images from signed Trixie and security packages
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir evidence
+          docker run --rm --platform linux/amd64 -e DEBIAN_FRONTEND=noninteractive \
+            -v "$PWD/evidence:/evidence" debian:trixie bash -euo pipefail -c '
+              sed -i "s/^Types: deb$/Types: deb deb-src/" /etc/apt/sources.list.d/debian.sources
+              apt-get update -q
+              apt-get install -y --no-install-recommends dpkg-dev fakeroot ca-certificates
+              apt-get build-dep -y --no-install-recommends debian-installer=20250803+deb13u8
+              cd /tmp
+              apt-get source debian-installer=20250803+deb13u8
+              sha256sum debian-installer_*.dsc debian-installer_*.tar.xz > /evidence/source-SHA256SUMS
+              cd debian-installer-20250803+deb13u8/build
+              printf "%s\n" \
+                "deb http://deb.debian.org/debian trixie main/debian-installer" \
+                "deb http://deb.debian.org/debian-security trixie-security main/debian-installer" > sources.list.udeb.local
+              cp sources.list.udeb.local /evidence/
+              for image in isolinux gtk; do
+                make "build_cdrom_$image" LINUX_KERNEL_ABI=6.12.118+deb13
+              done
+              find dest -type f | sort
+              test -s dest/cdrom/vmlinuz
+              test -s dest/cdrom/initrd.gz
+              test -s dest/cdrom/gtk/vmlinuz
+              test -s dest/cdrom/gtk/initrd.gz
+              cmp dest/cdrom/vmlinuz dest/cdrom/gtk/vmlinuz
+              for image in dest/cdrom/initrd.gz dest/cdrom/gtk/initrd.gz; do
+                gzip -dc "$image" | cpio -it > "/evidence/${image//\//-}.paths"
+                grep -q "6.12.118+deb13-amd64" "/evidence/${image//\//-}.paths"
+                if grep -q "6.12.117+deb13-amd64" "/evidence/${image//\//-}.paths"; then exit 1; fi
+              done
+              cp -r dest/cdrom /evidence/
+              (cd /evidence; find cdrom -type f -print0 | sort -z | xargs -0 sha256sum > boot-SHA256SUMS)
+            ' 2>&1 | tee evidence/build.log
+      - name: Preserve installer provenance
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: debian-security-installer
+          path: evidence/
+          if-no-files-found: error
