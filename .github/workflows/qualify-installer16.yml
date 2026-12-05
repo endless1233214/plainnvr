@@ -1,0 +1,99 @@
+name: Qualify PlainNVR OS 0.2.4 installer 16
+on:
+  push:
+    branches: [validation/os-0.2.4-installer16]
+    paths: [.github/workflows/qualify-installer16.yml]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 7ee62b98160e7d09de50e5d02857f8833853c3ea
+          persist-credentials: false
+      - name: Build native qualification candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(git rev-parse HEAD)" = 7ee62b98160e7d09de50e5d02857f8833853c3ea
+          test "$(cat appliance/update/VERSION)" = 0.2.4
+          mkdir -p qualification
+          git rev-parse HEAD > qualification/source-commit.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15955286824/zip" > /tmp/debian-installer.zip
+          printf '%s  %s\n' 8a01639a64c2930809d2448e43f0d4bdc9e9fd277b9bb0de5e22435c852fe902 /tmp/debian-installer.zip | sha256sum -c
+          unzip -q /tmp/debian-installer.zip 'cdrom/vmlinuz' 'cdrom/initrd.gz' 'cdrom/gtk/vmlinuz' 'cdrom/gtk/initrd.gz' -d installer-input
+          (cd installer-input && sha256sum cdrom/{vmlinuz,initrd.gz} cdrom/gtk/{vmlinuz,initrd.gz}) > qualification/debian-installer-input-SHA256SUMS
+          docker pull --platform linux/amd64 debian:trixie
+          docker image inspect debian:trixie --format '{{json .RepoDigests}}' > qualification/builder-image.json
+          docker run --rm --privileged --platform linux/amd64 \
+            -v "$PWD:/src" -w /src -e DEBIAN_FRONTEND=noninteractive \
+            debian:trixie bash -euo pipefail -c '
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                ca-certificates curl file gcc g++ git golang-go libssl-dev make nasm patch pkg-config \
+                live-build xorriso mtools dosfstools squashfs-tools syslinux-common rsync tar xz-utils zstd patch \
+                grub-pc-bin grub-efi-amd64-bin grub2-common debootstrap cpio rauc openssl python3 procps
+              dpkg-query -W > qualification/builder-packages.tsv
+              python3 -m unittest discover -s appliance/tests -v 2>&1 | tee qualification/appliance-tests.log
+              bash appliance/debian/build-runtime.sh /src/native-runtime
+              go version -m native-runtime/bin/go2rtc native-runtime/bin/plainnvr-tapoctl > qualification/go-buildinfo.txt
+              native-runtime/ffmpeg/bin/ffmpeg -buildconf > qualification/ffmpeg-buildconf.txt 2>&1
+              cp native-runtime/share/plainnvr/ffmpeg-config-components.h qualification/
+              sha256sum native-runtime/bin/* native-runtime/ffmpeg/bin/* > qualification/runtime-SHA256SUMS
+              bash appliance/installer/build-iso.sh /src/native-runtime /src/iso-build /src/installer-input
+              dpkg-query --admindir=/src/iso-build/chroot/var/lib/dpkg -W -f="\${Package}\t\${Architecture}\t\${Version}\t\${source:Package}\t\${source:Version}\t\${db:Status-Abbrev}\n" > qualification/debian-root-packages.tsv
+              ls -l iso-build/chroot/boot > qualification/boot.txt
+              gzip -dc iso-build/binary/install/initrd.gz | cpio -it > qualification/installer-initrd-paths.txt
+              find iso-build/binary -type f \( -name "*.udeb" -o -name "*.deb" \) | sort > qualification/installer-package-artifacts.txt
+              cp iso-build/*.iso qualification/
+              xorriso -indev qualification/*.iso -report_el_torito plain > qualification/installer-boot.txt 2>&1
+              umask 077
+              signing="$(mktemp -d)"
+              trap "rm -rf -- $signing" EXIT
+              openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 90 -subj "/CN=PlainNVR OS 0.2.4 CI test only/" -keyout "$signing/test.key" -out "$signing/test.pem"
+              chroot_cert=iso-build/chroot/usr/lib/plainnvr/update/release.pem
+              cmp "$chroot_cert" appliance/update/release.pem
+              # In CI, use the test key to sign the official-trust-root
+              # payload. Keep the checkout and payload trust unchanged.
+              bundle_script=appliance/update/build-bundle.sh
+              test "$(grep -c "^cmp .*release.pem" "$bundle_script")" = 1
+              sed "/^cmp .*release.pem/d" "$bundle_script" > "$signing/build-test-bundle.sh"
+              bash "$signing/build-test-bundle.sh" /src/iso-build/chroot "$signing/test.pem" "$signing/test.key" /src/test-bundle
+              tar -xOzf test-bundle/content/rootfs.tar.gz ./usr/lib/plainnvr/update/release.pem | cmp - appliance/update/release.pem
+              install -m 0644 "$signing/test.pem" qualification/ci-test-public.pem
+              install -m 0644 test-bundle/plainnvr-os-0.2.4-amd64.raucb qualification/plainnvr-os-0.2.4-amd64.CI-TEST.raucb
+              install -m 0644 test-bundle/bundle-info.json qualification/bundle-info.json
+              cd qualification
+              umask 022
+              sha256sum -- *.iso *.raucb *.pem | tee SHA256SUMS
+            ' 2>&1 | tee qualification/build.log
+      - name: Preserve the independent build and inventory evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: os-0.2.4-installer16-build-evidence
+          path: |
+            qualification/
+            !qualification/*.iso
+            !qualification/*.raucb
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve candidate and build evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: os-0.2.4-installer16-qualification
+          path: |
+            qualification/*.iso
+            qualification/*.raucb
+            qualification/ci-test-public.pem
+            qualification/source-commit.txt
+            qualification/SHA256SUMS
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
