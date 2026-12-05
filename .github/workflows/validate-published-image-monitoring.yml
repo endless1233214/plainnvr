@@ -1,0 +1,12 @@
+name: Validate published image monitoring
+on:
+  push:
+    branches: [validation/published-image-monitoring-20261205]
+    paths: [.github/workflows/validate-published-image-monitoring.yml]
+permissions:
+  contents: read
+jobs:
+  exact-head:
+    uses: endless1233214/plainnvr/.github/workflows/security-trivy.yml@05aa4481ae8f65c1b995d61b856c823c82a6102a
+    with:
+      monitoring_commit: 05aa4481ae8f65c1b995d61b856c823c82a6102a
