@@ -59,18 +59,35 @@ jobs:
               sed "/^cmp .*release.pem/d" "$bundle_script" > "$signing/build-test-bundle.sh"
               bash "$signing/build-test-bundle.sh" /src/iso-build/chroot "$signing/test.pem" "$signing/test.key" /src/test-bundle
               tar -xOzf test-bundle/content/rootfs.tar.gz ./usr/lib/plainnvr/update/release.pem | cmp - appliance/update/release.pem
-              cp "$signing/test.pem" qualification/ci-test-public.pem
-              cp test-bundle/plainnvr-os-0.2.4-amd64.raucb qualification/plainnvr-os-0.2.4-amd64.CI-TEST.raucb
-              cp test-bundle/bundle-info.json qualification/
+              install -m 0644 "$signing/test.pem" qualification/ci-test-public.pem
+              install -m 0644 test-bundle/plainnvr-os-0.2.4-amd64.raucb qualification/plainnvr-os-0.2.4-amd64.CI-TEST.raucb
+              install -m 0644 test-bundle/bundle-info.json qualification/bundle-info.json
               cd qualification
-              sha256sum -- *.iso *.raucb *.pem > SHA256SUMS
+              umask 022
+              sha256sum -- *.iso *.raucb *.pem | tee SHA256SUMS
             ' 2>&1 | tee qualification/build.log
+      - name: Preserve the independent build and inventory evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: os-0.2.4-build-evidence
+          path: |
+            qualification/
+            !qualification/*.iso
+            !qualification/*.raucb
+          retention-days: 14
+          if-no-files-found: error
       - name: Preserve candidate and build evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: os-0.2.4-qualification
-          path: qualification/
+          path: |
+            qualification/*.iso
+            qualification/*.raucb
+            qualification/ci-test-public.pem
+            qualification/source-commit.txt
+            qualification/SHA256SUMS
           compression-level: 0
           retention-days: 14
           if-no-files-found: error
