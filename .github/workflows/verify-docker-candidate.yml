@@ -55,7 +55,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE"
           test "$(cat VERSION)" = 0.1.8
           bash build/smoke/inspect-image.sh plainnvr-ci candidate/plainnvr-image.tar | tee qualification/candidate-versions.txt
-          identity='^(Commit |Loaded Docker image ID |Linux/amd64 image manifest |Image config )'
+          # Engines may identify a loaded archive by the config digest even
+          # when the builder identified the local tag by its OCI index.
+          identity='^(Commit |Linux/amd64 image manifest |Image config )'
           diff -u <(grep -E "$identity" candidate/candidate-versions.txt) <(grep -E "$identity" qualification/candidate-versions.txt)
           for binary in go2rtc plainnvr-tapoctl; do
             docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
