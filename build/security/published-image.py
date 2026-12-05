@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -44,7 +45,70 @@ def report_trivy(image, path):
     print()
 
 
-def report_ffmpeg(version_path, output):
+def report_advisories(records, review, image, release, profile_sha256):
+    labels = {
+        "confirmed-fixed": "Confirmed fixed",
+        "component-excluded": "Component excluded from build",
+        "not-applicable": "Not applicable",
+        "confirmed-applicable-unresolved": "Confirmed applicable and unresolved",
+        "insufficient-evidence": "Insufficient evidence to determine applicability",
+    }
+    review_matches = (
+        review["image"] == image
+        and review["ffmpeg_version"] == release
+        and review["config_sha256"] == profile_sha256
+    )
+    decisions = review["decisions"] if review_matches else {}
+
+    pending = []
+    documented = []
+    for record in records:
+        advisory = record["cve"]
+        cve = advisory["id"]
+        if not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve):
+            raise SystemExit("Invalid CVE identifier in NVD response")
+
+        decision = decisions.get(cve)
+        if not decision or decision["nvd_last_modified"] != advisory["lastModified"]:
+            pending.append(cve)
+        elif decision["status"] != "confirmed-applicable-unresolved":
+            documented.append((cve, decision))
+
+    # An upstream feed can reclassify or drop a match independently of a
+    # documented vulnerability. Keep confirmed open findings visible.
+    confirmed = [
+        (cve, decision)
+        for cve, decision in decisions.items()
+        if decision["status"] == "confirmed-applicable-unresolved"
+    ]
+
+    print(f"### FFmpeg {release} advisory review\n")
+    print("Coverage gap: Trivy's package inventory does not discover source-built FFmpeg.")
+    print("NVD version matching is supplemental. Review FFmpeg's [upstream security list](https://ffmpeg.org/security.html) for advisories missing NVD applicability data.")
+    if not review_matches:
+        print("Coverage gap: no documented applicability review matches this image, FFmpeg version, and build profile.")
+    print(f"\nNVD version matches: {len(records)}. Matches with no current disposition: {len(pending)}.\n")
+
+    if pending:
+        print("#### Advisory matches awaiting review\n")
+        for cve in pending:
+            print(f"- [{cve}](https://nvd.nist.gov/vuln/detail/{cve})")
+        print()
+
+    print(f"#### Confirmed applicable and unresolved ({len(confirmed)})\n")
+    for cve, decision in confirmed:
+        print(f"- {cve} ({decision['severity']}) — {decision['basis']} [Evidence]({decision['reference']})")
+
+    if documented:
+        print(f"\n#### Documented applicability decisions ({len(documented)})\n")
+        for cve, decision in documented:
+            print(f"- {cve} ({decision['severity']}) — {labels[decision['status']]}. {decision['basis']} [Evidence]({decision['reference']})")
+
+    if confirmed:
+        raise SystemExit("Confirmed FFmpeg vulnerabilities require review")
+
+
+def report_ffmpeg(image, version_path, config_path, review_path, output):
     first_line = version_path.read_text(encoding="utf-8").partition("\n")[0]
     version = re.match(r"^ffmpeg version (\d+\.\d+(?:\.\d+)?)(?= Copyright)", first_line)
     if not version:
@@ -66,25 +130,10 @@ def report_ffmpeg(version_path, output):
             raise SystemExit("NVD returned an incomplete FFmpeg result set")
 
     output.write_text(json.dumps({"cpe": cpe, "vulnerabilities": records}, indent=2) + "\n", encoding="utf-8")
+    profile_sha256 = hashlib.sha256(config_path.read_bytes()).hexdigest()
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    report_advisories(records, review, image, release, profile_sha256)
 
-    print(f"### FFmpeg {release} advisory review\n")
-    print(f"NVD returned {len(records)} version matches. Review affected components, linked helpers, and local patches against the saved build configuration.")
-    print("Version matches require applicability review. Cross-check the [FFmpeg security list](https://ffmpeg.org/security.html) for advisories missing NVD applicability data.\n")
-    for record in records:
-        cve = record["cve"]["id"]
-        if not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve):
-            raise SystemExit("Invalid CVE identifier in NVD response")
-        metrics = record["cve"].get("metrics", {})
-        severities = {
-            (metric.get("cvssData") or {}).get("baseSeverity", metric.get("baseSeverity"))
-            for name, group in metrics.items()
-            if name.startswith("cvssMetric")
-            for metric in group
-        }
-        scores = ", ".join(
-            severity for severity in ("CRITICAL", "HIGH", "MEDIUM", "LOW") if severity in severities
-        )
-        print(f"- [{cve}](https://nvd.nist.gov/vuln/detail/{cve}) ({scores or 'no severity published'})")
 
 
 def main():
@@ -94,14 +143,17 @@ def main():
     trivy.add_argument("image")
     trivy.add_argument("report", type=Path)
     ffmpeg = commands.add_parser("ffmpeg")
+    ffmpeg.add_argument("image")
     ffmpeg.add_argument("version_file", type=Path)
+    ffmpeg.add_argument("config", type=Path)
+    ffmpeg.add_argument("review", type=Path)
     ffmpeg.add_argument("output", type=Path)
     args = parser.parse_args()
 
     if args.command == "trivy":
         report_trivy(args.image, args.report)
     else:
-        report_ffmpeg(args.version_file, args.output)
+        report_ffmpeg(args.image, args.version_file, args.config, args.review, args.output)
 
 
 if __name__ == "__main__":

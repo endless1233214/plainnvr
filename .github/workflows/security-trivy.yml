@@ -1,4 +1,4 @@
-# Scheduled source/dependency and configuration scan. No builds or deployments.
+# Scheduled source and published-image scans. No builds or deployments.
 name: Security - vulnerability and secret scan
 
 on:
@@ -73,7 +73,8 @@ jobs:
             --entrypoint /usr/local/bin/ffmpeg "$IMAGE" -version > evidence/ffmpeg-version.txt
           docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
             --entrypoint /bin/cat "$IMAGE" /usr/share/plainnvr/ffmpeg-config-components.h > evidence/ffmpeg-config-components.h
-          python3 build/security/published-image.py ffmpeg evidence/ffmpeg-version.txt evidence/nvd-ffmpeg.json \
+          python3 build/security/published-image.py ffmpeg "$IMAGE" evidence/ffmpeg-version.txt \
+            evidence/ffmpeg-config-components.h build/security/ffmpeg-0.1.7-decisions.json evidence/nvd-ffmpeg.json \
             | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save image inventory and FFmpeg review inputs
         if: ${{ !cancelled() }}

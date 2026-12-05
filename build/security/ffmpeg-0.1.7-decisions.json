@@ -1,0 +1,344 @@
+{
+  "image": "ghcr.io/endless1233214/plainnvr@sha256:9acf708b9d668b7bee4087ab7bfa106ccac756fe10a36ae035bc83b2e7a2706b",
+  "ffmpeg_version": "9.0.3",
+  "config_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+  "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+  "decisions": {
+    "CVE-2025-25468": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-06-17T09:00:48.583",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d5873be583ada9e1fb887e2fe8dcfd4b12e0efcd",
+      "basis": "Fix verified in signed 9.0.3 source. IAMF parameter error cleanup per the cited fix. The CVE description instead names libavutil/mem.c.."
+    },
+    "CVE-2025-25469": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-03T22:17:37.013",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d5873be583ada9e1fb887e2fe8dcfd4b12e0efcd",
+      "basis": "Fix verified in signed 9.0.3 source. IAMF parameter error cleanup."
+    },
+    "CVE-2026-135703": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-26T01:05:57.827",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/4c9bd59c1a3c2319c5596fcb11530a206a74b69a",
+      "basis": "Fix verified in signed 9.0.3 source. RTP/ASF depacketizer."
+    },
+    "CVE-2026-135704": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.020",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d0a9eb096da26d1f9530958b7a74d7c25174908a",
+      "basis": "Fix verified in signed 9.0.3 source. MXG demuxer."
+    },
+    "CVE-2026-135705": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-27T13:34:44.280",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/af44b31c245a5c51bf0c53b8538dd0d0cd1a2e34",
+      "basis": "Fix verified in signed 9.0.3 source. H.264 RTP/SDP framesize parser."
+    },
+    "CVE-2026-135706": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T19:31:49.153",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/70ab9ee88e712eb0ebc5dd99d816d886c6af1153",
+      "basis": "Fix verified in signed 9.0.3 source. libmodplug demuxer."
+    },
+    "CVE-2026-135707": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T19:22:54.567",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/bb27aaf8ff2d94fb9b4b312c2712cd76c9bd3814",
+      "basis": "Fix verified in signed 9.0.3 source. NIST Sphere demuxer."
+    },
+    "CVE-2026-135708": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.170",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/81f0fec0b56ad4da482bdbaf95aa420e89f76c59",
+      "basis": "Fix verified in signed 9.0.3 source. WHIP output muxer."
+    },
+    "CVE-2026-135709": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T19:05:19.310",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d1f97282dbe658b94fa37546031fc2f236b1bf49",
+      "basis": "Fix verified in signed 9.0.3 source. Ogg output muxer."
+    },
+    "CVE-2026-135710": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T17:15:03.747",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d8d06b6a1f25226a12a2faebf1818e15e5eaa5a4",
+      "basis": "Fix verified in signed 9.0.3 source. Sierra VMD demuxer."
+    },
+    "CVE-2026-135711": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T19:20:15.537",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d15f403e765cf2a55793624fab091664a537ceee",
+      "basis": "Fix verified in signed 9.0.3 source. TTML output muxer."
+    },
+    "CVE-2026-135712": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T19:14:18.993",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/c0c09132c97fbded10b42008cb01d129c0528927",
+      "basis": "Fix verified in signed 9.0.3 source. Image2 file muxer, split-plane write callback."
+    },
+    "CVE-2026-135713": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.323",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/09df579efb69a9093287b44e3e2e62db25b0a1b4",
+      "basis": "Fix verified in signed 9.0.3 source. MMS-over-TCP protocol."
+    },
+    "CVE-2026-135714": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-27T14:12:21.610",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/3f4d8378c9bcc7ce1e2d7e2c8bd721c641874f8c",
+      "basis": "Fix verified in signed 9.0.3 source. RTMP AMF parser."
+    },
+    "CVE-2026-135715": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-27T14:15:09.573",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/adf7381d68d7cd9f5040bed803c4d2741e181001",
+      "basis": "Fix verified in signed 9.0.3 source. AVIF output mode."
+    },
+    "CVE-2026-135716": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T15:21:46.773",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/09870702f61ae61c65b473d9faf4896512da070e",
+      "basis": "Fix verified in signed 9.0.3 source. NUT output muxer."
+    },
+    "CVE-2026-135717": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.470",
+      "severity": "LOW",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/8f1ad21722e6f334d037921e8f38cf7c5956e9b3",
+      "basis": "Fix verified in signed 9.0.3 source. Opus RTP depacketizer."
+    },
+    "CVE-2026-135718": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T15:21:27.717",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/7a00223e06c109b2af89f14d318db7c0df079c4f",
+      "basis": "Fix verified in signed 9.0.3 source. DVD-Video demuxer, menu path."
+    },
+    "CVE-2026-135719": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T15:21:18.790",
+      "severity": "LOW",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/681b900849dcfb64e64a726900703d0b0a52569f",
+      "basis": "Fix verified in signed 9.0.3 source. DXA demuxer."
+    },
+    "CVE-2026-135721": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-27T14:21:12.127",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/f517e1976928a1f72b0e7cfbf8cd2016e51b96a1",
+      "basis": "Fix verified in signed 9.0.3 source. VC-2 HQ RTP packetizer, data unit iteration."
+    },
+    "CVE-2026-135722": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.613",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/b0bb904ff2548521706f8db9ca751425e4427067",
+      "basis": "Fix verified in signed 9.0.3 source. WAV output muxer, peak envelope writer."
+    },
+    "CVE-2026-135723": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T20:36:17.940",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/a8f30f808264910e56589fc15d7613aefdd428eb",
+      "basis": "Fix verified in signed 9.0.3 source. IMF composition playlist reader."
+    },
+    "CVE-2026-135724": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T14:24:58.287",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/63d3bf3f49290e25427ee1f5f3dcef582b2bbdb0",
+      "basis": "Fix verified in signed 9.0.3 source. libavformat stream-group allocation."
+    },
+    "CVE-2026-135725": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:55:44.200",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/f1ac479425951067286065be5df3b19c3a2d153a",
+      "basis": "Fix verified in signed 9.0.3 source. RTMP packet writer."
+    },
+    "CVE-2026-135726": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.760",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/e3508c8913bafcdba316a5f6580a86a234ec436b",
+      "basis": "Fix verified in signed 9.0.3 source. Legacy Real/RDT packet parser."
+    },
+    "CVE-2026-135727": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:50:29.273",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d2c0d9576b67cbcb678c09ed6b091878ffd55991",
+      "basis": "Fix verified in signed 9.0.3 source. RFC 4175 raw-video RTP depacketizer."
+    },
+    "CVE-2026-135728": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:06:34.823",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/5d6de6f5ddddebd771691f2eaf780851d75bcdaf",
+      "basis": "Fix verified in signed 9.0.3 source. DASH input demuxer and manifest URL helper."
+    },
+    "CVE-2026-135729": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:02:29.000",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/21e06c80e7d40aeb7b571d0bc7010fa0c90e0c91",
+      "basis": "Fix verified in signed 9.0.3 source. WebM DASH manifest muxer."
+    },
+    "CVE-2026-135730": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-25T14:01:11.557",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/0dd458b6f6308b90c7d790fd468dd7b25711c995",
+      "basis": "Fix verified in signed 9.0.3 source. VPK demuxer."
+    },
+    "CVE-2026-135731": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:04.903",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/e77cdbd3e6062cfbf211b04df72fff89e12c1489",
+      "basis": "Fix verified in signed 9.0.3 source. VC-2 HQ RTP packetizer, picture bit reader."
+    },
+    "CVE-2026-135732": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:26:33.490",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/8c4857517569344235095ab1b9c991ed183ff3ca",
+      "basis": "Fix verified in signed 9.0.3 source. MXF D-10 audio muxing."
+    },
+    "CVE-2026-135733": {
+      "status": "component-excluded",
+      "nvd_last_modified": "2026-11-24T18:26:26.603",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d3f2940e0eac5288c040f5b04e264692b6c61cd4",
+      "basis": "Upstream fix absent from 9.0.3; both ZMQ command filters are disabled."
+    },
+    "CVE-2026-135734": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:26:19.497",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/d11d54a7e194d512c86b19cf948291081c7618a6",
+      "basis": "Fix verified in signed 9.0.3 source. Deflicker filter histogram."
+    },
+    "CVE-2026-135735": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:05.047",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/b1fd4e0f341e4e31cd49f6a5f7534ffb887bd8f3",
+      "basis": "Fix verified in signed 9.0.3 source. Colorchannelmixer filter."
+    },
+    "CVE-2026-135736": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T17:26:04.777",
+      "severity": "CRITICAL",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/ce132eb0331f564634204ba2bbd6fffa2a6e67ad",
+      "basis": "Fix verified in signed 9.0.3 source. Deband filter command handling."
+    },
+    "CVE-2026-135737": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T17:23:57.750",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/61b0c9ada050cb961a3cc29762596dc3fb54993e",
+      "basis": "Fix verified in signed 9.0.3 source. Tmidequalizer filter."
+    },
+    "CVE-2026-135738": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T17:23:21.687",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/99e630b9ddebec6b981b383233d41fffea59f616",
+      "basis": "Fix verified in signed 9.0.3 source. Signalstats filter histograms."
+    },
+    "CVE-2026-135739": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T17:18:42.430",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/0f08511b54308b7f2ac60a1369d9d498aa9936f9",
+      "basis": "Fix verified in signed 9.0.3 source. Scale filter, runtime expression commands."
+    },
+    "CVE-2026-135740": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:05.190",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/ed677f9b0fa5235ece6306ec74c79f4efa45fe5d",
+      "basis": "Fix verified in signed 9.0.3 source. ReadEIA608 filter histogram."
+    },
+    "CVE-2026-135741": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T16:28:55.747",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/6b7a8e8bcc2977420562690dbdb1df44b5513e1a",
+      "basis": "Fix verified in signed 9.0.3 source. LUT2 and TLUT2 filter input handling."
+    },
+    "CVE-2026-135742": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:26:03.887",
+      "severity": "HIGH",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/5bbce685fed6176d29b399a9867a2b7a6316557c",
+      "basis": "Fix verified in signed 9.0.3 source. ZMQ and AZMQ command filters, message receive path."
+    },
+    "CVE-2026-135743": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:25:47.820",
+      "severity": "CRITICAL",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/58a0ba5be9863ac9c35b4d1dcde040e7ba4039bd",
+      "basis": "Fix verified in signed 9.0.3 source. Dynaudnorm filter."
+    },
+    "CVE-2026-135744": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-28T04:17:05.333",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/b7699655751c75766d616920002f787bbcb555ee",
+      "basis": "Fix verified in signed 9.0.3 source. LUT1D filter interpolation."
+    },
+    "CVE-2026-135745": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-11-24T18:25:32.637",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/adc700a5c6b8743f7395d1f0902a6efa1ad9f421",
+      "basis": "Fix verified in signed 9.0.3 source. Curves filter."
+    },
+    "CVE-2026-137908": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-12-03T20:17:41.417",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/7ec1c1f11180dc66888692c44e91ef1f0d98b01b",
+      "basis": "Fix verified in signed 9.0.3 source. SVT-AV1 encoder and Dolby Vision input frame cleanup."
+    },
+    "CVE-2026-137909": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-12-03T20:17:41.597",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/272ff75ff2baac7e5f0d9e98839692e08347d6b7",
+      "basis": "Fix verified in signed 9.0.3 source. XSUB subtitle encoder."
+    },
+    "CVE-2026-137910": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-12-03T20:17:41.770",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/2bfe507d89bce3f9fab1434d9d58224d2a6fc401",
+      "basis": "Fix verified in signed 9.0.3 source. PCX encoder."
+    },
+    "CVE-2026-137911": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-12-03T19:17:24.813",
+      "severity": "MEDIUM",
+      "reference": "https://github.com/FFmpeg/FFmpeg/commit/86806ffac79df1ff8e5e1d07438b6acfbb1975cb",
+      "basis": "Fix verified in signed 9.0.3 source. XWD encoder."
+    }
+  }
+}
