@@ -88,6 +88,7 @@ def verify(e, api=read_api):
         files = [item for item in archive.infolist() if item.filename == "qualification.json"]
         require(len(files) == 1 and files[0].file_size <= 65536, "Missing, ambiguous or oversized qualification.json")
         report = json.loads(archive.read(files[0]))
+    require(isinstance(report, dict), "Qualification receipt must be a JSON object")
     expected = {
         "result": "pass", "stage": stage, "source_commit": source, "artifact_id": int(artifact_id),
         "archive_sha256": e["ARCHIVE_SHA256"], "installer_sha256": e["ISO_SHA256"],

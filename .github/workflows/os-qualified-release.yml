@@ -94,6 +94,10 @@ jobs:
             echo "::error::Configure $target with the repository owner as its required reviewer before dispatch."
             exit 1
           fi
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/$DEFAULT_BRANCH" --jq .protected)" != true ]]; then
+            echo "::error::Protect the default branch before dispatch."
+            exit 1
+          fi
           legacy="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/375550697" --jq .state)"
           if [[ "$legacy" != disabled_manually ]]; then
             echo "::error::Disable the repository's legacy automatic OS release workflow before dispatch."
