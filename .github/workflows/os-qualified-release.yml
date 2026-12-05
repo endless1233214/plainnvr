@@ -1,0 +1,151 @@
+name: Sign or publish qualified PlainNVR OS artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Owner-approved operation
+        type: choice
+        options: [sign, publish]
+        required: true
+      version:
+        description: OS version, without os-v
+        type: string
+        required: true
+      source_commit:
+        description: Qualified source commit (40 hex characters)
+        type: string
+        required: true
+      artifact_id:
+        description: Immutable candidate archive ID for signing, signed archive ID for publication
+        type: string
+        required: true
+      archive_sha256:
+        description: SHA-256 of the exact input artifact ZIP
+        type: string
+        required: true
+      installer_sha256:
+        description: SHA-256 of the qualified installer ISO
+        type: string
+        required: true
+      bundle_sha256:
+        description: SHA-256 of the qualified test bundle for signing or the tested official bundle for publication
+        type: string
+        required: true
+      qualification_run:
+        description: Successful Actions run ID for candidate qualification or final signed-artifact VM testing
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: plainnvr-os-qualification-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.actor == github.repository_owner && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    outputs:
+      iso: ${{ steps.identity.outputs.iso }}
+    steps:
+      - name: Verify qualification run and source identity
+        id: identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          SOURCE: ${{ inputs.source_commit }}
+          QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+        run: |
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$QUALIFICATION_RUN" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN" --jq .conclusion)" = success
+          source_file() {
+            gh api -X GET "repos/$GITHUB_REPOSITORY/contents/$1" -f "ref=$SOURCE" --jq .content | base64 -d
+          }
+          test "$(source_file appliance/update/VERSION)" = "$VERSION"
+          revision="$(source_file appliance/installer/REVISION)"
+          [[ "$revision" =~ ^[1-9][0-9]*$ ]]
+          echo "iso=plainnvr-os-$VERSION-installer$revision-amd64.hybrid.iso" >> "$GITHUB_OUTPUT"
+          {
+            echo "Source: `$SOURCE`"
+            echo "Qualification: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  sign:
+    needs: verify
+    if: inputs.stage == 'sign'
+    environment: plainnvr-os-official-signing
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out reviewed release controls
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install RAUC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rauc
+      - name: Verify qualified installer and test bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          ISO_SHA256: ${{ inputs.installer_sha256 }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+          SOURCE: ${{ inputs.source_commit }}
+          VERSION: ${{ inputs.version }}
+          ISO: ${{ needs.verify.outputs.iso }}
+          QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+        run: bash appliance/update/release-artifacts.sh candidate
+      - name: Sign the verified payload and confirm the official signature
+        env:
+          APPROVED_SIGNING_KEY: ${{ secrets.PLAINNVR_OS_APPROVED_SIGNING_KEY }}
+          SOURCE: ${{ inputs.source_commit }}
+          VERSION: ${{ inputs.version }}
+          ISO: ${{ needs.verify.outputs.iso }}
+        run: bash appliance/update/release-artifacts.sh sign
+      - name: Preserve exact installer and officially signed bundle for final testing
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: plainnvr-os-${{ inputs.version }}-official-signed
+          path: official/
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: inputs.stage == 'publish'
+    environment: plainnvr-os-publication
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out reviewed release controls
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install RAUC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rauc
+      - name: Verify and publish the tested installer and officially signed bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          ISO_SHA256: ${{ inputs.installer_sha256 }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+          SOURCE: ${{ inputs.source_commit }}
+          VERSION: ${{ inputs.version }}
+          ISO: ${{ needs.verify.outputs.iso }}
+          QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+        run: bash appliance/update/release-artifacts.sh publish
