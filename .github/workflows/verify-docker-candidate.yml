@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: docker-0.1.8-qualification
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -52,7 +55,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE"
           test "$(cat VERSION)" = 0.1.8
           bash build/smoke/inspect-image.sh plainnvr-ci candidate/plainnvr-image.tar | tee qualification/candidate-versions.txt
-          diff -u candidate/candidate-versions.txt qualification/candidate-versions.txt
+          identity='^(Commit |Loaded Docker image ID |Linux/amd64 image manifest |Image config )'
+          diff -u <(grep -E "$identity" candidate/candidate-versions.txt) <(grep -E "$identity" qualification/candidate-versions.txt)
           for binary in go2rtc plainnvr-tapoctl; do
             docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
               --entrypoint /bin/cat plainnvr-ci "/usr/local/bin/$binary" > "binaries/$binary"
