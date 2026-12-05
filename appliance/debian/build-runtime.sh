@@ -48,7 +48,7 @@ tar -xzf "$work_dir/go2rtc.tar.gz" -C "$work_dir/go2rtc" --strip-components=1
 cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go2rtc/"
 (
     cd "$work_dir/go2rtc"
-    export GOTOOLCHAIN=go1.27.3
+    export GOTOOLCHAIN=go1.27.4
     go mod download
     go mod verify
     CGO_ENABLED=0 go list -deps . > "$work_dir/go2rtc-deps.txt"
@@ -75,17 +75,17 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
 # appliance runtime rather than relying on the Docker image's /usr/local/bin.
 (
     cd "$repo_dir/build/tapoctl"
-    export GOTOOLCHAIN=go1.27.3
+    export GOTOOLCHAIN=go1.27.4
     go test ./...
     CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false \
         -o "$release/bin/plainnvr-tapoctl" .
 )
 
 curl --fail --location --silent --show-error \
-    https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz \
+    https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz \
     -o "$work_dir/ffmpeg.tar.xz"
 printf '%s  %s\n' \
-    8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e \
+    ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da \
     "$work_dir/ffmpeg.tar.xz" | sha256sum -c -
 mkdir "$work_dir/ffmpeg"
 tar -xJf "$work_dir/ffmpeg.tar.xz" -C "$work_dir/ffmpeg" --strip-components=1

@@ -8,11 +8,12 @@ if [ "$(id -u)" -ne 0 ] || [ "$(dpkg --print-architecture)" != amd64 ] ||
     echo "Run as root on Debian 13 amd64." >&2
     exit 1
 fi
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 /absolute/native-runtime /absolute/new-build-directory" >&2
+if [ "$#" -ne 3 ]; then
+    echo "Usage: $0 /absolute/native-runtime /absolute/new-build-directory /absolute/verified-debian-installer" >&2
     exit 1
 fi
 runtime=$(realpath -e "$1")
+installer_boot=$(realpath -e "$3")
 case "$2" in /*) ;; *) echo "Build directory must be absolute." >&2; exit 1 ;; esac
 if [ -e "$2" ]; then
     echo "Choose a new build directory; existing files are never removed." >&2
@@ -37,7 +38,8 @@ for file in /usr/lib/syslinux/modules/bios/menu.c32 /usr/lib/syslinux/modules/bi
 done
 mkdir -p "$2"
 cd "$2"
-lb config --mode debian --distribution trixie --architectures amd64 \
+mirror=http://deb.debian.org/debian
+lb config --parent-mirror-debian-installer "$mirror" --mirror-debian-installer "$mirror" --mode debian --distribution trixie --architectures amd64 \
     --binary-images iso-hybrid --debian-installer live \
     --debian-installer-gui true --archive-areas 'main contrib non-free non-free-firmware' \
     --apt-recommends false --security true --updates true --backports false \
@@ -87,16 +89,32 @@ chmod +x config/includes.chroot/usr/lib/plainnvr/boot-mirror config/includes.chr
 chmod +x config/hooks/live/*.hook.chroot config/includes.chroot/usr/lib/plainnvr/finish-install
 chmod +x config/hooks/live/*.hook.binary
 chmod +x config/includes.chroot/usr/lib/plainnvr/installer/session config/includes.chroot/usr/lib/plainnvr/installer/launch config/includes.chroot/usr/lib/plainnvr/installer/gparted-session config/includes.chroot/usr/lib/plainnvr/installer/prepare-media
+sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror"
 lb build
 test -s binary/live/filesystem.squashfs
 live_kernel=$(find binary/live -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sed -n 's/^vmlinuz-//p')
 installer_kernel=$(gzip -dc binary/install/initrd.gz | cpio -t 2>/dev/null |
-    sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | head -n 1)
-if [ -z "$live_kernel" ] || [ "$live_kernel" != "$installer_kernel" ]; then
+    sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)
+if [ "$live_kernel" != 6.12.118+deb13-amd64 ] || [ "$live_kernel" != "$installer_kernel" ]; then
     echo "Live kernel ($live_kernel) and Debian Installer kernel ($installer_kernel) differ." >&2
     echo "Update the installer kernel pin before distributing this ISO." >&2
     exit 1
 fi
+cmp binary/install/vmlinuz binary/install/gtk/vmlinuz
+gtk_kernel=$(gzip -dc binary/install/gtk/initrd.gz | cpio -t 2>/dev/null |
+    sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)
+test "$gtk_kernel" = "$live_kernel"
+for package in config/packages.binary/*.udeb; do
+    published_package=$(find binary/pool-udeb -type f -name "$(basename "$package")")
+    test -n "$published_package"
+    cmp "$package" "$published_package"
+done
+for package in $(find binary/pool-udeb -type f -name '*-6.*+deb*-amd64-di_*.udeb'); do
+    case "$(basename "$package")" in
+        *-"$live_kernel"-di_6.12.118-1_amd64.udeb) ;;
+        *) printf 'Mismatched offline kernel udeb %s\n' "$package" >&2; exit 1 ;;
+    esac
+done
 for file in server.py storage.py seed-admin.py index.html; do
     unsquashfs -cat binary/live/filesystem.squashfs "usr/lib/plainnvr/setup/$file" |
         cmp - "$repo_dir/appliance/setup/$file"
