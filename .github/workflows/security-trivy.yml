@@ -104,7 +104,41 @@ jobs:
           python3 build/security/published-image.py ffmpeg "$IMAGE" evidence/ffmpeg-version.txt \
             evidence/ffmpeg-config-components.h "$REVIEW" evidence/nvd-ffmpeg.json \
             | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Save image inventory and FFmpeg review inputs
+      - name: Set up Go for published binary scans
+        id: go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: 1.27.4
+          cache: false
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+      - name: Scan the published Go binaries with the Go vulnerability database
+        if: ${{ !cancelled() && steps.release.outcome == 'success' && steps.go.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          export GOBIN="$RUNNER_TEMP/go-scanner"
+          export PATH="$GOBIN:$PATH"
+          if ! go install golang.org/x/vuln/cmd/govulncheck@v1.10.0; then
+            echo '**Go advisory scanner unavailable.** Inspect the pinned tool installation log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 3
+          fi
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+          if ! docker pull --platform "$PLATFORM" "$IMAGE"; then
+            echo '**Incomplete Go inventory.** Failed to pull the monitored digest.' >> "$GITHUB_STEP_SUMMARY"
+            exit 2
+          fi
+          for binary in go2rtc plainnvr-tapoctl; do
+            if ! docker run --rm --platform "$PLATFORM" --read-only --network none --cap-drop ALL \
+              --security-opt no-new-privileges --entrypoint /bin/cat "$IMAGE" "/usr/local/bin/$binary" > "$scratch/$binary"; then
+              echo "**Incomplete Go inventory.** Could not extract $binary from the monitored digest." >> "$GITHUB_STEP_SUMMARY"
+              exit 2
+            fi
+          done
+          bash build/security/go-binary-scan.sh evidence "$scratch/go2rtc" "$scratch/plainnvr-tapoctl" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save image inventory and advisory review inputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

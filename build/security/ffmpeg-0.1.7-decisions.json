@@ -9,7 +9,7 @@
       "nvd_last_modified": "2026-06-17T09:00:48.583",
       "severity": "MEDIUM",
       "reference": "https://www.cve.org/CVERecord?id=CVE-2025-25468",
-      "basis": "The referenced commit fixes IAMF parameter cleanup in libavformat, and upstream lists it for CVE-2025-25469. It does not establish a fix for the separately described libavutil/mem.c issue. Excluding the standalone IAMF demuxer does not establish an exclusion for libavutil/mem.c."
+      "basis": "Likely misattribution, pending authoritative clarification. FFmpeg maps the cited IAMF cleanup and ticket 11416 to CVE-2025-25469. Red Hat reports ticket 11415 was closed as invalid and assumes the two refer to the same bug. Debian marks its package not affected. Neither establishes a separate libavutil/mem.c fix or a duplicate disposition. The exact binary retains the IAMF parser through MOV despite the standalone demuxer exclusion."
     },
     "CVE-2025-25469": {
       "status": "confirmed-fixed",
