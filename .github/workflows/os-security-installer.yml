@@ -24,6 +24,7 @@ jobs:
               apt-get update -q
               apt-get install -y --no-install-recommends dpkg-dev fakeroot ca-certificates
               apt-get build-dep -y --no-install-recommends debian-installer=20250803+deb13u8
+              apt-get install -y --no-install-recommends linux-image-6.12.118+deb13-amd64=6.12.118-1
               cd /tmp
               apt-get source debian-installer=20250803+deb13u8
               sha256sum debian-installer_*.dsc debian-installer_*.tar.xz > /evidence/source-SHA256SUMS
