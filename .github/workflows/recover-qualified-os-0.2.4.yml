@@ -1,0 +1,79 @@
+name: Preserve qualified OS 0.2.4 Git objects
+
+on:
+  push:
+    branches: [recovery/import-os-0.2.4]
+
+permissions:
+  contents: write
+
+jobs:
+  preserve:
+    if: github.repository == 'endless1233214/plainnvr'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 087113e668112877df92e5a700e4240b3779df36
+          fetch-depth: 0
+      - name: Verify and push the exact recovery ref
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/qualified.git.bundle"
+          base64 -d > "$bundle" <<'BUNDLE'
+          IyB2MiBnaXQgYnVuZGxlCi0wODcxMTNlNjY4MTEyODc3ZGY5MmU1YTcwMGU0MjQwYjM3NzlkZjM2IEZpeCByZXN0b3JlZCBsaXZl
+          IHdhbGwgbGF5b3V0CjQ3YThkNmQzOGU4OGViMTI3ZmU3MjYxZTc3NmViMTUwYzc5MWIwYjQgcmVmcy9oZWFkcy9yZWNvdmVyeS9v
+          cy0wLjIuNC1xdWFsaWZpZWQKClBBQ0sAAAACAAAAHZQTeJytzEFuwyAQheE9p5gLNMUDNkaqqvYCVZRF92MYFCQbEMZRfPuSO3T5
+          P316rTKDxhlxVNoZ5ReFfh5mQsZ5QSRSdnISlZGBRaHKqYEOZCYt5SK9kWNwrH0YPCoOpNhoOwSDpK0WdLR7rnBdKaaf3xvceGXa
+          Ga6V+xW1mBN8pNxrPb/KS6VHvbi8fcJg7KSm0VoJb3KUUvR1i63xP92J79IVtDvDUfZWmTZ4vrt6lpZhZ3fU2E4I8Qm9X4q6j5Qc
+          iz9/eGNDlhN4nK2PwWoEIRBE735F/0AWHUdnhBByyy0sC8m9bVtWcHRwnIX9+xjyCzlWUbyq6o0ZUMlJrWhc1GZaorF+dtI6pJXU
+          tDCamXQILogdG5cOjHEm75fZuRWVsn6RFn1YiadVa4ouRiQpSeDZ77XBNWMqn983uHFmPBiujQcKe6oFXksdKj/f999UebQL1e0N
+          1OKstsbOFl6kkVIMd0u98z/hxNcesI/v+54TFmL4qNDO0tPG4M+UwwFxbO93hoPpbKk/of0Vih9q4mUTkxF4nKXMO27DMAyA4V2n
+          4AVqiHqYJlAUmTImQYt06EZZdGrELwjKkJ6+AXKEbD++4a9FFYgTJRZv++S6mDk5JGzJdfQgdMzoskbJZpOiSwVktWRzGAZE3/UU
+          OKpH6YbMA0uKGKNHG7KRW/1dC/xIf5Vyh8Na6qR3eF+e8ff03WWWcWr6df4AJG59CK0leLPRWvPQeaxVX7uY85alKpwmGZfD9ycc
+          vyDdljxphv1+3vQCdQVubOPNPxA1VOKXEXicpcw7agMxEIDhXqeYC2QZjR6zgmACIa1tEnCRTo9Ze8muNihyYZ8+AR8h3c9X/L2J
+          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
+          EACdpAvjjCAeMzzUQrrBBrUcUjFkG7zWzSU=
+          BUNDLE
+          printf '%s  %s\n' '495aab5fee385a968aaab8ae49b0fcf5ad5b88a4450df969cbf1486c70f4be75' "$bundle" | sha256sum -c
+          git bundle verify "$bundle"
+          git fetch "$bundle" 'refs/heads/recovery/os-0.2.4-qualified'
+          test "$(git rev-parse FETCH_HEAD)" = '47a8d6d38e88eb127fe7261e776eb150c791b0b4'
+          git merge-base --is-ancestor '087113e668112877df92e5a700e4240b3779df36' FETCH_HEAD
+          git fsck --connectivity-only '47a8d6d38e88eb127fe7261e776eb150c791b0b4'
+          git push --force-with-lease='refs/heads/recovery/os-0.2.4-qualified:' origin '47a8d6d38e88eb127fe7261e776eb150c791b0b4:refs/heads/recovery/os-0.2.4-qualified'
