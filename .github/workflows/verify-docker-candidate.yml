@@ -1,0 +1,75 @@
+name: Verify Docker 0.1.8 candidate binary provenance
+on:
+  push:
+    branches: [validation/docker-0.1.8-security]
+    paths: [.github/workflows/verify-docker-candidate.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      BUILD_RUN: '47572781036'
+      SOURCE: '689fa222813b68ac18932c7fd6e5e96fa84427ab'
+    steps:
+      - name: Verify and wait for the native pull request build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" |
+            jq -e --arg source "$SOURCE" '.workflow_id == 268032432 and .event == "pull_request" and .head_sha == $source'
+          gh run watch "$BUILD_RUN" -R "$GITHUB_REPOSITORY" --exit-status --interval 20
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: d9d2d53ceda680bdeab946d231b1f3deac8c414c
+          path: scanner
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: 1.27.4
+          cache: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BUILD_RUN }}
+          name: candidate-linux-amd64-${{ env.SOURCE }}
+          path: candidate
+      - name: Match the candidate OCI manifest and exact binary inputs
+        run: |
+          mkdir -p qualification binaries
+          sha256sum candidate/plainnvr-image.tar > qualification/archive-SHA256SUMS
+          docker load -i candidate/plainnvr-image.tar
+          test "$(uname -m)" = x86_64
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(cat VERSION)" = 0.1.8
+          bash build/smoke/inspect-image.sh plainnvr-ci candidate/plainnvr-image.tar | tee qualification/candidate-versions.txt
+          diff -u candidate/candidate-versions.txt qualification/candidate-versions.txt
+          for binary in go2rtc plainnvr-tapoctl; do
+            docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+              --entrypoint /bin/cat plainnvr-ci "/usr/local/bin/$binary" > "binaries/$binary"
+          done
+          go version -m binaries/go2rtc | grep -E 'github.com/gorilla/websocket[[:space:]]+v1.5.4-0.20240701034025-d67f41855da4[[:space:]]'
+          docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+            --entrypoint /bin/cat plainnvr-ci /usr/share/plainnvr/ffmpeg-config-components.h > qualification/ffmpeg-config-components.h
+      - name: Run govulncheck against both exact executable files
+        run: |
+          export GOBIN="$RUNNER_TEMP/go-scanner"
+          export PATH="$GOBIN:$PATH"
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          bash scanner/build/security/go-binary-scan.sh qualification binaries/go2rtc binaries/plainnvr-tapoctl | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Preserve qualification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: docker-0.1.8-binary-evidence
+          path: qualification/
+          if-no-files-found: error
