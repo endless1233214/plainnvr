@@ -63,9 +63,27 @@ jobs:
           VERSION: ${{ inputs.version }}
           SOURCE: ${{ inputs.source_commit }}
           QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+          STAGE: ${{ inputs.stage }}
+          OWNER: ${{ github.repository_owner }}
         run: |
           [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$QUALIFICATION_RUN" =~ ^[0-9]+$ ]]
+          case "$STAGE" in
+            sign) target=plainnvr-os-official-signing ;;
+            publish) target=plainnvr-os-publication ;;
+            *) exit 2 ;;
+          esac
+          if ! gh api "repos/$GITHUB_REPOSITORY/environments/$target" |
+            jq -e --arg owner "$OWNER" '
+              any(.protection_rules[]?; .type == "required_reviewers"
+                and (.prevent_self_review | not)
+                and (.reviewers | length == 1)
+                and .reviewers[0].type == "User"
+                and .reviewers[0].reviewer.login == $owner)
+            ' > /dev/null; then
+            echo "::error::Configure $target with the repository owner as its required reviewer before dispatch."
+            exit 1
+          fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN" --jq .conclusion)" = success
           source_file() {
             gh api -X GET "repos/$GITHUB_REPOSITORY/contents/$1" -f "ref=$SOURCE" --jq .content | base64 -d
