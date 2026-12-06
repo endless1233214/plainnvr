@@ -1,0 +1,293 @@
+diff --git a/pkg/bubble/control_regression_test.go b/pkg/bubble/control_regression_test.go
+new file mode 100644
+index 0000000..07ff588
+--- /dev/null
++++ b/pkg/bubble/control_regression_test.go
+@@ -0,0 +1,76 @@
++package bubble
++
++import (
++	"bufio"
++	"encoding/binary"
++	"fmt"
++	"io"
++	"net"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/AlexxIT/go2rtc/pkg/core"
++	"github.com/AlexxIT/go2rtc/pkg/tcp"
++)
++
++func TestBubbleTextHandshakePreservesBinaryStream(t *testing.T) {
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer listener.Close()
++
++	serve := func() error {
++		conn, err := listener.Accept()
++		if err != nil {
++			return err
++		}
++		defer conn.Close()
++		if err = conn.SetDeadline(time.Now().Add(3 * time.Second)); err != nil {
++			return err
++		}
++		reader := bufio.NewReader(conn)
++		request, err := tcp.ReadRequest(reader)
++		if err != nil {
++			return err
++		}
++		if request.Method != "GET" || request.URL.Path != "/bubble/live" {
++			return fmt.Errorf("unexpected Bubble request: %v", request)
++		}
++		xml := "<bubble><stream0 name=\"fixture.264\" /></bubble>"
++		body := xml + strings.Repeat(" ", 1024-len(xml))
++		if _, err = io.WriteString(conn, "HTTP/1.1 200 OK\r\nContent-Type: video/bubble\r\n\r\n"+body); err != nil {
++			return err
++		}
++		auth := make([]byte, 62)
++		if _, err = io.ReadFull(reader, auth); err != nil {
++			return err
++		}
++		if auth[0] != SyncByte || auth[5] != PacketAuth {
++			return fmt.Errorf("unexpected Bubble authentication frame")
++		}
++		result := make([]byte, 54)
++		result[0], result[5], result[14], result[18] = SyncByte, PacketAuth, 3, 1
++		binary.BigEndian.PutUint32(result[1:], 49)
++		_, err = conn.Write(result)
++		return err
++	}
++	done := make(chan error, 1)
++	go func() { done <- serve() }()
++
++	client := &Client{url: "http://" + listener.Addr().String() + "/bubble/live"}
++	if err = client.Dial(); err != nil {
++		if client.conn != nil {
++			_ = client.conn.Close()
++		}
++		t.Fatal(err)
++	}
++	defer client.conn.Close()
++	if err = <-done; err != nil {
++		t.Fatal(err)
++	}
++	if client.videoCodec != core.CodecH264 {
++		t.Fatalf("unexpected detected Bubble codec: %s", client.videoCodec)
++	}
++}
+diff --git a/pkg/multitrans/control_regression_test.go b/pkg/multitrans/control_regression_test.go
+new file mode 100644
+index 0000000..4adf00c
+--- /dev/null
++++ b/pkg/multitrans/control_regression_test.go
+@@ -0,0 +1,61 @@
++package multitrans
++
++import (
++	"bufio"
++	"fmt"
++	"io"
++	"net"
++	"net/url"
++	"testing"
++	"time"
++
++	"github.com/AlexxIT/go2rtc/pkg/tcp"
++)
++
++func TestFragmentedTalkHandshake(t *testing.T) {
++	client, server := net.Pipe()
++	defer client.Close()
++	defer server.Close()
++	deadline := time.Now().Add(3 * time.Second)
++	if err := client.SetDeadline(deadline); err != nil {
++		t.Fatal(err)
++	}
++	if err := server.SetDeadline(deadline); err != nil {
++		t.Fatal(err)
++	}
++	serve := func() error {
++		reader := bufio.NewReader(server)
++		const body = "{\"error_code\":0}"
++		replies := [][]string{
++			{"RTSP/1.0 401 Unauthorized\r", "\nWWW-Authenticate: Digest realm=\"camera\",\r\n", "\tnonce=\"fixture\"\r\n\r\n"},
++			{"RTSP/1.0 200 OK\n", "Session: test-session\n\n"},
++			{fmt.Sprintf("RTSP/1.0 200 OK\r\nContent-Length: %d\r\n\r\n", len(body)), body[:1], body[1:]},
++		}
++		for index, fragments := range replies {
++			request, err := tcp.ReadRequest(reader)
++			if err != nil {
++				return err
++			}
++			if request.Method != "MULTITRANS" || (index == 1 && request.Header.Get("Authorization") == "") ||
++				(index == 2 && (request.Header.Get("Session") != "test-session" || len(request.Body) == 0)) {
++				return fmt.Errorf("unexpected Multitrans request %d: %v", index, request)
++			}
++			for _, part := range fragments {
++				if _, err := io.WriteString(server, part); err != nil {
++					return err
++				}
++			}
++		}
++		return nil
++	}
++	done := make(chan error, 1)
++	go func() { done <- serve() }()
++	conn := &Client{conn: client, rd: bufio.NewReaderSize(client, 16)}
++	u := &url.URL{Scheme: "rtsp", Host: "camera.test:554", User: url.UserPassword("fixture", "fixture")}
++	if err := conn.handshake(u); err != nil {
++		t.Fatal(err)
++	}
++	if err := <-done; err != nil {
++		t.Fatal(err)
++	}
++}
+diff --git a/pkg/rtsp/control_regression_test.go b/pkg/rtsp/control_regression_test.go
+new file mode 100644
+index 0000000..9df0729
+--- /dev/null
++++ b/pkg/rtsp/control_regression_test.go
+@@ -0,0 +1,56 @@
++package rtsp
++
++import (
++	"bufio"
++	"errors"
++	"io"
++	"net"
++	"testing"
++	"time"
++
++	"github.com/AlexxIT/go2rtc/pkg/tcp"
++)
++
++func TestOptionsAfterRejectedConnection(t *testing.T) {
++	const incomplete = "ANNOUNCE rtsp://camera.test/live RTSP/1.0\r\nCSeq: 1\r\nContent-Type: application/sdp\r\nContent-Length: 5\r\n\r\nv=0"
++	const options = "OPTIONS rtsp://camera.test/live RTSP/1.0\r\nCSeq: 2\r\n\r\n"
++	open := func() (net.Conn, <-chan error) {
++		client, server := net.Pipe()
++		t.Cleanup(func() { _ = client.Close() })
++		deadline := time.Now().Add(3 * time.Second)
++		if err := client.SetDeadline(deadline); err != nil {
++			t.Fatal(err)
++		}
++		if err := server.SetDeadline(deadline); err != nil {
++			t.Fatal(err)
++		}
++		done := make(chan error, 1)
++		go func() {
++			defer server.Close()
++			done <- NewServer(server).Accept()
++		}()
++		return client, done
++	}
++
++	client, done := open()
++	if _, err := io.WriteString(client, incomplete); err != nil {
++		t.Fatal(err)
++	}
++	_ = client.Close()
++	if err := <-done; !errors.Is(err, io.ErrUnexpectedEOF) {
++		t.Fatalf("incomplete connection: %v", err)
++	}
++
++	client, done = open()
++	if _, err := io.WriteString(client, options); err != nil {
++		t.Fatal(err)
++	}
++	response, err := tcp.ReadResponse(bufio.NewReader(client))
++	if err != nil || response.StatusCode != 200 || response.Header.Get("CSeq") != "2" {
++		t.Fatalf("fresh connection: %v, %v", response, err)
++	}
++	_ = client.Close()
++	if err := <-done; !errors.Is(err, io.EOF) && !errors.Is(err, io.ErrClosedPipe) {
++		t.Fatalf("fresh connection close: %v", err)
++	}
++}
+diff --git a/pkg/tcp/control_regression_test.go b/pkg/tcp/control_regression_test.go
+new file mode 100644
+index 0000000..5ee60b8
+--- /dev/null
++++ b/pkg/tcp/control_regression_test.go
+@@ -0,0 +1,76 @@
++package tcp
++
++import (
++	"bufio"
++	"io"
++	"strings"
++	"testing"
++)
++
++// fragmentReader splits independent reads even when the destination has room.
++type fragmentReader struct {
++	io.Reader
++	size int
++}
++
++func (r fragmentReader) Read(p []byte) (int, error) {
++	if len(p) > r.size {
++		p = p[:r.size]
++	}
++	return r.Reader.Read(p)
++}
++
++func TestControlHeaderBoundaries(t *testing.T) {
++	const request = "OPTIONS rtsp://camera.test/live RTSP/1.0\r\nX-Info: "
++	const response = "RTSP/1.0 200 OK\r\nX-Info: "
++	const end = "\r\n\r\n"
++	for _, direction := range []struct {
++		name   string
++		prefix string
++		read   func(*bufio.Reader) error
++	}{
++		{"request", request, func(r *bufio.Reader) error { _, err := ReadRequest(r); return err }},
++		{"response", response, func(r *bufio.Reader) error { _, err := ReadResponse(r); return err }},
++	} {
++		t.Run(direction.name, func(t *testing.T) {
++			for _, offset := range []int{-1, 0, 1} {
++				padding := strings.Repeat("a", maxMessageHead-len(direction.prefix)-len(end)+offset)
++				reader := bufio.NewReaderSize(strings.NewReader(direction.prefix+padding+end+"$"), 128)
++				err := direction.read(reader)
++				if offset > 0 {
++					if err == nil || err.Error() != "message headers exceed size limit" {
++						t.Fatalf("offset %d: expected controlled header size error, got %v", offset, err)
++					}
++					continue
++				}
++				if err != nil {
++					t.Fatalf("offset %d: %v", offset, err)
++				}
++				if next, err := reader.ReadByte(); err != nil || next != '$' {
++					t.Fatalf("lost frame marker at offset %d: %q, %v", offset, next, err)
++				}
++			}
++		})
++	}
++}
++
++func TestControlLineEndingsWithFragmentedReads(t *testing.T) {
++	for _, ending := range []struct{ name, sep string }{{"CRLF", "\r\n"}, {"LF", "\n"}} {
++		t.Run(ending.name, func(t *testing.T) {
++			request := strings.Join([]string{"ANNOUNCE rtsp://camera.test/live RTSP/1.0", "CSeq: 3", "Content-Length: 3", "", "v=0"}, ending.sep)
++			response := strings.Join([]string{"RTSP/1.0 401 Unauthorized", "CSeq: 3", "WWW-Authenticate: Digest realm=\"camera\",", "\tnonce=\"fixture\"", "", ""}, ending.sep)
++			reader := bufio.NewReaderSize(fragmentReader{strings.NewReader(request + response + "$"), 1}, 16)
++			req, err := ReadRequest(reader)
++			if err != nil || req.Method != "ANNOUNCE" || string(req.Body) != "v=0" {
++				t.Fatalf("request framing: %v, %v", req, err)
++			}
++			res, err := ReadResponse(reader)
++			if err != nil || res.StatusCode != 401 || res.Header.Get("WWW-Authenticate") != "Digest realm=\"camera\", nonce=\"fixture\"" {
++				t.Fatalf("response framing: %v, %v", res, err)
++			}
++			if next, err := reader.ReadByte(); err != nil || next != '$' {
++				t.Fatalf("lost buffered data: %q, %v", next, err)
++			}
++		})
++	}
++}

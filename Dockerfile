@@ -17,8 +17,10 @@ RUN apk add --no-cache curl patch \
 WORKDIR /src
 COPY build/go2rtc/go.mod build/go2rtc/go.sum ./
 COPY build/go2rtc/rtsp-message-bounds.patch /rtsp-message-bounds.patch
+COPY build/go2rtc/rtsp-regressions.patch /rtsp-regressions.patch
 COPY build/go2rtc/write-provenance.sh /write-go2rtc-provenance.sh
-RUN patch -p1 --batch --forward --fuzz=0 < /rtsp-message-bounds.patch
+RUN patch -p1 --batch --forward --fuzz=0 < /rtsp-message-bounds.patch \
+    && patch -p1 --batch --forward --fuzz=0 < /rtsp-regressions.patch
 RUN go mod download && go mod verify \
     && go test -mod=readonly ./internal/webrtc ./internal/hls ./internal/rtsp ./pkg/webrtc ./pkg/rtsp ./pkg/tcp ./pkg/bubble ./pkg/multitrans \
     && go list -deps . > /compiled-packages.txt \
