@@ -51,13 +51,17 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
     export GOTOOLCHAIN=go1.27.4
     go mod download
     go mod verify
+    patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/rtsp-message-bounds.patch"
+    CGO_ENABLED=0 go test -mod=readonly ./pkg/tcp ./pkg/rtsp ./pkg/bubble ./pkg/multitrans ./internal/rtsp ./internal/webrtc ./internal/hls ./pkg/webrtc
     CGO_ENABLED=0 go list -deps . > "$work_dir/go2rtc-deps.txt"
     if grep -q '^golang.org/x/crypto/openpgp$' "$work_dir/go2rtc-deps.txt"; then
         echo "Unexpected OpenPGP dependency" >&2
         exit 1
     fi
     CGO_ENABLED=0 go build -mod=readonly -trimpath -o "$release/bin/go2rtc" .
-    mkdir -p "$release/licenses/go2rtc"
+    mkdir -p "$release/licenses/go2rtc" "$release/share/plainnvr"
+    sh "$repo_dir/build/go2rtc/write-provenance.sh" "$release/bin/go2rtc" "$repo_dir/build/go2rtc/rtsp-message-bounds.patch" \
+        > "$release/share/plainnvr/go2rtc-build.txt"
     cp LICENSE "$release/licenses/go2rtc/LICENSE"
     cp "$(go env GOROOT)/LICENSE" "$release/licenses/go2rtc/GO-LICENSE"
     go list -m -f '{{if .Dir}}{{.Path}} {{.Version}} {{.Dir}}{{end}}' all |
