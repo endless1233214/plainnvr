@@ -75,3 +75,12 @@ docker run --rm --entrypoint sh "$image" -ec '
   ffmpeg -version
   ffprobe -version
 '
+
+docker run --rm -i --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+  --entrypoint /usr/local/bin/python "$image" -I -B - < build/smoke/verify-python-security.py
+docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+  --entrypoint /bin/cat "$image" /usr/share/plainnvr/go2rtc-build.txt | tee "$scratch/go2rtc-build.txt"
+printf 'binary_sha256=%s\n' "$(sha256sum "$scratch/go2rtc" | cut -d ' ' -f 1)" |
+  grep -Fx -f - "$scratch/go2rtc-build.txt"
+printf 'patch_sha256=%s\n' "$(sha256sum build/go2rtc/rtsp-message-bounds.patch | cut -d ' ' -f 1)" |
+  grep -Fx -f - "$scratch/go2rtc-build.txt"

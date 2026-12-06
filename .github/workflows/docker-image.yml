@@ -43,7 +43,8 @@ jobs:
         id: runtime
         run: |
           test "$(uname -m)" = x86_64
-          docker build --pull --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t plainnvr-ci .
+          python_image="$(bash build/smoke/check-python-base.sh)"
+          docker build --pull --build-arg "PYTHON_IMAGE=$python_image" --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t plainnvr-ci .
           test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' plainnvr-ci)" = linux/amd64
           docker run --rm -v "$PWD/tests:/tests:ro" -e PYTHONPATH=/app plainnvr-ci python -m unittest discover -s /tests -v
 
