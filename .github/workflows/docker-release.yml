@@ -1,0 +1,114 @@
+name: Publish qualified PlainNVR Docker artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [publish-version, promote-latest]
+        required: true
+      version:
+        description: Version tag without a v prefix
+        type: string
+        required: true
+      source_commit:
+        description: Exact qualified source commit
+        type: string
+        required: true
+      manifest_digest:
+        description: Approved Linux/amd64 OCI manifest digest (sha256 prefix)
+        type: string
+        required: true
+      qualification_run:
+        description: Native PR qualification run ID (version publication)
+        type: string
+      artifact_id:
+        description: Native qualification Actions artifact ID (version publication)
+        type: string
+      archive_digest:
+        description: Exact original qualification ZIP digest (version publication)
+        type: string
+      previous_latest:
+        description: Current latest manifest digest (latest promotion)
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: plainnvr-docker-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPERATION: ${{ inputs.operation }}
+  VERSION: ${{ inputs.version }}
+  SOURCE: ${{ inputs.source_commit }}
+  MANIFEST_DIGEST: ${{ inputs.manifest_digest }}
+  QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+  ARTIFACT_ID: ${{ inputs.artifact_id }}
+  ARCHIVE_DIGEST: ${{ inputs.archive_digest }}
+  PREVIOUS_LATEST: ${{ inputs.previous_latest }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+  OWNER: ${{ github.repository_owner }}
+  IMAGE: ghcr.io/${{ github.repository_owner }}/plainnvr
+
+jobs:
+  validate:
+    if: github.actor == github.repository_owner && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.policy.outputs.gate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify release policy and provenance
+        id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 build/release/docker-qualification.py verify
+          gate="plainnvr-docker-$OPERATION"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$DEFAULT_BRANCH" --jq .protected)" = true
+          gh api "repos/$GITHUB_REPOSITORY/environments/$gate" | jq -e --arg owner "$OWNER" '
+            .deployment_branch_policy.custom_branch_policies and
+            any(.protection_rules[]?; .type == "required_reviewers" and (.prevent_self_review | not)
+              and (.reviewers | length == 1) and .reviewers[0].type == "User"
+              and .reviewers[0].reviewer.login == $owner)' > /dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/$gate/deployment-branch-policies" | jq -e --arg branch "$DEFAULT_BRANCH" '
+            .total_count == 1 and .branch_policies[0].name == $branch and .branch_policies[0].type == "branch"' > /dev/null
+          printf 'gate=%s\n' "$gate" >> "$GITHUB_OUTPUT"
+          printf 'Operation `%s`\n\nVersion `%s`\n\nSource `%s`\n\nManifest `%s`\n\nQualification run `%s`\n' \
+            "$OPERATION" "$VERSION" "$SOURCE" "$MANIFEST_DIGEST" "$QUALIFICATION_RUN" >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    needs: validate
+    if: github.actor == github.repository_owner
+    environment: ${{ needs.validate.outputs.gate }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install OCI copy tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends skopeo
+      - name: Verify and extract the exact qualified OCI manifest
+        if: inputs.operation == 'publish-version'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 build/release/docker-qualification.py prepare
+      - name: Apply the owner-approved registry operation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash build/release/docker-registry.sh
