@@ -7,11 +7,16 @@ import re
 import shutil
 import subprocess
 import sys
+from urllib.parse import quote
 import tarfile
 import zipfile
 from pathlib import Path
 
-QUALIFIER = ".github/workflows/docker-image.yml"
+LEGACY_QUALIFIER = ".github/workflows/docker-image.yml"
+LEGACY_WORKFLOW_ID = 268032432
+QUALIFIER = ".github/workflows/docker-qualification-ci.yml"
+RESTORE_DIR = Path("restored-qualification")
+HEX_DIGEST = r"sha256:[a-f0-9]{64}"
 REQUIRED_STEPS = {
     "Check out source", "Run Python tests", "Run JavaScript tests",
     "Build and test release runtime", "Verify candidate identity and bundled versions",
@@ -40,10 +45,14 @@ def file_digest(path):
 
 def verify_run(repo, source, run_id, artifact_id, archive_digest, get=api):
     actions = f"repos/{repo}/actions"
-    workflow = get(f"{actions}/workflows/{QUALIFIER.rsplit('/', 1)[-1]}")
     run = get(f"{actions}/runs/{run_id}")
+    qualifier = run["path"]
+    require(qualifier in (LEGACY_QUALIFIER, QUALIFIER), "Unknown qualification workflow")
+    workflow = get(f"{actions}/workflows/{run['workflow_id']}")
     require(
-        workflow["path"] == run["path"] == QUALIFIER and run["workflow_id"] == workflow["id"]
+        workflow["path"] == qualifier and run["workflow_id"] == workflow["id"]
+        and str(run["id"]) == run_id
+        and (qualifier != LEGACY_QUALIFIER or workflow["id"] == LEGACY_WORKFLOW_ID)
         and run["event"] == "pull_request" and run["head_sha"] == source
         and run["head_repository"]["full_name"] == repo and run["conclusion"] == "success",
         "Expected a successful native PR qualification for the reviewed source",
@@ -58,7 +67,8 @@ def verify_run(repo, source, run_id, artifact_id, archive_digest, get=api):
     # A rerun may keep earlier artifacts. Restrict the selected artifact to its successful test attempt.
     artifact = get(f"{actions}/artifacts/{artifact_id}")
     require(
-        str(artifact["workflow_run"]["id"]) == run_id and not artifact["expired"]
+        str(artifact["id"]) == artifact_id and str(artifact["workflow_run"]["id"]) == run_id
+        and artifact["workflow_run"]["head_sha"] == source and not artifact["expired"]
         and artifact["name"] == f"candidate-linux-amd64-{source}"
         and matches[0]["started_at"] <= artifact["created_at"] <= matches[0]["completed_at"]
         and artifact["digest"] == archive_digest,
@@ -117,6 +127,63 @@ def prepare_layout(archive_path, layout, source, manifest_digest):
     (layout / "oci-layout").write_text('{"imageLayoutVersion":"1.0.0"}')
 
 
+def verify_release_history(env, get=api):
+    repo = env["GITHUB_REPOSITORY"]
+    branch = env["DEFAULT_BRANCH"]
+    source = env["SOURCE"]
+    dispatch = env["GITHUB_SHA"]
+    require(env["GITHUB_REF"] == f"refs/heads/{branch}", "Dispatch must use the default release branch")
+    require(re.fullmatch(r"[a-f0-9]{40}", dispatch), "Invalid release controls checkout")
+    branch_info = get(f"repos/{repo}/branches/{quote(branch, safe='')}")
+    require(branch_info["protected"] and branch_info["commit"]["sha"] == dispatch,
+            "Release controls must run from the current protected default-branch head")
+    history = get(f"repos/{repo}/compare/{source}...{dispatch}")
+    require(history["status"] in ("ahead", "identical") and history["merge_base_commit"]["sha"] == source,
+            "Exact qualified source must be integrated into the protected release history")
+    legacy = f"repos/{repo}/actions/workflows/{LEGACY_WORKFLOW_ID}"
+    old = get(legacy)
+    require(old["id"] == LEGACY_WORKFLOW_ID and old["path"] == LEGACY_QUALIFIER and old["state"] == "disabled_manually",
+            "The legacy Docker publication workflow must be disabled by repository workflow ID")
+    for status in ("queued", "in_progress", "requested", "waiting", "pending"):
+        require(get(f"{legacy}/runs?status={status}&per_page=1")["total_count"] == 0,
+                f"Legacy Docker publication workflow still has a {status} run")
+
+
+def restore_receipt(env):
+    manifest = env["MANIFEST_DIGEST"]
+    receipt_path = Path("build/release/docker-receipts") / (manifest.removeprefix("sha256:") + ".json")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    expected = {"version": env["VERSION"], "source": env["SOURCE"], "manifest_digest": manifest,
+                "run_id": env["QUALIFICATION_RUN"], "artifact_id": env["ARTIFACT_ID"],
+                "archive_digest": env["ARCHIVE_DIGEST"]}
+    require(all(receipt.get(key) == value for key, value in expected.items()) and
+            re.fullmatch(HEX_DIGEST, receipt.get("metadata_digest", "")),
+            "Protected-branch restoration receipt does not identify these exact qualification inputs")
+    return receipt
+
+
+def verify_restored(env, directory):
+    receipt = restore_receipt(env)
+    metadata_path = directory / "qualification-metadata.json"
+    archive_path = directory / "archive.zip"
+    require(file_digest(metadata_path) == receipt["metadata_digest"], "Restored qualification metadata SHA-256 mismatch")
+    require(file_digest(archive_path) == receipt["archive_digest"], "Restored original ZIP SHA-256 mismatch")
+    snapshot = json.loads(metadata_path.read_text(encoding="utf-8"))
+    repo = env["GITHUB_REPOSITORY"]
+    actions = f"repos/{repo}/actions"
+    run_id, artifact_id = receipt["run_id"], receipt["artifact_id"]
+    workflow_id = snapshot["run"]["workflow_id"]
+    attempt = snapshot["run"]["run_attempt"]
+    endpoints = {
+        f"{actions}/workflows/{workflow_id}": snapshot["workflow"],
+        f"{actions}/runs/{run_id}": snapshot["run"],
+        f"{actions}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100": snapshot["jobs"],
+        f"{actions}/artifacts/{artifact_id}": snapshot["artifact"],
+    }
+    verify_run(repo, receipt["source"], run_id, artifact_id, receipt["archive_digest"], endpoints.__getitem__)
+    return archive_path
+
+
 def verify_inputs(env):
     version = env["VERSION"]
     source = env["SOURCE"]
@@ -127,26 +194,71 @@ def verify_inputs(env):
     repo = env["GITHUB_REPOSITORY"]
     require(re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version), "Invalid version")
     require(re.fullmatch(r"[a-f0-9]{40}", source), "Invalid source commit")
-    require(re.fullmatch(r"sha256:[a-f0-9]{64}", manifest), "Invalid OCI manifest digest")
+    require(re.fullmatch(HEX_DIGEST, manifest), "Invalid OCI manifest digest")
     require(env["OPERATION"] in ("publish-version", "promote-latest"), "Invalid operation")
+    verify_release_history(env)
     release = api(f"repos/{repo}/contents/VERSION?ref={source}")
     require(base64.b64decode(release["content"]).decode().strip() == version, "Source VERSION does not match")
     if env["OPERATION"] == "promote-latest":
-        require(re.fullmatch(r"sha256:[a-f0-9]{64}", env["PREVIOUS_LATEST"]), "Enter the current latest digest")
+        require(not env["RESTORE_ARTIFACT_ID"], "Restoration is only available for version publication")
+        require(re.fullmatch(HEX_DIGEST, env["PREVIOUS_LATEST"]), "Enter the current latest digest")
         return
 
-    require(run_id.isdecimal() and artifact_id.isdecimal(), "Invalid qualification run or artifact ID")
-    require(re.fullmatch(r"sha256:[a-f0-9]{64}", archive), "Invalid qualification archive digest")
-    verify_run(repo, source, run_id, artifact_id, archive)
+    require(re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", artifact_id), "Invalid qualification run or artifact ID")
+    require(re.fullmatch(HEX_DIGEST, archive), "Invalid qualification archive digest")
+    if env["RESTORE_ARTIFACT_ID"]:
+        require(re.fullmatch(r"[0-9]+", env["RESTORE_ARTIFACT_ID"]), "Invalid restore transfer artifact ID")
+        restore_receipt(env)
+    else:
+        verify_run(repo, source, run_id, artifact_id, archive)
+
+
+def extract_transfer(transfer, directory):
+    directory.mkdir()
+    with zipfile.ZipFile(transfer) as wrapper:
+        expected = {"archive.zip", "qualification-metadata.json"}
+        members = wrapper.infolist()
+        require(len(members) == len(expected) and {item.filename for item in members} == expected
+                and all(not item.is_dir() for item in members), "Unexpected restore transfer ZIP members")
+        for item in members:
+            with wrapper.open(item) as infile, (directory / item.filename).open("xb") as outfile:
+                shutil.copyfileobj(infile, outfile)
+
+
+def download_transfer(env):
+    repo = env["RESTORE_REPOSITORY"]
+    require(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo)
+            and repo.lower() != env["GITHUB_REPOSITORY"].lower(), "Configure a separate private restore repository")
+    artifact_id = env["RESTORE_ARTIFACT_ID"]
+    require(re.fullmatch(r"[0-9]+", artifact_id), "Invalid restore transfer artifact ID")
+    token = env["RESTORE_READ_TOKEN"]
+    require(token, "A read-only token for the private restore repository is required")
+    private_env = {**env, "GH_TOKEN": token}
+    repo_info = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}"], env=private_env))
+    require(repo_info["private"], "Restore transfer repository must be private")
+    endpoint = f"repos/{repo}/actions/artifacts/{artifact_id}"
+    artifact = json.loads(subprocess.check_output(["gh", "api", endpoint], env=private_env))
+    require(str(artifact["id"]) == artifact_id and not artifact["expired"]
+            and re.fullmatch(HEX_DIGEST, artifact["digest"]), "Restore transfer artifact is invalid or expired")
+    transfer = Path("restore-transfer.zip")
+    with transfer.open("xb") as archive:
+        subprocess.run(["gh", "api", f"{endpoint}/zip"], stdout=archive, env=private_env, check=True)
+    require(file_digest(transfer) == artifact["digest"], "Restore transfer digest mismatch")
+    extract_transfer(transfer, RESTORE_DIR)
 
 
 def prepare(env):
-    repo, artifact_id = env["GITHUB_REPOSITORY"], env["ARTIFACT_ID"]
-    with Path("candidate.zip").open("xb") as archive:
-        subprocess.run(["gh", "api", f"repos/{repo}/actions/artifacts/{artifact_id}/zip"],
-                       stdout=archive, check=True)
-    require(file_digest(Path("candidate.zip")) == env["ARCHIVE_DIGEST"], "Qualification archive SHA-256 mismatch")
-    with zipfile.ZipFile("candidate.zip") as archive:
+    if env["RESTORE_ARTIFACT_ID"]:
+        download_transfer(env)
+        original = verify_restored(env, RESTORE_DIR)
+    else:
+        repo, artifact_id = env["GITHUB_REPOSITORY"], env["ARTIFACT_ID"]
+        original = Path("candidate.zip")
+        with original.open("xb") as archive:
+            subprocess.run(["gh", "api", f"repos/{repo}/actions/artifacts/{artifact_id}/zip"],
+                           stdout=archive, check=True)
+        require(file_digest(original) == env["ARCHIVE_DIGEST"], "Qualification archive SHA-256 mismatch")
+    with zipfile.ZipFile(original) as archive:
         members = [item for item in archive.infolist() if item.filename == "plainnvr-image.tar"]
         require(len(members) == 1 and not members[0].is_dir(), "Expected one saved image tar")
         with archive.open(members[0]) as src, Path("image.tar").open("xb") as dst:
@@ -162,5 +274,5 @@ if __name__ == "__main__":
             prepare(os.environ)
         else:
             raise ValueError("Expected verify or prepare")
-    except (ValueError, KeyError, OSError, tarfile.TarError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
+    except (ValueError, KeyError, OSError, TypeError, tarfile.TarError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"Docker release rejected: {exc}") from exc
