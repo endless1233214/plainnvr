@@ -52,6 +52,7 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
     go mod download
     go mod verify
     patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/rtsp-message-bounds.patch"
+    patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/rtsp-regressions.patch"
     CGO_ENABLED=0 go test -mod=readonly ./pkg/tcp ./pkg/rtsp ./pkg/bubble ./pkg/multitrans ./internal/rtsp ./internal/webrtc ./internal/hls ./pkg/webrtc
     CGO_ENABLED=0 go list -deps . > "$work_dir/go2rtc-deps.txt"
     if grep -q '^golang.org/x/crypto/openpgp$' "$work_dir/go2rtc-deps.txt"; then
