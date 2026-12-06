@@ -24,13 +24,13 @@
       },
       "CVE-2026-103995": {
         "updated": "2026-11-04T20:20:19.219Z",
-        "status": "pending",
-        "basis": "PlainNVR uses urllib for outbound camera HTTP. Assess the framing impact on those request paths."
+        "status": "confirmed-applicable",
+        "basis": "CPython 3.14.10 predates the 3.14 fix in 5398a0bf10293ffba423a69a9448d004cdb181d5. Camera HTTP uses urllib and the affected http.client response parser. Verify the official replacement release and image."
       },
       "CVE-2026-116566": {
         "updated": "2026-10-30T17:18:15.574Z",
-        "status": "pending",
-        "basis": "The ONVIF host validator calls socket.getaddrinfo. Assess host validation and downstream URL handling."
+        "status": "confirmed-applicable",
+        "basis": "CPython 3.14.10 predates the 3.14 fix in 71a0b044789efe2583ff9b9e3d28528e9dd20f7f. ONVIF host validation calls getaddrinfo. Verify the official replacement release and image."
       }
     }
   },
@@ -61,6 +61,21 @@
         "updated": "2026-12-02T16:42:29.020Z",
         "status": "pending",
         "basis": "The shipped Expat falls in the affected range. Parser-suspension prerequisites require review."
+      },
+      "CVE-2026-113351": {
+        "updated": "2026-10-20T16:06:48.218Z",
+        "status": "pending",
+        "basis": "Upstream fixed in Expat 2.10.0. Verify whether an application path reuses Expat parsers through XML_ParserReset."
+      },
+      "CVE-2026-117610": {
+        "updated": "2026-11-05T15:47:54.654Z",
+        "status": "pending",
+        "basis": "Upstream fixed in Expat 2.10.0. Verify whether ONVIF enables external entity subparsers."
+      },
+      "CVE-2026-118370": {
+        "updated": "2026-11-02T19:56:23.246Z",
+        "status": "pending",
+        "basis": "Upstream fixed in Expat 2.10.0. The affected parser is shipped. Application reachability depends on upstream response and parser limits."
       }
     }
   }

@@ -153,6 +153,21 @@ jobs:
           done
           bash build/security/go-binary-scan.sh evidence "$scratch/go2rtc" "$scratch/plainnvr-tapoctl" \
             | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check source-built go2rtc application advisories
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+          runtime=(docker run --rm --platform "$PLATFORM" --read-only --network none --cap-drop ALL --security-opt no-new-privileges)
+          docker pull --platform "$PLATFORM" "$IMAGE"
+          "${runtime[@]}" --entrypoint /usr/local/bin/go2rtc "$IMAGE" -version > evidence/go2rtc-version.txt
+          "${runtime[@]}" --entrypoint /bin/cat "$IMAGE" /usr/local/bin/go2rtc > "$scratch/go2rtc"
+          "${runtime[@]}" --entrypoint /bin/sh "$IMAGE" -ec 'if test -e /usr/share/plainnvr/go2rtc-build.txt; then cat /usr/share/plainnvr/go2rtc-build.txt; fi' > evidence/go2rtc-build.txt
+          python3 build/security/go2rtc-source-scan.py "$IMAGE" evidence/go2rtc-version.txt "$scratch/go2rtc" \
+            evidence/go2rtc-build.txt evidence | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save image inventory and advisory review inputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
