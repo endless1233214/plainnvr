@@ -1,0 +1,67 @@
+{
+  "cpython": {
+    "version": "3.14.10",
+    "decisions": {
+      "CVE-2026-115557": {
+        "updated": "2026-11-10T20:09:36.413Z",
+        "status": "reviewed",
+        "basis": "Fixed in CPython 3.14.10 per the PSF release notes."
+      },
+      "CVE-2026-114583": {
+        "updated": "2026-11-02T12:32:42.085Z",
+        "status": "reviewed",
+        "basis": "Fixed in CPython 3.14.10 per the PSF release notes."
+      },
+      "CVE-2026-119170": {
+        "updated": "2026-11-07T00:09:59.293Z",
+        "status": "pending",
+        "basis": "Applies to 3.14.10 in FIPS mode. The candidate ran with FIPS disabled."
+      },
+      "CVE-2026-107784": {
+        "updated": "2026-11-24T15:49:51.906Z",
+        "status": "reviewed",
+        "basis": "Windows paths only. The monitored image is Linux/amd64."
+      },
+      "CVE-2026-103995": {
+        "updated": "2026-11-04T20:20:19.219Z",
+        "status": "pending",
+        "basis": "PlainNVR uses urllib for outbound camera HTTP. Assess the framing impact on those request paths."
+      },
+      "CVE-2026-116566": {
+        "updated": "2026-10-30T17:18:15.574Z",
+        "status": "pending",
+        "basis": "The ONVIF host validator calls socket.getaddrinfo. Assess host validation and downstream URL handling."
+      }
+    }
+  },
+  "expat": {
+    "version": "2.9.0",
+    "decisions": {
+      "CVE-2026-77214": {
+        "updated": "2026-11-10T12:49:48.816Z",
+        "status": "reviewed",
+        "basis": "Fixed in Expat 2.9.0 per the upstream changelog."
+      },
+      "CVE-2026-115506": {
+        "updated": "2026-10-23T21:06:43.010Z",
+        "status": "confirmed-applicable",
+        "basis": "The shipped Expat is affected and parses network-origin ONVIF XML. Upstream fixed the issue in 2.10.0."
+      },
+      "CVE-2026-137992": {
+        "updated": "2026-11-30T16:37:11.373Z",
+        "status": "pending",
+        "basis": "The shipped Expat falls in the affected range. Review document-type processing in the ONVIF path."
+      },
+      "CVE-2026-141595": {
+        "updated": "2026-12-02T13:30:59.816Z",
+        "status": "pending",
+        "basis": "The shipped Expat falls in the affected range. Review entity and attribute processing in the ONVIF path."
+      },
+      "CVE-2026-141596": {
+        "updated": "2026-12-02T16:42:29.020Z",
+        "status": "pending",
+        "basis": "The shipped Expat falls in the affected range. Parser-suspension prerequisites require review."
+      }
+    }
+  }
+}

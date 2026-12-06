@@ -339,6 +339,20 @@
       "severity": "MEDIUM",
       "reference": "https://github.com/FFmpeg/FFmpeg/commit/86806ffac79df1ff8e5e1d07438b6acfbb1975cb",
       "basis": "Fix verified in signed 9.0.3 source. XWD encoder."
+    },
+    "CVE-2026-145314": {
+      "status": "confirmed-fixed",
+      "nvd_last_modified": "2026-12-04T20:19:40.420",
+      "severity": "HIGH",
+      "basis": "The CNA 9.x affected range ends before 9.0.3. The signed 9.0.3 tarball contains the upstream extradata guard, and the exact Docker and OS profiles exclude both MPEG-1/2 video decoders.",
+      "reference": "https://www.cve.org/CVERecord?id=CVE-2026-145314"
+    },
+    "CVE-2026-144456": {
+      "status": "component-excluded",
+      "nvd_last_modified": "2026-12-04T00:19:13.743",
+      "severity": "MEDIUM",
+      "basis": "The CNA does not list 9.0.3 as affected and both exact profiles exclude the DASH demuxer.",
+      "reference": "https://www.cve.org/CVERecord?id=CVE-2026-144456"
     }
   }
 }

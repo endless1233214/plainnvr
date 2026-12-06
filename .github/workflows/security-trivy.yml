@@ -104,6 +104,21 @@ jobs:
           python3 build/security/published-image.py ffmpeg "$IMAGE" evidence/ffmpeg-version.txt \
             evidence/ffmpeg-config-components.h "$REVIEW" evidence/nvd-ffmpeg.json \
             | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Inventory source-built CPython and check its advisories
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          if ! docker pull --platform "$PLATFORM" "$IMAGE" ||
+             ! docker run --rm -i --platform "$PLATFORM" --read-only --network none --cap-drop ALL \
+               --security-opt no-new-privileges --entrypoint /usr/local/bin/python "$IMAGE" -I -B - \
+               < build/security/python-runtime-inventory.py > evidence/python-inventory.json; then
+            echo '**Incomplete Python inventory.** See the image pull and inventory logs.' >> "$GITHUB_STEP_SUMMARY"
+            exit 2
+          fi
+          python3 build/security/python-runtime-scan.py evidence/python-inventory.json evidence/trivy.json \
+            build/security/python-advisory-review.json evidence | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Set up Go for published binary scans
         id: go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6

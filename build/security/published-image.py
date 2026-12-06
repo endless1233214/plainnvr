@@ -155,14 +155,13 @@ def report_advisories(records, review, image, release, profile_sha256, feed_erro
     return 0
 
 
-def fetch_advisories(release):
-    cpe = f"cpe:2.3:a:ffmpeg:ffmpeg:{release}:*:*:*:*:*:*:*"
+def fetch_nvd(**filters):
     endpoint = "https://services.nvd.nist.gov/rest/json/cves/2.0"
     records = []
     seen = set()
     total = None
     while True:
-        query = urlencode({"cpeName": cpe, "isVulnerable": "", "noRejected": "", "startIndex": len(records)})
+        query = urlencode({**filters, "noRejected": "", "startIndex": len(records)})
         with urlopen(f"{endpoint}?{query}", timeout=45) as response:
             data = json.load(response)
         page = data["vulnerabilities"]
@@ -179,9 +178,14 @@ def fetch_advisories(release):
             seen.add(cve)
         records.extend(page)
         if len(records) == total:
-            return {"cpe": cpe, "vulnerabilities": records}
+            return records
         if not page or len(records) > total:
-            raise ValueError("NVD returned an incomplete FFmpeg result set")
+            raise ValueError("NVD returned an incomplete result set")
+
+
+def fetch_advisories(release, *, vendor="ffmpeg", product="ffmpeg"):
+    cpe = f"cpe:2.3:a:{vendor}:{product}:{release}:*:*:*:*:*:*:*"
+    return {"cpe": cpe, "vulnerabilities": fetch_nvd(cpeName=cpe, isVulnerable="")}
 
 
 def report_ffmpeg(image, version_path, config_path, review_path, output):
