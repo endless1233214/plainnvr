@@ -77,7 +77,9 @@ docker run --rm --entrypoint sh "$image" -ec '
 '
 
 docker run --rm -i --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
-  --entrypoint /usr/local/bin/python "$image" -I -B - < build/smoke/verify-python-security.py
+  --mount "type=bind,source=$PWD/build/python-security-review.json,target=/python-security-review.json,readonly" \
+  --entrypoint /usr/local/bin/python "$image" -I -B - candidate "$(cat build/python-base.txt)" \
+  < build/smoke/verify-python-security.py
 docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
   --entrypoint /bin/cat "$image" /usr/share/plainnvr/go2rtc-build.txt | tee "$scratch/go2rtc-build.txt"
 printf 'binary_sha256=%s\n' "$(sha256sum "$scratch/go2rtc" | cut -d ' ' -f 1)" |
