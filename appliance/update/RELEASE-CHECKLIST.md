@@ -8,7 +8,7 @@
 
 ## Qualification producer and receipt
 
-The trusted producer must be installed at `.github/workflows/qualify-os-release.yml` on the protected default branch before activation. PR #47 provides the consumer and its tests. The default branch currently needs a producer connected to the disposable VM harness. A previous manual run, a receipt uploaded by a differently named workflow, or a run against a different release-control commit cannot authorize signing or publication.
+The trusted producer must be installed at `.github/workflows/qualify-os-release.yml` on the protected default branch before activation. PR #47 provides the consumer and its tests. The default branch currently needs a producer connected to the disposable VM harness. A previous manual run, a receipt uploaded by a differently named workflow, or a run from a different release-control commit can authorize signing or publication only when the intervening protected changes are confined to security review receipts.
 
 - Dispatch the producer at the same reviewed default-branch commit as the release controls. Use the candidate source as a separate input. Bind the archive ID, archive SHA-256, ISO SHA-256 and test or official bundle SHA-256 before starting the VM. Check these values against the downloads and the archive's `source-commit.txt`.
 - Use job name `Qualify OS candidate` for `sign` and `Qualify signed OS artifacts` for `publish`. Use the exact required Actions step names declared in `verify-release-evidence.py`. Each named step must execute its matching test and fail the job on a failed test. Upload the VM logs separately for owner review.
