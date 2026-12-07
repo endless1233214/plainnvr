@@ -31,6 +31,29 @@ case "$1" in
             printf "%s %s\n" "$name" "$version"
         done < "$lock"
         ;;
+    expat-runtime)
+        package_version=$(awk '$1 == "libexpat1" && $3 == "deb" { print $2 }' "$lock")
+        package_version=${package_version#*:}
+        expected=${package_version%%-*}
+        module_binary=$(python3 -I - "$expected" <<'PY'
+import sys
+
+import pyexpat
+
+expected = sys.argv[1]
+actual = ".".join(map(str, pyexpat.version_info))
+if actual != expected:
+    raise SystemExit(f"Expected Expat {expected}, found {actual}")
+print(getattr(pyexpat, "__file__", sys.executable))
+PY
+        )
+        library=$(ldd "$module_binary" | awk '$1 == "libexpat.so.1" && $2 == "=>" {print $3}')
+        test -n "$library"
+        resolved=$(realpath -e "$library")
+        dpkg-query -S "$resolved" | grep -q '^libexpat1:'
+        printf 'Debian pyexpat loaded Expat %s from %s\n' "$expected" "$resolved"
+        sha256sum "$module_binary" "$resolved"
+        ;;
     initrd-status)
         expected=$(awk '$1 == "libexpat1-udeb" { print $2 }' "$lock")
         awk -v version="$expected" '

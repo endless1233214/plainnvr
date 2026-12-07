@@ -41,7 +41,9 @@ version=$(cat "$root/usr/lib/plainnvr/update/VERSION")
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 security="$root/usr/lib/plainnvr/installer"
 sh "$security/security-packages.sh" "$security/security-packages.lock" root "$root/var/lib/dpkg"
-mkdir -p "$out/content"
+mkdir -p "$out/content" "$out/security-inventory"
+chroot "$root" sh /usr/lib/plainnvr/installer/security-packages.sh \
+    /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > "$out/security-inventory/rauc-python-expat.txt"
 cp "$root/usr/lib/plainnvr/update/"{hook,common,slots}.py "$out/content/"
 chmod 755 "$out/content/hook.py"
 tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \
@@ -51,7 +53,6 @@ tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \
   --exclude='./var/lib/plainnvr-control/*' --exclude='./var/log/*' \
   --exclude='./var/cache/apt/archives/*' --exclude='./var/lib/apt/lists/*' \
   -czf "$out/content/rootfs.tar.gz" .
-mkdir "$out/security-inventory"
 tar -xOzf "$out/content/rootfs.tar.gz" ./var/lib/dpkg/status > "$out/security-inventory/status"
 sh "$security/security-packages.sh" "$security/security-packages.lock" root "$out/security-inventory" > "$out/security-inventory/rauc-security-packages.txt"
 cat > "$out/content/manifest.raucm" <<EOF

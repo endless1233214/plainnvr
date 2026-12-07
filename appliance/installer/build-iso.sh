@@ -112,6 +112,9 @@ mkdir -p security-inventory
 unsquashfs -cat binary/live/filesystem.squashfs var/lib/dpkg/status > security-inventory/status
 sh "$security_script" "$security_lock" root security-inventory > security-inventory/live-security-packages.txt
 cat security-inventory/live-security-packages.txt
+chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
+    /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > security-inventory/live-python-expat.txt
+cat security-inventory/live-python-expat.txt
 for image in binary/install/initrd.gz binary/install/gtk/initrd.gz; do
     gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > security-inventory/installer.status
     sh "$security_script" "$security_lock" initrd-status security-inventory/installer.status

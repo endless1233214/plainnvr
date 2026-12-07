@@ -11,6 +11,7 @@ echo "PlainNVR: configuring $stage"
 in-target /usr/lib/plainnvr/finish-install
 stage='installed security packages'
 in-target sh /usr/lib/plainnvr/installer/security-packages.sh /usr/lib/plainnvr/installer/security-packages.lock root /var/lib/dpkg
+in-target sh /usr/lib/plainnvr/installer/security-packages.sh /usr/lib/plainnvr/installer/security-packages.lock expat-runtime
 if [ -f /plainnvr-install-settings.json ]; then
     mkdir -p /target/etc/plainnvr
     cp /plainnvr-install-settings.json /target/etc/plainnvr/install-settings.json

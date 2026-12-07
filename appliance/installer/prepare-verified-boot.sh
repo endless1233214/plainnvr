@@ -26,13 +26,21 @@ security_apt() {
         -o "Dir::State::lists=$scratch/lists" "$@"
 }
 security_apt apt-get update
+missing=0
+modules=$(security_apt apt-cache pkgnames | sort -u | grep -F -- "-modules-$kernel_abi-di" || :)
 for package in linux-image-amd64 linux-headers-amd64 "linux-image-$kernel_abi" \
-               "linux-headers-$kernel_abi" "kernel-image-$kernel_abi-di"; do
-    if ! security_apt apt-cache show "$package=$kernel_version" | grep -qx "Version: $kernel_version"; then
+               "linux-headers-$kernel_abi" "linux-headers-${kernel_abi%-amd64}-common" \
+               "kernel-image-$kernel_abi-di" $modules; do
+    if ! security_apt apt-cache show "$package=$kernel_version" 2>/dev/null | grep -qx "Version: $kernel_version"; then
         printf 'Authenticated Trixie security is missing %s=%s\n' "$package" "$kernel_version" >&2
-        exit 1
+        missing=1
     fi
 done
+if [ -z "$modules" ]; then
+    printf 'Authenticated Trixie security is missing module udebs for %s at %s\n' "$kernel_abi" "$kernel_version" >&2
+    missing=1
+fi
+test "$missing" -eq 0
 
 # Usual signed stable, updates and security sources must include deb-src.
 installer_version=20250803+deb13u8
