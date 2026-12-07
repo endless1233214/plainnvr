@@ -77,6 +77,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 build/release/docker-qualification.py verify
+          python3 build/release/verify-security-review.py docker
           gate="plainnvr-docker-$OPERATION"
           gh api "repos/$GITHUB_REPOSITORY/environments/$gate" | jq -e --arg owner "$OWNER" '
             .deployment_branch_policy.custom_branch_policies and
@@ -105,7 +106,9 @@ jobs:
       - name: Recheck release history and qualification after approval
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 build/release/docker-qualification.py verify
+        run: |
+          python3 build/release/docker-qualification.py verify
+          python3 build/release/verify-security-review.py docker
       - name: Install OCI copy tool
         run: |
           sudo apt-get update
@@ -122,4 +125,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 build/release/docker-qualification.py verify
+          python3 build/release/verify-security-review.py docker
           bash build/release/docker-registry.sh

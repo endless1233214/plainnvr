@@ -22,3 +22,7 @@ Review the advisory status, source, qualification run and native artifact hashes
 ## Latest promotion
 
 Review the immutable published version tag. Dispatch `promote-latest` separately with the same version, source and manifest, plus the current `latest` digest. Approve the promotion environment. The job requires the version tag to match the requested manifest and stops if `latest` changed since dispatch.
+
+## Current security evidence
+
+Store the owner-reviewed evidence record under `build/release/security-reviews/<Docker manifest digest without the sha256 prefix>.json`. Use the exact source SHA, release version, product, artifact digest(s), owner login, timezone-aware reviewed_at, evidence_ref, evidence_sha256, checks and findings. The record is reviewed as part of protected release history. The workflow rejects records older than seven days, duplicate advisory IDs, missing product coverage, changed artifact bytes, and confirmed applicable findings with no fix. Retain advisory IDs with their evidence even when fixed or shown inapplicable. For each genuinely unresolved advisory, retain status owner-accepted-unresolved only after explicit owner acceptance and include the accepted_by login and concrete mitigation. FFmpeg CVE-2025-25468 needs a disposition even when external attribution is inconclusive. Consult build/release/verify-security-review.py for the exact field names and supported checks.
