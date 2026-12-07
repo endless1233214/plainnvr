@@ -53,11 +53,15 @@ with tarfile.open(sys.argv[1], "r:") as archive:
     print(f"Image config {config_digest}")
 PY
 
+GOBIN="$scratch" GOTOOLCHAIN=go1.27.4 go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
 for binary in go2rtc plainnvr-tapoctl; do
   docker run --rm --entrypoint cat "$image" "/usr/local/bin/$binary" > "$scratch/$binary"
   go version -m "$scratch/$binary" | tee "$scratch/$binary.buildinfo"
   grep -F 'go1.27.4' "$scratch/$binary.buildinfo"
+  sha256sum "$scratch/$binary"
+  "$scratch/govulncheck" -mode binary -show verbose "$scratch/$binary"
 done
+grep -Eq 'github\.com/gorilla/websocket[[:space:]]+v1\.5\.4-0\.20240701034025-d67f41855da4[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'github\.com/pion/dtls/v3[[:space:]]+v3\.1\.14[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'golang\.org/x/net[[:space:]]+v0\.62\.0[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'golang\.org/x/crypto[[:space:]]+v0\.58\.1-0\.20261009181718-2f1f834330b2[[:space:]]' "$scratch/go2rtc.buildinfo"

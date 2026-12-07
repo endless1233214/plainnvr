@@ -1,6 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
+python3 build/smoke/test_verify_python_security.py >&2
+
 lock=build/python-base.txt
 if ! test -f "$lock"; then
   echo 'Qualification is waiting for the verified official Python 3.14.11 Alpine 3.24 image digest.' >&2
