@@ -162,12 +162,32 @@ jobs:
           scratch="$(mktemp -d)"
           trap 'rm -rf "$scratch"' EXIT
           runtime=(docker run --rm --platform "$PLATFORM" --read-only --network none --cap-drop ALL --security-opt no-new-privileges)
-          docker pull --platform "$PLATFORM" "$IMAGE"
-          "${runtime[@]}" --entrypoint /usr/local/bin/go2rtc "$IMAGE" -version > evidence/go2rtc-version.txt
-          "${runtime[@]}" --entrypoint /bin/cat "$IMAGE" /usr/local/bin/go2rtc > "$scratch/go2rtc"
-          "${runtime[@]}" --entrypoint /bin/sh "$IMAGE" -ec 'if test -e /usr/share/plainnvr/go2rtc-build.txt; then cat /usr/share/plainnvr/go2rtc-build.txt; fi' > evidence/go2rtc-build.txt
-          python3 build/security/go2rtc-source-scan.py "$IMAGE" evidence/go2rtc-version.txt "$scratch/go2rtc" \
-            evidence/go2rtc-build.txt evidence | tee -a "$GITHUB_STEP_SUMMARY"
+          {
+            printf '%s\n' "$IMAGE"
+            jq -r 'keys[]' build/security/published-go2rtc-legacy.json
+          } | sort -u > "$scratch/images"
+          result=0
+          while IFS= read -r image; do
+            if ! [[ "$image" =~ ^ghcr\.io/endless1233214/plainnvr@sha256:[0-9a-f]{64}$ ]]; then
+              echo '**Invalid go2rtc target digest.**' >> "$GITHUB_STEP_SUMMARY"
+              exit 2
+            fi
+            directory="evidence/go2rtc/${image##*:}"
+            mkdir -p "$directory"
+            if ! docker pull --platform "$PLATFORM" "$image" ||
+               ! "${runtime[@]}" --entrypoint /usr/local/bin/go2rtc "$image" -version > "$directory/version.txt" ||
+               ! "${runtime[@]}" --entrypoint /bin/cat "$image" /usr/local/bin/go2rtc > "$scratch/go2rtc" ||
+               ! "${runtime[@]}" --entrypoint /bin/sh "$image" -ec 'if test -e /usr/share/plainnvr/go2rtc-build.txt; then cat /usr/share/plainnvr/go2rtc-build.txt; fi' > "$directory/build.txt"; then
+              echo "**Incomplete go2rtc inventory for $image.**" >> "$GITHUB_STEP_SUMMARY"
+              result=$((result > 2 ? result : 2))
+              continue
+            fi
+            (
+              python3 build/security/go2rtc-source-scan.py "$image" "$directory/version.txt" "$scratch/go2rtc" \
+                "$directory/build.txt" "$directory" | tee -a "$GITHUB_STEP_SUMMARY"
+            ) || { status=$?; result=$((result > status ? result : status)); }
+          done < "$scratch/images"
+          exit "$result"
       - name: Save image inventory and advisory review inputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

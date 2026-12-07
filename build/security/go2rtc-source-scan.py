@@ -13,8 +13,10 @@ ADVISORY = "https://github.com/blakeblackshear/frigate/security/advisories/GHSA-
 UPSTREAM = "https://api.github.com/repos/AlexxIT/go2rtc/security-advisories?per_page=100"
 SOURCE = "e3d59e553dfd0085889a2956281cfc0fd78bb7b4d6269d1c90c217d2ffcf2c7b"
 PATCH = "98517f02624b0057bffc324770bd31be3e1f7c61a6fc506446861c7d207ee40e"
-LEGACY_IMAGE = "ghcr.io/endless1233214/plainnvr@sha256:9acf708b9d668b7bee4087ab7bfa106ccac756fe10a36ae035bc83b2e7a2706b"
-LEGACY_BINARY = "bd2e4a7af5be308f542c3749a0655a10baf3cdba3d096efa9fa0d57f7e2abff4"
+
+
+def legacy_images():
+    return json.loads(Path(__file__).with_name('published-go2rtc-legacy.json').read_text(encoding='utf-8'))
 
 
 def inventory(image, version_output, checksum, build_record):
@@ -22,9 +24,11 @@ def inventory(image, version_output, checksum, build_record):
         raise ValueError("Expected the audited upstream go2rtc 1.9.14 release")
     expected = {"upstream_version": "1.9.14", "source_sha256": SOURCE, "binary_sha256": checksum}
     if not build_record:
-        if (image, checksum) != (LEGACY_IMAGE, LEGACY_BINARY):
+        entry = legacy_images().get(image, {})
+        if entry.get('binary_sha256') != checksum:
             raise ValueError("A missing go2rtc build record is allowed only for the inventoried legacy image")
-        return {**expected, "patch_sha256": None, "evidence": "archived Docker build and binary inventory"}
+        return {**expected, "patch_sha256": None, "aliases": entry["aliases"],
+                "evidence": "archived Docker build and binary inventory"}
     fields = [line.split("=", 1) for line in build_record.splitlines()]
     recorded = dict(fields)
     expected["patch_sha256"] = PATCH
@@ -58,7 +62,7 @@ def report(info, output, get_nvd=monitor.fetch_advisories, get_upstream=upstream
         print(f"- {key}: {value}")
     print(f"- [GHSA-4xp7-86rr-9758]({ADVISORY}): {status}. Review covers the audited 1.9.14 request and response readers.")
     (output / "go2rtc-application-inventory.json").write_text(
-        json.dumps({**info, "advisory": ADVISORY, "disposition": status}, indent=2) + "\n"
+        json.dumps({**info, "advisory": ADVISORY, "advisory_id": "GHSA-4xp7-86rr-9758", "disposition": status}, indent=2) + "\n"
     )
     try:
         nvd = get_nvd(info["upstream_version"], vendor="alexxit", product="go2rtc")
