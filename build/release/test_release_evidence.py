@@ -37,6 +37,7 @@ class ReleaseEvidenceTests(unittest.TestCase):
             "bundle_sha256": self.env["BUNDLE_SHA256"], "run_id": 41, "run_attempt": 2,
             "tests": dict.fromkeys(checks, "pass"),
         }
+        self.history = {"status": "diverged", "merge_base_commit": {"sha": "d" * 40}, "files": []}
         self.evidence = {"id": 99, "expired": False, "name": f"plainnvr-os-0.2.4-{stage}-evidence-attempt-2"}
 
     def check(self, corrupt=False):
@@ -52,7 +53,7 @@ class ReleaseEvidenceTests(unittest.TestCase):
             "artifacts/71": self.input, "runs/41/artifacts?per_page=100": {"artifacts": [self.evidence]},
             "artifacts/99/zip": data + b"corrupt" if corrupt else data,
         }
-        control.verify(self.env, lambda path, **kwargs: api[path.removeprefix(prefix)])
+        control.verify(self.env, lambda path, **kwargs: self.history if "/compare/" in path else api[path.removeprefix(prefix)])
 
     def test_complete_candidate_qualification(self):
         self.fixture()
@@ -71,6 +72,18 @@ class ReleaseEvidenceTests(unittest.TestCase):
                 self.run[key] = value
                 with self.assertRaisesRegex(ValueError, "reviewed qualification workflow"):
                     self.check()
+
+    def test_security_receipt_can_be_reviewed_after_qualification(self):
+        self.fixture()
+        self.run["head_sha"] = "f" * 40
+        self.history = {
+            "status": "ahead", "merge_base_commit": {"sha": self.run["head_sha"]},
+            "files": [{"status": "added", "filename": "build/release/security-reviews/receipt.json"}],
+        }
+        self.check()
+        self.history["files"].append({"status": "modified", "filename": control.WORKFLOW})
+        with self.assertRaisesRegex(ValueError, "at this control revision"):
+            self.check()
 
     def test_missing_or_skipped_required_test(self):
         for conclusion in ("missing", "skipped", "failure"):

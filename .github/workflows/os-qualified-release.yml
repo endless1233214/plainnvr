@@ -51,7 +51,7 @@ concurrency:
 
 jobs:
   verify:
-    if: github.actor == github.repository_owner && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-24.04
     outputs:
       iso: ${{ steps.identity.outputs.iso }}
@@ -109,6 +109,7 @@ jobs:
               and .branch_policies[0].type == "branch"
             ' > /dev/null
           python3 build/release/verify-release-evidence.py
+          python3 build/release/verify-security-review.py os
           source_file() {
             gh api -X GET "repos/$GITHUB_REPOSITORY/contents/$1" -f "ref=$SOURCE" --jq .content | base64 -d
           }
@@ -147,6 +148,13 @@ jobs:
           ISO: ${{ needs.verify.outputs.iso }}
           QUALIFICATION_RUN: ${{ inputs.qualification_run }}
         run: bash appliance/update/release-artifacts.sh candidate
+      - name: Recheck current candidate security review after approval
+        env:
+          SOURCE: ${{ inputs.source_commit }}
+          VERSION: ${{ inputs.version }}
+          ISO_SHA256: ${{ inputs.installer_sha256 }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+        run: python3 build/release/verify-security-review.py os
       - name: Sign the verified payload and confirm the official signature
         env:
           APPROVED_SIGNING_KEY: ${{ secrets.PLAINNVR_OS_APPROVED_SIGNING_KEY }}
@@ -190,4 +198,6 @@ jobs:
           VERSION: ${{ inputs.version }}
           ISO: ${{ needs.verify.outputs.iso }}
           QUALIFICATION_RUN: ${{ inputs.qualification_run }}
-        run: bash appliance/update/release-artifacts.sh publish
+        run: |
+          python3 build/release/verify-security-review.py os
+          bash appliance/update/release-artifacts.sh publish

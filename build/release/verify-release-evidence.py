@@ -59,9 +59,19 @@ def verify(e, api=read_api):
     require(
         run["workflow_id"] == workflow["id"] and run["path"] == WORKFLOW
         and run["event"] == "workflow_dispatch" and run["head_branch"] == default_branch
-        and run["head_sha"] == control_sha and run["head_repository"]["full_name"] == repo,
+        and run["head_repository"]["full_name"] == repo,
         "Run did not come from the reviewed qualification workflow on the protected default branch",
     )
+    qualification_sha = run["head_sha"]
+    if qualification_sha != control_sha:
+        require(re.fullmatch(r"[a-f0-9]{40}", qualification_sha), "Invalid qualification commit")
+        history = api(f"repos/{repo}/compare/{qualification_sha}...{control_sha}")
+        files = history["files"]
+        require(history["status"] == "ahead" and history["merge_base_commit"]["sha"] == qualification_sha
+                and 0 < len(files) < 300
+                and all(row["status"] != "renamed" and row["filename"].startswith("build/release/security-reviews/")
+                        for row in files),
+                "Run did not come from the reviewed qualification workflow at this control revision")
     require(run["status"] == "completed" and run["conclusion"] == "success", "Qualification run did not pass")
     attempt = run["run_attempt"]
     jobs = api(f"{prefix}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")
