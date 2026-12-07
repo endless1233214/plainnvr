@@ -10,20 +10,14 @@ import sys
 import zipfile
 
 
+from vm_qualification import CASES, SIGNATURE_STEPS, SIGNERS_PATH, SOURCE_STEP, identity, verify_attestation
+
+
 WORKFLOW = ".github/workflows/qualify-os-release.yml"
-BASE_CHECKS = (
-    "Verify tested source and artifacts",
-    "Clean UEFI install and first boot",
-    "Live view, recording and playback",
-    "Upgrade and healthy boot",
-    "Manual rollback",
-    "Failed trial fallback",
-    "Interrupted update recovery",
-    "Camera, database and recording preservation",
-)
+BASE_CHECKS = (SOURCE_STEP, *CASES)
 POLICY = {
-    "sign": ("Qualify OS candidate", BASE_CHECKS + ("Verify the test-key signature and payload",)),
-    "publish": ("Qualify signed OS artifacts", BASE_CHECKS + ("Verify the official signature and qualified payload",)),
+    "sign": ("Qualify OS candidate", BASE_CHECKS + (SIGNATURE_STEPS["sign"],)),
+    "publish": ("Qualify signed OS artifacts", BASE_CHECKS + (SIGNATURE_STEPS["publish"],)),
 }
 
 
@@ -37,7 +31,7 @@ def read_api(path, *, binary=False):
     return data if binary else json.loads(data)
 
 
-def verify(e, api=read_api):
+def verify(e, api=read_api, signers=SIGNERS_PATH):
     repo = e["GITHUB_REPOSITORY"]
     control_sha = e["GITHUB_SHA"]
     default_branch = e["DEFAULT_BRANCH"]
@@ -95,15 +89,19 @@ def verify(e, api=read_api):
     raw = api(f"{prefix}/artifacts/{evidence['id']}/zip", binary=True)
     require("sha256:" + hashlib.sha256(raw).hexdigest() == evidence["digest"], "Qualification evidence archive digest mismatch")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        files = [item for item in archive.infolist() if item.filename == "qualification.json"]
-        require(len(files) == 1 and files[0].file_size <= 65536, "Missing, ambiguous or oversized qualification.json")
-        report = json.loads(archive.read(files[0]))
+        limits = {"qualification.json": 65536, "vm-manifest.json": 16384, "vm-manifest.json.sig": 4096}
+        files = archive.infolist()
+        require(len(files) == len(limits) and {row.filename for row in files} == limits.keys(),
+                "Missing or ambiguous signed VM evidence archive")
+        require(all(0 < row.file_size <= limits[row.filename] for row in files), "Oversized VM evidence member")
+        report = json.loads(archive.read("qualification.json"))
+        manifest = archive.read("vm-manifest.json")
+        expected_identity = identity(e)
+        verified = verify_attestation(manifest, archive.read("vm-manifest.json.sig"), expected_identity, signers)
     require(isinstance(report, dict), "Qualification receipt must be a JSON object")
-    expected = {
-        "result": "pass", "stage": stage, "source_commit": source, "artifact_id": int(artifact_id),
-        "archive_sha256": e["ARCHIVE_SHA256"], "installer_sha256": e["ISO_SHA256"],
-        "bundle_sha256": e["BUNDLE_SHA256"], "run_id": int(run_id), "run_attempt": attempt,
-    }
+    expected = dict(expected_identity, result="pass", run_id=int(run_id), run_attempt=attempt,
+                    vm_manifest_sha256=hashlib.sha256(manifest).hexdigest(),
+                    private_evidence_archive_sha256=verified["private_evidence_archive_sha256"])
     require(all(report.get(key) == value for key, value in expected.items()), "Qualification evidence identifies different inputs")
     require(report.get("tests") == {name: "pass" for name in checks}, "Incomplete or unsuccessful qualification test evidence")
 
@@ -111,6 +109,6 @@ def verify(e, api=read_api):
 if __name__ == "__main__":
     try:
         verify(os.environ)
-    except (KeyError, TypeError, ValueError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
+    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         print(f"Qualification rejected: {error}", file=sys.stderr)
         raise SystemExit(1)
