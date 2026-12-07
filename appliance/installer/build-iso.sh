@@ -14,6 +14,7 @@ if [ "$#" -ne 3 ]; then
 fi
 runtime=$(realpath -e "$1")
 installer_boot=$(realpath -e "$3")
+. "$repo_dir/appliance/installer/kernel-lock.conf"
 case "$2" in /*) ;; *) echo "Build directory must be absolute." >&2; exit 1 ;; esac
 if [ -e "$2" ]; then
     echo "Choose a new build directory; existing files are never removed." >&2
@@ -49,6 +50,11 @@ lb config --parent-mirror-debian-installer "$mirror" --mirror-debian-installer "
     --bootappend-install 'hostname=plainnvr'
 
 cp -R "$repo_dir/appliance/installer/config/." config/
+cat > config/archives/installer-kernel.pref.chroot <<EOF
+Package: linux-image-amd64 linux-headers-amd64
+Pin: version $kernel_version
+Pin-Priority: 1001
+EOF
 cp "$repo_dir/appliance/installer/config/includes.installer/preseed.cfg" \
     config/includes.chroot/usr/lib/plainnvr/installer/preseed.cfg
 release="config/includes.chroot/opt/plainnvr/releases/$app_version"
@@ -90,12 +96,13 @@ chmod +x config/hooks/live/*.hook.chroot config/includes.chroot/usr/lib/plainnvr
 chmod +x config/hooks/live/*.hook.binary
 chmod +x config/includes.chroot/usr/lib/plainnvr/installer/session config/includes.chroot/usr/lib/plainnvr/installer/launch config/includes.chroot/usr/lib/plainnvr/installer/gparted-session config/includes.chroot/usr/lib/plainnvr/installer/prepare-media
 sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror"
+sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
 lb build
 test -s binary/live/filesystem.squashfs
 live_kernel=$(find binary/live -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sed -n 's/^vmlinuz-//p')
 installer_kernel=$(gzip -dc binary/install/initrd.gz | cpio -t 2>/dev/null |
     sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)
-if [ "$live_kernel" != 6.12.118+deb13-amd64 ] || [ "$live_kernel" != "$installer_kernel" ]; then
+if [ "$live_kernel" != "$kernel_abi" ] || [ "$live_kernel" != "$installer_kernel" ]; then
     echo "Live kernel ($live_kernel) and Debian Installer kernel ($installer_kernel) differ." >&2
     echo "Update the installer kernel pin before distributing this ISO." >&2
     exit 1
@@ -111,9 +118,26 @@ for package in config/packages.binary/*.udeb; do
 done
 for package in $(find binary/pool-udeb -type f -name '*-6.*+deb*-amd64-di_*.udeb'); do
     case "$(basename "$package")" in
-        *-"$live_kernel"-di_6.12.118-1_amd64.udeb) ;;
+        *-"$live_kernel"-di_"$kernel_version"_amd64.udeb) ;;
         *) printf 'Mismatched offline kernel udeb %s\n' "$package" >&2; exit 1 ;;
     esac
+done
+installed_package_version() {
+    dpkg-query --admindir="$PWD/chroot/var/lib/dpkg" -W -f='${Version}' "$1"
+}
+for package in linux-image-amd64 linux-headers-amd64 "linux-image-$kernel_abi" "linux-headers-$kernel_abi"; do
+    test "$(installed_package_version "$package")" = "$kernel_version"
+done
+for package in openssh-common openssh-client openssh-server openssh-sftp-server; do
+    test "$(installed_package_version "$package")" = '1:10.6p2-1~bpo13+1'
+done
+for name in openssh-client-udeb openssh-server-udeb; do
+    count=0
+    for package in $(find binary/pool-udeb -type f -name "${name}_*.udeb"); do
+        test "$(dpkg-deb -f "$package" Version)" = '1:10.6p2-1~bpo13+1'
+        count=$((count + 1))
+    done
+    test "$count" -eq 1
 done
 for file in server.py storage.py seed-admin.py index.html; do
     unsquashfs -cat binary/live/filesystem.squashfs "usr/lib/plainnvr/setup/$file" |

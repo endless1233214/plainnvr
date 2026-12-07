@@ -1,5 +1,0 @@
-# Match the installer rebuilt from stable D-I source and the trixie-security
-# kernel. The ISO build checks the live and installer ABIs and offline modules.
-Package: linux-image-amd64 linux-headers-amd64
-Pin: version 6.12.118-1
-Pin-Priority: 1001
