@@ -8,6 +8,8 @@
 
 ## Qualification producer and receipt
 
+Use the [qualification host commissioning guide](VM-COMMISSIONING.md) to map and review the real dispatcher, then follow the exact-artifact instructions below.
+
 The protected `qualify-os-release.yml` workflow verifies the approved archive and signed, exact-artifact evidence from an owner-controlled isolated VM host. The VM guest tests run on that host. GitHub-hosted verification has read access only and uses no public repository self-hosted runner.
 
 1. Use the owner-controlled native Linux/amd64 qualification host, isolated from production and customer networks. Use clean disposable UEFI guests and fresh test data, an OS 0.2.3 upgrade baseline, loopback or host-only forwarding and an isolated ONVIF/RTSP fixture. Provision the guest harness, storage and networking separately from release workflows. Keep production and registry-write credentials off this host.
