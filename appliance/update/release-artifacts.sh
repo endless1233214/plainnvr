@@ -40,7 +40,7 @@ verify_bundle() {
 }
 
 case "$1" in
-    candidate)
+    candidate|qualification-sign)
         read_archive "$test_bundle"
         # A successful qualification run may test an archive from a separate
         # build run. The owner verifies the link between those runs and hashes.
@@ -49,6 +49,12 @@ case "$1" in
         # The candidate root must carry the established official trust root,
         # even though the disposable VM initially enrolls a test signer.
         tar -xOzf verified/test-content/rootfs.tar.gz ./usr/lib/plainnvr/update/release.pem | cmp - "$cert"
+        ;;
+    qualification-publish)
+        read_archive "$bundle"
+        verify_bundle "$cert" "verified/$bundle" verified/official-info.json
+        rauc extract --keyring="$cert" "verified/$bundle" verified/official-content
+        tar -xOzf verified/official-content/rootfs.tar.gz ./usr/lib/plainnvr/update/release.pem | cmp - "$cert"
         ;;
     sign)
         test -n "$APPROVED_SIGNING_KEY"

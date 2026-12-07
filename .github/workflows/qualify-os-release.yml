@@ -1,0 +1,118 @@
+name: Qualify exact PlainNVR OS artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [sign, publish]
+        required: true
+      version:
+        description: OS version
+        type: string
+        required: true
+      source_commit:
+        description: Qualified source commit
+        type: string
+        required: true
+      artifact_id:
+        description: Actions artifact ID
+        type: string
+        required: true
+      archive_sha256:
+        description: Exact archive SHA-256
+        type: string
+        required: true
+      installer_sha256:
+        description: Exact ISO SHA-256
+        type: string
+        required: true
+      bundle_sha256:
+        description: Exact RAUC bundle SHA-256
+        type: string
+        required: true
+      vm_manifest:
+        description: Signed VM evidence JSON, exact bytes
+        type: string
+        required: true
+      vm_signature:
+        description: SSH signature of the evidence JSON
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  qualify:
+    name: ${{ inputs.stage == 'sign' && 'Qualify OS candidate' || 'Qualify signed OS artifacts' }}
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    env:
+      STAGE: ${{ inputs.stage }}
+      VERSION: ${{ inputs.version }}
+      SOURCE: ${{ inputs.source_commit }}
+      ARTIFACT_ID: ${{ inputs.artifact_id }}
+      ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+      ISO_SHA256: ${{ inputs.installer_sha256 }}
+      BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check out protected release controls
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install bundle inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rauc
+      - name: Verify tested source and artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VM_MANIFEST: ${{ inputs.vm_manifest }}
+          VM_SIGNATURE: ${{ inputs.vm_signature }}
+        run: |
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          for digest in "$ARCHIVE_SHA256" "$ISO_SHA256" "$BUNDLE_SHA256"; do
+            [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$DEFAULT_BRANCH" --jq .protected)" = true
+          git merge-base --is-ancestor "$SOURCE" "$GITHUB_SHA"
+          test "$(git show "$SOURCE:appliance/update/VERSION")" = "$VERSION"
+          revision="$(git show "$SOURCE:appliance/installer/REVISION")"
+          [[ "$revision" =~ ^[1-9][0-9]*$ ]]
+          export ISO="plainnvr-os-$VERSION-installer$revision-amd64.hybrid.iso"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" |
+            jq -e --arg digest "sha256:$ARCHIVE_SHA256" '.expired == false and .digest == $digest' >/dev/null
+          python3 build/release/verify-vm-qualification.py verify
+          bash appliance/update/release-artifacts.sh "qualification-$STAGE"
+      - name: Clean UEFI install and first boot
+        run: python3 build/release/verify-vm-qualification.py check clean-uefi
+      - name: Live view, recording and playback
+        run: python3 build/release/verify-vm-qualification.py check media
+      - name: Upgrade and healthy boot
+        run: python3 build/release/verify-vm-qualification.py check healthy-upgrade
+      - name: Manual rollback
+        run: python3 build/release/verify-vm-qualification.py check manual-rollback
+      - name: Failed trial fallback
+        run: python3 build/release/verify-vm-qualification.py check failed-trial-fallback
+      - name: Interrupted update recovery
+        run: python3 build/release/verify-vm-qualification.py check interrupted-update
+      - name: Camera, database and recording preservation
+        run: python3 build/release/verify-vm-qualification.py check preservation
+      - name: Verify the test-key signature and payload
+        if: inputs.stage == 'sign'
+        run: python3 build/release/verify-vm-qualification.py check signature-payload
+      - name: Verify the official signature and qualified payload
+        if: inputs.stage == 'publish'
+        run: python3 build/release/verify-vm-qualification.py check signature-payload
+      - name: Write the exact qualification receipt
+        run: python3 build/release/verify-vm-qualification.py receipt
+      - name: Preserve the qualification receipt
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: plainnvr-os-${{ inputs.version }}-${{ inputs.stage }}-evidence-attempt-${{ github.run_attempt }}
+          path: qualification.json
+          if-no-files-found: error

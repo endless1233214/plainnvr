@@ -1,4 +1,5 @@
 """Require a current protected-branch security decision for exact release bytes."""
+import hashlib
 import json
 import os
 import re
@@ -11,13 +12,35 @@ ADVISORY = r"(?:CVE-[0-9]{4}-[0-9]{4,}|GHSA(?:-[a-z0-9]{4}){3}|GO-[0-9]{4}-[0-9]
 MAX_AGE = timedelta(days=7)
 COVERAGE = {
     "docker": {"alpine", "cpython", "expat", "ffmpeg", "go", "go2rtc", "openssl"},
-    "os": {"debian-runtime", "installer", "kernel", "openssh", "xwayland", "expat", "ffmpeg", "go", "go2rtc"},
+    "os": {"debian-runtime", "installer", "xorg-runtime", "xorg-installer", "kernel", "openssh", "xwayland", "expat", "ffmpeg", "go", "go2rtc"},
 }
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def verify_uncertain_attribution(root, path, expected, finding, reviewed, now):
+    advisory = finding["id"]
+    decision_path = root / "decisions" / f"{path.stem}-{advisory}.json"
+    require(decision_path.is_file(), f"{advisory} needs a separate owner attribution decision")
+    data = decision_path.read_bytes()
+    require(finding.get("decision_sha256") == "sha256:" + hashlib.sha256(data).hexdigest(),
+            f"{advisory} attribution decision digest mismatch")
+    decision = json.loads(data)
+    require(all(decision.get(key) == value for key, value in expected.items())
+            and decision.get("advisory") == advisory
+            and decision.get("decision") == "allow-uncertain-attribution",
+            f"{advisory} needs an explicit owner attribution decision for these exact bytes")
+    for field in ("attribution_rationale", "remaining_uncertainty", "mitigation"):
+        require(decision[field].strip(), f"{advisory} attribution decision lacks {field}")
+    require(decision["evidence_ref"] == finding["evidence"]
+            and re.fullmatch(DIGEST, decision["evidence_sha256"]),
+            f"{advisory} attribution decision lacks matching immutable evidence")
+    decided = datetime.fromisoformat(decision["decided_at"])
+    require(decided.utcoffset() is not None and now - MAX_AGE <= decided <= reviewed,
+            f"{advisory} attribution decision must be current and precede the review")
 
 
 def read_review(kind, env, root=Path("build/release/security-reviews"), now=None):
@@ -52,13 +75,20 @@ def read_review(kind, env, root=Path("build/release/security-reviews"), now=None
         require(re.fullmatch(ADVISORY, advisory) and advisory not in seen,
                 "Invalid or duplicate advisory ID for this artifact")
         seen.add(advisory)
-        require(finding["status"] in {"fixed", "not-applicable", "owner-accepted-unresolved"},
+        allowed_dispositions = {
+            "confirmed-applicable": "fixed",
+            "not-applicable": "not-applicable",
+            "uncertain-attribution": "separate-owner-decision",
+        }
+        applicability = finding["applicability"]
+        require(applicability in allowed_dispositions and allowed_dispositions[applicability] == finding["status"],
                 f"{advisory} has an applicable finding without clearance")
         require(finding["basis"].strip() and finding["evidence"].startswith("https://"),
                 f"{advisory} is missing review evidence")
-        if finding["status"] == "owner-accepted-unresolved":
-            require(finding["mitigation"].strip() and finding["accepted_by"] == expected["reviewer"],
-                    f"{advisory} needs an explicit owner disposition and mitigation")
+        if applicability == "uncertain-attribution":
+            verify_uncertain_attribution(root, path, expected, finding, reviewed, now)
+        else:
+            require("decision_sha256" not in finding, f"{advisory} has a conflicting attribution decision")
     require("CVE-2025-25468" in seen, "FFmpeg CVE-2025-25468 needs an explicit disposition")
     return review
 
