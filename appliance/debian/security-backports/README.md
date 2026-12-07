@@ -8,6 +8,19 @@ Run `appliance/installer/prepare-verified-boot.sh /absolute/new-installer-boot /
 
 The built images retain Debian-managed packages and their normal apt sources. A corrected Debian package whose version compares higher supersedes the local build through normal APT selection. If Debian backports the fix at a lower version, verify the advisory and the complete package set before switching the image recipe or performing a controlled downgrade. Installer udebs are refreshed by building the installer again. Never substitute a package on version ordering alone.
 
+## Graphical package rebuild
+
+The revision 17 graphical lock selects the runtime packages and GTK installer udebs already present in the retained image inventory. It carries xorg-server 21.1.26, libXfont2 2.0.10, libfontenc 1.1.10, libX11 1.8.14, libXi 1.8.4, libXpm 3.5.20, libXrender 0.9.13 and libXtst 1.2.6 as Trixie backports. The libX11 data and XCB packages and the X.Org common package move with their paired runtime libraries. Xwayland and Expat remain separate locked inputs.
+
+Run `bash build-graphics.sh /absolute/output xorg-server libfontenc libxfont libx11 libxi libxpm libxrender libxtst` in a fresh disposable Linux/amd64 Debian Trixie builder. The recipe configures signed APT sources in that builder. The initial builds used `debian@sha256:9cc080028c43b27d2074d63a5f9caf7166d2827a004585c`. Supply the retained source archive via `PLAINNVR_GRAPHICAL_SOURCE_DIR=/absolute/source-material` for repeat builds. Without it the recipe downloads the same exact versions from the signed Debian source repository. All source files, including the Debian packaging diff and the dsc, must match `graphical-sources.lock`. The output contains actual dependency versions in buildinfo and exact package hashes in SHA256SUMS. Only Trixie binary indexes participate in dependency resolution. Choose a new output directory and review any changed package bytes before updating the ISO lock.
+
+Two packaging adjustments preserve the stable build. X.Org uses Trixie's `libselinux1-dev` development package. Trixie's Xtrans headers export five private XIM transport symbols that are recorded in `libx11-trixie.symbols` so the regular strict symbol check remains enabled. The security changes are carried by the authenticated upstream versions, with no parallel local security patch.
+
+The text installer asserts the locked Expat udeb. The graphical installer also asserts all selected graphical udebs. The ISO stages the exact runtime and installer packages for offline use and checks the live and installer images. The installed target and RAUC payload retain their package checks. The GTK X.Org udeb remains on input ABI 24 and video ABI 25 with Xv, GLX and glamor disabled.
+
+Keep Debian APT and security sources active. The backport versions sort below the corresponding unmodified Debian point release. If Debian ships a supported fix with a lower version, review its actual patches and the complete matched package set before replacing the temporary packages. Track the selected upstream versions until supported replacements are available.
+
+
 ## X.Org disposition
 
 The signed Xwayland source is version 24.1.15. The xfree86 EDID parser affected by CVE-2026-109091 is absent from the reviewed Xwayland source archive. X.Org identifies version 24.1.15 as fixed for CVE-2026-109092, CVE-2026-109093, CVE-2026-109094, CVE-2026-109095, CVE-2026-109096, CVE-2026-109903 and CVE-2026-109904. Its earlier 24.1.10–24.1.14 release fixes remain included.

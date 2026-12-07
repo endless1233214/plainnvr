@@ -116,8 +116,9 @@ chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > security-inventory/live-python-expat.txt
 cat security-inventory/live-python-expat.txt
 for image in binary/install/initrd.gz binary/install/gtk/initrd.gz; do
-    gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > security-inventory/installer.status
-    sh "$security_script" "$security_lock" initrd-status security-inventory/installer.status
+    case "$image" in */gtk/*) profile=gtk ;; *) profile=text ;; esac
+    gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "security-inventory/$profile-installer.status"
+    sh "$security_script" "$security_lock" initrd-status "security-inventory/$profile-installer.status" "$profile" > "security-inventory/$profile-initrd-packages.txt"
 done
 for artifact in config/packages.chroot/*.deb; do
     package=$(find binary/pool -type f -name "$(basename "$artifact")")

@@ -60,11 +60,12 @@ for image in isolinux gtk; do
 done
 cmp dest/cdrom/vmlinuz dest/cdrom/gtk/vmlinuz
 for image in dest/cdrom/initrd.gz dest/cdrom/gtk/initrd.gz; do
+    case "$image" in */gtk/*) profile=gtk ;; *) profile=text ;; esac
     gzip -dc "$image" | cpio -it > "$scratch/initrd.paths"
     actual=$(sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' "$scratch/initrd.paths" | sort -u)
     test "$actual" = "$kernel_abi"
     gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "$scratch/initrd.status"
-    sh "$root/security-packages.sh" "$root/security-packages.lock" initrd-status "$scratch/initrd.status"
+    sh "$root/security-packages.sh" "$root/security-packages.lock" initrd-status "$scratch/initrd.status" "$profile"
 done
 
 mkdir "$output"

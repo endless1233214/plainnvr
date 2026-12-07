@@ -10,11 +10,18 @@ case "$1" in
         mkdir -p "$destination"
         while read -r name version format hash; do
             [ "$format" = "$mode" ] || continue
-            artifact="$source/${name}_${version#*:}_amd64.$format"
+            prefix="$source/${name}_${version#*:}"
+            artifact="${prefix}_amd64.$format"
+            if [ ! -f "$artifact" ]; then
+                artifact="${prefix}_all.$format"
+            fi
             printf "%s  %s\n" "$hash" "$artifact" | sha256sum -c -
             test "$(dpkg-deb -f "$artifact" Package)" = "$name"
             test "$(dpkg-deb -f "$artifact" Version)" = "$version"
-            test "$(dpkg-deb -f "$artifact" Architecture)" = amd64
+            case "$(dpkg-deb -f "$artifact" Architecture)" in
+                amd64|all) ;;
+                *) exit 1 ;;
+            esac
             install -m 0644 "$artifact" "$destination/"
         done < "$lock"
         ;;
@@ -55,15 +62,25 @@ PY
         sha256sum "$module_binary" "$resolved"
         ;;
     initrd-status)
-        expected=$(awk '$1 == "libexpat1-udeb" { print $2 }' "$lock")
-        awk -v version="$expected" '
-            BEGIN { RS=""; FS="\n" }
-            /^Package: libexpat1-udeb\n/ {
-                for (line = 1; line <= NF; line++)
-                    if ($line == "Version: " version) matches++
-            }
-            END { exit matches != 1 }
-        ' "$2"
+        status=$2
+        profile=$3
+        case "$profile" in text|gtk) ;; *) exit 2 ;; esac
+        while read -r name version format hash; do
+            [ "$format" = udeb ] || continue
+            [ "$profile" = gtk ] || [ "$name" = libexpat1-udeb ] || continue
+            if ! awk -v name="$name" -v version="$version" '
+                BEGIN { RS=""; FS="\n" }
+                $1 == "Package: " name {
+                    for (line = 1; line <= NF; line++)
+                        if ($line == "Version: " version) matches++
+                }
+                END { exit matches != 1 }
+            ' "$status"; then
+                printf 'Expected %s %s in %s initrd\n' "$name" "$version" "$profile" >&2
+                exit 1
+            fi
+            printf '%s %s\n' "$name" "$version"
+        done < "$lock"
         ;;
     *) exit 2 ;;
 esac
