@@ -11,7 +11,10 @@ from urllib import request as urllib_request
 from urllib.parse import quote, unquote, urlparse, urlunparse
 from xml.parsers import expat
 
-from .camera_xml import MAX_XML_BYTES, XMLPolicyError, parse_camera_xml
+if __package__:
+    from .camera_xml import MAX_XML_BYTES, XMLPolicyError, parse_camera_xml
+else:
+    from camera_xml import MAX_XML_BYTES, XMLPolicyError, parse_camera_xml
 
 
 DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
