@@ -68,7 +68,12 @@ jobs:
           python3 build/security/published-image.py manifest build/security/published-release.json | tee -a "$GITHUB_OUTPUT"
       - name: Run monitoring regression tests
         run: python3 -m unittest discover -s build/security -p 'test_*.py' -v
+      - name: Verify distribution channels separately from artifact advisories
+        run: |
+          python3 build/security/published-channel-audit.py evidence/distribution-channels.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Scan the published image with current vulnerability data
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         id: image
         env:
           IMAGE: ${{ steps.release.outputs.image }}
