@@ -6,7 +6,8 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$root/kernel-lock.conf"
 test "$(dpkg --print-architecture)" = amd64
 grep -qx VERSION_CODENAME=trixie /etc/os-release
-test "$#" -eq 1
+test "$#" -eq 2
+packages=$(realpath -e "$2")
 case "$1" in /*) ;; *) echo "Use an absolute output path." >&2; exit 2 ;; esac
 test ! -e "$1"
 output=$1
@@ -41,6 +42,7 @@ apt-get install -y --no-install-recommends "linux-image-$kernel_abi=$kernel_vers
 cd "$scratch"
 apt-get source "debian-installer=$installer_version"
 cd "debian-installer-$installer_version/build"
+sh "$root/security-packages.sh" "$root/security-packages.lock" stage "$packages" udeb localudebs
 cat > sources.list.udeb.local <<'EOF'
 deb http://deb.debian.org/debian trixie main/debian-installer
 deb http://deb.debian.org/debian-security trixie-security main/debian-installer
@@ -53,6 +55,8 @@ for image in dest/cdrom/initrd.gz dest/cdrom/gtk/initrd.gz; do
     gzip -dc "$image" | cpio -it > "$scratch/initrd.paths"
     actual=$(sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' "$scratch/initrd.paths" | sort -u)
     test "$actual" = "$kernel_abi"
+    gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "$scratch/initrd.status"
+    sh "$root/security-packages.sh" "$root/security-packages.lock" initrd-status "$scratch/initrd.status"
 done
 
 mkdir "$output"

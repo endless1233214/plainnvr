@@ -8,12 +8,15 @@ if [ "$(id -u)" -ne 0 ] || [ "$(dpkg --print-architecture)" != amd64 ] ||
     echo "Run as root on Debian 13 amd64." >&2
     exit 1
 fi
-if [ "$#" -ne 3 ]; then
-    echo "Usage: $0 /absolute/native-runtime /absolute/new-build-directory /absolute/verified-debian-installer" >&2
+if [ "$#" -ne 4 ]; then
+    echo "Usage: $0 /absolute/native-runtime /absolute/new-build-directory /absolute/verified-debian-installer /absolute/verified-component-packages" >&2
     exit 1
 fi
 runtime=$(realpath -e "$1")
 installer_boot=$(realpath -e "$3")
+packages=$(realpath -e "$4")
+security_script="$repo_dir/appliance/installer/security-packages.sh"
+security_lock="$repo_dir/appliance/installer/security-packages.lock"
 . "$repo_dir/appliance/installer/kernel-lock.conf"
 case "$2" in /*) ;; *) echo "Build directory must be absolute." >&2; exit 1 ;; esac
 if [ -e "$2" ]; then
@@ -50,6 +53,11 @@ lb config --parent-mirror-debian-installer "$mirror" --mirror-debian-installer "
     --bootappend-install 'hostname=plainnvr'
 
 cp -R "$repo_dir/appliance/installer/config/." config/
+sh "$security_script" "$security_lock" stage "$packages" deb config/packages.chroot
+sh "$security_script" "$security_lock" stage "$packages" deb config/packages.binary
+sh "$security_script" "$security_lock" stage "$packages" udeb config/packages.binary
+mkdir -p config/includes.chroot/usr/lib/plainnvr/installer
+install -m 0644 "$security_lock" "$security_script" config/includes.chroot/usr/lib/plainnvr/installer/
 cat > config/archives/installer-kernel.pref.chroot <<EOF
 Package: linux-image-amd64 linux-headers-amd64
 Pin: version $kernel_version
@@ -99,6 +107,20 @@ sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot"
 sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
 lb build
 test -s binary/live/filesystem.squashfs
+sh "$security_script" "$security_lock" root chroot/var/lib/dpkg
+mkdir -p security-inventory
+unsquashfs -cat binary/live/filesystem.squashfs var/lib/dpkg/status > security-inventory/status
+sh "$security_script" "$security_lock" root security-inventory > security-inventory/live-security-packages.txt
+cat security-inventory/live-security-packages.txt
+for image in binary/install/initrd.gz binary/install/gtk/initrd.gz; do
+    gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > security-inventory/installer.status
+    sh "$security_script" "$security_lock" initrd-status security-inventory/installer.status
+done
+for artifact in config/packages.chroot/*.deb; do
+    package=$(find binary/pool -type f -name "$(basename "$artifact")")
+    test -n "$package"
+    cmp "$artifact" "$package"
+done
 live_kernel=$(find binary/live -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sed -n 's/^vmlinuz-//p')
 installer_kernel=$(gzip -dc binary/install/initrd.gz | cpio -t 2>/dev/null |
     sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)

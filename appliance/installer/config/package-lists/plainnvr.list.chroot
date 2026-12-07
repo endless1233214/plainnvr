@@ -6,6 +6,7 @@ systemd-resolved
 python3
 ca-certificates
 libssl3t64
+libexpat1
 chromium
 chromium-sandbox
 cage
@@ -35,6 +36,7 @@ zfs-initramfs
 mdadm
 gparted
 xserver-xorg
+xwayland
 xinit
 xauth
 xterm
