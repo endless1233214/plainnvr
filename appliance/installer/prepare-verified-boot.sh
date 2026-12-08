@@ -51,10 +51,16 @@ cd "$scratch"
 apt-get source "debian-installer=$installer_version"
 cd "debian-installer-$installer_version/build"
 sh "$root/security-packages.sh" "$root/security-packages.lock" stage "$packages" udeb localudebs
-cat > sources.list.udeb.local <<'EOF'
-deb http://deb.debian.org/debian trixie main/debian-installer
-deb http://deb.debian.org/debian-security trixie-security main/debian-installer
+# A custom list replaces the generated list, including its localudebs entry.
+# Only the checksum-verified staging directory is trusted locally.
+cat > sources.list.udeb.local <<EOF
+deb [trusted=yes] copy:$(pwd)/ localudebs/
+deb [signed-by=/usr/share/keyrings/debian-archive-keyring.pgp] http://deb.debian.org/debian trixie main/debian-installer
+deb [signed-by=/usr/share/keyrings/debian-archive-keyring.pgp] http://deb.debian.org/debian-security trixie-security main/debian-installer
 EOF
+awk '$3 == "udeb" {
+    printf "Package: %s\nPin: version %s\nPin-Priority: 1001\n\n", $1, $2
+}' "$root/security-packages.lock" > preferences.udeb.local
 for image in isolinux gtk; do
     make "build_cdrom_$image" "LINUX_KERNEL_ABI=${kernel_abi%-amd64}"
 done
