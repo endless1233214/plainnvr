@@ -12,6 +12,6 @@ if [ -d isolinux ]; then
     test -n "$initrd"
     # Live-kernel names are determined by live-build, including on BIOS media.
     sed -i "s|@PLAINNVR_KERNEL@|$kernel|g; s|@PLAINNVR_INITRD@|$initrd|g" isolinux/menu.cfg
-    printf '\nlabel plainnvr-gparted\n    menu label ^GParted storage tools (live USB)\n    linux %s\n    initrd %s\n    append boot=live components plainnvr.storage-tools systemd.unit=multi-user.target systemd.wants=plainnvr-storage-tools.service\n' \
+    printf '\nlabel plainnvr-gparted\n    menu label ^GParted storage tools (live USB)\n    linux %s\n    initrd %s\n    append boot=live components module_blacklist=ksmbd plainnvr.storage-tools systemd.unit=multi-user.target systemd.wants=plainnvr-storage-tools.service\n' \
         "$kernel" "$initrd" >> isolinux/menu.cfg
 fi

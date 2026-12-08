@@ -50,7 +50,9 @@ lb config --parent-mirror-debian-installer "$mirror" --mirror-debian-installer "
     --firmware-binary true --firmware-chroot true \
     --iso-application 'PlainNVR OS Installer' --iso-volume PLAINNVR_INSTALL \
     --image-name "plainnvr-os-$os_version-installer$revision" \
-    --bootappend-install 'hostname=plainnvr'
+    --bootappend-live 'boot=live components quiet splash module_blacklist=ksmbd' \
+    --bootappend-live-failsafe 'boot=live components memtest noapic noapm nodma nomce nosmp nosplash vga=788 module_blacklist=ksmbd' \
+    --bootappend-install 'hostname=plainnvr module_blacklist=ksmbd'
 
 cp -R "$repo_dir/appliance/installer/config/." config/
 sh "$security_script" "$security_lock" stage "$packages" deb config/packages.chroot

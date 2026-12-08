@@ -151,6 +151,7 @@ for slot in $ORDER; do
   fi
 done
 '''
+    # Apply the server block to the previous slot as well as the incoming slot.
     for slot in ('A', 'B'):
         text += f'''menuentry 'PlainNVR OS — system {slot}' --id {slot} {{
   if [ "$PENDING" = "{slot}" ]; then
@@ -161,7 +162,7 @@ done
       halt
     fi
   fi
-  linux $prefix/slots/{slot}/vmlinuz root=UUID={roots[slot]} ro rauc.slot={slot} panic=30
+  linux $prefix/slots/{slot}/vmlinuz root=UUID={roots[slot]} ro rauc.slot={slot} panic=30 module_blacklist=ksmbd
   initrd $prefix/slots/{slot}/initrd
 }}
 '''
