@@ -53,6 +53,7 @@ xinput
 usbutils
 debian-installer-launcher
 cifs-utils
+openssh-client
 openssh-server
 pcmanfm
 parted
