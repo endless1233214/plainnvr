@@ -10,6 +10,7 @@ stage='appliance services'
 echo "PlainNVR: configuring $stage"
 in-target /usr/lib/plainnvr/finish-install
 stage='installed security packages'
+in-target sh /usr/lib/plainnvr/installer/check-kernel-packages.sh /var/lib/dpkg
 in-target sh /usr/lib/plainnvr/installer/security-packages.sh /usr/lib/plainnvr/installer/security-packages.lock root /var/lib/dpkg
 in-target sh /usr/lib/plainnvr/installer/security-packages.sh /usr/lib/plainnvr/installer/security-packages.lock expat-runtime
 if [ -f /plainnvr-install-settings.json ]; then

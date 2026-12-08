@@ -57,7 +57,9 @@ sh "$security_script" "$security_lock" stage "$packages" deb config/packages.chr
 sh "$security_script" "$security_lock" stage "$packages" deb config/packages.binary
 sh "$security_script" "$security_lock" stage "$packages" udeb config/packages.binary
 mkdir -p config/includes.chroot/usr/lib/plainnvr/installer
-install -m 0644 "$security_lock" "$security_script" config/includes.chroot/usr/lib/plainnvr/installer/
+install -m 0644 "$security_lock" "$security_script" \
+    "$repo_dir/appliance/installer/kernel-lock.conf" "$repo_dir/appliance/installer/check-kernel-packages.sh" \
+    config/includes.chroot/usr/lib/plainnvr/installer/
 cat > config/archives/installer-kernel.pref.chroot <<EOF
 Package: linux-image-amd64 linux-headers-amd64
 Pin: version $kernel_version
@@ -148,12 +150,11 @@ for package in $(find binary/pool-udeb -type f -name '*-6.*+deb*-amd64-di_*.udeb
         *) printf 'Mismatched offline kernel udeb %s\n' "$package" >&2; exit 1 ;;
     esac
 done
+sh "$repo_dir/appliance/installer/check-kernel-packages.sh" chroot/var/lib/dpkg
+sh "$repo_dir/appliance/installer/check-kernel-packages.sh" security-inventory > security-inventory/live-kernel-packages.txt
 installed_package_version() {
     dpkg-query --admindir="$PWD/chroot/var/lib/dpkg" -W -f='${Version}' "$1"
 }
-for package in linux-image-amd64 linux-headers-amd64 "linux-image-$kernel_abi" "linux-headers-$kernel_abi"; do
-    test "$(installed_package_version "$package")" = "$kernel_version"
-done
 for package in openssh-common openssh-client openssh-server openssh-sftp-server; do
     test "$(installed_package_version "$package")" = '1:10.6p2-1~bpo13+1'
 done
