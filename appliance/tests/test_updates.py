@@ -1,3 +1,4 @@
+import hashlib
 import sys
 import os
 import unittest
@@ -91,6 +92,37 @@ class ClonedRootConfiguration(unittest.TestCase):
             kiosk = (root / 'etc/systemd/system/plainnvr-kiosk@tty1.service.d/ab.conf').read_text()
             self.assertIn('After=plainnvr-ab-prepare.service', kiosk)
             self.assertNotIn('Requires=plainnvr-ab-prepare.service', kiosk)
+
+
+class BootPolicyMigration(unittest.TestCase):
+    def test_legacy_generator_keeps_the_block_on_every_rewrite(self):
+        corrected = (ROOT / 'update/slots.py').read_bytes()
+        legacy = corrected.replace(slots.KSMBD_LINUX_LINE + b'\n', slots.LEGACY_LINUX_LINE + b'\n')
+        self.assertNotEqual(legacy, corrected)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / slots.LIB.lstrip('/') / 'slots.py'
+            path.parent.mkdir(parents=True)
+            path.write_bytes(legacy)
+            path.chmod(0o644)
+            with patch.object(slots, 'LEGACY_BOOT_GENERATOR_SHA256', hashlib.sha256(legacy).hexdigest()):
+                slots.preserve_ksmbd_boot_policy(root)
+            self.assertEqual(path.read_bytes(), corrected)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+            inode = path.stat().st_ino
+            slots.preserve_ksmbd_boot_policy(root)
+            self.assertEqual(path.stat().st_ino, inode)
+
+    def test_unrecognized_legacy_generator_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / slots.LIB.lstrip('/') / 'slots.py'
+            path.parent.mkdir(parents=True)
+            unknown = b'# Different generator\n' + slots.LEGACY_LINUX_LINE + b'\n'
+            path.write_bytes(unknown)
+            with self.assertRaisesRegex(RuntimeError, 'Unknown PlainNVR boot generator'):
+                slots.preserve_ksmbd_boot_policy(root)
+            self.assertEqual(path.read_bytes(), unknown)
 
 
 class InstallerBootPartition(unittest.TestCase):

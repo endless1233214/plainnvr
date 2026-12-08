@@ -1,11 +1,18 @@
 """Prepare an installed root and boot payload without touching recordings."""
+import hashlib
 import os
 import re
 import shutil
+import stat
+import tempfile
 from pathlib import Path
 from common import run, save, load, esp_mounts
 
 LIB = '/usr/lib/plainnvr/update'
+# The published 0.2.1–0.2.3 and private revision 17 share this boot generator.
+LEGACY_BOOT_GENERATOR_SHA256 = 'ab282580b8b7c1547c8c266278d4c0bb6cd7eb07b9f6a8fec2bf27e634111aed'
+LEGACY_LINUX_LINE = b'  linux $prefix/slots/{slot}/vmlinuz root=UUID={roots[slot]} ro rauc.slot={slot} panic=30'
+KSMBD_LINUX_LINE = LEGACY_LINUX_LINE + b' module_blacklist=ksmbd'
 # Only appliance-managed machine configuration is copied between OS versions.
 MACHINE_PATHS = ['etc/hostname', 'etc/hosts', 'etc/machine-id', 'etc/ssh',
                  'etc/systemd/network', 'etc/localtime', 'etc/timezone',
@@ -186,9 +193,44 @@ def copy_kernel(root, slot, mount):
     os.sync()
 
 
+def preserve_ksmbd_boot_policy(root):
+    """Keep the older slot's GRUB generator from clearing the kernel block."""
+    path = Path(root) / LIB.lstrip('/') / 'slots.py'
+    metadata = path.lstat()
+    if not stat.S_ISREG(metadata.st_mode):
+        raise RuntimeError(f'Invalid PlainNVR boot generator: {path}')
+    source = path.read_bytes()
+    if source.splitlines().count(KSMBD_LINUX_LINE) == 1:
+        return
+    if (hashlib.sha256(source).hexdigest() != LEGACY_BOOT_GENERATOR_SHA256
+            or source.splitlines().count(LEGACY_LINUX_LINE) != 1):
+        raise RuntimeError(f'Unknown PlainNVR boot generator: {path}')
+    updated = source.replace(LEGACY_LINUX_LINE + b'\n', KSMBD_LINUX_LINE + b'\n', 1)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        staged = Path(stream.name)
+        try:
+            os.fchown(stream.fileno(), metadata.st_uid, metadata.st_gid)
+            os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
+            stream.write(updated)
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.replace(staged, path)
+            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+        finally:
+            staged.unlink(missing_ok=True)
+
+
 def refresh_boot(config, root, slot):
     text = grub_config(config)
     with esp_mounts(config) as mounts:
+        # Rollback can run from either root. Migrate its generator before
+        # writing the shared menus or allowing RAUC to select the next slot.
+        preserve_ksmbd_boot_policy('/')
+        preserve_ksmbd_boot_policy(root)
         for mount in mounts:
             copy_kernel(root, slot, mount)
             path = mount / 'grub/grub.cfg'
