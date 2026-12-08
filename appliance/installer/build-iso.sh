@@ -107,7 +107,13 @@ chmod +x config/hooks/live/*.hook.binary
 chmod +x config/includes.chroot/usr/lib/plainnvr/installer/session config/includes.chroot/usr/lib/plainnvr/installer/launch config/includes.chroot/usr/lib/plainnvr/installer/gparted-session config/includes.chroot/usr/lib/plainnvr/installer/prepare-media
 sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror"
 sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
-lb build
+# live-build only filters kernel udebs by the installer ABI when a distribution
+# exclusion directory exists. Enable that filter even without extra exclusions.
+live_build_data="$PWD/config/plainnvr-live-build"
+exclude="$live_build_data/data/debian-cd/trixie"
+mkdir -p "$exclude"
+touch "$exclude/udeb_exclude" "$exclude/exclude-udebs" "$exclude/exclude-udebs-amd64"
+LIVE_BUILD="$live_build_data" lb build
 test -s binary/live/filesystem.squashfs
 sh "$security_script" "$security_lock" root chroot/var/lib/dpkg
 mkdir -p security-inventory
