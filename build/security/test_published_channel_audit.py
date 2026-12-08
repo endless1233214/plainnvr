@@ -15,8 +15,10 @@ class PublishedChannelAuditTests(unittest.TestCase):
         self.assertEqual(len(report["advisory_target_digests"]), 2)
         channels = report["channels"]
         self.assertEqual(channels["ghcr:0.1.6"]["resolved_digest"], channels["ghcr:latest"]["resolved_digest"])
-        self.assertEqual(channels["TrueNAS catalog pin"],
-                         {"expected_digest": EXPECTED["latest"], "status": "documented"})
+        self.assertEqual(channels["TrueNAS Community 1.0.17"],
+                         {"expected_digest": channels["ghcr:0.1.7"]["resolved_digest"], "status": "documented"})
+        self.assertNotEqual(channels["TrueNAS Community 1.0.17"]["expected_digest"],
+                            channels["ghcr:latest"]["resolved_digest"])
 
     def test_drift_does_not_change_pinned_advisory_targets(self):
         report = audit.channel_report(TARGETS, lambda tag: EXPECTED["0.1.7"] if tag == "latest" else EXPECTED[tag])
