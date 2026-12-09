@@ -3,9 +3,12 @@
 set -eu
 test "$#" -eq 4 || { echo "Usage: $0 EXPAT_TAR_XZ SIGNATURE TRUSTED_PUBLIC_KEY NEW_OUTPUT_DIR" >&2; exit 2; }
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-archive=$(realpath -e "$1")
-signature=$(realpath -e "$2")
-public_key=$(realpath -e "$3")
+for file in "$1" "$2" "$3"; do
+    test -f "$file"
+done
+archive=$(realpath "$1")
+signature=$(realpath "$2")
+public_key=$(realpath "$3")
 output=$4
 test ! -e "$output"
 scratch=$(mktemp -d)
@@ -24,6 +27,6 @@ while read -r hash commit advisory; do
     (cd "$scratch"; patch --batch --forward --fuzz=0 -p1 < "$patch_file")
 done < "$here/patches.lock"
 mkdir "$output"
-cp -R "$scratch/expat/." "$output/"
+cp -Rp "$scratch/expat/." "$output/"
 cp "$scratch/signature.log" "$output/plainnvr-upstream-signature.log"
 cp "$here/patches.lock" "$output/plainnvr-patches.lock"

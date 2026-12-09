@@ -22,8 +22,9 @@ trap 'cleanup "$?"' EXIT
 
 cp build/go2rtc/{go.mod,go.sum} "$scratch/"
 cp build/smoke/{go2rtc.yml,webrtc.go} "$scratch/"
+go_image=$(sed -n 's/^ARG GO_IMAGE=//p' Dockerfile | tr -d '\r')
 docker run --rm --user "$(id -u):$(id -g)" -e GOCACHE=/tmp/go-build -e GOPATH=/tmp/gopath \
-  -v "$scratch:/test" -w /test golang:1.27.4-alpine3.24 \
+  -e GOTOOLCHAIN=local -v "$scratch:/test" -w /test "$go_image" \
   sh -ec 'CGO_ENABLED=0 go build -mod=readonly -trimpath -o smoke-client webrtc.go'
 docker run --rm --entrypoint cat "$image" /usr/local/bin/go2rtc > "$scratch/go2rtc"
 chmod 755 "$scratch/go2rtc"

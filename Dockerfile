@@ -1,13 +1,18 @@
 # Build media dependencies from pinned source with an auditable dependency lock.
-ARG PYTHON_IMAGE=python:3.14-alpine3.24
-FROM golang:1.27.4-alpine3.24 AS tapoctl-build
+ARG PYTHON_IMAGE=docker.io/library/python:3.14.11-alpine3.24@sha256:b8f5174b16f934d2047c97e786a23feea51dd7e91b157ed72338bc3d0a26aee5
+ARG GO_IMAGE=docker.io/library/golang:1.27.5-alpine3.24@sha256:36cfc34f83827376c65008785f9be4be7928cfc9ac6c211f891b5380c15e4f5c
+FROM ${GO_IMAGE} AS go-build
+ENV GOTOOLCHAIN=local
+RUN test "$(go env GOVERSION)" = go1.27.5
+
+FROM go-build AS tapoctl-build
 WORKDIR /src
 COPY build/tapoctl/ ./
 RUN go test ./... \
     && go list -deps . > /compiled-packages.txt \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /plainnvr-tapoctl .
 
-FROM golang:1.27.4-alpine3.24 AS go2rtc-build
+FROM go-build AS go2rtc-build
 RUN apk add --no-cache curl patch \
     && curl --fail --location --retry 5 --retry-delay 2 --retry-all-errors \
       --output /tmp/go2rtc.tar.gz \
@@ -44,7 +49,16 @@ COPY build/ffmpeg/test-mov-seek-bounds.sh /test-mov-seek-bounds.sh
 RUN patch -p1 < /mov-seek-bounds.patch && sh /test-mov-seek-bounds.sh
 RUN sh /configure.sh
 
-FROM ${PYTHON_IMAGE}
+FROM ${PYTHON_IMAGE} AS python-expat-build
+RUN apk add --no-cache bash build-base curl gnupg linux-headers pkgconf
+COPY build/python-expat/*.sh build/python-expat/patches.lock /build/python-expat/
+COPY build/python-expat/patches/ /build/python-expat/patches/
+RUN sh /build/python-expat/build-extension.sh
+
+FROM ${PYTHON_IMAGE} AS python-runtime
+COPY --from=python-expat-build /runtime/ /
+
+FROM python-runtime
 RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc

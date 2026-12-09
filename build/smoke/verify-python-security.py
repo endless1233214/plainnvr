@@ -46,17 +46,9 @@ def verify_expat(mode, provider, version, features, linked_hash):
     return {"xml_ge": xml_ge, "xml_unicode": xml_unicode, "xml_char_bytes": xml_char_bytes}
 
 
-def main():
-    mode, image = sys.argv[1:]
-    review = json.loads(Path("/python-security-review.json").read_text())
-    if review["base_image"] != image:
-        raise SystemExit("The Python security review identifies a different official base image.")
+def runtime_identity(mode, provider):
     if sys.implementation.name != "cpython" or sys.version_info != (3, 14, 11, "final", 0):
         raise SystemExit("Expected CPython 3.14.11.")
-    if not REQUIRED_ADVISORIES <= review["fix_evidence"].keys() or any(
-        not re.fullmatch(r"https://\S+", url) for url in review["fix_evidence"].values()
-    ):
-        raise SystemExit("Review the exact released runtime for every required CPython and Expat advisory.")
 
     mapped_files = {
         Path(path)
@@ -64,24 +56,48 @@ def main():
         if (path := row.split(maxsplit=5)[-1]).startswith("/")
     }
 
-    def loaded_library_hash(prefix):
+    def loaded_library(prefix):
         libraries = {path for path in mapped_files if path.name.startswith(prefix)}
         if len(libraries) > 1:
             raise SystemExit(f"Multiple {prefix} libraries are loaded.")
-        return checksum(next(iter(libraries))) if libraries else None
+        return next(iter(libraries)) if libraries else None
 
-    libexpat_hash = loaded_library_hash("libexpat.so")
+    libpython = loaded_library("libpython3.14.so")
+    libexpat = loaded_library("libexpat.so")
+    libexpat_hash = checksum(libexpat) if libexpat else None
     expat_settings = verify_expat(
-        mode, review["expat_provider"], pyexpat.version_info, dict(pyexpat.features), libexpat_hash
+        mode, provider, pyexpat.version_info, dict(pyexpat.features), libexpat_hash
     )
-    identity = {
+    if mode == "candidate" and provider == "patched-system":
+        if libexpat.parent != Path("/usr/local/lib/plainnvr-expat"):
+            raise SystemExit("pyexpat did not map the library from the patched Expat build.")
+        import _elementtree
+
+        parser = _elementtree.XMLParser()
+        parser.feed(b"<fixture>normal XML</fixture>")
+        if parser.close().text != "normal XML":
+            raise SystemExit("The CPython XML accelerator did not parse normal XML.")
+    return {
         "cpython_sha256": checksum(Path(sys.executable)),
-        "loaded_libpython_sha256": loaded_library_hash("libpython3.14.so"),
+        "loaded_libpython_sha256": checksum(libpython) if libpython else None,
         "pyexpat_sha256": checksum(Path(pyexpat.__file__)),
         "expat": ".".join(str(part) for part in pyexpat.version_info),
+        "loaded_libexpat": str(libexpat) if libexpat else None,
         "loaded_libexpat_sha256": libexpat_hash,
         "expat_build": expat_settings,
     }
+
+
+def main():
+    mode, image = sys.argv[1:]
+    review = json.loads(Path("/python-security-review.json").read_text())
+    if review["base_image"] != image:
+        raise SystemExit("The Python security review identifies a different official base image.")
+    if not REQUIRED_ADVISORIES <= review["fix_evidence"].keys() or any(
+        not re.fullmatch(r"https://\S+", url) for url in review["fix_evidence"].values()
+    ):
+        raise SystemExit("Review the exact released runtime for every required CPython and Expat advisory.")
+    identity = runtime_identity(mode, review["expat_provider"])
     if identity != review[mode]:
         raise SystemExit(f"Python runtime hashes, Expat linkage, or build settings differ from the reviewed {mode} identity.")
     print(f"CPython {platform.python_version()}, Expat {pyexpat.EXPAT_VERSION}")
