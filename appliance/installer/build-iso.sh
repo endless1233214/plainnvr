@@ -124,6 +124,9 @@ for image in binary/install/initrd.gz binary/install/gtk/initrd.gz; do
     gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "security-inventory/$profile-installer.status"
     sh "$security_script" "$security_lock" initrd-status "security-inventory/$profile-installer.status" "$profile" > "security-inventory/$profile-initrd-packages.txt"
 done
+python3 "$repo_dir/appliance/installer/check-wifi-installer.py" binary security-inventory \
+    > security-inventory/wifi-installer-packages.txt
+cat security-inventory/wifi-installer-packages.txt
 for artifact in config/packages.chroot/*.deb; do
     package=$(find binary/pool -type f -name "$(basename "$artifact")")
     test -n "$package"

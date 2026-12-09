@@ -60,7 +60,7 @@ deb [signed-by=/usr/share/keyrings/debian-archive-keyring.pgp] http://deb.debian
 EOF
 awk '$3 == "udeb" {
     printf "Package: %s\nPin: version %s\nPin-Priority: 1001\n\n", $1, $2
-}' "$root/security-packages.lock" > preferences.udeb.local
+}' "$root/security-packages.lock" "$root/wifi-security.lock" > preferences.udeb.local
 for image in isolinux gtk; do
     make "build_cdrom_$image" "LINUX_KERNEL_ABI=${kernel_abi%-amd64}"
 done
@@ -72,6 +72,9 @@ for image in dest/cdrom/initrd.gz dest/cdrom/gtk/initrd.gz; do
     test "$actual" = "$kernel_abi"
     gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "$scratch/initrd.status"
     sh "$root/security-packages.sh" "$root/security-packages.lock" initrd-status "$scratch/initrd.status" "$profile"
+    # Both profiles include OpenSSL. The Wi-Fi udeb can be loaded by anna from
+    # the sealed offline pool when a wireless adapter is selected.
+    python3 "$root/check-wifi-installer.py" initrd "$profile" "$scratch/initrd.status"
 done
 
 mkdir "$output"
