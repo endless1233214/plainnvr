@@ -3,8 +3,18 @@ name: Build PlainNVR image
 on:
   pull_request:
     branches: [main, development/docker]
+    paths-ignore:
+      - '.github/**'
+      - 'appliance/**'
+      - 'build/release/**'
+      - 'docs/**'
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/**'
+      - 'appliance/**'
+      - 'build/release/**'
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
