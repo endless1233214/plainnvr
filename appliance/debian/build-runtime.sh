@@ -48,7 +48,7 @@ tar -xzf "$work_dir/go2rtc.tar.gz" -C "$work_dir/go2rtc" --strip-components=1
 cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go2rtc/"
 (
     cd "$work_dir/go2rtc"
-    export GOTOOLCHAIN=go1.27.4
+    export GOTOOLCHAIN=go1.27.5
     go mod download
     go mod verify
     patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/rtsp-message-bounds.patch"
@@ -80,7 +80,7 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
 # appliance runtime rather than relying on the Docker image's /usr/local/bin.
 (
     cd "$repo_dir/build/tapoctl"
-    export GOTOOLCHAIN=go1.27.4
+    export GOTOOLCHAIN=go1.27.5
     go test ./...
     CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false \
         -o "$release/bin/plainnvr-tapoctl" .

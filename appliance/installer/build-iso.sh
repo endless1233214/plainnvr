@@ -177,5 +177,16 @@ for file in server.py storage.py seed-admin.py index.html; do
 done
 unsquashfs -cat binary/live/filesystem.squashfs opt/plainnvr/releases/"$app_version"/VERSION |
     cmp - "$runtime/VERSION"
+# Preserve the installed-root and offline package inventories with the build.
+dpkg-query --admindir="$PWD/chroot/var/lib/dpkg" -W \
+    -f='${Package}\t${Architecture}\t${Version}\t${source:Package}\t${source:Version}\t${db:Status-Abbrev}\n' \
+    > security-inventory/debian-root-packages.tsv
+find binary/pool binary/pool-udeb -type f \( -name '*.deb' -o -name '*.udeb' \) \
+    > security-inventory/offline-package-paths.txt
+LC_ALL=C sort -o security-inventory/offline-package-paths.txt security-inventory/offline-package-paths.txt
+while IFS= read -r package; do
+    dpkg-deb --show --showformat='${Package}\t${Architecture}\t${Version}\t' "$package"
+    sha256sum "$package"
+done < security-inventory/offline-package-paths.txt > security-inventory/offline-packages.tsv
 sha256sum ./*.iso > SHA256SUMS
 printf '\nInstaller output: %s\n' "$(pwd)"
