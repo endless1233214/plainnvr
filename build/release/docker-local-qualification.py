@@ -40,6 +40,8 @@ REQUIRED = set(CASES.values()) | {
     "build-provenance.json.sig", "go2rtc.buildinfo", "plainnvr-tapoctl.buildinfo",
     "final-python-runtime.log", "ffmpeg-buildconf.log",
     "truenas-qualified.json",
+    "go2rtc.govulncheck.log", "go2rtc.govulncheck.exit",
+    "plainnvr-tapoctl.govulncheck.log", "plainnvr-tapoctl.govulncheck.exit",
 }
 SHIPPED = {
     "usr/local/bin/go2rtc", "usr/local/bin/plainnvr-tapoctl",
@@ -285,6 +287,11 @@ def verify_private(env, image_path, evidence_path, root=ROOT, signers=SIGNERS):
                           "tapoctl": {"sha256": record["shipped_sha256"]["usr/local/bin/plainnvr-tapoctl"],
                                       "exit": 0, "findings": []}},
             "Go binary vulnerability results differ from shipped binaries")
+    for name in ("go2rtc", "plainnvr-tapoctl"):
+        require(evidence[f"{name}.govulncheck.exit"].strip() == b"0"
+                and b"No vulnerabilities found." in evidence[f"{name}.govulncheck.log"]
+                and b"go1.27.5" in evidence[f"{name}.govulncheck.log"],
+                f"Raw Go binary scan is incomplete: {name}")
     truenas = json.loads(evidence["truenas-qualified.json"])
     require(truenas.get("result") == "pass"
             and truenas.get("manifest_digest") == record["manifest_digest"]
