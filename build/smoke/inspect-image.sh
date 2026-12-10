@@ -53,11 +53,18 @@ with tarfile.open(sys.argv[1], "r:") as archive:
     print(f"Image config {config_digest}")
 PY
 
+GOBIN="$scratch" GOTOOLCHAIN=go1.27.5 go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+scan_status=0
 for binary in go2rtc plainnvr-tapoctl; do
   docker run --rm --entrypoint cat "$image" "/usr/local/bin/$binary" > "$scratch/$binary"
   go version -m "$scratch/$binary" | tee "$scratch/$binary.buildinfo"
-  grep -F 'go1.27.4' "$scratch/$binary.buildinfo"
+  grep -E ':[[:space:]]+go1\.27\.5$' "$scratch/$binary.buildinfo"
+  sha256sum "$scratch/$binary"
+  if ! "$scratch/govulncheck" -mode binary -show verbose "$scratch/$binary"; then
+    scan_status=1
+  fi
 done
+grep -Eq 'github\.com/gorilla/websocket[[:space:]]+v1\.5\.4-0\.20240701034025-d67f41855da4[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'github\.com/pion/dtls/v3[[:space:]]+v3\.1\.14[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'golang\.org/x/net[[:space:]]+v0\.62\.0[[:space:]]' "$scratch/go2rtc.buildinfo"
 grep -Eq 'golang\.org/x/crypto[[:space:]]+v0\.58\.1-0\.20261009181718-2f1f834330b2[[:space:]]' "$scratch/go2rtc.buildinfo"
@@ -75,3 +82,18 @@ docker run --rm --entrypoint sh "$image" -ec '
   ffmpeg -version
   ffprobe -version
 '
+
+docker run --rm -i --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+  --mount "type=bind,source=$PWD/build/python-security-review.json,target=/python-security-review.json,readonly" \
+  --entrypoint /usr/local/bin/python "$image" -I -B - candidate "$(cat build/python-base.txt)" \
+  < build/smoke/verify-python-security.py
+docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+  --entrypoint /bin/cat "$image" /usr/share/plainnvr/go2rtc-build.txt | tee "$scratch/go2rtc-build.txt"
+printf 'binary_sha256=%s\n' "$(sha256sum "$scratch/go2rtc" | cut -d ' ' -f 1)" |
+  grep -Fx -f - "$scratch/go2rtc-build.txt"
+printf 'patch_sha256=%s\n' "$(sha256sum build/go2rtc/rtsp-message-bounds.patch | cut -d ' ' -f 1)" |
+  grep -Fx -f - "$scratch/go2rtc-build.txt"
+docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+  --entrypoint /bin/cat "$image" /usr/share/plainnvr/python-expat/plainnvr-patches.lock |
+  cmp - build/python-expat/patches.lock
+exit "$scan_status"

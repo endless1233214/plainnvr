@@ -1,13 +1,19 @@
 # Build media dependencies from pinned source with an auditable dependency lock.
-FROM golang:1.27.4-alpine3.24 AS tapoctl-build
+ARG PYTHON_IMAGE=docker.io/library/python:3.14.11-alpine3.24@sha256:b8f5174b16f934d2047c97e786a23feea51dd7e91b157ed72338bc3d0a26aee5
+ARG GO_IMAGE=docker.io/library/golang:1.27.5-alpine3.24@sha256:36cfc34f83827376c65008785f9be4be7928cfc9ac6c211f891b5380c15e4f5c
+FROM ${GO_IMAGE} AS go-build
+ENV GOTOOLCHAIN=local
+RUN test "$(go env GOVERSION)" = go1.27.5
+
+FROM go-build AS tapoctl-build
 WORKDIR /src
 COPY build/tapoctl/ ./
 RUN go test ./... \
     && go list -deps . > /compiled-packages.txt \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /plainnvr-tapoctl .
 
-FROM golang:1.27.4-alpine3.24 AS go2rtc-build
-RUN apk add --no-cache curl \
+FROM go-build AS go2rtc-build
+RUN apk add --no-cache curl patch \
     && curl --fail --location --retry 5 --retry-delay 2 --retry-all-errors \
       --output /tmp/go2rtc.tar.gz \
       https://codeload.github.com/AlexxIT/go2rtc/tar.gz/refs/tags/v1.9.14 \
@@ -15,11 +21,17 @@ RUN apk add --no-cache curl \
     && mkdir /src && tar -xzf /tmp/go2rtc.tar.gz -C /src --strip-components=1
 WORKDIR /src
 COPY build/go2rtc/go.mod build/go2rtc/go.sum ./
+COPY build/go2rtc/rtsp-message-bounds.patch /rtsp-message-bounds.patch
+COPY build/go2rtc/rtsp-regressions.patch /rtsp-regressions.patch
+COPY build/go2rtc/write-provenance.sh /write-go2rtc-provenance.sh
+RUN patch -p1 --batch --forward --fuzz=0 < /rtsp-message-bounds.patch \
+    && patch -p1 --batch --forward --fuzz=0 < /rtsp-regressions.patch
 RUN go mod download && go mod verify \
-    && go test ./internal/webrtc ./internal/hls ./internal/rtsp ./pkg/webrtc ./pkg/rtsp \
+    && go test -mod=readonly ./internal/webrtc ./internal/hls ./internal/rtsp ./pkg/webrtc ./pkg/rtsp ./pkg/tcp ./pkg/bubble ./pkg/multitrans \
     && go list -deps . > /compiled-packages.txt \
     && ! grep -q '^golang.org/x/crypto/openpgp' /compiled-packages.txt \
-    && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /go2rtc .
+    && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /go2rtc . \
+    && sh /write-go2rtc-provenance.sh /go2rtc /rtsp-message-bounds.patch > /go2rtc-build.txt
 COPY build/go2rtc/collect-licenses.sh /collect-licenses.sh
 RUN sh /collect-licenses.sh
 
@@ -37,10 +49,20 @@ COPY build/ffmpeg/test-mov-seek-bounds.sh /test-mov-seek-bounds.sh
 RUN patch -p1 < /mov-seek-bounds.patch && sh /test-mov-seek-bounds.sh
 RUN sh /configure.sh
 
-FROM python:3.14-alpine3.24
+FROM ${PYTHON_IMAGE} AS python-expat-build
+RUN apk add --no-cache bash build-base curl gnupg linux-headers pkgconf
+COPY build/python-expat/*.sh build/python-expat/patches.lock /build/python-expat/
+COPY build/python-expat/patches/ /build/python-expat/patches/
+RUN sh /build/python-expat/build-extension.sh
+
+FROM ${PYTHON_IMAGE} AS python-runtime
+COPY --from=python-expat-build /runtime/ /
+
+FROM python-runtime
 RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc
+COPY --from=go2rtc-build /go2rtc-build.txt /usr/share/plainnvr/go2rtc-build.txt
 COPY --from=tapoctl-build /plainnvr-tapoctl /usr/local/bin/plainnvr-tapoctl
 COPY --from=ffmpeg-build /opt/ffmpeg/bin /usr/local/bin/
 COPY --from=ffmpeg-build /src/COPYING.LGPLv3 /usr/share/licenses/ffmpeg/COPYING.LGPLv3
