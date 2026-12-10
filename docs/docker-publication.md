@@ -1,6 +1,6 @@
 # Qualified Docker publication
 
-The build-only workflow `docker-qualification-ci.yml` tests the Docker image. It skips control-only changes under `.github/`, `appliance/`, `build/release/` and `docs/`, while any change outside those paths still runs the full runtime qualification. The owner-dispatched release workflow copies the qualified Linux/amd64 manifest by digest and does not rebuild it.
+The build-only workflow `docker-qualification-ci.yml` tests the Docker image. It skips control-only changes under `.github/`, `appliance/`, `build/release/` and `docs/`, while any change outside those paths still runs the full runtime qualification. The hosted job exports the tested Docker image as an OCI archive; the identity check and later publication verify that archive's exact Linux/amd64 manifest and layer bytes. The owner-dispatched release workflow copies the qualified manifest by digest and does not rebuild it.
 
 ## Repository settings
 
