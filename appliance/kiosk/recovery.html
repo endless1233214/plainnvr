@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlainNVR starting</title>
+  <style>
+    body { background: #10171c; color: #f4f7f8; font: 1.2rem system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    main { max-width: 36rem; padding: 2rem; text-align: center; }
+    h1 { font-size: 2rem; }
+    p { color: #b2c0c7; line-height: 1.5; }
+    a { color: #70ddd1; display: inline-block; margin: .6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PlainNVR is starting</h1>
+    <p id="status">Checking account setup and the recording server. This screen checks again automatically.</p>
+    <p><a href="http://127.0.0.1:8790/">Open account setup</a>
+       <a href="http://127.0.0.1:8787/">Open dashboard</a></p>
+    <p><a href="file:///run/plainnvr-support/index.html">View startup diagnostics / save log dump</a></p>
+    <p>Diagnostics refresh every 30 seconds. If startup fails, the live USB's Recover existing installation button can inspect the disk and export logs.</p>
+  </main>
+  <script>
+    const appUrl = 'http://127.0.0.1:8787/';
+    function probe() {
+      const setup = new Image();
+      setup.onload = () => location.replace('http://127.0.0.1:8790/');
+      setup.src = 'http://127.0.0.1:8790/plainnvr-icon.png';
+      const sheet = document.createElement('link');
+      sheet.rel = 'stylesheet';
+      sheet.href = `${appUrl}styles.css?ready=${Date.now()}`;
+      sheet.onload = () => location.replace(appUrl);
+      sheet.onerror = () => sheet.remove();
+      document.head.appendChild(sheet);
+      setTimeout(() => sheet.remove(), 4000);
+    }
+    probe();
+    setInterval(probe, 5000);
+    setTimeout(() => { document.querySelector('h1').textContent = 'PlainNVR needs attention';
+      document.getElementById('status').textContent = 'Neither service has become available yet. Open startup diagnostics to see service and storage errors. Automatic checks continue.';
+    }, 30000);
+  </script>
+</body>
+</html>

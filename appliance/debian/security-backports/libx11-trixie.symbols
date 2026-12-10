@@ -1,0 +1,5 @@
+ (optional)_XimXTransSocketINET6Funcs@Base 0 1
+ (optional)_XimXTransSocketINETFuncs@Base 0 1
+ (optional)_XimXTransSocketLocalFuncs@Base 0 1
+ (optional)_XimXTransSocketTCPFuncs@Base 0 1
+ (optional)_XimXTransSocketUNIXFuncs@Base 0 1
