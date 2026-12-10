@@ -65,6 +65,9 @@ run_stage() {
     local directory=$1 stage=$2
     mkdir -p "$directory/appliance/update"
     cp "${TRUST_ROOT:-$work/official.pem}" "$directory/appliance/update/release.pem"
+    if [[ "$stage" == publish ]]; then
+        cp "$FIXTURE_ARCHIVE" "$directory/input.zip"
+    fi
     (cd "$directory" && bash "${CONTROL:-$work/fixture.sh}" "$stage")
 }
 reject() {
