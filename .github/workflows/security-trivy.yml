@@ -1,11 +1,21 @@
-# Scheduled source/dependency and configuration scan. No builds or deployments.
+# Scheduled source and published-image scans. No builds or deployments.
 name: Security - vulnerability and secret scan
 
 on:
+  push:
+    branches: [development/security]
+    paths:
+      - 'build/security/**'
+      - '.github/workflows/security-trivy.yml'
   schedule:
     - cron: '0 7 * * *'
       timezone: 'America/Detroit'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      monitoring_commit:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -15,13 +25,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  regression:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s build/security -p 'test_*.py' -v
+
   scan:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: Trivy - CVEs, IaC and secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout (read-only)
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Scan repository against current vulnerability data
@@ -37,3 +57,161 @@ jobs:
       - name: Explain security findings
         if: ${{ failure() }}
         run: echo 'Review the Trivy step for actionable findings; this workflow never changes dependencies or deploys software.'
+
+  published-image:
+    if: github.event_name != 'push'
+    name: Published Linux/amd64 image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      TRIVY: aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+    steps:
+      - name: Check out monitoring scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.monitoring_commit || github.sha }}
+      - name: Resolve immutable image and review manifest
+        id: release
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD | tee evidence/monitoring-commit.txt
+          cp build/security/published-release.json evidence/
+          python3 build/security/published-image.py manifest build/security/published-release.json | tee -a "$GITHUB_OUTPUT"
+      - name: Run monitoring regression tests
+        run: python3 -m unittest discover -s build/security -p 'test_*.py' -v
+      - name: Verify distribution channels separately from artifact advisories
+        run: |
+          python3 build/security/published-channel-audit.py evidence/distribution-channels.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Scan the published image with current vulnerability data
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        id: image
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          if ! docker run --rm --mount "type=bind,source=$PWD/evidence,target=/evidence" "$TRIVY" \
+            image --image-src remote --platform "$PLATFORM" --scanners vuln --list-all-pkgs \
+            --severity HIGH,CRITICAL --ignore-unfixed=false --exit-code 0 \
+            --format json --output /evidence/trivy.json "$IMAGE"; then
+            echo '**Image scan unavailable.** Inspect the scanner and database download log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Check Alpine and embedded Go inventory coverage
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+        run: |
+          python3 build/security/published-image.py trivy "$IMAGE" evidence/trivy.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check source-built FFmpeg against NVD applicability data
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+          REVIEW: ${{ steps.release.outputs.review }}
+        run: |
+          runtime=(docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges)
+          if ! docker pull --platform "$PLATFORM" "$IMAGE" ||
+             ! "${runtime[@]}" --entrypoint /usr/local/bin/ffmpeg "$IMAGE" -version > evidence/ffmpeg-version.txt ||
+             ! "${runtime[@]}" --entrypoint /bin/cat "$IMAGE" /usr/share/plainnvr/ffmpeg-config-components.h > evidence/ffmpeg-config-components.h; then
+            echo '**Incomplete FFmpeg inventory.** Check the image pull and runtime inventory commands.' >> "$GITHUB_STEP_SUMMARY"
+            exit 2
+          fi
+          python3 build/security/published-image.py ffmpeg "$IMAGE" evidence/ffmpeg-version.txt \
+            evidence/ffmpeg-config-components.h "$REVIEW" evidence/nvd-ffmpeg.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Inventory source-built CPython and check its advisories
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          if ! docker pull --platform "$PLATFORM" "$IMAGE" ||
+             ! docker run --rm -i --platform "$PLATFORM" --read-only --network none --cap-drop ALL \
+               --security-opt no-new-privileges --entrypoint /usr/local/bin/python "$IMAGE" -I -B - \
+               < build/security/python-runtime-inventory.py > evidence/python-inventory.json; then
+            echo '**Incomplete Python inventory.** See the image pull and inventory logs.' >> "$GITHUB_STEP_SUMMARY"
+            exit 2
+          fi
+          python3 build/security/python-runtime-scan.py evidence/python-inventory.json evidence/trivy.json \
+            build/security/python-advisory-review.json evidence | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Set up Go for published binary scans
+        id: go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: 1.27.4
+          cache: false
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+      - name: Scan the published Go binaries with the Go vulnerability database
+        if: ${{ !cancelled() && steps.release.outcome == 'success' && steps.go.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          export GOBIN="$RUNNER_TEMP/go-scanner"
+          export PATH="$GOBIN:$PATH"
+          if ! go install golang.org/x/vuln/cmd/govulncheck@v1.10.0; then
+            echo '**Go advisory scanner unavailable.** Inspect the pinned tool installation log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 3
+          fi
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+          if ! docker pull --platform "$PLATFORM" "$IMAGE"; then
+            echo '**Incomplete Go inventory.** Failed to pull the monitored digest.' >> "$GITHUB_STEP_SUMMARY"
+            exit 2
+          fi
+          for binary in go2rtc plainnvr-tapoctl; do
+            if ! docker run --rm --platform "$PLATFORM" --read-only --network none --cap-drop ALL \
+              --security-opt no-new-privileges --entrypoint /bin/cat "$IMAGE" "/usr/local/bin/$binary" > "$scratch/$binary"; then
+              echo "**Incomplete Go inventory.** Could not extract $binary from the monitored digest." >> "$GITHUB_STEP_SUMMARY"
+              exit 2
+            fi
+          done
+          bash build/security/go-binary-scan.sh evidence "$scratch/go2rtc" "$scratch/plainnvr-tapoctl" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check source-built go2rtc application advisories
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          PLATFORM: ${{ steps.release.outputs.platform }}
+        run: |
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+          runtime=(docker run --rm --platform "$PLATFORM" --read-only --network none --cap-drop ALL --security-opt no-new-privileges)
+          {
+            printf '%s\n' "$IMAGE"
+            jq -r 'keys[]' build/security/published-go2rtc-legacy.json
+          } | sort -u > "$scratch/images"
+          result=0
+          while IFS= read -r image; do
+            if ! [[ "$image" =~ ^ghcr\.io/endless1233214/plainnvr@sha256:[0-9a-f]{64}$ ]]; then
+              echo '**Invalid go2rtc target digest.**' >> "$GITHUB_STEP_SUMMARY"
+              exit 2
+            fi
+            directory="evidence/go2rtc/${image##*:}"
+            mkdir -p "$directory"
+            if ! docker pull --platform "$PLATFORM" "$image" ||
+               ! "${runtime[@]}" --entrypoint /usr/local/bin/go2rtc "$image" -version > "$directory/version.txt" ||
+               ! "${runtime[@]}" --entrypoint /bin/cat "$image" /usr/local/bin/go2rtc > "$scratch/go2rtc" ||
+               ! "${runtime[@]}" --entrypoint /bin/sh "$image" -ec 'if test -e /usr/share/plainnvr/go2rtc-build.txt; then cat /usr/share/plainnvr/go2rtc-build.txt; fi' > "$directory/build.txt"; then
+              echo "**Incomplete go2rtc inventory for $image.**" >> "$GITHUB_STEP_SUMMARY"
+              result=$((result > 2 ? result : 2))
+              continue
+            fi
+            (
+              python3 build/security/go2rtc-source-scan.py "$image" "$directory/version.txt" "$scratch/go2rtc" \
+                "$directory/build.txt" "$directory" | tee -a "$GITHUB_STEP_SUMMARY"
+            ) || { status=$?; result=$((result > status ? result : status)); }
+          done < "$scratch/images"
+          exit "$result"
+      - name: Save image inventory and advisory review inputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: published-image-security
+          path: evidence/
+          if-no-files-found: error

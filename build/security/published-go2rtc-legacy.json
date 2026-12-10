@@ -1,0 +1,18 @@
+{
+  "ghcr.io/endless1233214/plainnvr@sha256:3e9597aa96e1a66a5defdb798b92702294a053366bf4879697cffb5f22b6fd48": {
+    "version": "0.1.6",
+    "aliases": [
+      "0.1.6",
+      "latest"
+    ],
+    "binary_sha256": "f92f089249040ac5ae253f5a3cda3dda4e09d5e551956219397a17cdcca1d02a"
+  },
+  "ghcr.io/endless1233214/plainnvr@sha256:9acf708b9d668b7bee4087ab7bfa106ccac756fe10a36ae035bc83b2e7a2706b": {
+    "version": "0.1.7",
+    "aliases": [
+      "0.1.7"
+    ],
+    "documented_channels": ["TrueNAS Community 1.0.17"],
+    "binary_sha256": "bd2e4a7af5be308f542c3749a0655a10baf3cdba3d096efa9fa0d57f7e2abff4"
+  }
+}
