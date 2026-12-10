@@ -12,6 +12,16 @@ from urllib import error, request
 from urllib.parse import urlparse
 
 
+class _RejectRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+# The operator configures a private driver. Keep its bearer token and camera
+# options on that direct connection even when the host has proxy settings.
+_http = request.build_opener(request.ProxyHandler({}), _RejectRedirect())
+
+
 CAMERA_FIELDS = ("rtsp_url", "ptz_url", "ptz_profile_token", "time_sync_supported")
 
 
@@ -55,8 +65,11 @@ def call(operation, camera, **parameters):
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
     )
     try:
-        with request.urlopen(outgoing, timeout=8) as response:
-            result = json.loads(response.read(16385))
+        with _http.open(outgoing, timeout=8) as response:
+            data = response.read(16385)
+            if len(data) > 16384:
+                raise ValueError("Victure driver response is too large.")
+            result = json.loads(data)
     except (error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise RuntimeError("Victure driver is unavailable or returned an invalid response.") from exc
     if not isinstance(result, dict) or not result.get("ok"):

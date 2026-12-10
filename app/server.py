@@ -977,7 +977,7 @@ def dvrip_time_target(camera):
 
 
 def camera_time(camera, requested=None):
-    if victure_sidecar.configured():
+    if normalize_ptz_type(camera.get("ptz_type")) == "victure_dvrip" and victure_sidecar.configured():
         return victure_sidecar.call("camera-time", camera, requested=requested)
     return camera_time_impl(
         camera,

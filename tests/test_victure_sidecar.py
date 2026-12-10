@@ -27,7 +27,7 @@ class VictureSidecarTests(unittest.TestCase):
             with mock.patch.dict(os.environ, {
                 "NVR_VICTURE_DRIVER_URL": "http://victure-driver:8795",
                 "NVR_VICTURE_DRIVER_TOKEN_FILE": path,
-            }), mock.patch.object(victure_sidecar.request, "urlopen", return_value=Response()) as send:
+            }), mock.patch.object(victure_sidecar._http, "open", return_value=Response()) as send:
                 result = victure_sidecar.call("ptz", {
                     "ptz_type": "victure_direct", "rtsp_url": "rtsp://192.168.1.2/live",
                     "id": "must-not-leave-core", "ptz_url": "http://192.168.1.2:8088",
