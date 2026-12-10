@@ -51,8 +51,8 @@ RUN sh /configure.sh
 
 FROM ${PYTHON_IMAGE} AS python-expat-build
 RUN apk add --no-cache bash build-base curl gnupg linux-headers pkgconf
-COPY build/python-expat/*.sh build/python-expat/patches.lock /build/python-expat/
-COPY build/python-expat/patches/ /build/python-expat/patches/
+COPY build/python-expat/*.sh build/expat-security/patches.lock /build/python-expat/
+COPY build/expat-security/patches/ /build/python-expat/patches/
 RUN sh /build/python-expat/build-extension.sh
 
 FROM ${PYTHON_IMAGE} AS python-runtime
