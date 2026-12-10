@@ -10,9 +10,15 @@ The build-only workflow `docker-qualification-ci.yml` tests the Docker image. Th
 
 Review the control-only integration of PRs #47 and #49 before approving it for main. Disable the legacy workflow by ID before that merge. The candidate work from #48 lives on `development/docker`, where the replacement qualification workflow runs the Python preflight and the application and media tests. Preserve the original candidate source SHA and archive. Qualify and capture provenance for any new integration source.
 
+When later integrating both candidate histories, keep the shared root `VERSION` at `0.1.8`. The Docker source has that value, current `main` has `0.1.7`, and the independently qualified OS source has historical `0.1.6`. Resolve only that merge conflict to `0.1.8` in the new integration commit. Use history-preserving merges so both qualified source commits remain ancestors. This future shared value does not change either frozen artifact or its historical build source. Keep the OS's own `0.2.4` version and revision in its separate files.
+
 ## Version publication
 
-Review the advisory status, source, qualification run and native artifact hashes. Dispatch `publish-version` with the version, source SHA, native PR run ID, original Actions artifact ID, original ZIP digest, and Linux/amd64 OCI manifest digest. Review the validation summary and approve the publication environment. The job checks the exact native run and copies the qualified manifest with `skopeo --preserve-digests`. A different digest at the requested version blocks the operation.
+Review the advisory status, source, qualification proof and native artifact hashes. For a hosted build, dispatch `publish-version` with `qualification_kind=hosted`, the version, source SHA, native PR run ID, original Actions artifact ID, original ZIP digest, and Linux/amd64 OCI manifest digest. Review the validation summary and approve the publication environment. The job checks the exact native run and copies the qualified manifest with `skopeo --preserve-digests`. A different digest at the requested version blocks the operation.
+
+### Separately signed native build
+
+The `local-signed` choice is available only after independently reviewed original builder provenance, a dedicated signed evidence record, a fresh protected owner review and an exact private archive transfer. It cannot convert an unsigned imported image into a trusted build. Follow [the signed native Docker qualification contract](../build/release/DOCKER-LOCAL-QUALIFICATION.md) before using this choice. Supply the signed record SHA-256 as `local_attestation_digest`; leave hosted run, hosted artifact and restore fields empty. The private read credential exists only in the version publication environment. The frozen 0.1.8 archive currently lacks its original builder signature and complete source-bound BuildKit statement, so this choice is blocked for that digest.
 
 ### Restore an expired Actions artifact
 
