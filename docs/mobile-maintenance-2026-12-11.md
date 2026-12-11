@@ -50,6 +50,11 @@ Docker manifests: 0.1.8
   33.8.0-android for the applicable 2026 advisories. The Android package ID
   remains `com.versarepair.plainnvr_companion`; the candidate uses version
   0.1.1, code 2, and is unsigned.
+- The reviewed CVE-2026-148124 fix changes Chromium Blink's browser
+  Encoded Transform implementation. PlainNVR's native Apple WebRTC package
+  does not bundle Blink, so this Chrome advisory does not apply to its native
+  player. The 159.0.0 framework change is supported dependency maintenance;
+  its exact provenance and smoke results are in the private Apple handoff.
 - iPhone retains `com.versarepair.PlainNVRiPhone` and Xcode team
   `2XC4MPD9AK`. The unsigned WebRTC 159 candidate uses provisional version
   1.0.1 (2026121102). The current live App Store build number and a signed
