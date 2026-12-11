@@ -1,0 +1,344 @@
+{
+  "artifacts": {
+    "manifest": "sha256:09ea6edf1fad0268e569a65a0819e6b50f3f17f845332671a42359f862c371d3"
+  },
+  "checks": {
+    "alpine": [
+      "trivy-scan.txt",
+      "candidate-versions.txt",
+      "apk-installed.txt"
+    ],
+    "cpython": [
+      "candidate-versions.txt",
+      "python-security-review.json"
+    ],
+    "expat": [
+      "candidate-versions.txt",
+      "python-security-review.json",
+      "expat-patches.lock"
+    ],
+    "ffmpeg": [
+      "runtime-binaries.txt",
+      "ffmpeg-configure.sh",
+      "advisory-evidence.md"
+    ],
+    "go": [
+      "candidate-versions.txt",
+      "runtime-binaries.txt"
+    ],
+    "go2rtc": [
+      "candidate-versions.txt",
+      "runtime-binaries.txt"
+    ],
+    "openssl": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "apk-installed.txt"
+    ]
+  },
+  "evidence_sha256": "sha256:48b8d578a5e5499c4cf94b7f2421dfbedd0f30188922ca70201ec560cb234aec",
+  "findings": [
+    {
+      "applicability": "uncertain-attribution",
+      "basis": "The owner explicitly accepted uncertain attribution for this exact manifest; no conclusive fix or non-applicability is asserted. The CNA libavutil description conflicts with its IAMF correction reference.",
+      "decision_sha256": "sha256:c5a099a69094134b1c16c9d35064c1f19fdb3b374eacd5e90cea320958fa066d",
+      "evidence": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2025/25xxx/CVE-2025-25468.json",
+      "evidence_file": "advisory-evidence.md",
+      "id": "CVE-2025-25468",
+      "status": "separate-owner-decision"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The cited IAMF failure-path correction is in the signed FFmpeg 9.0.3 source ancestry; the exact binary and configure profile were measured.",
+      "evidence": "https://ffmpeg.org/security.html",
+      "evidence_file": "advisory-evidence.md",
+      "id": "CVE-2025-25469",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
+      "evidence_file": "python-security-review.json",
+      "id": "CVE-2026-103995",
+      "status": "fixed"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The advisory is Windows-specific; this qualified image is Linux/amd64.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "source-identity.json",
+      "id": "CVE-2026-107784",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-113351",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://www.python.org/downloads/release/python-31411/",
+      "evidence_file": "python-security-review.json",
+      "id": "CVE-2026-114583",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-115506",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://www.python.org/downloads/release/python-31411/",
+      "evidence_file": "python-security-review.json",
+      "id": "CVE-2026-115557",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-115559",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-115791",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+      "evidence_file": "python-security-review.json",
+      "id": "CVE-2026-116566",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-117610",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-118370",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-119170",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-124249",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-124317",
+      "status": "fixed"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The Python bundled-zstd update concerns Android, iOS and Windows; this Linux Alpine image uses separate zstd-libs 1.6.0-r1.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "apk-installed.txt",
+      "id": "CVE-2026-124851",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-128241",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-134703",
+      "status": "fixed"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The XWD encoder path is excluded from the measured FFmpeg build profile.",
+      "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-137911",
+      "evidence_file": "ffmpeg-configure.sh",
+      "id": "CVE-2026-137911",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The actual Expat XML build flags exclude the vulnerable configuration.",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-137951",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-137951",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61",
+      "evidence_file": "expat-patches.lock",
+      "id": "CVE-2026-137992",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4",
+      "evidence_file": "expat-patches.lock",
+      "id": "CVE-2026-139881",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+      "evidence_file": "expat-patches.lock",
+      "id": "CVE-2026-141595",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/c878885fe8fbee8b63ab2d7068be70c83cd7f1b4",
+      "evidence_file": "expat-patches.lock",
+      "id": "CVE-2026-141596",
+      "status": "fixed"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The finding concerns LoongArch code; the qualified manifest is Linux/amd64.",
+      "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-144455",
+      "evidence_file": "source-identity.json",
+      "id": "CVE-2026-144455",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The published DASH demuxer path is excluded from the measured FFmpeg build profile.",
+      "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-144456",
+      "evidence_file": "ffmpeg-configure.sh",
+      "id": "CVE-2026-144456",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "FFmpeg 9.0.3 is outside the published affected range and the MPEG-1/2 decoder is excluded from the measured build profile.",
+      "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-145314",
+      "evidence_file": "ffmpeg-configure.sh",
+      "id": "CVE-2026-145314",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-16052",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97044",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97047",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97048",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97049",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97050",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97053",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The shipped go2rtc 1.9.14 binary records the measured shared RTSP parser correction; focused regression coverage was preserved.",
+      "evidence": "https://github.com/blakeblackshear/frigate/security/advisories/GHSA-4xp7-86rr-9758",
+      "evidence_file": "runtime-binaries.txt",
+      "id": "GHSA-4xp7-86rr-9758",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The resolved Gorilla WebSocket correction is present in the shipped go2rtc build information and binary-mode scan found no vulnerability.",
+      "evidence": "https://pkg.go.dev/vuln/GO-2026-6278",
+      "evidence_file": "candidate-versions.txt",
+      "id": "GO-2026-6278",
+      "status": "fixed"
+    }
+  ],
+  "product": "docker",
+  "reviewed_at": "2026-12-11T10:42:23.533923+00:00",
+  "reviewer": "endless1233214",
+  "source_commit": "15841e55edc87712a013ef8f4d1f6e6e8dedab65",
+  "version": "0.1.8"
+}

@@ -1,0 +1,14 @@
+{
+  "repository": "endless1233214/plainnvr",
+  "source_commit": "15841e55edc87712a013ef8f4d1f6e6e8dedab65",
+  "source_tree": "632721efd45723db7d5a68fb7ad9485bdea68867",
+  "reviewed_runtime_commit": "e816a82ca3382d2ba3d277f7a998ca5dd2e52690",
+  "reviewed_runtime_tree": "87cdabc59a6379642b0f5c61f7bcc66166b9fb08",
+  "qualification_run": 48698930130,
+  "artifact_id": 16481156005,
+  "artifact_zip_sha256": "sha256:d2d2639313522a2f15741519931ca3e5d6a9713189ab1b3ee24cafc7ab14d773",
+  "manifest": "sha256:09ea6edf1fad0268e569a65a0819e6b50f3f17f845332671a42359f862c371d3",
+  "config": "sha256:1107f03e4f0b49d40cdcd5318781d7f856bd3427378f3decc32d784bdbf4d089",
+  "layers": 20,
+  "source_archive_sha256": "sha256:5e59e9fd7d1f88a5e81614b9da3d9221e2e3db9a4b72f84c81ada4c33e4d4f3e"
+}
