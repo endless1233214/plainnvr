@@ -1,0 +1,42 @@
+# Commission the isolated OS qualification host
+
+This procedure provisions the existing exact-artifact producer in PR #47. The release workflow handles official signing separately. Perform repository actions only after owner approval.
+
+## Prepare the host
+
+1. Use native Linux/amd64 with QEMU/KVM, OVMF, RAUC, OpenSSH, Python, cpio, squashfs-tools and the existing disposable PlainNVR fixtures. Use an isolated disk workspace and a host-only virtual network. Forward guest control sockets only to loopback. Confirm no production routes, credentials, volumes, or camera endpoints are reachable.
+2. Check out the reviewed source and release-control commits. Copy the retained revision 16 harness into a new host directory. Preserve the old harness and logs. Retarget the new harness to per-run paths, fresh OVMF variables, fresh scratch disks, independent loopback ports, and the expected kernel ABI from the candidate's `kernel-lock.conf`. Remove revision 16 constants from the new copies and review every path and network endpoint. Supply the approved 0.2.3 baseline by hash, its disposable login and independent camera/media fixtures.
+3. Allow the dispatcher to use only `PLAINNVR_VM_ISO`, `PLAINNVR_VM_BUNDLE` and the optional `PLAINNVR_VM_TEST_CERT` for the candidate. The producer verifies those inputs. Guest installation or update must report the same hashes or verified payload identity. Preserve the reviewed dispatcher and helper hashes. Discard guest state between evidence stages. Upgrade, rollback and fallback can use successive snapshots of a verified disposable baseline.
+4. Enroll a dedicated Ed25519 evidence key on the isolated host. Run `ssh-keygen -t ed25519 -f ~/.ssh/plainnvr-os-vm-evidence` and record the public fingerprint using `ssh-keygen -lf ~/.ssh/plainnvr-os-vm-evidence.pub`. Review the fingerprint out of band. Add the public key to `build/release/os-vm-allowed-signers` via a protected PR using the principal and namespace in the [release checklist](RELEASE-CHECKLIST.md). Keep the private key on the isolated host. Store the original production RAUC key only in the approved signing environment.
+
+## Wire the case dispatcher
+
+The producer invokes the dispatcher once per case in this table. Use the preserved helpers as references for actual host and guest actions. For example, the earlier update runner used `run-vm-phase.sh`, `guest-update-action.py`, `wait-guest-update.sh`, `guest-update-status.sh` and `disposable-qmp.py`. Those copies contain revision-specific paths. Commission the retargeted copies on disposable fixtures before using an eligible release candidate.
+
+| Case argument | Required observations and prior harness references |
+| --- | --- |
+| `signature-payload` | Use RAUC info and extraction against the stage certificate. Compare extracted factory trust root and the rootfs payload with the approved candidate. The test CA is enrolled in disposable guests only. See `audit-revision16-exact-artifacts.sh` and `guest-prepare-candidate-update.sh`. |
+| `clean-uefi` | Boot with OVMF and an empty disk, perform a clean install, detach media, then capture installed boot and service state. Use a fresh guest based on `boot-revision16-factory-install.sh` and `complete-revision16-clean.sh`. |
+| `offline-packages` | Perform the install without an uplink. Verify the kernel ABI across the live image, both installer initrds, installed system and offline module packages. Record installed package versions. |
+| `graphics` | Capture graphical installer and installed local display screens. Verify Cage and a real X11 client through Xwayland. Exercise the standalone X.Org storage/display path. |
+| `ssh` | Exercise key-only admin, SFTP and the optional installer network console on the host-only bridge. Capture authentication results and service bindings. |
+| `onvif` | Use the disposable ONVIF fixture. Record discovery and successful normal camera controls. |
+| `media` | Use the host-only RTSP/media fixture. Capture frames from live WebRTC, recording and playback, a seek, and camera reconnect. Adapt `revision16-vm-media-phase.sh` and `vm-media-diagnostics.sh`. |
+| `healthy-upgrade` | Start from the verified 0.2.3 baseline. Stage the exact candidate, reboot to the other slot, and capture the health transition and version. Adapt `qualify-revision16-update.sh`. |
+| `manual-rollback` | Invoke rollback from a healthy upgraded guest, reboot and prove the baseline slot becomes healthy. |
+| `failed-trial-fallback` | Induce a failed candidate health check within a disposable guest and verify automated fallback to the baseline. Use `guest-fail-disposable-trial.sh`. |
+| `interrupted-update` | Record both a restart after stage completion before requested reboot and one during active writes. Confirm the write phase through the existing RAUC D-Bus check before the latter reset. Preserve recovery output for both. |
+| `preservation` | Compare fixture camera configuration, SQLite integrity and existing recordings before and after upgrade, rollback and recovery. Include the preserved hashes and guest output. |
+| `security-inventory` | Verify the exact live squashfs, installed root, text and GTK initrds, and extracted RAUC payload. Record package versions, go2rtc and FFmpeg identities, Python and Expat linkage and component checks against the release advisory ledger. |
+
+Use an exit-on-failure wrapper with pipefail. Emit each exact `CHECK <checkpoint>` from `build/release/vm_qualification.py` after its corresponding assertion succeeds. Keep the real underlying outputs, including tool and guest logs, and return a failure code for a failed check. A case that lacks its fixture, observable result or expected state fails. Review that each job writes a distinct log. Use the producer invocation and `verify-private` command in the release checklist, then privately archive the real logs and only submit the signed manifest and signature to GitHub.
+
+## Owner activation order
+
+1. In GitHub Settings, configure an active ruleset on `main` requiring a PR with zero required reviews, code-owner and last-push approval off, no bypass, force pushes and branch deletion blocked, and linear history off. Leave required checks empty during activation. Enable history-preserving merge commits. Add always-run checks after validating their exact names.
+2. Review queued, waiting and active runs for the legacy OS and Docker workflows. After approval, disable both repository workflow IDs with `gh workflow disable 375550697 -R endless1233214/plainnvr` and `gh workflow disable 268032432 -R endless1233214/plainnvr`. Confirm both report `disabled_manually` using `gh api repos/endless1233214/plainnvr/actions/workflows/<id> --jq .state`. Resolve any active legacy publication run with explicit owner approval before creating new release tags.
+3. Create four environments with the exact names `plainnvr-os-official-signing`, `plainnvr-os-publication`, `plainnvr-docker-publish-version`, and `plainnvr-docker-promote-latest`. For each, set the repository owner as the sole required reviewer, **Prevent self-review** off, **Allow administrators to bypass** off, and one selected deployment rule for the branch `main`. Use no tag rule. Restrict OS tag creation to the approved release operator. Block updates and deletion of existing `os-v*` tags with a separate rule with no bypass.
+4. Approve the control-only integration of #47 and #49 and register the reviewed evidence key before OS release dispatch. The replacement workflow and #48 qualification preflight live on the Docker development branch. Preserve the exact qualified source in protected history. Activate only the designated least-privilege secrets in their own environments. Keep the private Docker restore credential read-only and scoped to the private restore repository. Use independent approvals for OS official signing, OS publication, Docker version publication and Docker latest promotion.
+5. Run the applicable exact-artifact qualifications and security review before requesting each environment approval. Check the fresh evidence index, required findings and exact digests. A confirmed applicable finding blocks the approval path. Keep the distinct FFmpeg attribution decision process when needed.
+
+[GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
