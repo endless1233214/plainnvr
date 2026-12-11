@@ -35,7 +35,7 @@ RUN go mod download && go mod verify \
 COPY build/go2rtc/collect-licenses.sh /collect-licenses.sh
 RUN sh /collect-licenses.sh
 
-FROM alpine:3.24 AS ffmpeg-build
+FROM alpine:3.25 AS ffmpeg-build
 RUN apk add --no-cache build-base curl nasm pkgconf openssl-dev \
     && curl --fail --location --retry 5 --retry-delay 2 --retry-all-errors \
       --output /tmp/ffmpeg.tar.xz \
