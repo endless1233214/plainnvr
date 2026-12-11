@@ -358,9 +358,9 @@ struct LiveView: View {
             relayPort: viewModel.status?.go2rtc?.webrtcPort,
             isMuted: isMuted,
             rotationDegrees: camera.normalizedViewRotation,
-            viewerZoomEnabled: !camera.usesHardwareZoom,
+            zoomMode: camera.resolvedZoomMode,
             onZoomGesture: { action in
-                sendHardwareZoom(action, camera: camera)
+                Task { await viewModel.sendHardwareZoom(action, cameraID: camera.id) }
             },
             onTap: {
                 revealLandscapePTZControls(for: camera)
@@ -368,13 +368,7 @@ struct LiveView: View {
             onStatus: viewModel.updateLivePlayerStatus,
             onFailure: viewModel.updateLivePlayerFailure
         )
-    }
-
-    private func sendHardwareZoom(_ action: String, camera: Camera) {
-        guard camera.usesHardwareZoom else { return }
-        Task {
-            await viewModel.sendPTZ(action: action)
-        }
+        .id(camera.id)
     }
 
     private func revealLandscapePTZControls(for camera: Camera) {
@@ -594,9 +588,9 @@ struct LivePlayerSurface: View {
             relayPort: viewModel.status?.go2rtc?.webrtcPort,
             isMuted: isMuted,
             rotationDegrees: camera.normalizedViewRotation,
-            viewerZoomEnabled: !camera.usesHardwareZoom,
+            zoomMode: camera.resolvedZoomMode,
             onZoomGesture: { action in
-                sendHardwareZoom(action)
+                Task { await viewModel.sendHardwareZoom(action, cameraID: camera.id) }
             },
             onTap: {
                 revealPTZControls()
@@ -604,13 +598,7 @@ struct LivePlayerSurface: View {
             onStatus: viewModel.updateLivePlayerStatus,
             onFailure: viewModel.updateLivePlayerFailure
         )
-    }
-
-    private func sendHardwareZoom(_ action: String) {
-        guard camera.usesHardwareZoom else { return }
-        Task {
-            await viewModel.sendPTZ(action: action)
-        }
+        .id(camera.id)
     }
 
     private func revealPTZControls() {

@@ -140,7 +140,7 @@ struct LivePlayerView: View {
     var isMuted = false
     var volume: Float = 0.85
     var rotationDegrees = 0
-    var viewerZoomEnabled = true
+    let zoomMode: LiveZoomMode
     var onZoomGesture: (String) -> Void = { _ in }
     var onTap: () -> Void = {}
     var onStatus: (String?) -> Void = { _ in }
@@ -207,12 +207,13 @@ struct LivePlayerView: View {
                     }
             )
             .onTapGesture(count: 2) {
-                if viewerZoomEnabled {
+                if zoomMode == .digital {
                     withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
                         resetZoom()
                     }
                 }
             }
+            .id(zoomMode)
         }
         .background(.black)
         .onAppear {
@@ -222,6 +223,9 @@ struct LivePlayerView: View {
         .onChange(of: url) { _, newURL in
             resetZoom()
             startPlayback(newURL)
+        }
+        .onChange(of: zoomMode) { _, _ in
+            resetZoom()
         }
         .onChange(of: isMuted) { _, _ in
             applyAudioSettings()
@@ -455,10 +459,11 @@ struct LivePlayerView: View {
     private func magnificationGesture(size: CGSize) -> some Gesture {
         MagnificationGesture()
             .updating($gestureScale) { value, state, _ in
-                state = viewerZoomEnabled ? value : 1
+                state = zoomMode == .digital ? value : 1
             }
             .onEnded { value in
-                guard viewerZoomEnabled else {
+                guard zoomMode == .digital else {
+                    guard zoomMode == .hardware else { return }
                     if value > 1.12 {
                         onZoomGesture("zoom_in")
                     } else if value < 0.88 {
@@ -479,14 +484,14 @@ struct LivePlayerView: View {
     private func dragGesture(size: CGSize) -> some Gesture {
         DragGesture(minimumDistance: 0)
             .updating($dragOffset) { value, state, _ in
-                guard viewerZoomEnabled, baseScale * gestureScale > 1 else {
+                guard zoomMode == .digital, baseScale * gestureScale > 1 else {
                     state = .zero
                     return
                 }
                 state = value.translation
             }
             .onEnded { value in
-                guard viewerZoomEnabled, baseScale > 1 else {
+                guard zoomMode == .digital, baseScale > 1 else {
                     baseOffset = .zero
                     return
                 }

@@ -260,6 +260,13 @@ final class PlainNVRViewModel: ObservableObject {
         }
     }
 
+    func sendHardwareZoom(_ action: String, cameraID: String) async {
+        guard let camera = selectedCamera,
+              camera.id == cameraID,
+              camera.resolvedZoomMode == .hardware else { return }
+        await sendPTZ(action: action)
+    }
+
     func beginPTZ(action: String) async {
         await sendPTZ(action: action, continuous: true)
     }
