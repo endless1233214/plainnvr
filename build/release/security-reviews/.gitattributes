@@ -1,0 +1,4 @@
+# Keep evidence and digest-bound decisions byte-exact across platforms.
+*.json -text
+evidence/** -text
+decisions/** -text
