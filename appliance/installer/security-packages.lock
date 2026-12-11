@@ -18,3 +18,5 @@ libxtst6 2:1.2.6-1~bpo13+plainnvr1 deb bfff5b181c4ef3f0b4c2caecfefba9d0307ef9ee5
 xserver-common 2:21.1.26-1~bpo13+plainnvr1 deb 0213e7555a3b01ea96f256c19a851e349828358ea7e7f037384461f84d8c6ba8
 xserver-xorg-core 2:21.1.26-1~bpo13+plainnvr1 deb b32c91005c9db048aafdda3c2ff47a542bda8dfab919054ac916c4ebdc984014
 xserver-xorg-core-udeb 2:21.1.26-1~bpo13+plainnvr1 udeb a253e8168a836cc7219d0af552b4725500153f12632c1d1c805c5a8fc53f01a0
+rauc 1.13-3+deb13u1+plainnvr1 deb 7547b3ae761e183863867f3ec69fae123720e457126f3fedd1853fff0f6127f6
+rauc-service 1.13-3+deb13u1+plainnvr1 deb 696591ef6dc3baca41aa3f1f3bb4b5291c533c34c4cae0552ac417ef1125da9f

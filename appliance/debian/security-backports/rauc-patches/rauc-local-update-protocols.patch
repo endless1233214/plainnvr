@@ -1,0 +1,52 @@
+Description: Keep PlainNVR RAUC bundle access off SFTP and SCP
+ PlainNVR's supported update worker downloads and verifies bundles before
+ passing a local path to RAUC.  Keep other RAUC remote protocols intact, but
+ reject SFTP and SCP at the shared bundle entry point used by CLI and D-Bus.
+ Restrict the streaming curl handle as a second boundary. Limit the installed
+ system-bus service policy to root, matching the supported update worker.
+Forwarded: not-needed
+--- a/data/de.pengutronix.rauc.conf
++++ b/data/de.pengutronix.rauc.conf
+@@ -3,13 +3,14 @@
+  "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+ <busconfig>
+-  <!-- This config allows anyone to control rauc -->
++  <!-- PlainNVR's verified local-bundle update worker runs as root. -->
+   <!-- It is usually installed to /usr/share/dbus-1/system.d -->
+ 
+   <policy context="default">
+-    <allow send_destination="de.pengutronix.rauc"/>
++    <deny send_destination="de.pengutronix.rauc"/>
+   </policy>
+ 
+   <policy user="root">
+     <allow own="de.pengutronix.rauc"/>
++    <allow send_destination="de.pengutronix.rauc"/>
+   </policy>
+ </busconfig>
+--- a/src/bundle.c
++++ b/src/bundle.c
+@@ -2222,5 +2222,12 @@ gboolean check_bundle(const gchar *bundl
+ 	/* Download Bundle to temporary location if remote URI is given */
+ 	bundlescheme = g_uri_parse_scheme(bundlename);
++	if (g_strcmp0(bundlescheme, "sftp") == 0 ||
++	    g_strcmp0(bundlescheme, "scp") == 0) {
++		g_set_error(error, R_BUNDLE_ERROR, R_BUNDLE_ERROR_UNSUPPORTED,
++				"SFTP and SCP update bundles are not supported by PlainNVR OS");
++		res = FALSE;
++		goto out;
++	}
+ 	if (is_remote_scheme(bundlescheme)) {
+ #if ENABLE_STREAMING
+ 		ibundle->path = g_strdup(bundlename);
+--- a/src/nbd.c
++++ b/src/nbd.c
+@@ -418,6 +418,8 @@
+ 		code |= curl_easy_setopt(xfer->easy, CURLOPT_VERBOSE, 1L);
+ 
+ 	code |= curl_easy_setopt(xfer->easy, CURLOPT_URL, xfer->ctx->url);
++	code |= curl_easy_setopt(xfer->easy, CURLOPT_PROTOCOLS_STR,
++				"http,https,tftp,ftp,ftps");
+ 	if (xfer->ctx->tls_cert)
+ 		code |= curl_easy_setopt(xfer->easy, CURLOPT_SSLCERT, xfer->ctx->tls_cert);
+ 	if (xfer->ctx->tls_key)

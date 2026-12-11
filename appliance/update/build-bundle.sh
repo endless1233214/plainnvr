@@ -42,6 +42,7 @@ version=$(cat "$root/usr/lib/plainnvr/update/VERSION")
 security="$root/usr/lib/plainnvr/installer"
 sh "$security/security-packages.sh" "$security/security-packages.lock" root "$root/var/lib/dpkg"
 sh "$security/security-packages.sh" "$security/chromium-security.lock" root "$root/var/lib/dpkg"
+sh "$security/check-rauc-policy.sh" "$root"
 mkdir -p "$out/content" "$out/security-inventory"
 chroot "$root" sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > "$out/security-inventory/rauc-python-expat.txt"
@@ -55,6 +56,8 @@ tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \
   --exclude='./var/cache/apt/archives/*' --exclude='./var/lib/apt/lists/*' \
   -czf "$out/content/rootfs.tar.gz" .
 tar -xOzf "$out/content/rootfs.tar.gz" ./var/lib/dpkg/status > "$out/security-inventory/status"
+tar -xOzf "$out/content/rootfs.tar.gz" ./usr/share/dbus-1/system.d/de.pengutronix.rauc.conf |
+  cmp - "$root/usr/share/dbus-1/system.d/de.pengutronix.rauc.conf"
 sh "$security/security-packages.sh" "$security/security-packages.lock" root "$out/security-inventory" > "$out/security-inventory/rauc-security-packages.txt"
 sh "$security/security-packages.sh" "$security/chromium-security.lock" root "$out/security-inventory" > "$out/security-inventory/rauc-chromium-packages.txt"
 sh "$security/check-kernel-packages.sh" "$out/security-inventory" > "$out/security-inventory/rauc-kernel-packages.txt"

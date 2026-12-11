@@ -1,5 +1,33 @@
 # PlainNVR OS 0.2.4 security packages
 
+## RAUC local-update restriction
+
+`build-rauc.sh /absolute/new-output` rebuilds only `rauc` and `rauc-service`
+from Debian Trixie's signed `1.13-3+deb13u1` source and Trixie build dependencies.
+`rauc-source.lock` pins every source file. Supply the verified source files in
+`PLAINNVR_RAUC_SOURCE_DIR` to build without refetching them. The local version
+`1.13-3+deb13u1+plainnvr1` keeps Debian package names, ABI and dependencies;
+a later Debian `+deb13u2` version supersedes it through normal APT ordering.
+
+The small source patch rejects SFTP and SCP bundle URIs at RAUC's shared
+bundle check, which serves both CLI and D-Bus calls. It also confines the
+streaming curl handle to HTTP, HTTPS, TFTP, FTP and FTPS, and changes the
+installed RAUC system-bus policy to deny ordinary users while allowing the
+root update worker. PlainNVR's worker passes a verified local signed bundle
+to RAUC; SSH/SFTP administration and CIFS recording remain independent.
+The restriction removes this RAUC transfer path; it does not claim Debian's
+libcurl package is patched for CVE-2026-111482. Keep the advisory monitored
+until a supported Debian correction can replace the local RAUC package.
+
+The Debian build normally runs its upstream tests. In the WSL container used
+for this package, 18 suites passed, three hardware/network suites skipped,
+and the `update_handler` block-hash fixture failed its filesystem zero-block
+threshold (2523 versus 2531). The package build therefore used
+`DEB_BUILD_OPTIONS='nocheck parallel=4'` after preserving the failed test
+log; this is a builder test limitation, not a passing upstream suite. The
+separate installed-package protocol and D-Bus checks and the disposable VM
+qualification are required before accepting the candidate.
+
 Build the source recipes with `rebuild.sh expat /absolute/new-output` or `rebuild.sh xwayland /absolute/new-output` inside a clean amd64 Debian Trixie builder with authenticated binary and source indexes enabled. The recipe verifies the Debian packaging archive and upstream signature and SHA-256, then emits package hashes and Debian build information. The Expat patch inventory binds each advisory to its upstream commit and exact patch bytes. Both Expat package builds use general entities enabled.
 
 The revision 17 lock identifies the exact previously tested package files. A repeat build records its own package hashes and build information. Any changed package bytes require review, a lock update, and renewed qualification. Expat carries the corrections for CVE-2026-139881, CVE-2026-137992, CVE-2026-141595 and CVE-2026-141596 on top of signed 2.11.0. The libexpat1 runtime preserves the Debian package name and SONAME; libexpat1-udeb is used by the text and graphical installer environments. Xwayland 24.1.15 preserves the Debian package and dependency metadata. It is installed in the live root, inherited by the installed target, and carried in the RAUC root filesystem. Use the retained component buildinfo for the exact resolved build dependencies.

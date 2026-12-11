@@ -62,6 +62,7 @@ sh "$repo_dir/appliance/installer/stage-chromium-security.sh"
 mkdir -p config/includes.chroot/usr/lib/plainnvr/installer
 install -m 0644 "$security_lock" "$security_script" \
     "$repo_dir/appliance/installer/kernel-lock.conf" "$repo_dir/appliance/installer/check-kernel-packages.sh" \
+    "$repo_dir/appliance/installer/check-rauc-policy.sh" \
     config/includes.chroot/usr/lib/plainnvr/installer/
 install -m 0644 "$repo_dir/appliance/installer/chromium-security.lock" \
     config/includes.chroot/usr/lib/plainnvr/installer/
@@ -116,8 +117,11 @@ lb build
 test -s binary/live/filesystem.squashfs
 sh "$security_script" "$security_lock" root chroot/var/lib/dpkg
 sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" root chroot/var/lib/dpkg
+sh "$repo_dir/appliance/installer/check-rauc-policy.sh" chroot
 mkdir -p security-inventory
 unsquashfs -cat binary/live/filesystem.squashfs var/lib/dpkg/status > security-inventory/status
+unsquashfs -cat binary/live/filesystem.squashfs usr/share/dbus-1/system.d/de.pengutronix.rauc.conf |
+    cmp - chroot/usr/share/dbus-1/system.d/de.pengutronix.rauc.conf
 sh "$security_script" "$security_lock" root security-inventory > security-inventory/live-security-packages.txt
 sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" root security-inventory > security-inventory/live-chromium-packages.txt
 cat security-inventory/live-security-packages.txt
