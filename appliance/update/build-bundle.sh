@@ -41,6 +41,7 @@ version=$(cat "$root/usr/lib/plainnvr/update/VERSION")
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 security="$root/usr/lib/plainnvr/installer"
 sh "$security/security-packages.sh" "$security/security-packages.lock" root "$root/var/lib/dpkg"
+sh "$security/security-packages.sh" "$security/chromium-security.lock" root "$root/var/lib/dpkg"
 mkdir -p "$out/content" "$out/security-inventory"
 chroot "$root" sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > "$out/security-inventory/rauc-python-expat.txt"
@@ -55,6 +56,7 @@ tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \
   -czf "$out/content/rootfs.tar.gz" .
 tar -xOzf "$out/content/rootfs.tar.gz" ./var/lib/dpkg/status > "$out/security-inventory/status"
 sh "$security/security-packages.sh" "$security/security-packages.lock" root "$out/security-inventory" > "$out/security-inventory/rauc-security-packages.txt"
+sh "$security/security-packages.sh" "$security/chromium-security.lock" root "$out/security-inventory" > "$out/security-inventory/rauc-chromium-packages.txt"
 sh "$security/check-kernel-packages.sh" "$out/security-inventory" > "$out/security-inventory/rauc-kernel-packages.txt"
 tar -tzf "$out/content/rootfs.tar.gz" > "$out/security-inventory/rauc-rootfs-members.txt"
 . "$security/kernel-lock.conf"

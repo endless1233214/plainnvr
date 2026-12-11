@@ -58,9 +58,12 @@ cp -R "$repo_dir/appliance/installer/config/." config/
 sh "$security_script" "$security_lock" stage "$packages" deb config/packages.chroot
 sh "$security_script" "$security_lock" stage "$packages" deb config/packages.binary
 sh "$security_script" "$security_lock" stage "$packages" udeb config/packages.binary
+sh "$repo_dir/appliance/installer/stage-chromium-security.sh"
 mkdir -p config/includes.chroot/usr/lib/plainnvr/installer
 install -m 0644 "$security_lock" "$security_script" \
     "$repo_dir/appliance/installer/kernel-lock.conf" "$repo_dir/appliance/installer/check-kernel-packages.sh" \
+    config/includes.chroot/usr/lib/plainnvr/installer/
+install -m 0644 "$repo_dir/appliance/installer/chromium-security.lock" \
     config/includes.chroot/usr/lib/plainnvr/installer/
 cat > config/archives/installer-kernel.pref.chroot <<EOF
 Package: linux-image-amd64 linux-headers-amd64
@@ -112,9 +115,11 @@ sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
 lb build
 test -s binary/live/filesystem.squashfs
 sh "$security_script" "$security_lock" root chroot/var/lib/dpkg
+sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" root chroot/var/lib/dpkg
 mkdir -p security-inventory
 unsquashfs -cat binary/live/filesystem.squashfs var/lib/dpkg/status > security-inventory/status
 sh "$security_script" "$security_lock" root security-inventory > security-inventory/live-security-packages.txt
+sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" root security-inventory > security-inventory/live-chromium-packages.txt
 cat security-inventory/live-security-packages.txt
 chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > security-inventory/live-python-expat.txt
@@ -132,6 +137,11 @@ for artifact in config/packages.chroot/*.deb; do
     test -n "$package"
     cmp "$artifact" "$package"
 done
+while read -r name version format hash; do
+    set -- $(find binary/pool -type f -name "${name}_*.deb")
+    test "$#" -eq 1
+    cmp "config/packages.chroot/$(basename "$1")" "$1"
+done < "$repo_dir/appliance/installer/chromium-security.lock"
 live_kernel=$(find binary/live -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sed -n 's/^vmlinuz-//p')
 installer_kernel=$(gzip -dc binary/install/initrd.gz | cpio -t 2>/dev/null |
     sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)
