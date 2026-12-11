@@ -61,6 +61,16 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
     fi
     CGO_ENABLED=0 go build -mod=readonly -trimpath -o "$release/bin/go2rtc" .
     mkdir -p "$release/licenses/go2rtc" "$release/share/plainnvr"
+    go version -m "$release/bin/go2rtc" > "$release/share/plainnvr/go2rtc-dependencies.txt"
+    grep -Eq ': go1\.27\.5$' "$release/share/plainnvr/go2rtc-dependencies.txt"
+    for module in github.com/pion/webrtc/v4 github.com/pion/rtp github.com/expr-lang/expr; do
+        expected=$(awk -v name="$module" '$1 == name { print $2 }' "$repo_dir/build/go2rtc/go.mod")
+        test -n "$expected"
+        awk -v name="$module" -v version="$expected" '
+            $1 == "dep" && $2 == name && $3 == version { found = 1 }
+            END { exit !found }
+        ' "$release/share/plainnvr/go2rtc-dependencies.txt"
+    done
     sh "$repo_dir/build/go2rtc/write-provenance.sh" "$release/bin/go2rtc" "$repo_dir/build/go2rtc/rtsp-message-bounds.patch" \
         > "$release/share/plainnvr/go2rtc-build.txt"
     cp LICENSE "$release/licenses/go2rtc/LICENSE"
