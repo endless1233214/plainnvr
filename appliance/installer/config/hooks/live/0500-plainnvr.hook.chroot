@@ -1,7 +1,11 @@
 #!/bin/sh
 set -eu
-groupadd --system plainnvr
-useradd --system --gid plainnvr --home-dir /var/lib/plainnvr --no-create-home --shell /usr/sbin/nologin plainnvr
+if getent passwd 50000 >/dev/null || getent group 50000 >/dev/null; then
+    echo 'Reserved PlainNVR account ID 50000 is already in use.' >&2
+    exit 1
+fi
+groupadd --system --gid 50000 plainnvr
+useradd --system --uid 50000 --gid 50000 --home-dir /var/lib/plainnvr --no-create-home --shell /usr/sbin/nologin plainnvr
 groupadd --system plainnvr-kiosk
 useradd --system --gid plainnvr-kiosk --home-dir /var/lib/plainnvr-kiosk --create-home --shell /usr/sbin/nologin plainnvr-kiosk
 chmod 0700 /var/lib/plainnvr-kiosk

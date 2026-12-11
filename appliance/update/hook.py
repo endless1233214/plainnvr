@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from common import configuration, verify_slots, current, run, load, save, STATE
 from slots import copy_machine, configure_root, refresh_boot
+from identity import reconcile
 
 
 def hook(action):
@@ -28,6 +29,8 @@ def hook(action):
     source = Path(run('findmnt', '-nro', 'SOURCE', '--mountpoint', root)).resolve()
     if source != Path(config['slots'][slot]).resolve(): raise RuntimeError('Unexpected update target.')
     copy_machine(root)
+    # Reconcile only the incoming root before it can become an active slot.
+    reconcile(root)
     configure_root(root, config, slot, Path('/etc/fstab').read_text())
     # Build an initramfs with this machine's RAID metadata and the NEW kernel.
     for name in ('dev', 'proc', 'sys'):

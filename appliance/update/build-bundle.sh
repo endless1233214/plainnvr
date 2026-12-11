@@ -27,6 +27,8 @@ test ! -e "$root/etc/plainnvr/smb.credentials"
 test ! -e "$root/var/lib/plainnvr/nvr.sqlite3"
 test -z "$(find "$root/etc/ssh" -name 'ssh_host_*key' -print -quit)"
 test ! -s "$root/etc/machine-id"
+grep -Fx 'plainnvr:x:50000:50000::/var/lib/plainnvr:/usr/sbin/nologin' "$root/etc/passwd"
+grep -Fx 'plainnvr:x:50000:' "$root/etc/group"
 factory_cert="$root/usr/lib/plainnvr/update/release.pem"
 if "$qualification"; then
   cmp "$script_dir/release.pem" "$factory_cert"
@@ -46,7 +48,7 @@ sh "$security/check-rauc-policy.sh" "$root"
 mkdir -p "$out/content" "$out/security-inventory"
 chroot "$root" sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > "$out/security-inventory/rauc-python-expat.txt"
-cp "$root/usr/lib/plainnvr/update/"{hook,common,slots}.py "$out/content/"
+cp "$root/usr/lib/plainnvr/update/"{hook,common,slots,identity}.py "$out/content/"
 chmod 755 "$out/content/hook.py"
 tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \
   --exclude='./dev/*' --exclude='./proc/*' --exclude='./sys/*' --exclude='./run/*' \

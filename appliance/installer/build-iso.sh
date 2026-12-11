@@ -116,6 +116,12 @@ sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot"
 sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
 lb build
 test -s binary/live/filesystem.squashfs
+grep -Fx 'plainnvr:x:50000:50000::/var/lib/plainnvr:/usr/sbin/nologin' chroot/etc/passwd
+grep -Fx 'plainnvr:x:50000:' chroot/etc/group
+unsquashfs -cat binary/live/filesystem.squashfs etc/passwd |
+    grep -Fx 'plainnvr:x:50000:50000::/var/lib/plainnvr:/usr/sbin/nologin'
+unsquashfs -cat binary/live/filesystem.squashfs etc/group |
+    grep -Fx 'plainnvr:x:50000:'
 sh "$security_script" "$security_lock" root chroot/var/lib/dpkg
 sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" root chroot/var/lib/dpkg
 sh "$repo_dir/appliance/installer/check-rauc-policy.sh" chroot
