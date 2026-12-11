@@ -142,8 +142,10 @@ def verify_release_history(env, get=api):
             "Exact qualified source must be integrated into the protected release history")
     legacy = f"repos/{repo}/actions/workflows/{LEGACY_WORKFLOW_ID}"
     old = get(legacy)
-    require(old["id"] == LEGACY_WORKFLOW_ID and old["path"] == LEGACY_QUALIFIER and old["state"] == "disabled_manually",
-            "The legacy Docker publication workflow must be disabled by repository workflow ID")
+    require(old["id"] == LEGACY_WORKFLOW_ID and old["path"] == LEGACY_QUALIFIER
+            and old["state"] in ("disabled_manually", "deleted")
+            and not Path(LEGACY_QUALIFIER).exists(),
+            "The legacy Docker publication workflow must be disabled or deleted and absent from release history")
     for status in ("queued", "in_progress", "requested", "waiting", "pending"):
         require(get(f"{legacy}/runs?status={status}&per_page=1")["total_count"] == 0,
                 f"Legacy Docker publication workflow still has a {status} run")
