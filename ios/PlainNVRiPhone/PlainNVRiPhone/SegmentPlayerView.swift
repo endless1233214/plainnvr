@@ -201,18 +201,18 @@ struct LivePlayerView: View {
             .highPriorityGesture(magnificationGesture(size: proxy.size))
             .simultaneousGesture(dragGesture(size: proxy.size))
             .simultaneousGesture(
-                TapGesture()
-                    .onEnded {
-                        onTap()
+                TapGesture(count: 2)
+                    .exclusively(before: TapGesture())
+                    .onEnded { tap in
+                        if case .first = tap, zoomMode == .digital {
+                            withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
+                                resetZoom()
+                            }
+                        } else {
+                            onTap()
+                        }
                     }
             )
-            .onTapGesture(count: 2) {
-                if zoomMode == .digital {
-                    withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
-                        resetZoom()
-                    }
-                }
-            }
             .id(zoomMode)
         }
         .background(.black)
@@ -482,7 +482,7 @@ struct LivePlayerView: View {
     }
 
     private func dragGesture(size: CGSize) -> some Gesture {
-        DragGesture(minimumDistance: 0)
+        DragGesture(minimumDistance: 8)
             .updating($dragOffset) { value, state, _ in
                 guard zoomMode == .digital, baseScale * gestureScale > 1 else {
                     state = .zero
