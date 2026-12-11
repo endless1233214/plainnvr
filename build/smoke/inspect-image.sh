@@ -65,7 +65,8 @@ for binary in go2rtc plainnvr-tapoctl; do
   fi
 done
 for module in github.com/gorilla/websocket github.com/pion/dtls/v3 \
-    github.com/pion/interceptor github.com/eclipse/paho.mqtt.golang golang.org/x/net golang.org/x/crypto; do
+    github.com/pion/interceptor github.com/pion/rtp github.com/pion/webrtc/v4 \
+    github.com/expr-lang/expr github.com/eclipse/paho.mqtt.golang golang.org/x/net golang.org/x/crypto; do
   expected=$(awk -v name="$module" '$1 == name {print $2}' build/go2rtc/go.mod)
   test -n "$expected"
   awk -v name="$module" -v version="$expected" '
