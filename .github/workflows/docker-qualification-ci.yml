@@ -8,13 +8,6 @@ on:
       - 'appliance/**'
       - 'build/release/**'
       - 'docs/**'
-  push:
-    branches: [main]
-    paths-ignore:
-      - '.github/**'
-      - 'appliance/**'
-      - 'build/release/**'
-      - 'docs/**'
   workflow_dispatch:
 
 permissions:
