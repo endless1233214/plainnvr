@@ -1,0 +1,218 @@
+diff --git a/pkg/tcp/textproto.go b/pkg/tcp/textproto.go
+index c629015..79af21e 100644
+--- a/pkg/tcp/textproto.go
++++ b/pkg/tcp/textproto.go
+@@ -2,6 +2,7 @@ package tcp
+ 
+ import (
+ 	"bufio"
++	"bytes"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -13,6 +14,73 @@ import (
+ 
+ const EndLine = "\r\n"
+ 
++const (
++	maxMessageHead = 64 << 10
++	maxMessageBody = 4 << 20
++)
++
++// Read the head without limiting the buffered stream itself. Bytes already
++// buffered for a following body or interleaved RTSP frame remain available.
++func readMessageHead(r *bufio.Reader) (string, textproto.MIMEHeader, error) {
++	var head bytes.Buffer
++	var continued bool
++	for {
++		fragment, err := r.ReadSlice('\n')
++		if len(fragment) > maxMessageHead-head.Len() {
++			return "", nil, errors.New("message headers exceed size limit")
++		}
++		head.Write(fragment)
++		if err == bufio.ErrBufferFull {
++			continued = true
++			continue
++		}
++		if err != nil {
++			return "", nil, err
++		}
++		if !continued && (bytes.Equal(fragment, []byte(EndLine)) || bytes.Equal(fragment, []byte("\n"))) {
++			break
++		}
++		continued = false
++	}
++	tp := textproto.NewReader(bufio.NewReader(&head))
++	line, err := tp.ReadLine()
++	if err != nil {
++		return "", nil, err
++	}
++	header, err := tp.ReadMIMEHeader()
++	return line, header, err
++}
++
++func messageBodyLength(values []string) (int, error) {
++	if len(values) == 0 {
++		return 0, nil
++	}
++	if len(values) != 1 {
++		return 0, errors.New("multiple Content-Length headers")
++	}
++	value := strings.Trim(values[0], " \t")
++	if value == "" || strings.IndexFunc(value, func(c rune) bool { return c < '0' || c > '9' }) >= 0 {
++		return 0, errors.New("invalid Content-Length")
++	}
++	size, err := strconv.ParseUint(value, 10, 32)
++	if err != nil || size > maxMessageBody {
++		return 0, errors.New("message body exceeds size limit")
++	}
++	return int(size), nil
++}
++
++func readMessageBody(r io.Reader, header textproto.MIMEHeader) ([]byte, error) {
++	length, err := messageBodyLength(header.Values("Content-Length"))
++	if err != nil || length == 0 {
++		return nil, err
++	}
++	body := make([]byte, length)
++	if _, err := io.ReadFull(r, body); err != nil {
++		return nil, err
++	}
++	return body, nil
++}
++
+ // Response like http.Response, but with any proto
+ type Response struct {
+ 	Status     string
+@@ -41,9 +109,7 @@ func (r *Response) Write(w io.Writer) (err error) {
+ }
+ 
+ func ReadResponse(r *bufio.Reader) (*Response, error) {
+-	tp := textproto.NewReader(r)
+-
+-	line, err := tp.ReadLine()
++	line, header, err := readMessageHead(r)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -66,20 +132,12 @@ func ReadResponse(r *bufio.Reader) (*Response, error) {
+ 		return nil, err
+ 	}
+ 
+-	res.Header, err = tp.ReadMIMEHeader()
++	res.Header = header
++	res.Body, err = readMessageBody(r, header)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+-	if val := res.Header.Get("Content-Length"); val != "" {
+-		var i int
+-		i, err = strconv.Atoi(val)
+-		res.Body = make([]byte, i)
+-		if _, err = io.ReadAtLeast(r, res.Body, i); err != nil {
+-			return nil, err
+-		}
+-	}
+-
+ 	return res, nil
+ }
+ 
+@@ -110,9 +168,7 @@ func (r *Request) Write(w io.Writer) (err error) {
+ }
+ 
+ func ReadRequest(r *bufio.Reader) (*Request, error) {
+-	tp := textproto.NewReader(r)
+-
+-	line, err := tp.ReadLine()
++	line, header, err := readMessageHead(r)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -132,19 +188,11 @@ func ReadRequest(r *bufio.Reader) (*Request, error) {
+ 		return nil, err
+ 	}
+ 
+-	req.Header, err = tp.ReadMIMEHeader()
++	req.Header = header
++	req.Body, err = readMessageBody(r, header)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+-	if val := req.Header.Get("Content-Length"); val != "" {
+-		var i int
+-		i, err = strconv.Atoi(val)
+-		req.Body = make([]byte, i)
+-		if _, err = io.ReadAtLeast(r, req.Body, i); err != nil {
+-			return nil, err
+-		}
+-	}
+-
+ 	return req, nil
+ }
+diff --git a/pkg/tcp/textproto_limits_test.go b/pkg/tcp/textproto_limits_test.go
+new file mode 100755
+index 0000000..60cca44
+--- /dev/null
++++ b/pkg/tcp/textproto_limits_test.go
+@@ -0,0 +1,59 @@
++package tcp
++
++import (
++	"bufio"
++	"errors"
++	"io"
++	"strconv"
++	"strings"
++	"testing"
++)
++
++func TestMessageBodyLength(t *testing.T) {
++	for _, tc := range []struct {
++		name   string
++		values []string
++		result int
++		err    bool
++	}{
++		{name: "absent"},
++		{name: "zero", values: []string{"0"}},
++		{name: "maximum", values: []string{strconv.Itoa(maxMessageBody)}, result: maxMessageBody},
++		{name: "too large", values: []string{strconv.Itoa(maxMessageBody + 1)}, err: true},
++		{name: "not decimal", values: []string{"invalid"}, err: true},
++		{name: "duplicate", values: []string{"4", "4"}, err: true},
++		{name: "empty", values: []string{""}, err: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			length, err := messageBodyLength(tc.values)
++			if length != tc.result || (err != nil) != tc.err {
++				t.Fatalf("messageBodyLength = %d, %v", length, err)
++			}
++		})
++	}
++}
++
++func TestRTSPPipelinedRequestAndResponse(t *testing.T) {
++	const announce = "ANNOUNCE rtsp://127.0.0.1/test RTSP/1.0\r\nCSeq: 1\r\nContent-Length: 5\r\n\r\nv=0\r\n"
++	const response = "RTSP/1.0 200 OK\r\nCSeq: 1\r\nContent-Length: 5\r\n\r\nv=0\r\n"
++	const interleaved = "$"
++	reader := bufio.NewReaderSize(strings.NewReader(announce+response+interleaved), 16)
++	req, err := ReadRequest(reader)
++	if err != nil || req.Method != "ANNOUNCE" || string(req.Body) != "v=0\r\n" {
++		t.Fatalf("ANNOUNCE failed: %v, %v", req, err)
++	}
++	res, err := ReadResponse(reader)
++	if err != nil || res.StatusCode != 200 || string(res.Body) != "v=0\r\n" {
++		t.Fatalf("RTSP response failed: %v, %v", res, err)
++	}
++	if next, err := reader.ReadByte(); err != nil || next != '$' {
++		t.Fatalf("buffer lost next frame: %q, %v", next, err)
++	}
++}
++
++func TestRTSPTruncatedBody(t *testing.T) {
++	reader := bufio.NewReader(strings.NewReader("RTSP/1.0 200 OK\r\nContent-Length: 5\r\n\r\nv=0"))
++	if _, err := ReadResponse(reader); !errors.Is(err, io.ErrUnexpectedEOF) {
++		t.Fatalf("truncated body returned %v", err)
++	}
++}

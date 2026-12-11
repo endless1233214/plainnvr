@@ -9,7 +9,12 @@ from datetime import datetime, timezone
 from urllib import error as urllib_error
 from urllib import request as urllib_request
 from urllib.parse import quote, unquote, urlparse, urlunparse
-from xml.etree import ElementTree
+from xml.parsers import expat
+
+if __package__:
+    from .camera_xml import MAX_XML_BYTES, XMLPolicyError, parse_camera_xml
+else:
+    from camera_xml import MAX_XML_BYTES, XMLPolicyError, parse_camera_xml
 
 
 DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
@@ -69,8 +74,10 @@ def bool_value(value):
 
 def parse_xml(data):
     try:
-        return ElementTree.fromstring(data)
-    except ElementTree.ParseError as exc:
+        return parse_camera_xml(data)
+    except XMLPolicyError as exc:
+        raise OnvifError(str(exc)) from exc
+    except expat.ExpatError as exc:
         raise OnvifError("Camera returned invalid ONVIF XML.") from exc
 
 
@@ -212,8 +219,10 @@ def inject_credentials(value, credentials):
 
 def fault_message(data):
     try:
-        root = ElementTree.fromstring(data)
-    except ElementTree.ParseError:
+        root = parse_camera_xml(data)
+    except XMLPolicyError as exc:
+        raise OnvifError(str(exc)) from exc
+    except expat.ExpatError:
         text = data.decode("utf-8", errors="replace")
         return "ONVIF SOAP fault" if re.search(r"<(?:\w+:)?Fault\b", text) else None
 
@@ -329,7 +338,9 @@ def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None):
             request.add_header("Authorization", f"Basic {token}")
         try:
             with _http_open(request, safe_url, credentials, timeout) as response:
-                data = response.read(256 * 1024)
+                data = response.read(MAX_XML_BYTES + 1)
+                if len(data) > MAX_XML_BYTES:
+                    raise OnvifError("ONVIF XML exceeds the response size limit.")
         except urllib_error.HTTPError as exc:
             detail = exc.read(8192).decode("utf-8", errors="replace").strip()
             raise OnvifError(f"HTTP {exc.code}: {detail or exc.reason}") from exc
