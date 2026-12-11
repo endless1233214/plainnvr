@@ -4,7 +4,7 @@ umask 022
 
 # Build on Debian 13 amd64. This produces native binaries, not a container.
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
-version=$(cat "$repo_dir/VERSION")
+version=$(tr -d '\r' < "$repo_dir/VERSION")
 case "$version" in
     *[!0-9A-Za-z.+~-]*|'') echo "Invalid VERSION" >&2; exit 1 ;;
 esac
