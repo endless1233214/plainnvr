@@ -99,8 +99,9 @@ jobs:
             exit 1
           fi
           legacy="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/375550697" --jq .state)"
-          if [[ "$legacy" != disabled_manually ]]; then
-            echo "::error::Disable the repository's legacy automatic OS release workflow before dispatch."
+          if [[ "$legacy" != disabled_manually && "$legacy" != deleted ]] ||
+            [[ -e .github/workflows/os-release.yml ]]; then
+            echo "::error::The legacy automatic OS release workflow must be disabled or deleted and absent from release history."
             exit 1
           fi
           gh api "repos/$GITHUB_REPOSITORY/environments/$target/deployment-branch-policies?per_page=100" |
