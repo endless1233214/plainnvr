@@ -94,8 +94,10 @@ jobs:
         if: "!cancelled() && steps.runtime.outcome == 'success'"
         shell: bash
         run: |
+          mkdir scan-oci
+          tar -xf plainnvr-image.tar -C scan-oci
           docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969 \
-            image --input /scan/plainnvr-image.tar --scanners vuln --exit-code 1 \
+            image --input /scan/scan-oci --scanners vuln --exit-code 1 \
             --vex /scan/build/security/go2rtc.openvex.json | tee trivy-scan.txt
       - name: Smoke-test live view, recording, playback and seeking
         if: "!cancelled() && github.event_name == 'pull_request' && steps.runtime.outcome == 'success'"
