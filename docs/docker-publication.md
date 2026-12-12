@@ -10,7 +10,7 @@ The build-only workflow `docker-qualification-ci.yml` tests Docker integration p
 
 Review the control-only integration of PRs #47 and #49 before approving it for main. Disable the legacy workflow by ID before that merge. The candidate work from #48 lives on `development/docker`, where the replacement qualification workflow runs the Python preflight and the application and media tests. Preserve the original candidate source SHA and archive. Qualify and capture provenance for any new integration source.
 
-When later integrating both candidate histories, keep the shared root `VERSION` at `0.1.8`. The Docker source has that value, current `main` has `0.1.7`, and the independently qualified OS source has historical `0.1.6`. Resolve only that merge conflict to `0.1.8` in the new integration commit. Use history-preserving merges so both qualified source commits remain ancestors. This future shared value does not change either frozen artifact or its historical build source. Keep the OS's own `0.2.4` version and revision in its separate files.
+Protected `main` contains the qualified Docker 0.1.9 source commit `f51b6e102506b357ea67ec40230b408677d4c0cf` through a history-preserving merge. Its shared root `VERSION` is `0.1.9`. The separately qualified OS source remains on `development/os`; when integrating it, resolve any root `VERSION` conflict in the integration commit without changing either historical qualified source commit or artifact. Keep the OS's own `0.2.4` version and installer revision in their separate files.
 
 ## Version publication
 
