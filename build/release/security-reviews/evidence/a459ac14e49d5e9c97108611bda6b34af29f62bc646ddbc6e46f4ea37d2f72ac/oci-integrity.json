@@ -1,0 +1,13 @@
+{
+  "config_digest": "sha256:5497c696d6364bc286933e17b1d5129920a5574846ad0e407ed002d6002da43a",
+  "layers": 21,
+  "manifest_digest": "sha256:a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac",
+  "shipped_sha256": {
+    "usr/local/bin/ffmpeg": "c6b1ff204e22566b7e90c3a8b672033c4755a0e5d99b1f3fc9bd59f25a7e8661",
+    "usr/local/bin/go2rtc": "6e3f723021a5d41f4ffb5e70fe7b91f624522ba69e26aefe690c47a9544f2b4b",
+    "usr/local/bin/plainnvr-tapoctl": "30f32ded8d5cc2369edf1a5fcab17c4e272268904eac85ae73a0fbf07166f2ec",
+    "usr/local/lib/python3.14/http/client.py": "3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a"
+  },
+  "source": "eacf8299bd9160b02d53f9f7a549c11f4dc80cb6",
+  "verified_diff_ids": 21
+}
