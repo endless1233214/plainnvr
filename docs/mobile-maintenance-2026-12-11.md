@@ -63,6 +63,15 @@ Docker manifests: 0.1.8
   33.8.0-android for the applicable 2026 advisories. The Android package ID
   remains `com.versarepair.plainnvr_companion`; the candidate uses version
   0.1.1, code 2, and is unsigned.
+- The original archived runtime dependency listing predates that constraint
+  and shows Guava 33.3.1-android. A fresh graph from the current maintenance
+  source resolves 33.8.0-android and failureaccess 1.0.3. Reassembling the
+  Android Release APK produced the same SHA-256 as the preserved unsigned APK,
+  `a8e8c176607949de5d88a407acb8853bbac11a04746ca3fa8aa63a74fcc72b4b`.
+  The corrected graph is archived separately as
+  `Android/release-runtime-dependencies-626654b.txt` (SHA-256
+  `e8363cbe311323ba3cebf499c8e3bb4696c80002970c96b87346b3b402d3a95a`);
+  the older listing remains preserved as historical evidence.
 - The public Google Play listing still describes the initial release and shows
   an October 11 update date. The repository's initial Play release source used
   version 0.1.0, code 1. Neither the current Play Console build record nor the
