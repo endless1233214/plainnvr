@@ -65,7 +65,7 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
     go version -m "$release/bin/go2rtc" > "$release/share/plainnvr/go2rtc-dependencies.txt"
     grep -Eq ': go1\.27\.5$' "$release/share/plainnvr/go2rtc-dependencies.txt"
     for module in github.com/pion/webrtc/v4 github.com/pion/rtp github.com/expr-lang/expr; do
-        expected=$(awk -v name="$module" '$1 == name { print $2 }' "$repo_dir/build/go2rtc/go.mod")
+        expected=$(awk -v name="$module" '$1 == name { print $2 }' "$repo_dir/build/go2rtc/go.mod" | tr -d '\r')
         test -n "$expected"
         awk -v name="$module" -v version="$expected" '
             $1 == "dep" && $2 == name && $3 == version { found = 1 }
