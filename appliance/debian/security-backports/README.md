@@ -1,5 +1,21 @@
 # PlainNVR OS 0.2.4 security packages
 
+## Python HTTP response framing
+
+`build-python-http.sh /absolute/new-output` rebuilds Debian Trixie's
+`python3.13` source package at `3.13.5-2+deb13u5` with a single
+CVE-2026-147483 standard-library patch. `python3.13-source.lock` pins all
+authenticated source files, and the recipe checks the original source file,
+upstream 3.13 backport, adapted patch and resulting file hashes. The upstream
+backport targets a newer 3.13 branch and cannot apply verbatim to Debian's
+3.13.5 file; `debian-trixie-3.13.5.patch` carries the same conflicting-length
+rejection while preserving Debian's surrounding parser behavior. The resulting
+`+plainnvr1` packages retain Debian names and exact-version dependencies;
+stage the matching minimal, stdlib and interpreter packages together. A later
+fixed Debian `+deb13u6` supersedes these packages under normal APT version
+ordering. The package build uses `nocheck` after the focused parser and ONVIF
+tests; exact-artifact VM qualification remains required.
+
 ## RAUC local-update restriction
 
 `build-rauc.sh /absolute/new-output` rebuilds only `rauc` and `rauc-service`
