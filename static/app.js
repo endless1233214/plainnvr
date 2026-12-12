@@ -834,14 +834,10 @@ async function loadStatus() {
 
 async function refreshStatus() {
   const button = $("refreshStatus");
-  const restartFocusedPlayer = state.liveActive;
   button.disabled = true;
   button.textContent = "Refreshing…";
-  window.plainNvrUi?.stopWallPlayers?.();
-  if (restartFocusedPlayer) stopLiveMedia();
   try {
     await loadStatus();
-    if (restartFocusedPlayer) startLive();
   } finally {
     button.disabled = false;
     button.textContent = "Refresh";
@@ -1101,6 +1097,7 @@ function startLiveGo2RTC(camera, streamName) {
   $("liveSourceLabel").textContent = "go2rtc / connecting";
   $("liveState").textContent = `${camera.name} go2rtc starting`;
   $("liveEmpty").hidden = true;
+  player.dataset.stream = streamName;
   player.start(streamName);
   applyLiveViewTransform();
   startLiveWatchdog(camera);
@@ -1187,7 +1184,7 @@ function syncLiveHealth() {
   const hasMedia = Boolean(
     !$("go2rtcLive").hidden
   );
-  if (relay?.running && !hasMedia && !state.liveRetryTimer) {
+  if (relay?.running && (!hasMedia || $("go2rtcLive").dataset.stream !== relay.stream) && !state.liveRetryTimer) {
     startLive();
   }
 }
@@ -1202,6 +1199,7 @@ function stopLiveMedia() {
   } else if (go2rtcPlayer) {
     go2rtcPlayer.hidden = true;
   }
+  if (go2rtcPlayer) go2rtcPlayer.dataset.stream = "";
   state.digitalZoom = 1;
   applyDigitalZoom();
 }
