@@ -54,9 +54,11 @@ test("multi-camera live wall and camera picker are present", () => {
   assert.match(ui, /next\[slotIndex\] = ["']["']/);
 });
 
-test("refresh explicitly restarts live players before reloading status", () => {
-  assert.match(app, /window\.plainNvrUi\?\.stopWallPlayers\?\.\(\)/);
-  assert.match(app, /if \(restartFocusedPlayer\) stopLiveMedia\(\)/);
+test("refresh reloads status without disconnecting unchanged live players", () => {
+  const refresh = app.match(/async function refreshStatus\(\) \{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(refresh);
+  assert.match(refresh, /await loadStatus\(\)/);
+  assert.doesNotMatch(refresh, /stopWallPlayers|stopLiveMedia|startLive\(/);
   assert.match(app, /addEventListener\(["']click["'], refreshStatus\)/);
 });
 

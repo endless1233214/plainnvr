@@ -11,6 +11,7 @@
   const wallCameraStorageKey = "plainnvr-live-wall-cameras";
   const wallLayoutStorageKey = "plainnvr-live-wall-layout";
   let activePage = "dashboard";
+  let focusActive = false;
 
   function el(id) {
     return document.getElementById(id);
@@ -65,6 +66,8 @@
     if (next === "live") {
       renderLiveWall();
     } else {
+      focusActive = false;
+      syncFocusVisibility();
       stopWallPlayers();
       if (typeof stopLive === "function" && state.liveActive) {
         stopLive();
@@ -74,9 +77,7 @@
 
   function wallCapacity() {
     const value = el("wallLayout")?.value || "auto";
-    if (value !== "auto") return Math.max(1, Number(value) || 4);
-    const stored = storedWallIds();
-    return Math.min(9, Math.max(1, stored?.length || (state.cameras || []).length || 1));
+    return value === "auto" ? 9 : Math.max(1, Math.min(9, Number(value) || 4));
   }
 
   function storedWallIds() {
@@ -90,15 +91,28 @@
     }
   }
 
-  function selectedWallSlots() {
-    const capacity = wallCapacity();
+  function configuredWallSlots() {
     const available = new Set((state.cameras || []).map((camera) => String(camera.id)));
     const stored = storedWallIds();
-    const slots = stored !== null
-      ? stored.map((id) => (available.has(id) ? id : ""))
+    const choices = stored !== null
+      ? stored
       : (state.cameras || [])
       .filter((camera) => camera.enabled)
       .map((camera) => String(camera.id));
+    const seen = new Set();
+    return choices.slice(0, 9).map((id) => {
+      if (!available.has(id) || seen.has(id)) return "";
+      seen.add(id);
+      return id;
+    });
+  }
+
+  function selectedWallSlots() {
+    const slots = configuredWallSlots();
+    if ((el("wallLayout")?.value || "auto") === "auto") {
+      return slots.filter(Boolean);
+    }
+    const capacity = wallCapacity();
     return [...slots.slice(0, capacity), ...Array(Math.max(0, capacity - slots.length)).fill("")];
   }
 
@@ -189,13 +203,7 @@
           `;
           card.querySelector("[data-dashboard-live]").addEventListener("click", () => {
             navigate("live");
-            const select = el("liveCamera");
-            if (select) {
-              select.value = camera.id;
-              state.liveCameraId = camera.id;
-              select.dispatchEvent(new Event("change"));
-              if (!state.liveActive) startLive();
-            }
+            enterFocus(camera.id);
           });
           card.querySelector("[data-dashboard-settings]").addEventListener("click", () => {
             editCamera(camera);
@@ -235,7 +243,9 @@
     const target = el("wallCameraPicker");
     if (!target) return;
 
+    const auto = (el("wallLayout")?.value || "auto") === "auto";
     const slots = selectedWallSlots();
+    const pickerSlots = auto && slots.length < 9 ? [...slots, ""] : slots;
     target.innerHTML = "";
 
     if (!(state.cameras || []).length) {
@@ -243,7 +253,7 @@
       return;
     }
 
-    slots.forEach((cameraId, index) => {
+    pickerSlots.forEach((cameraId, index) => {
       const row = document.createElement("label");
       row.className = "camera-picker-position";
       const title = document.createElement("span");
@@ -259,7 +269,7 @@
         select.appendChild(option);
       });
       select.addEventListener("change", () => {
-        const next = selectedWallSlots();
+        const next = auto ? selectedWallSlots() : configuredWallSlots();
         const chosen = select.value;
         if (chosen) {
           next.forEach((id, slotIndex) => {
@@ -267,7 +277,7 @@
           });
         }
         next[index] = chosen;
-        saveWallSlots(next);
+        saveWallSlots(auto ? next.filter(Boolean) : next);
         renderWallCameraPicker();
         renderLiveWall();
       });
@@ -302,13 +312,7 @@
     `;
 
     tile.querySelector("[data-focus]").addEventListener("click", () => {
-      const select = el("liveCamera");
-      if (!select) return;
-      select.value = camera.id;
-      state.liveCameraId = camera.id;
-      select.dispatchEvent(new Event("change"));
-      if (!state.liveActive) startLive();
-      el("go2rtcLive")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      enterFocus(camera.id);
     });
 
     tile.querySelector("[data-fullscreen]").addEventListener("click", () => {
@@ -396,17 +400,60 @@
     });
   }
 
-  function renderLiveWall() {
+  function syncFocusVisibility() {
+    const toolbar = el("wallToolbar");
+    const wallPanel = el("liveWallPanel");
+    const focusPanel = el("focusPanel");
+    if (toolbar) toolbar.hidden = focusActive;
+    if (wallPanel) wallPanel.hidden = focusActive;
+    if (focusPanel) focusPanel.hidden = !focusActive;
+  }
+
+  function enterFocus(cameraId) {
     if (activePage !== "live") return;
+    const camera = (state.cameras || []).find((item) => String(item.id) === String(cameraId));
+    const select = el("liveCamera");
+    if (!camera || !select) return;
+    if (!focusActive) {
+      stopWallPlayers();
+      focusActive = true;
+      syncFocusVisibility();
+    }
+    if (select.value !== String(camera.id)) {
+      select.value = String(camera.id);
+      select.dispatchEvent(new Event("change"));
+    }
+    if (!state.liveActive || String(state.liveCameraId) !== String(camera.id)) {
+      startLive();
+    }
+    el("focusPanel")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }
+
+  function leaveFocus() {
+    if (!focusActive) return;
+    focusActive = false;
+    if (typeof stopLive === "function" && state.liveActive) stopLive();
+    syncFocusVisibility();
+    renderLiveWall();
+  }
+
+  function renderLiveWall() {
+    if (activePage !== "live" || focusActive) return;
 
     const wall = el("liveWall");
     if (!wall) return;
+
+    // The initial placeholder must not become an extra grid cell.
+    wall.querySelectorAll(".wall-empty").forEach((placeholder) => placeholder.remove());
 
     const layout = el("wallLayout")?.value || "auto";
     wall.dataset.layout = layout;
 
     const cameras = new Map((state.cameras || []).map((camera) => [String(camera.id), camera]));
     const slots = selectedWallSlots();
+    wall.dataset.columns = layout === "auto"
+      ? String(slots.length <= 1 ? 1 : slots.length <= 4 ? 2 : 3)
+      : "";
     slots.forEach((cameraId, index) => {
       const camera = cameras.get(cameraId);
       let tile = wall.querySelector(`.wall-tile[data-wall-slot="${index}"]`);
@@ -418,8 +465,8 @@
         tile?.remove();
         tile = camera ? wallTile(camera) : emptyWallTile(index);
         tile.dataset.wallSlot = String(index);
+        wall.insertBefore(tile, wall.children[index] || null);
       }
-      wall.appendChild(tile);
       if (camera) syncWallTile(tile, camera);
     });
     wall.querySelectorAll(".wall-tile").forEach((tile) => {
@@ -428,6 +475,12 @@
         tile.remove();
       }
     });
+    if (!slots.length) {
+      const empty = document.createElement("div");
+      empty.className = "wall-empty";
+      empty.textContent = cameras.size ? "Choose cameras to start the live wall." : "No cameras configured.";
+      wall.appendChild(empty);
+    }
   }
 
   function revealStreamUrl() {
@@ -472,9 +525,12 @@
       renderLiveWall();
     });
 
+    el("backToCameras")?.addEventListener("click", leaveFocus);
+
     el("toggleRtspVisibility")?.addEventListener("click", revealStreamUrl);
 
     navigate(window.location.hash, { updateHash: false });
+    syncFocusVisibility();
     customElements.whenDefined("plainnvr-live-player").then(() => {
       if (activePage === "live") renderLiveWall();
     });

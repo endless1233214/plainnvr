@@ -145,14 +145,14 @@
                 <h2>Live View</h2>
                 <p>Watch multiple cameras together, then focus one for PTZ or detailed controls.</p>
               </div>
-              <div class="wall-toolbar">
+              <div id="wallToolbar" class="wall-toolbar">
                 <label>
                   Layout
                   <select id="wallLayout">
-                    <option value="auto">Auto</option>
+                    <option value="auto" selected>Auto</option>
                     <option value="1">1 camera</option>
                     <option value="2">2 cameras</option>
-                    <option value="4" selected>4 cameras</option>
+                    <option value="4">4 cameras</option>
                     <option value="6">6 cameras</option>
                     <option value="9">9 cameras</option>
                   </select>
@@ -164,19 +164,22 @@
               </div>
             </div>
 
-            <section class="panel live-wall-panel">
+            <section id="liveWallPanel" class="panel live-wall-panel">
               <div id="liveWall" class="live-wall" data-layout="4">
                 <div class="wall-empty">Loading cameras…</div>
               </div>
             </section>
 
-            <section class="panel live-panel focus-panel">
+            <section id="focusPanel" class="panel live-panel focus-panel" hidden>
               <div class="panel-heading">
                 <div>
                   <h2>Focus &amp; PTZ</h2>
                   <p>Choose one camera for audio, zoom, and movement controls.</p>
                 </div>
-                <span id="liveState" class="muted"></span>
+                <div class="focus-actions">
+                  <button id="backToCameras" type="button">Back to cameras</button>
+                  <span id="liveState" class="muted"></span>
+                </div>
               </div>
               <div class="live-controls">
                 <label>
