@@ -128,6 +128,54 @@ class SecurityReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "decision digest mismatch"):
             self.read()
 
+    def test_os_grub_decision_is_limited_to_frozen_installer_and_unpatched_risk(self):
+        self.env.update(VERSION="0.2.4", SOURCE=verify.OS_CONDITIONAL_SOURCE,
+                        ISO_SHA256=verify.OS_CONDITIONAL_INSTALLER.removeprefix("sha256:"))
+        self.make_record("os")
+        self.write_decision()
+        grub = self.findings[verify.OS_CONDITIONAL_DECISION]
+        grub["status"] = "owner-accepted-conditional"
+        fields = ("product", "version", "source_commit", "artifacts", "reviewer")
+        decision = {key: self.record[key] for key in fields}
+        decision.update(advisory=verify.OS_CONDITIONAL_DECISION,
+                        decision="accept-conditional-installer-media-risk", affected_unpatched=True,
+                        exposure_conditions="Writable unsigned installer boot material under signed GRUB.",
+                        controlled_media="Verify ISO checksum and control removable media.",
+                        remaining_risk="The Debian GRUB package remains vulnerable.",
+                        secure_boot_limit="Installed Secure Boot is unsupported.",
+                        monitoring="Track the supported Debian correction.",
+                        evidence_ref=grub["evidence"], evidence_file="scan.json",
+                        evidence_sha256=self.index["files"]["scan.json"], decided_at=self.now.isoformat())
+        folder = self.root / "decisions"
+        folder.mkdir(exist_ok=True)
+        decision_path = folder / (self.artifact + "-" + verify.OS_CONDITIONAL_DECISION + ".json")
+
+        def write_decision():
+            data = json.dumps(decision).encode()
+            decision_path.write_bytes(data)
+            grub["decision_sha256"] = "sha256:" + hashlib.sha256(data).hexdigest()
+
+        with self.assertRaisesRegex(ValueError, "separate exact-artifact owner decision"):
+            self.read("os")
+        write_decision()
+        self.assertEqual(self.read("os")["product"], "os")
+        decision["affected_unpatched"] = False
+        write_decision()
+        with self.assertRaisesRegex(ValueError, "affected, unpatched"):
+            self.read("os")
+        decision["affected_unpatched"] = True
+        write_decision()
+        self.env["ISO_SHA256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "exact artifact bytes"):
+            self.read("os")
+        self.env["ISO_SHA256"] = verify.OS_CONDITIONAL_INSTALLER.removeprefix("sha256:")
+        grub["status"] = "fixed"
+        del grub["decision_sha256"]
+        other = self.findings["CVE-2026-139281"]
+        other["status"] = "owner-accepted-conditional"
+        with self.assertRaisesRegex(ValueError, "without clearance"):
+            self.read("os")
+
     def test_required_and_new_tracked_findings(self):
         self.write_decision()
         self.record["findings"].remove(self.findings["CVE-2026-139881"])

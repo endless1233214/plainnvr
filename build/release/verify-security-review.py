@@ -36,6 +36,7 @@ REQUIRED = {
         "CVE-2026-93544", "CVE-2026-93545", "CVE-2026-94281", "CVE-2026-94282", "CVE-2026-94283",
         "CVE-2026-94284", "CVE-2026-94285", "CVE-2026-94286", "CVE-2026-94287", "CVE-2026-109088",
         "CVE-2026-109089", "CVE-2026-109090", "CVE-2026-4367",
+        "CVE-2026-136524",
     },
 }
 ALIASES = {"GHSA-w67g-5rqw-f597": "GO-2026-6278"}
@@ -45,6 +46,9 @@ DISPOSITIONS = {
     "uncertain-attribution": "separate-owner-decision",
 }
 UNCERTAIN_ATTRIBUTION = {"CVE-2025-25468"}
+OS_CONDITIONAL_DECISION = "CVE-2026-136524"
+OS_CONDITIONAL_SOURCE = "2a3939ab92239379415d0dad3a9a25d9baa4708c"
+OS_CONDITIONAL_INSTALLER = "sha256:74a2bc06e215b3d12effc336277af123bd8a9b325ca4ff44a18a153014fa3485"
 
 
 def require(condition, message):
@@ -113,6 +117,38 @@ def verify_uncertain_attribution(root, path, expected, finding, reviewed, now, f
             f"{advisory} attribution decision must be current and precede the review")
 
 
+def verify_os_conditional_decision(root, path, expected, finding, reviewed, now, files):
+    """Permit only the owner's exact revision 22 GRUB installer-media decision."""
+    advisory = finding["id"]
+    require(advisory == OS_CONDITIONAL_DECISION
+            and expected["product"] == "os"
+            and expected["source_commit"] == OS_CONDITIONAL_SOURCE
+            and expected["artifacts"]["installer"] == OS_CONDITIONAL_INSTALLER,
+            "Conditional risk decision is limited to the frozen revision 22 OS installer")
+    decision_path = root / "decisions" / f"{path.stem}-{advisory}.json"
+    require(decision_path.is_file() and not decision_path.is_symlink(),
+            f"{advisory} needs a separate exact-artifact owner decision")
+    data = decision_path.read_bytes()
+    require(finding.get("decision_sha256") == "sha256:" + hashlib.sha256(data).hexdigest(),
+            f"{advisory} conditional decision digest mismatch")
+    decision = json.loads(data)
+    require(all(decision.get(key) == value for key, value in expected.items())
+            and decision.get("advisory") == advisory
+            and decision.get("decision") == "accept-conditional-installer-media-risk"
+            and decision.get("affected_unpatched") is True,
+            f"{advisory} needs the owner's explicit affected, unpatched, exact-artifact decision")
+    for field in ("exposure_conditions", "controlled_media", "remaining_risk", "secure_boot_limit", "monitoring"):
+        require(isinstance(decision.get(field), str) and decision[field].strip(),
+                f"{advisory} conditional decision lacks {field}")
+    require(decision["evidence_ref"] == finding["evidence"]
+            and decision["evidence_file"] == finding["evidence_file"]
+            and decision["evidence_sha256"] == files[finding["evidence_file"]],
+            f"{advisory} conditional decision lacks matching immutable evidence")
+    decided = datetime.fromisoformat(decision["decided_at"])
+    require(decided.utcoffset() is not None and now - MAX_AGE <= decided <= reviewed,
+            f"{advisory} conditional decision must be current and precede the review")
+
+
 def read_review(kind, env, root=Path("build/release/security-reviews"), now=None):
     require(kind in COVERAGE, "Unknown security review product")
     if kind == "docker":
@@ -147,11 +183,16 @@ def read_review(kind, env, root=Path("build/release/security-reviews"), now=None
         require(advisory not in seen, f"Duplicate advisory ID or alias: {advisory}")
         seen.add(advisory)
         applicability = finding["applicability"]
-        require(applicability in DISPOSITIONS and DISPOSITIONS[applicability] == finding["status"],
+        conditional = (kind == "os" and advisory == OS_CONDITIONAL_DECISION
+                       and applicability == "confirmed-applicable"
+                       and finding["status"] == "owner-accepted-conditional")
+        require(conditional or (applicability in DISPOSITIONS and DISPOSITIONS[applicability] == finding["status"]),
                 f"{advisory} has an applicable finding without clearance")
         require(finding["basis"].strip() and re.fullmatch(r"https://\S+", finding["evidence"])
                 and finding["evidence_file"] in files, f"{advisory} is missing verified review evidence")
-        if applicability == "uncertain-attribution":
+        if conditional:
+            verify_os_conditional_decision(root, path, expected, finding, reviewed, now, files)
+        elif applicability == "uncertain-attribution":
             verify_uncertain_attribution(root, path, expected, finding, reviewed, now, files)
         else:
             require("decision_sha256" not in finding, f"{advisory} has a conflicting attribution decision")
