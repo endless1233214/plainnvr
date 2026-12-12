@@ -165,6 +165,21 @@ class SecurityReviewTests(unittest.TestCase):
             self.read("os")
         decision["affected_unpatched"] = True
         write_decision()
+        decision["decided_at"] = (self.now - timedelta(days=8)).isoformat()
+        write_decision()
+        with self.assertRaisesRegex(ValueError, "must be current"):
+            self.read("os")
+        decision["decided_at"] = self.now.isoformat()
+        decision["evidence_sha256"] = "sha256:" + "0" * 64
+        write_decision()
+        with self.assertRaisesRegex(ValueError, "matching immutable evidence"):
+            self.read("os")
+        decision["evidence_sha256"] = self.index["files"]["scan.json"]
+        write_decision()
+        grub["decision_sha256"] = "sha256:" + "0" * 64
+        with self.assertRaisesRegex(ValueError, "decision digest mismatch"):
+            self.read("os")
+        write_decision()
         self.env["ISO_SHA256"] = "f" * 64
         with self.assertRaisesRegex(ValueError, "exact artifact bytes"):
             self.read("os")
