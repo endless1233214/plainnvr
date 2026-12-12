@@ -9,7 +9,7 @@ from unittest.mock import patch
 from unittest.mock import Mock
 from urllib.error import HTTPError
 
-from app import server
+from app import media_relay, server
 
 
 class CapturedHandler(server.NvrHandler):
@@ -265,6 +265,18 @@ class MediaHealthTests(unittest.TestCase):
             self.assertEqual(manager.status()["restart_count"], 1)
             self.assertEqual([json.loads(line)["event"] for line in manager.incident_path.read_text().splitlines()],
                              ["started", "started"])
+
+    def test_persistent_incident_file_rotates_and_is_private(self):
+        with TemporaryDirectory() as folder:
+            manager = server.Go2RTCManager()
+            manager.data_dir = Path(folder)
+            manager.incident_path = Path(folder) / "go2rtc-incidents.jsonl"
+            with patch.object(media_relay, "INCIDENT_LIMIT_BYTES", 100):
+                for number in range(6):
+                    manager._record_incident("fixture", sequence=number)
+            self.assertTrue(manager.incident_path.with_suffix(".previous.jsonl").is_file())
+            self.assertLess(manager.incident_path.stat().st_size, 200)
+            self.assertEqual(manager.incident_path.stat().st_mode & 0o777, 0o600)
 
 
 if __name__ == "__main__":
