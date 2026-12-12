@@ -77,10 +77,20 @@ Docker manifests: 0.1.8
   code 1, at 100% rollout with no unpublished changes. Play app signing is
   active. Its upload-key SHA-256 certificate fingerprint is
   `AC:98:97:3B:78:53:A6:9A:D3:BA:4F:0D:09:73:D7:AB:01:6C:56:24:B1:30:07:61:BD:97:A3:FA:AF:C6:3D:A8`.
-  The matching private upload key has not been found in the inspected project
-  paths. Code 2 remains an unsigned engineering candidate until that key is
-  available and a signed in-place update is tested. Do not reset the Play
-  upload key merely to advance this release.
+  A matching PKCS#12 upload-key archive and certificate were located in the
+  owner's credential store; the certificate fingerprint independently matches
+  Play Console. Two existing signed AAB copies from the initial Android work
+  also carry that upload certificate. Its import password has not yet been
+  recovered. Code 2 remains
+  an unsigned engineering candidate until the existing key is unlocked and a
+  signed in-place update is tested. Do not reset the Play upload key merely
+  to advance this release.
+- The offline `:app:bundleRelease` task produced an unsigned AAB for 0.1.1
+  code 2, SHA-256
+  `5d6131a448d487464d1761e1574de4b15c209ca91776a7e6182c5db682f2999c`.
+  `jarsigner -verify` confirms it is unsigned. It is preserved as
+  `Android/PlainNVR-Android-0.1.1-code2-unsigned.aab` in the private mobile
+  archive; the owner must unlock the existing upload key at a local prompt.
 - The reviewed CVE-2026-148124 fix changes Chromium Blink's browser
   Encoded Transform implementation. PlainNVR's native Apple WebRTC package
   does not bundle Blink, so this Chrome advisory does not apply to its native
@@ -90,6 +100,16 @@ Docker manifests: 0.1.8
   `2XC4MPD9AK`. The unsigned WebRTC 159 candidate uses provisional version
   1.0.1 (2026121103), ZIP SHA-256
   `f6d6512410470f5a70b416d5882c15e787d915f72c91f8094078a815cc1549d2`.
+  A later focused iPhone-only live-audio correction from Mac commit
+  `223908bfe023b5266ce2ee87e38ff92a3e1b839d` is integrated here.
+  Its unsigned 1.0.1 (2026121104) ZIP SHA-256 is
+  `62f4ee3890176a6d4eeb816bb8d518857c8bbc0b6d9bab4aa41d74bd67b79a2f`.
+  Against the unchanged published Docker 0.1.9 manifest, the iOS simulator
+  output tap measured actual 880 Hz AAC HLS audio and 440 Hz Opus WebRTC
+  audio, plus mute/unmute, switching, video-only live view, AAC recording
+  playback and seeking. The client keeps HLS when WebRTC supplies video
+  without audio. Evidence and checksums are archived under
+  `Z:/Workspace/PlainNVR-Apple-Zoom-2026-12-11/WebRTC-159/Login-Deadline/AAC-Audio/`.
   The public App Store marketing version is 1.0, and a
   paired iPhone has developer build 1.0 (2026092302). The current live App
   Store and TestFlight build numbers remain unverified without App Store
@@ -98,7 +118,11 @@ Docker manifests: 0.1.8
 - Android still uses HLS. Native WebRTC parity is tracked separately in
   [issue #64](https://github.com/endless1233214/plainnvr/issues/64).
 
-Physical Wi-Fi and VPN transitions, physical optical PTZ, audible output and a
-signed store upgrade remain unverified. The detailed iPhone 0.1.9, login
+Physical Wi-Fi and VPN transitions, physical optical PTZ, audible device output
+and a signed store upgrade remain unverified. The owner directed us to use
+simulator, emulator and synthetic fixtures as the available release basis and
+to label the physical gaps rather than require unavailable hardware. A go2rtc
+fixture subprocess restarted once under normal camera switching; its fault
+message was not retained and its cause is unconfirmed. The detailed iPhone 0.1.9, login
 deadline and release identity records are in the private Apple WebRTC 159
 handoff. No store submission or server build is part of this candidate.
