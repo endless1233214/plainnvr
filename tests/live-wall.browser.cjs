@@ -16,8 +16,10 @@ class FixturePlayer extends HTMLElement {
   connectedCallback() { metrics.connects++; }
   disconnectedCallback() { metrics.disconnects++; if (this.active) this.stop(); }
   start(stream) { if (this.active) this.stop(); this.active = true; this.hidden = false;
-    this.stream = stream; metrics.starts++; }
-  stop() { if (this.active) metrics.stops++; this.active = false; this.hidden = true; }
+    this.stream = stream; metrics.starts++;
+    this.socket = new WebSocket("ws://plainnvr.invalid/go2rtc/api/ws?src=" + encodeURIComponent(stream)); }
+  stop() { if (this.active) metrics.stops++; this.active = false; this.hidden = true;
+    this.socket?.close(); this.socket = null; }
 }
 customElements.define("plainnvr-live-player", FixturePlayer);
 function escapeHtml(value) { return String(value).replaceAll("<", "&lt;"); }
@@ -68,6 +70,18 @@ async function main() {
     args: ["--no-sandbox", "--disable-gpu"] });
   try {
     const page = await browser.newPage({ viewport: { width: 1800, height: 1100 } });
+    const sockets = { active: 0, opened: 0, closed: 0 };
+    await page.routeWebSocket("**/go2rtc/api/ws?src=*", (socket) => {
+      sockets.active++;
+      sockets.opened++;
+      socket.onClose(() => { sockets.active--; sockets.closed++; });
+    });
+    async function expectSockets(expected) {
+      for (let attempt = 0; attempt < 30 && sockets.active !== expected; attempt++) {
+        await page.waitForTimeout(20);
+      }
+      assert.equal(sockets.active, expected, "active browser WebSocket consumers");
+    }
     await page.route("**/*", async (route) => {
       const name = new URL(route.request().url()).pathname;
       if (name === "/") return route.fulfill({ contentType: "text/html", body: fs.readFileSync(path.join(root, "index.html")) });
@@ -84,6 +98,7 @@ async function main() {
     assert.deepEqual(view.ids, []);
     assert.equal(view.empty, 1);
     assert.equal(view.active, 0);
+    await expectSockets(0);
 
     for (const count of [1, 2, 4, 6, 9]) {
       await page.evaluate((count) => {
@@ -103,6 +118,7 @@ async function main() {
       assert.equal(new Set(view.ids).size, count, "Auto has no duplicates");
       assert.equal(view.empty, 0, "initial loading tile removed");
       assert.equal(view.active, count, "one live player per selected camera");
+      await expectSockets(count);
       assert.equal(view.columns, count <= 1 ? 1 : count <= 4 ? 2 : 3);
       assert.equal(new Set(view.positions.map((position) => position[1])).size,
         Math.ceil(count / view.columns), "Auto has only occupied rows");
@@ -116,9 +132,15 @@ async function main() {
     }
 
     const beforeRefresh = await snapshot(page);
+    await page.evaluate(() => { window.fixturePicker =
+      document.querySelector('select[aria-label="Camera for position 1"]'); });
     await page.evaluate(() => { state.recorders["camera-1"] = { running: true }; plainNvrUi.render(); });
     view = await snapshot(page);
     assert.deepEqual(view.metrics, beforeRefresh.metrics, "status refresh retains player DOM and connections");
+    assert.equal(await page.evaluate(() => window.fixturePicker ===
+      document.querySelector('select[aria-label="Camera for position 1"]')), true,
+      "status refresh preserves an open camera picker");
+    await expectSockets(9);
 
     await page.locator('.camera-picker summary').click();
     await page.locator('select[aria-label="Camera for position 1"]').selectOption("camera-3");
@@ -127,9 +149,11 @@ async function main() {
     assert.equal(new Set(view.ids).size, 8, "duplicate selection creates no second player");
     assert.equal(view.ids[0], "camera-3", "selected camera stays in chosen position");
     assert.equal(view.active, 8);
+    await expectSockets(8);
     await page.evaluate(() => { localStorage.removeItem("plainnvr-live-wall-cameras"); plainNvrUi.render(); });
     view = await snapshot(page);
     assert.equal(view.ids.length, 9);
+    await expectSockets(9);
     await page.locator('.camera-picker summary').click();
 
     await page.locator('.wall-tile[data-camera-id="camera-3"] [data-focus]').click();
@@ -137,28 +161,34 @@ async function main() {
     assert.equal(view.active, 1, "Focus has exactly one consumer");
     assert.equal(view.focusHidden, false);
     assert.equal(view.wallHidden, true);
+    await expectSockets(1);
     const beforeFocusRefresh = view.metrics;
     await page.evaluate(() => plainNvrUi.render());
     view = await snapshot(page);
     assert.deepEqual(view.metrics, beforeFocusRefresh, "refresh does not restart suspended wall");
+    await expectSockets(1);
 
     for (let pass = 0; pass < 3; pass++) {
       await page.locator("#backToCameras").click();
       view = await snapshot(page);
       assert.equal(view.active, 9, "Back restores wall selection");
       assert.equal(view.focusHidden, true);
+      await expectSockets(9);
       await page.locator('.wall-tile[data-camera-id="camera-3"] [data-focus]').click();
       view = await snapshot(page);
       assert.equal(view.active, 1, "repeated Focus remains exclusive");
+      await expectSockets(1);
     }
     await page.locator("#backToCameras").click();
     await page.locator("#wallLayout").selectOption("4");
     view = await snapshot(page);
     assert.equal(view.ids.length, 4);
     assert.equal(view.active, 4);
+    await expectSockets(4);
     await page.locator("#wallLayout").selectOption("auto");
     view = await snapshot(page);
     assert.equal(view.ids.length, 9);
+    await expectSockets(9);
     await page.setViewportSize({ width: 700, height: 1100 });
     view = await snapshot(page);
     assert.equal(view.columns, 1, "mobile responsive wall");

@@ -246,9 +246,14 @@
     const auto = (el("wallLayout")?.value || "auto") === "auto";
     const slots = selectedWallSlots();
     const pickerSlots = auto && slots.length < 9 ? [...slots, ""] : slots;
+    const cameras = state.cameras || [];
+    const signature = JSON.stringify([auto, pickerSlots,
+      cameras.map((camera) => [String(camera.id), camera.name])]);
+    if (target.dataset.signature === signature) return;
+    target.dataset.signature = signature;
     target.innerHTML = "";
 
-    if (!(state.cameras || []).length) {
+    if (!cameras.length) {
       target.innerHTML = '<div class="empty">No cameras configured.</div>';
       return;
     }
@@ -261,7 +266,7 @@
       const select = document.createElement("select");
       select.setAttribute("aria-label", `Camera for position ${index + 1}`);
       select.innerHTML = '<option value="">Empty</option>';
-      (state.cameras || []).forEach((camera) => {
+      cameras.forEach((camera) => {
         const option = document.createElement("option");
         option.value = String(camera.id);
         option.textContent = camera.name;
