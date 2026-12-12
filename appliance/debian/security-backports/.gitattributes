@@ -1,0 +1,5 @@
+patches/*.patch text eol=lf
+patches.lock text eol=lf
+*.sh text eol=lf
+graphical-sources.lock text eol=lf
+libx11-trixie.symbols text eol=lf
