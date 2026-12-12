@@ -72,12 +72,15 @@ Docker manifests: 0.1.8
   `Android/release-runtime-dependencies-626654b.txt` (SHA-256
   `e8363cbe311323ba3cebf499c8e3bb4696c80002970c96b87346b3b402d3a95a`);
   the older listing remains preserved as historical evidence.
-- The public Google Play listing still describes the initial release and shows
-  an October 11 update date. The repository's initial Play release source used
-  version 0.1.0, code 1. Neither the current Play Console build record nor the
-  upload signing identity was available in the checkout or preserved mobile
-  evidence. Confirm both before preparing a signed in-place update; code 2 is
-  an engineering candidate, not a verified store submission number.
+- Authenticated Play Console readback on December 11 confirms package
+  `com.versarepair.plainnvr_companion` and production release `1 (0.1.0)`,
+  code 1, at 100% rollout with no unpublished changes. Play app signing is
+  active. Its upload-key SHA-256 certificate fingerprint is
+  `AC:98:97:3B:78:53:A6:9A:D3:BA:4F:0D:09:73:D7:AB:01:6C:56:24:B1:30:07:61:BD:97:A3:FA:AF:C6:3D:A8`.
+  The matching private upload key has not been found in the inspected project
+  paths. Code 2 remains an unsigned engineering candidate until that key is
+  available and a signed in-place update is tested. Do not reset the Play
+  upload key merely to advance this release.
 - The reviewed CVE-2026-148124 fix changes Chromium Blink's browser
   Encoded Transform implementation. PlainNVR's native Apple WebRTC package
   does not bundle Blink, so this Chrome advisory does not apply to its native
