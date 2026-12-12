@@ -16,7 +16,7 @@ vault api "repos/$OS_STAGE_REPO" | jq -e --arg owner "$OWNER" --arg repo "$OS_ST
     (.full_name | ascii_downcase) == ($repo | ascii_downcase)
 ' >/dev/null
 tag=$(vault api "repos/$OS_STAGE_REPO/releases/$OS_STAGE_RELEASE_ID" |
-    jq -er --arg id "$OS_STAGE_RELEASE_ID" 'select(.draft and (.id | tostring) == $id) | .tag_name')
+    jq -er --arg id "$OS_STAGE_RELEASE_ID" 'select(.draft == false and .prerelease == true and .published_at != null and (.id | tostring) == $id) | .tag_name')
 [[ "$tag" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]]
 case "$1" in
     check) exit 0 ;;
@@ -28,7 +28,7 @@ case "$1" in
         digest=$(sha256sum "$scratch/archive.zip" | cut -d ' ' -f 1)
         prefix="$GITHUB_RUN_ID-$digest.part-"
         split -b 512M -d -a 4 "$scratch/archive.zip" "$scratch/$prefix"
-        # The default upload refuses overwrites. The verified private draft is the only destination.
+        # The default upload refuses overwrites. The verified private staging prerelease is the only destination.
         vault release upload "$tag" "$scratch/$prefix"* --repo "$OS_STAGE_REPO" >/dev/null
         {
             printf 'Private signing run ID `%s`\n\n' "$GITHUB_RUN_ID"
