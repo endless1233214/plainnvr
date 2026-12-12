@@ -2,7 +2,9 @@
 
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -72,6 +74,26 @@ class CandidateImportTests(unittest.TestCase):
         replacement.symlink_to(self.root / self.iso)
         with self.assertRaisesRegex(ValueError, "Missing candidate input"):
             self.verify()
+
+    def test_windows_exported_source_tar_matches_on_linux(self):
+        repo = self.root / "repo"
+        repo.mkdir()
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        subprocess.run(["git", "-C", str(repo), "config", "user.name", "Fixture"], check=True)
+        subprocess.run(["git", "-C", str(repo), "config", "user.email", "fixture@example.invalid"], check=True)
+        (repo / "README.md").write_bytes(b"first line\nsecond line\n")
+        subprocess.run(["git", "-C", str(repo), "add", "README.md"], check=True)
+        subprocess.run(["git", "-C", str(repo), "commit", "-qm", "Fixture"], check=True)
+        source = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+        exported = subprocess.check_output(
+            ["git", "-C", str(repo), "-c", "core.autocrlf=true", "archive", "--format=tar", source]
+        )
+        previous = Path.cwd()
+        try:
+            os.chdir(repo)
+            self.assertEqual(IMPORT.git_archive_digest(source), digest(exported))
+        finally:
+            os.chdir(previous)
 
 
 if __name__ == "__main__":

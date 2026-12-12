@@ -21,7 +21,9 @@ def digest(stream):
 
 
 def git_archive_digest(source):
-    process = subprocess.Popen(["git", "archive", "--format=tar", source], stdout=subprocess.PIPE)
+    # The preserved source tar was made by Windows Git with autocrlf enabled.
+    # Pin that export conversion so Linux CI reproduces the exact tar bytes.
+    process = subprocess.Popen(["git", "-c", "core.autocrlf=true", "archive", "--format=tar", source], stdout=subprocess.PIPE)
     try:
         result = digest(process.stdout)
     finally:
