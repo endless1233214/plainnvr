@@ -8,6 +8,11 @@ on:
         type: boolean
         required: true
         default: false
+      os_vault_read_diagnostic:
+        description: Identify the private vault read credential's failing API endpoint
+        type: boolean
+        required: true
+        default: false
   pull_request:
     branches: [main, development/docker, development/os]
   push:
@@ -82,3 +87,22 @@ jobs:
           bash build/release/private-os-stage.sh get restored.zip
           test "$(unzip -p restored.zip disposable-fixture.txt)" = "PlainNVR disposable OS vault fixture for run $GITHUB_RUN_ID"
           unzip -p restored.zip SHA256SUMS | grep -Fx "$(unzip -p restored.zip disposable-fixture.txt | sha256sum | cut -d ' ' -f 1)  disposable-fixture.txt"
+
+  os_vault_read_diagnostic:
+    if: github.event_name == 'workflow_dispatch' && inputs.os_vault_read_diagnostic && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    environment: plainnvr-os-publication
+    steps:
+      - name: Identify failing read-only vault endpoint
+        env:
+          OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+          OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo 'GET /repos/{owner}/{repo}'
+          GH_TOKEN="$OS_STAGE_TOKEN" gh api "repos/$OS_STAGE_REPO" --jq '{private, visibility, full_name}'
+          echo 'GET /repos/{owner}/{repo}/releases/{release_id}'
+          GH_TOKEN="$OS_STAGE_TOKEN" gh api "repos/$OS_STAGE_REPO/releases/$OS_STAGE_RELEASE_ID" --jq '{id, draft, prerelease, tag_name}'
+          echo 'GET /repos/{owner}/{repo}/releases/{release_id}/assets'
+          GH_TOKEN="$OS_STAGE_TOKEN" gh api "repos/$OS_STAGE_REPO/releases/$OS_STAGE_RELEASE_ID/assets" --jq '[.[] | {id, name, size}]'
