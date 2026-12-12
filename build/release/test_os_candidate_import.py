@@ -1,0 +1,78 @@
+"""Ensure the OS import rejects altered source and artifact inputs."""
+
+import hashlib
+import importlib.util
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+
+SCRIPT = Path(__file__).with_name("verify-os-candidate-import.py")
+SPEC = importlib.util.spec_from_file_location("os_candidate_import", SCRIPT)
+IMPORT = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(IMPORT)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class CandidateImportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.iso = "plainnvr-os-0.2.4-installer22-amd64.hybrid.iso"
+        self.bundle = "plainnvr-os-0.2.4-amd64.CI-TEST.raucb"
+        self.contents = {
+            "source.tar": b"frozen source archive fixture",
+            "ci-test-public.pem": b"test certificate fixture",
+            self.iso: b"frozen installer fixture",
+            self.bundle: b"frozen signed bundle fixture",
+        }
+        for name, data in self.contents.items():
+            (self.root / name).write_bytes(data)
+        self.args = SimpleNamespace(
+            source="a" * 40, iso_name=self.iso, iso_sha256=digest(self.contents[self.iso]),
+            bundle_name=self.bundle, bundle_sha256=digest(self.contents[self.bundle]),
+            cert_sha256=digest(self.contents["ci-test-public.pem"]),
+            source_tar=str(self.root / "source.tar"), test_cert=str(self.root / "ci-test-public.pem"),
+            iso=str(self.root / self.iso), bundle=str(self.root / self.bundle),
+        )
+
+    def verify(self, source_digest=None):
+        with patch.object(IMPORT, "git_archive_digest", return_value=source_digest or digest(self.contents["source.tar"])):
+            IMPORT.verify(self.args)
+
+    def test_exact_inputs_pass(self):
+        self.verify()
+
+    def test_altered_installer_and_certificate_are_rejected(self):
+        (self.root / self.iso).write_bytes(b"altered installer")
+        with self.assertRaisesRegex(ValueError, "approved bytes"):
+            self.verify()
+        (self.root / self.iso).write_bytes(self.contents[self.iso])
+        (self.root / "ci-test-public.pem").write_bytes(b"altered certificate")
+        with self.assertRaisesRegex(ValueError, "approved bytes"):
+            self.verify()
+
+    def test_wrong_source_commit_bytes_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "approved bytes: source.tar"):
+            self.verify(source_digest=digest(b"different Git commit"))
+
+    def test_symlink_and_wrong_path_are_rejected(self):
+        replacement = self.root / "not-the-original.iso"
+        replacement.write_bytes(self.contents[self.iso])
+        self.args.iso = str(replacement)
+        with self.assertRaisesRegex(ValueError, "Missing candidate input"):
+            self.verify()
+        replacement.unlink()
+        replacement.symlink_to(self.root / self.iso)
+        with self.assertRaisesRegex(ValueError, "Missing candidate input"):
+            self.verify()
+
+
+if __name__ == "__main__":
+    unittest.main()
