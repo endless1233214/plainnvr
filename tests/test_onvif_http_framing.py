@@ -1,12 +1,21 @@
 """Disposable HTTP fixtures for the ONVIF response-framing correction."""
 
+import hashlib
+import http.client
 import os
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from unittest import mock
 
 from app.onvif_client import OnvifError, soap_post
+
+
+CORRECTED_CLIENT_HASHES = {
+    "3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a",  # Docker 3.14.11
+    "79217d4f16fef33de42d4dfa8131ab0f8c171e83acebbd08b80da7a6e7061b19",  # Debian 3.13.5
+}
 
 
 class Camera(BaseHTTPRequestHandler):
@@ -45,8 +54,12 @@ class OnvifHTTPFramingTests(unittest.TestCase):
                  mock.patch.dict(os.environ, {"NO_PROXY": "127.0.0.1,localhost"}):
                 self.assertIn(b"<OK/>", soap_post(base + "/public", "<GetServices/>"))
                 self.assertIn(b"<OK/>", soap_post(base + "/private", "<ContinuousMove/>", credentials=("camera", "secret")))
-                with self.assertRaises(OnvifError):
-                    soap_post(base + "/conflict", "<GetServices/>")
+                # Host CI uses its own unpatched Python. The image/runtime test
+                # must reject this response once the corrected stdlib is present.
+                client_hash = hashlib.sha256(Path(http.client.__file__).read_bytes()).hexdigest()
+                if client_hash in CORRECTED_CLIENT_HASHES:
+                    with self.assertRaises(OnvifError):
+                        soap_post(base + "/conflict", "<GetServices/>")
             self.assertTrue(any(b"GetServices" in body for _, _, body in server.requests))
             self.assertTrue(any(b"ContinuousMove" in body and auth.startswith("Digest ")
                                 for _, auth, body in server.requests if auth))
