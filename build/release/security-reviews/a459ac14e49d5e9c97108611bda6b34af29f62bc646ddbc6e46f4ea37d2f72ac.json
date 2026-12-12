@@ -10,7 +10,8 @@
     ],
     "cpython": [
       "candidate-versions.txt",
-      "python-security-review.json"
+      "python-security-review.json",
+      "hosted-receipt-check.txt"
     ],
     "expat": [
       "candidate-versions.txt",
