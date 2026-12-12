@@ -23,15 +23,17 @@ WORKDIR /src
 COPY build/go2rtc/go.mod build/go2rtc/go.sum ./
 COPY build/go2rtc/rtsp-message-bounds.patch /rtsp-message-bounds.patch
 COPY build/go2rtc/rtsp-regressions.patch /rtsp-regressions.patch
+COPY build/go2rtc/mjpeg-fragment-bounds.patch /mjpeg-fragment-bounds.patch
 COPY build/go2rtc/write-provenance.sh /write-go2rtc-provenance.sh
 RUN patch -p1 --batch --forward --fuzz=0 < /rtsp-message-bounds.patch \
-    && patch -p1 --batch --forward --fuzz=0 < /rtsp-regressions.patch
+    && patch -p1 --batch --forward --fuzz=0 < /rtsp-regressions.patch \
+    && patch -p1 --batch --forward --fuzz=0 < /mjpeg-fragment-bounds.patch
 RUN go mod download && go mod verify \
-    && go test -mod=readonly ./internal/webrtc ./internal/hls ./internal/rtsp ./pkg/webrtc ./pkg/rtsp ./pkg/tcp ./pkg/bubble ./pkg/multitrans \
+    && go test -mod=readonly ./internal/webrtc ./internal/hls ./internal/rtsp ./pkg/webrtc ./pkg/rtsp ./pkg/tcp ./pkg/bubble ./pkg/multitrans ./pkg/mjpeg \
     && go list -deps . > /compiled-packages.txt \
     && ! grep -q '^golang.org/x/crypto/openpgp' /compiled-packages.txt \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /go2rtc . \
-    && sh /write-go2rtc-provenance.sh /go2rtc /rtsp-message-bounds.patch > /go2rtc-build.txt
+    && sh /write-go2rtc-provenance.sh /go2rtc /rtsp-message-bounds.patch /mjpeg-fragment-bounds.patch > /go2rtc-build.txt
 COPY build/go2rtc/collect-licenses.sh /collect-licenses.sh
 RUN sh /collect-licenses.sh
 
@@ -55,8 +57,14 @@ COPY build/python-expat/*.sh build/expat-security/patches.lock /build/python-exp
 COPY build/expat-security/patches/ /build/python-expat/patches/
 RUN sh /build/python-expat/build-extension.sh
 
+FROM ${PYTHON_IMAGE} AS python-http-build
+RUN apk add --no-cache patch
+COPY build/python-http/ /build/
+RUN sh /build/apply.sh
+
 FROM ${PYTHON_IMAGE} AS python-runtime
 COPY --from=python-expat-build /runtime/ /
+COPY --from=python-http-build /runtime/ /
 
 FROM python-runtime
 RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \

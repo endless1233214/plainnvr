@@ -2,6 +2,12 @@
 
 The Linux/amd64 build pins the official images `python:3.14.11-alpine3.24` and `golang:1.27.5-alpine3.24` by platform manifest digest in the Dockerfile. The Python preflight also uses the digest in `build/python-base.txt`. The Docker Official Images recipes and Docker Hub platform manifests were checked independently. Both go2rtc and tapoctl compile with Go 1.27.5 and local toolchain selection.
 
+The separate `build/python-http` stage applies the reviewed Python 3.14
+[CVE-2026-147483 backport](https://github.com/python/cpython/pull/163469) to
+the exact 3.14.11 standard-library `http.client` file. Its original, patch and
+patched hashes are checked before the corrected file enters the runtime; the
+interpreter and the existing Expat extension are not rebuilt for this fix.
+
 The official Python recipe uses the Python 3.14.11 source published December 8. Its SHA-256 is `700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335`. The published Sigstore bundle verified as `hugo@python.org` with issuer `https://github.com/login/oauth`. Source review confirms the retained fixes for CVE-2026-115557, CVE-2026-114583, CVE-2026-103995 and CVE-2026-116566.
 
 The checked-in standalone Expat inventory carries four independent corrections:

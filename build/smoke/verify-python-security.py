@@ -1,4 +1,5 @@
 import hashlib
+import http.client
 import json
 import platform
 import re
@@ -15,6 +16,7 @@ REQUIRED_ADVISORIES = {
     "CVE-2026-103995", "CVE-2026-116566", "CVE-2026-115506", "CVE-2026-113351",
     "CVE-2026-117610", "CVE-2026-118370", "CVE-2026-137951", "CVE-2026-137992",
     "CVE-2026-139881", "CVE-2026-141595", "CVE-2026-141596",
+    "CVE-2026-147483",
 }
 
 
@@ -79,6 +81,7 @@ def runtime_identity(mode, provider):
             raise SystemExit("The CPython XML accelerator did not parse normal XML.")
     return {
         "cpython_sha256": checksum(Path(sys.executable)),
+        "http_client_sha256": checksum(Path(http.client.__file__)),
         "loaded_libpython_sha256": checksum(libpython) if libpython else None,
         "pyexpat_sha256": checksum(Path(pyexpat.__file__)),
         "expat": ".".join(str(part) for part in pyexpat.version_info),

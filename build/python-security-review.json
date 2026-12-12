@@ -1,6 +1,7 @@
 {
   "base": {
     "cpython_sha256": "a79bf38761297994405e72d86bedfa7fe1b305b6d32d4d4c6edef454e25d7218",
+    "http_client_sha256": "922e97c46c5aa11c8e740b04fa6067a70387e990515f2eede82f9ba4463b8efd",
     "expat": "2.11.0",
     "expat_build": {
       "xml_char_bytes": 1,
@@ -15,6 +16,7 @@
   "base_image": "docker.io/library/python:3.14.11-alpine3.24@sha256:b8f5174b16f934d2047c97e786a23feea51dd7e91b157ed72338bc3d0a26aee5",
   "candidate": {
     "cpython_sha256": "a79bf38761297994405e72d86bedfa7fe1b305b6d32d4d4c6edef454e25d7218",
+    "http_client_sha256": "3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a",
     "expat": "2.11.0",
     "expat_build": {
       "xml_char_bytes": 1,
@@ -28,6 +30,7 @@
   },
   "expat_provider": "patched-system",
   "fix_evidence": {
+    "CVE-2026-147483": "https://github.com/python/cpython/pull/163469",
     "CVE-2026-103995": "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
     "CVE-2026-113351": "https://github.com/libexpat/libexpat/releases/tag/R_2_10_0",
     "CVE-2026-114583": "https://www.python.org/downloads/release/python-31411/",
