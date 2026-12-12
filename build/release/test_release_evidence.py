@@ -44,6 +44,10 @@ class ReleaseEvidenceTests(unittest.TestCase):
         self.job = {"name": job, "conclusion": "success", "steps": [
             {"name": step, "conclusion": "success"} for step in checks
         ]}
+        self.signing_run = dict(self.run, path=".github/workflows/os-qualified-release.yml")
+        self.signing_job = {"name": "sign", "conclusion": "success", "steps": [
+            {"name": "Stage exact signed bytes in the private release vault", "conclusion": "success"}
+        ]}
         self.input = {"expired": False, "digest": "sha256:" + self.env["ARCHIVE_SHA256"]}
         self.report = {
             "result": "pass", "stage": stage, "version": self.env["VERSION"],
@@ -79,6 +83,8 @@ class ReleaseEvidenceTests(unittest.TestCase):
         api = {
             "workflows/qualify-os-release.yml": {"id": 5, "path": control.WORKFLOW, "state": "active"},
             "runs/41": self.run, "runs/41/attempts/2/jobs?per_page=100": {"jobs": [self.job]},
+            "runs/71": self.signing_run,
+            "runs/71/attempts/2/jobs?per_page=100": {"jobs": [self.signing_job]},
             "artifacts/71": self.input, "runs/41/artifacts?per_page=100": {"artifacts": [self.evidence]},
             "artifacts/99/zip": data + b"corrupt" if corrupt else data,
         }
@@ -91,6 +97,12 @@ class ReleaseEvidenceTests(unittest.TestCase):
     def test_complete_official_qualification(self):
         self.fixture("publish")
         self.check()
+
+    def test_publish_requires_successful_private_staging(self):
+        self.fixture("publish")
+        self.signing_job["steps"][0]["conclusion"] = "skipped"
+        with self.assertRaisesRegex(ValueError, "Private staging did not pass"):
+            self.check()
 
     def test_wrong_producer_run(self):
         forged = {"workflow_id": 8, "path": ".github/workflows/arbitrary.yml", "event": "push",

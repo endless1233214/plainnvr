@@ -1,0 +1,26 @@
+name: Validate PlainNVR release controls
+
+on:
+  pull_request:
+    branches: [main, development/docker, development/os]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out prospective protected merge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify signed evidence and release policy controls
+        run: python3 -m unittest discover -s build/release -p 'test_*.py' -v
+      - name: Verify disposable private stage controls
+        run: |
+          bash build/release/test-private-os-stage.sh build/release/private-os-stage.sh
+          bash build/release/test-private-docker-stage.sh

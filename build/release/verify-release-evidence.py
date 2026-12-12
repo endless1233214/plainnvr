@@ -76,9 +76,22 @@ def verify(e, api=read_api, signers=SIGNERS_PATH):
         all(sum(step["name"] == name and step["conclusion"] == "success" for step in steps) == 1 for name in checks),
         "A required qualification test was absent, skipped, or unsuccessful",
     )
-    artifact = api(f"{prefix}/artifacts/{artifact_id}")
-    require(not artifact["expired"] and artifact["digest"] == "sha256:" + e["ARCHIVE_SHA256"],
-            "The input artifact's archive digest does not match the approved digest")
+    if stage == "sign":
+        artifact = api(f"{prefix}/artifacts/{artifact_id}")
+        require(not artifact["expired"] and artifact["digest"] == "sha256:" + e["ARCHIVE_SHA256"],
+                "The input artifact's archive digest does not match the approved digest")
+    else:
+        signing_path = ".github/workflows/os-qualified-release.yml"
+        signing = api(f"{prefix}/runs/{artifact_id}")
+        require(signing.get("path") == signing_path and signing.get("event") == "workflow_dispatch"
+                and signing.get("head_branch") == default_branch and signing.get("conclusion") == "success"
+                and signing.get("head_repository", {}).get("full_name") == repo,
+                "Private archive did not originate from a successful protected OS release run")
+        signing_jobs = api(f"{prefix}/runs/{artifact_id}/attempts/{signing['run_attempt']}/jobs?per_page=100")
+        require(any(job["name"] == "sign" and job["conclusion"] == "success"
+                    and any(step["name"] == "Stage exact signed bytes in the private release vault"
+                            and step["conclusion"] == "success" for step in job["steps"])
+                    for job in signing_jobs["jobs"]), "Private staging did not pass")
 
     expected_name = f"plainnvr-os-{version}-{stage}-evidence-attempt-{attempt}"
     candidates = api(f"{prefix}/runs/{run_id}/artifacts?per_page=100")["artifacts"]

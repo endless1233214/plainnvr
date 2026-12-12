@@ -142,8 +142,10 @@ def verify_release_history(env, get=api):
             "Exact qualified source must be integrated into the protected release history")
     legacy = f"repos/{repo}/actions/workflows/{LEGACY_WORKFLOW_ID}"
     old = get(legacy)
-    require(old["id"] == LEGACY_WORKFLOW_ID and old["path"] == LEGACY_QUALIFIER and old["state"] == "disabled_manually",
-            "The legacy Docker publication workflow must be disabled by repository workflow ID")
+    require(old["id"] == LEGACY_WORKFLOW_ID and old["path"] == LEGACY_QUALIFIER
+            and old["state"] in ("disabled_manually", "deleted")
+            and not Path(LEGACY_QUALIFIER).exists(),
+            "The legacy Docker publication workflow must be disabled or deleted and absent from release history")
     for status in ("queued", "in_progress", "requested", "waiting", "pending"):
         require(get(f"{legacy}/runs?status={status}&per_page=1")["total_count"] == 0,
                 f"Legacy Docker publication workflow still has a {status} run")
@@ -204,8 +206,15 @@ def verify_inputs(env):
         require(re.fullmatch(HEX_DIGEST, env["PREVIOUS_LATEST"]), "Enter the current latest digest")
         return
 
-    require(re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", artifact_id), "Invalid qualification run or artifact ID")
     require(re.fullmatch(HEX_DIGEST, archive), "Invalid qualification archive digest")
+    if env["QUALIFICATION_KIND"] == "local-signed":
+        require(not run_id and not artifact_id and not env["RESTORE_ARTIFACT_ID"],
+                "Local qualification cannot claim a hosted run or restore receipt")
+        require(re.fullmatch(HEX_DIGEST, env["LOCAL_ATTESTATION_DIGEST"]), "Invalid local attestation digest")
+        subprocess.run([sys.executable, "build/release/docker-local-qualification.py", "verify"], check=True)
+        return
+    require(env["QUALIFICATION_KIND"] == "hosted", "Unknown qualification type")
+    require(re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", artifact_id), "Invalid qualification run or artifact ID")
     if env["RESTORE_ARTIFACT_ID"]:
         require(re.fullmatch(r"[0-9]+", env["RESTORE_ARTIFACT_ID"]), "Invalid restore transfer artifact ID")
         restore_receipt(env)
@@ -248,6 +257,19 @@ def download_transfer(env):
 
 
 def prepare(env):
+    if env["QUALIFICATION_KIND"] == "local-signed":
+        record = json.loads((Path("build/release/docker-local-evidence") /
+                             f"{env['MANIFEST_DIGEST'][7:]}.json").read_bytes())
+        local_env = {**env, "LOCAL_EVIDENCE_ZIP_DIGEST": record["evidence_zip_sha256"]}
+        directory = Path("private-docker-stage")
+        directory.mkdir()
+        subprocess.run(["bash", "build/release/private-docker-stage.sh", str(directory)],
+                       check=True, env=local_env)
+        original = directory / "image.tar"
+        subprocess.run([sys.executable, "build/release/docker-local-qualification.py",
+                        "verify-private", str(original), str(directory / "evidence.zip")], check=True)
+        prepare_layout(original, Path("qualified-oci"), env["SOURCE"], env["MANIFEST_DIGEST"])
+        return
     if env["RESTORE_ARTIFACT_ID"]:
         download_transfer(env)
         original = verify_restored(env, RESTORE_DIR)

@@ -14,7 +14,10 @@ read_archive() {
     [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
     [[ "$ARCHIVE_SHA256" =~ ^[0-9a-f]{64}$ && "$ISO_SHA256" =~ ^[0-9a-f]{64}$ && "$BUNDLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
     local api="repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
-    gh api "$api/zip" > input.zip
+    if [[ "$1" == "$test_bundle" ]]; then
+        test ! -e input.zip
+        gh api "$api/zip" > input.zip
+    fi
     printf '%s  %s\n' "$ARCHIVE_SHA256" input.zip | sha256sum --check
     mkdir verified
     # Extract just the expected root-level files. The input ZIP controls

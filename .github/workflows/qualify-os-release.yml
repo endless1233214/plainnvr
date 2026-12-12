@@ -16,7 +16,7 @@ on:
         type: string
         required: true
       artifact_id:
-        description: Actions artifact ID
+        description: Test candidate artifact ID or private signing run ID
         type: string
         required: true
       archive_sha256:
@@ -84,10 +84,14 @@ jobs:
           revision="$(git show "$SOURCE:appliance/installer/REVISION")"
           [[ "$revision" =~ ^[1-9][0-9]*$ ]]
           export ISO="plainnvr-os-$VERSION-installer$revision-amd64.hybrid.iso"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" |
-            jq -e --arg digest "sha256:$ARCHIVE_SHA256" '.expired == false and .digest == $digest' >/dev/null
+          # A publish-stage receipt is signed by the commissioned private VM host.
+          # This public verification job receives only the receipt and its signature.
           python3 build/release/verify-vm-qualification.py verify
-          bash appliance/update/release-artifacts.sh "qualification-$STAGE"
+          if [[ "$STAGE" == sign ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" |
+              jq -e --arg digest "sha256:$ARCHIVE_SHA256" '.expired == false and .digest == $digest' >/dev/null
+            bash appliance/update/release-artifacts.sh qualification-sign
+          fi
       - name: Clean UEFI install and first boot
         run: python3 build/release/verify-vm-qualification.py check clean-uefi
       - name: Verify offline packages and kernel ABI

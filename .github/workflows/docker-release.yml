@@ -19,6 +19,14 @@ on:
         description: Approved Linux/amd64 OCI manifest digest (sha256 prefix)
         type: string
         required: true
+      qualification_kind:
+        description: Hosted PR run or separately signed local build evidence
+        type: choice
+        options: [hosted, local-signed]
+        required: true
+      local_attestation_digest:
+        description: SHA-256 of the protected signed local evidence record
+        type: string
       qualification_run:
         description: Native PR qualification run ID (version publication)
         type: string
@@ -52,6 +60,8 @@ env:
   VERSION: ${{ inputs.version }}
   SOURCE: ${{ inputs.source_commit }}
   MANIFEST_DIGEST: ${{ inputs.manifest_digest }}
+  QUALIFICATION_KIND: ${{ inputs.qualification_kind }}
+  LOCAL_ATTESTATION_DIGEST: ${{ inputs.local_attestation_digest }}
   QUALIFICATION_RUN: ${{ inputs.qualification_run }}
   ARTIFACT_ID: ${{ inputs.artifact_id }}
   ARCHIVE_DIGEST: ${{ inputs.archive_digest }}
@@ -89,6 +99,8 @@ jobs:
           printf 'gate=%s\n' "$gate" >> "$GITHUB_OUTPUT"
           printf 'Operation `%s`\n\nVersion `%s`\n\nSource `%s`\n\nManifest `%s`\n\nQualification run `%s`\n' \
             "$OPERATION" "$VERSION" "$SOURCE" "$MANIFEST_DIGEST" "$QUALIFICATION_RUN" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Qualification type `%s`\n\nLocal evidence `%s`\n' \
+            "$QUALIFICATION_KIND" "$LOCAL_ATTESTATION_DIGEST" >> "$GITHUB_STEP_SUMMARY"
 
   release:
     needs: validate
@@ -103,6 +115,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # The signed local source tar is compared with the exact historical commit.
       - name: Recheck release history and qualification after approval
         env:
           GH_TOKEN: ${{ github.token }}
@@ -119,6 +132,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESTORE_REPOSITORY: ${{ vars.PLAINNVR_RESTORE_REPOSITORY }}
           RESTORE_READ_TOKEN: ${{ secrets.PLAINNVR_RESTORE_READ_TOKEN }}
+          DOCKER_STAGE_REPO: ${{ vars.PLAINNVR_DOCKER_STAGE_REPOSITORY }}
+          DOCKER_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_DOCKER_STAGE_RELEASE_ID }}
+          DOCKER_STAGE_READ_TOKEN: ${{ secrets.PLAINNVR_DOCKER_STAGE_READ_TOKEN }}
         run: python3 build/release/docker-qualification.py prepare
       - name: Apply the owner-approved registry operation
         env:

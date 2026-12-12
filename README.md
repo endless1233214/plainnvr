@@ -26,8 +26,25 @@ Home Assistant, and the bundled go2rtc live-view layer.
 
 ## Quick Start With Docker
 
-Docker Engine and the Docker Compose plugin are the recommended installation
-method.
+The current published Linux/amd64 image is PlainNVR 0.1.9. Run its immutable
+manifest with Docker Engine, keeping data and recordings on persistent host
+directories:
+
+```bash
+mkdir -p data recordings
+docker run -d --name plainnvr --restart unless-stopped \
+  -p 8787:8787 -p 8555:8555/tcp -p 8555:8555/udp \
+  -e NVR_DATA_DIR=/data -e NVR_RECORDINGS_DIR=/recordings \
+  -v "$PWD/data:/data" -v "$PWD/recordings:/recordings" \
+  ghcr.io/endless1233214/plainnvr:0.1.9@sha256:9d986c0f5eb1909f971cab6a38abaddae1786c30d98eb12d419673b016365c13
+```
+
+Use the same data and recordings mounts when upgrading an existing container.
+See the [0.1.9 release notes](https://github.com/endless1233214/plainnvr/releases/tag/0.1.9)
+for its exact source, qualification and security disposition. The TrueNAS
+Community app receives normal image updates through Renovate.
+
+To build the current source yourself, use the repository Compose file:
 
 ```bash
 git clone https://github.com/endless1233214/plainnvr.git

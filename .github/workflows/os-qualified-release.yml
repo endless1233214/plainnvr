@@ -17,7 +17,7 @@ on:
         type: string
         required: true
       artifact_id:
-        description: Immutable candidate archive ID for signing, signed archive ID for publication
+        description: Candidate Actions artifact ID for signing, private signing run ID for publication
         type: string
         required: true
       archive_sha256:
@@ -99,8 +99,9 @@ jobs:
             exit 1
           fi
           legacy="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/375550697" --jq .state)"
-          if [[ "$legacy" != disabled_manually ]]; then
-            echo "::error::Disable the repository's legacy automatic OS release workflow before dispatch."
+          if [[ "$legacy" != disabled_manually && "$legacy" != deleted ]] ||
+            [[ -e .github/workflows/os-release.yml ]]; then
+            echo "::error::The legacy automatic OS release workflow must be disabled or deleted and absent from release history."
             exit 1
           fi
           gh api "repos/$GITHUB_REPOSITORY/environments/$target/deployment-branch-policies?per_page=100" |
@@ -155,6 +156,13 @@ jobs:
           ISO_SHA256: ${{ inputs.installer_sha256 }}
           BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
         run: python3 build/release/verify-security-review.py os
+      - name: Confirm the staging destination is a private owner-controlled draft
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+          OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_WRITE_TOKEN }}
+        run: bash build/release/private-os-stage.sh check
       - name: Sign the verified payload and confirm the official signature
         env:
           APPROVED_SIGNING_KEY: ${{ secrets.PLAINNVR_OS_APPROVED_SIGNING_KEY }}
@@ -162,13 +170,13 @@ jobs:
           VERSION: ${{ inputs.version }}
           ISO: ${{ needs.verify.outputs.iso }}
         run: bash appliance/update/release-artifacts.sh sign
-      - name: Preserve exact installer and officially signed bundle for final testing
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: plainnvr-os-${{ inputs.version }}-official-signed
-          path: official/
-          compression-level: 0
-          if-no-files-found: error
+      - name: Stage exact signed bytes in the private release vault
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+          OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_WRITE_TOKEN }}
+        run: bash build/release/private-os-stage.sh put
 
   publish:
     needs: verify
@@ -190,6 +198,10 @@ jobs:
       - name: Verify and publish the tested installer and officially signed bundle
         env:
           GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+          OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_READ_TOKEN }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
           ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
           ISO_SHA256: ${{ inputs.installer_sha256 }}
@@ -200,4 +212,6 @@ jobs:
           QUALIFICATION_RUN: ${{ inputs.qualification_run }}
         run: |
           python3 build/release/verify-security-review.py os
+          bash build/release/private-os-stage.sh get input.zip
+          unset OS_STAGE_TOKEN
           bash appliance/update/release-artifacts.sh publish
