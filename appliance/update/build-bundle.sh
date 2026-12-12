@@ -48,6 +48,8 @@ sh "$security/check-rauc-policy.sh" "$root"
 mkdir -p "$out/content" "$out/security-inventory"
 chroot "$root" sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > "$out/security-inventory/rauc-python-expat.txt"
+chroot "$root" sh /usr/lib/plainnvr/installer/security-packages.sh \
+    /usr/lib/plainnvr/installer/security-packages.lock python-http-runtime > "$out/security-inventory/rauc-python-http.txt"
 cp "$root/usr/lib/plainnvr/update/"{hook,common,slots,identity}.py "$out/content/"
 chmod 755 "$out/content/hook.py"
 tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \

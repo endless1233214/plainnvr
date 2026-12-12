@@ -61,6 +61,42 @@ PY
         printf 'Debian pyexpat loaded Expat %s from %s\n' "$expected" "$resolved"
         sha256sum "$module_binary" "$resolved"
         ;;
+    python-http-runtime)
+        expected_version=$(awk '$1 == "libpython3.13-stdlib" && $3 == "deb" {print $2}' "$lock")
+        test "$expected_version" = '3.13.5-2+deb13u5+plainnvr1'
+        python3 -I - <<'PY'
+import hashlib
+import http.client
+import io
+import sys
+from pathlib import Path
+
+assert sys.version_info[:3] == (3, 13, 5)
+client = Path(http.client.__file__).resolve()
+assert client == Path('/usr/lib/python3.13/http/client.py')
+assert hashlib.sha256(client.read_bytes()).hexdigest() == '79217d4f16fef33de42d4dfa8131ab0f8c171e83acebbd08b80da7a6e7061b19'
+
+class Socket:
+    def __init__(self, raw): self.raw = raw
+    def makefile(self, mode):
+        assert mode == 'rb'
+        return io.BytesIO(self.raw)
+
+def read(headers):
+    response = http.client.HTTPResponse(Socket(b'HTTP/1.1 200 OK\r\n' + headers + b'\r\nabc'))
+    response.begin()
+    return response.read()
+
+try:
+    read(b'Content-Length: 3\r\nContent-Length: 4\r\n')
+except http.client.HTTPException:
+    pass
+else:
+    raise AssertionError('conflicting response lengths accepted')
+assert read(b'Content-Length: 3\r\nContent-Length: 3\r\n') == b'abc'
+print(f'Debian Python {sys.version.split()[0]} HTTP client SHA-256 {hashlib.sha256(client.read_bytes()).hexdigest()}')
+PY
+        ;;
     initrd-status)
         status=$2
         profile=$3

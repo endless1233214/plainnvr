@@ -1,0 +1,25 @@
+--- a/Lib/http/client.py
++++ b/Lib/http/client.py
+@@ -370,10 +370,18 @@
+         self.will_close = self._check_close()
+ 
+         # do we have a Content-Length?
+-        # NOTE: RFC 2616, S4.4, #3 says we ignore this if tr_enc is "chunked"
+-        self.length = None
+-        length = self.headers.get("content-length")
+-        if length and not self.chunked:
++        lengths_csv = ",".join(self.headers.get_all("content-length", ()))
++        # RFC 9112, section 5.1: optional whitespace around each value is
++        # not part of the Content-Length value.
++        lengths = [value.strip(" \t") for value in lengths_csv.split(",")]
++        length = lengths.pop() if lengths else ""
++        if self.chunked:
++            # Transfer-Encoding: chunked takes precedence over Content-Length.
++            self.length = None
++        elif not all(value == length for value in lengths):
++            # A conflicting length is an unrecoverable framing error.
++            raise HTTPException("got conflicting Content-Length values")
++        elif length:
+             try:
+                 self.length = int(length)
+             except ValueError:

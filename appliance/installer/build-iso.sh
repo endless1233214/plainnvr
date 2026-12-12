@@ -135,6 +135,9 @@ cat security-inventory/live-security-packages.txt
 chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > security-inventory/live-python-expat.txt
 cat security-inventory/live-python-expat.txt
+chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
+    /usr/lib/plainnvr/installer/security-packages.lock python-http-runtime > security-inventory/live-python-http.txt
+cat security-inventory/live-python-http.txt
 for image in binary/install/initrd.gz binary/install/gtk/initrd.gz; do
     case "$image" in */gtk/*) profile=gtk ;; *) profile=text ;; esac
     gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "security-inventory/$profile-installer.status"
