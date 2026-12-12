@@ -1,0 +1,5 @@
+c6b1ff204e22566b7e90c3a8b672033c4755a0e5d99b1f3fc9bd59f25a7e8661  /usr/local/bin/ffmpeg
+5ef4e91e157d70fee924ea03613793d745be40d3b289c12d8062e0b8353370a2  /usr/local/bin/ffprobe
+7e78c0139c91b451f7632704fc8121ac745018a7ecc2cca31057a065bdde6ce8  /usr/local/bin/go2rtc
+30f32ded8d5cc2369edf1a5fcab17c4e272268904eac85ae73a0fbf07166f2ec  /usr/local/bin/plainnvr-tapoctl
+e780891e85628c7864509c746279a9d1119974f49a97f2ef7854c99e0008b59e  /usr/local/lib/plainnvr-expat/libexpat.so.1.14.0
