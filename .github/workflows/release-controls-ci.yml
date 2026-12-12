@@ -5,6 +5,28 @@ on:
     branches: [main, development/docker, development/os]
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      import_os_candidate:
+        description: Import preserved OS candidate into the existing Actions artifact gate (no signing)
+        type: boolean
+        required: true
+        default: false
+      version:
+        description: Exact qualified OS version
+        type: string
+      source_commit:
+        description: Exact qualified source commit
+        type: string
+      installer_sha256:
+        description: Exact preserved ISO SHA-256
+        type: string
+      bundle_sha256:
+        description: Exact preserved test-key bundle SHA-256
+        type: string
+      test_cert_sha256:
+        description: Exact preserved test certificate SHA-256
+        type: string
 
 permissions:
   contents: read
@@ -24,3 +46,121 @@ jobs:
         run: |
           bash build/release/test-private-os-stage.sh build/release/private-os-stage.sh
           bash build/release/test-private-docker-stage.sh
+
+  import_preserved_os_candidate:
+    name: Import frozen OS candidate without rebuilding or signing
+    needs: controls
+    if: github.event_name == 'workflow_dispatch' && inputs.import_os_candidate == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    environment: plainnvr-os-publication
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: write
+    env:
+      VERSION: ${{ inputs.version }}
+      SOURCE: ${{ inputs.source_commit }}
+      ISO_SHA256: ${{ inputs.installer_sha256 }}
+      BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+      CERT_SHA256: ${{ inputs.test_cert_sha256 }}
+      OWNER: ${{ github.repository_owner }}
+      OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+      OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Check out protected release controls and exact source history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify protected history and private candidate vault
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_READ_TOKEN }}
+        run: |
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          for digest in "$ISO_SHA256" "$BUNDLE_SHA256" "$CERT_SHA256"; do
+            [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$GITHUB_REF_NAME" --jq .protected)" = true
+          git merge-base --is-ancestor "$SOURCE" "$GITHUB_SHA"
+          test "$(git show "$SOURCE:appliance/update/VERSION")" = "$VERSION"
+          revision="$(git show "$SOURCE:appliance/installer/REVISION")"
+          [[ "$revision" =~ ^[1-9][0-9]*$ ]]
+          echo "REVISION=$revision" >> "$GITHUB_ENV"
+          bash build/release/private-os-stage.sh check
+      - name: Restore only the named private candidate inputs
+        env:
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tag="$(GH_TOKEN="$OS_STAGE_TOKEN" gh api "repos/$OS_STAGE_REPO/releases/$OS_STAGE_RELEASE_ID" --jq .tag_name)"
+          prefix="candidate-$SOURCE-$VERSION-installer$REVISION"
+          mkdir -m 700 scratch candidate
+          GH_TOKEN="$OS_STAGE_TOKEN" gh release download "$tag" --repo "$OS_STAGE_REPO" --pattern "$prefix.iso.part-*" --dir scratch
+          mapfile -t parts < <(find scratch -maxdepth 1 -type f -name "$prefix.iso.part-*" | LC_ALL=C sort)
+          test "${#parts[@]}" -ge 2 && test "${#parts[@]}" -le 16
+          for n in "${!parts[@]}"; do
+            printf -v suffix '%04d' "$n"
+            test "${parts[$n]}" = "scratch/$prefix.iso.part-$suffix"
+            test -s "${parts[$n]}"
+          done
+          iso="plainnvr-os-$VERSION-installer$REVISION-amd64.hybrid.iso"
+          bundle="plainnvr-os-$VERSION-amd64.CI-TEST.raucb"
+          cat "${parts[@]}" > "candidate/$iso"
+          rm -- "${parts[@]}"
+          for name in bundle.raucb source.tar ci-test-public.pem; do
+            GH_TOKEN="$OS_STAGE_TOKEN" gh release download "$tag" --repo "$OS_STAGE_REPO" --pattern "$prefix.$name" --dir scratch
+          done
+          mv -- "scratch/$prefix.bundle.raucb" "candidate/$bundle"
+          mv -- "scratch/$prefix.source.tar" candidate/source.tar
+          mv -- "scratch/$prefix.ci-test-public.pem" candidate/ci-test-public.pem
+          printf '%s\n' "$SOURCE" > candidate/source-commit.txt
+          python3 build/release/verify-os-candidate-import.py \
+            --source "$SOURCE" --iso-name "$iso" --iso-sha256 "$ISO_SHA256" \
+            --bundle-name "$bundle" --bundle-sha256 "$BUNDLE_SHA256" \
+            --cert-sha256 "$CERT_SHA256" --source-tar candidate/source.tar \
+            --test-cert candidate/ci-test-public.pem --iso "candidate/$iso" --bundle "candidate/$bundle"
+          test "$(find candidate -maxdepth 1 -type f | wc -l)" -eq 5
+          test ! -e scratch/*
+      - name: Verify the preserved test-key signature and payload metadata
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rauc
+          rauc info --keyring=candidate/ci-test-public.pem --output-format=json \
+            "candidate/plainnvr-os-$VERSION-amd64.CI-TEST.raucb" > candidate-info.json
+          jq -e --arg version "$VERSION" '
+            .compatible == "plainnvr-os-amd64-ab-v1" and .version == $version and
+            (.images | length == 1) and .images[0].rootfs.filename == "rootfs.tar.gz"
+          ' candidate-info.json >/dev/null
+      - name: Import verified files into the original Actions artifact gate
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plainnvr-os-${{ inputs.version }}-preserved-candidate
+          path: candidate/*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Verify imported Actions artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$ARTIFACT_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" |
+            jq -e --arg name "plainnvr-os-$VERSION-preserved-candidate" \
+              --arg digest "sha256:$ARTIFACT_DIGEST" --argjson run "$GITHUB_RUN_ID" '
+                .expired == false and .name == $name and .digest == $digest and
+                .workflow_run.id == $run and .size_in_bytes > 0
+              ' >/dev/null
+          {
+            printf 'Imported exact frozen source `%s` without building or signing.\n' "$SOURCE"
+            printf 'Actions artifact ID `%s`; archive SHA-256 `%s`.\n' "$ARTIFACT_ID" "$ARTIFACT_DIGEST"
+            printf 'ISO SHA-256 `%s`; test-key RAUC SHA-256 `%s`.\n' "$ISO_SHA256" "$BUNDLE_SHA256"
+            printf 'Preserve the original Actions ZIP and metadata off-machine before expiration.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
