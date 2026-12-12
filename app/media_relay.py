@@ -16,14 +16,16 @@ LOG_LEVELS = ("trace", "debug", "info", "warn", "error", "fatal")
 INCIDENT_LIMIT_BYTES = 256 * 1024
 INCIDENT_LINE_LIMIT = 400
 PRIVATE_URL = re.compile(r"\b(?:rtsp|rtsps|http|https)://[^\s\"'<>]+", re.IGNORECASE)
+PRIVATE_HEADER = re.compile(r"\b(?:authorization|cookie|set-cookie)\s*[:=]\s*[^\r\n]+", re.IGNORECASE)
 PRIVATE_VALUE = re.compile(
-    r"\b(password|passwd|token|secret|authorization|cookie)\s*[:=]\s*[^\s,;]+",
+    r"\b(password|passwd|token|secret|api[_-]?key)\s*[:=]\s*[^\s,;]+",
     re.IGNORECASE,
 )
 
 
 def redact_relay_line(line):
     line = PRIVATE_URL.sub("<redacted-url>", line)
+    line = PRIVATE_HEADER.sub("<redacted-header>", line)
     line = PRIVATE_VALUE.sub(lambda match: f"{match.group(1)}=<redacted>", line)
     return "".join(char if char.isprintable() else " " for char in line)[:INCIDENT_LINE_LIMIT]
 

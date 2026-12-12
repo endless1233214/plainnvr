@@ -210,6 +210,7 @@ class MediaHealthTests(unittest.TestCase):
             manager.codec_snapshot = {"abc": {"video": ["h264"], "consumers": 2}}
             process = Mock(pid=321, stdout=io.StringIO(
                 "panic: bad rtsp://user:password@camera/live?token=private\n"
+                "Authorization: Bearer private-token\n"
                 "github.com/AlexxIT/go2rtc/pkg/mjpeg/rtp.go:39 +0x4e8\n"
             ))
             process.wait.return_value = 2
@@ -224,6 +225,7 @@ class MediaHealthTests(unittest.TestCase):
             self.assertIn("pkg/mjpeg/rtp.go:39", str(record))
             self.assertNotIn("password", manager.incident_path.read_text())
             self.assertNotIn("private", manager.incident_path.read_text())
+            self.assertNotIn("Bearer", manager.incident_path.read_text())
 
     def test_watchdog_records_dead_child_without_disabling_restart(self):
         with TemporaryDirectory() as folder:
