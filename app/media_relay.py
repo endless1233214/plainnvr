@@ -1,16 +1,36 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import threading
 import time
 from collections import deque
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib import error as urllib_error, request as urllib_request
 from urllib.parse import urlencode
 
 
 LOG_LEVELS = ("trace", "debug", "info", "warn", "error", "fatal")
+INCIDENT_LIMIT_BYTES = 256 * 1024
+INCIDENT_LINE_LIMIT = 400
+PRIVATE_URL = re.compile(r"\b(?:rtsp|rtsps|http|https)://[^\s\"'<>]+", re.IGNORECASE)
+PRIVATE_VALUE = re.compile(
+    r"\b(password|passwd|token|secret|authorization|cookie)\s*[:=]\s*[^\s,;]+",
+    re.IGNORECASE,
+)
+
+
+def redact_relay_line(line):
+    line = PRIVATE_URL.sub("<redacted-url>", line)
+    line = PRIVATE_VALUE.sub(lambda match: f"{match.group(1)}=<redacted>", line)
+    return "".join(char if char.isprintable() else " " for char in line)[:INCIDENT_LINE_LIMIT]
+
+
+def safe_codec_name(value):
+    name = str(value or "").lower()
+    return name if re.fullmatch(r"[a-z0-9+._-]{1,32}", name) else "unknown"
 
 
 def normalize_log_level(value, default="info"):
@@ -53,6 +73,14 @@ class Go2RTCManager:
         self.log_thread = None
         self.log_lines = deque(maxlen=200)
         self.config_path = self.data_dir / "go2rtc.json"
+        self.incident_path = self.data_dir / "go2rtc-incidents.jsonl"
+        self.started_at = None
+        self.launch_count = 0
+        self.restart_count = 0
+        self.last_exit = None
+        self._planned_stop_pids = set()
+        self.camera_restarts = {}
+        self.codec_snapshot = {}
         self.stream_keys = {}
         self.generations = {}
         self.media_states = {}
@@ -150,6 +178,12 @@ class Go2RTCManager:
                 text=True,
                 bufsize=1,
             )
+            if self.launch_count:
+                self.restart_count += 1
+            self.launch_count += 1
+            self.started_at = datetime.now(timezone.utc).isoformat()
+            self._record_incident("started", pid=self.process.pid,
+                                  restart_count=self.restart_count)
             self.log_thread = threading.Thread(
                 target=self._capture_logs,
                 args=(self.process,),
@@ -181,8 +215,14 @@ class Go2RTCManager:
         stream = process.stdout
         if stream is None:
             return
+        recent = deque(maxlen=32)
+        first_fault = None
         try:
             for line in stream:
+                clean = redact_relay_line(line.rstrip())
+                recent.append(clean)
+                if first_fault is None and re.search(r"\b(?:panic:|fatal error:|runtime error:)", clean):
+                    first_fault = clean
                 with self.lock:
                     self.log_lines.append(line.rstrip())
         finally:
@@ -190,6 +230,29 @@ class Go2RTCManager:
                 stream.close()
             except OSError:
                 pass
+            return_code = process.wait()
+            with self.lock:
+                expected = process.pid in self._planned_stop_pids
+                self._planned_stop_pids.discard(process.pid)
+                self.last_exit = {"pid": process.pid, "return_code": return_code,
+                                  "expected": expected, "at": datetime.now(timezone.utc).isoformat()}
+                self._record_incident("exited", **self.last_exit, fault=first_fault,
+                                      tail=list(recent)[-16:], codecs=self.codec_snapshot)
+
+    def _record_incident(self, event, **fields):
+        """Keep a small, private, credential-redacted timeline across app restarts."""
+        record = {"at": datetime.now(timezone.utc).isoformat(), "event": event, **fields}
+        try:
+            self.data_dir.mkdir(parents=True, exist_ok=True)
+            with self.lock:
+                if self.incident_path.exists() and self.incident_path.stat().st_size > INCIDENT_LIMIT_BYTES:
+                    self.incident_path.replace(self.incident_path.with_suffix(".previous.jsonl"))
+                descriptor = os.open(self.incident_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+                with os.fdopen(descriptor, "a", encoding="utf-8") as output:
+                    output.write(json.dumps(record, separators=(",", ":")) + "\n")
+        except OSError:
+            # Diagnostics must never disable live media or its watchdog.
+            pass
 
     def _request(self, path, method="GET", timeout=3):
         request = urllib_request.Request(
@@ -267,11 +330,20 @@ class Go2RTCManager:
             )
         except (OSError, urllib_error.URLError, urllib_error.HTTPError):
             pass
-        return self.configure_camera(camera)
+        restarted = self.configure_camera(camera)
+        if restarted:
+            with self.lock:
+                self.camera_restarts[camera_id] = self.camera_restarts.get(camera_id, 0) + 1
+                self._record_incident("camera-restarted", camera_id=camera_id,
+                                      reason="stalled", pid=self.process.pid if self.running() else None)
+        return restarted
 
     def reconcile(self, cameras):
         if not self.running():
             with self.lock:
+                if self.process is not None:
+                    self._record_incident("watchdog-restart", previous_pid=self.process.pid,
+                                          previous_return_code=self.process.poll())
                 self.stream_keys.clear()
                 self.media_states.clear()
             self.start(cameras)
@@ -314,6 +386,12 @@ class Go2RTCManager:
                 stream = streams.get(self.stream_name(camera)) or {}
                 producers = stream.get("producers") or []
                 consumers = stream.get("consumers") or []
+                self.codec_snapshot[camera_id] = {
+                    "video": sorted({safe_codec_name((receiver.get("codec") or {}).get("codec_name"))
+                                     for producer in producers for receiver in producer.get("receivers") or []
+                                     if (receiver.get("codec") or {}).get("codec_type") == "video"}),
+                    "consumers": len(consumers),
+                }
                 counters = tuple(
                     sorted(
                         (
@@ -408,14 +486,14 @@ class Go2RTCManager:
             ),
             "media_age_seconds": round(age, 2) if age is not None else None,
             "pid": self.process.pid if self.running() else None,
-            "started_at": None,
+            "started_at": self.started_at,
             "last_error": self.last_error,
             "source": (
                 f"rtsp://{self.rtsp_host}:{self.rtsp_port}/"
                 f"{self.stream_name(camera)}"
             ),
             "generation": self.generations.get(camera["id"], 0),
-            "restart_count": 0,
+            "restart_count": self.restart_count + self.camera_restarts.get(camera["id"], 0),
             "backend": "go2rtc",
             "stream": self.stream_name(camera),
         }
@@ -441,6 +519,9 @@ class Go2RTCManager:
             "available": bool(self.binary_path()),
             "running": self.running(),
             "pid": self.process.pid if self.running() else None,
+            "started_at": self.started_at,
+            "restart_count": self.restart_count,
+            "last_exit": self.last_exit,
             "error": self.last_error,
             "api_proxy": "/go2rtc/api/ws",
             "rtsp_port": self.rtsp_port,
@@ -456,6 +537,9 @@ class Go2RTCManager:
         with self.lock:
             process = self.process
             log_thread = self.log_thread
+            if process and process.poll() is None:
+                self._planned_stop_pids.add(process.pid)
+                self._record_incident("stop-requested", pid=process.pid)
             self.process = None
             self.log_thread = None
 
@@ -497,7 +581,7 @@ class Go2RTCSourceManager:
                         if self.manager.running()
                         else None
                     ),
-                    "started_at": None,
+                    "started_at": self.manager.started_at,
                     "last_error": (
                         self.manager.last_error
                         or "go2rtc cannot restream this camera."
@@ -506,7 +590,7 @@ class Go2RTCSourceManager:
                     "generation": self.manager.generations.get(
                         camera["id"], 0
                     ),
-                    "restart_count": 0,
+                    "restart_count": self.manager.restart_count + self.manager.camera_restarts.get(camera["id"], 0),
                     "backend": "go2rtc",
                     "stream": self.manager.stream_name(camera),
                 }

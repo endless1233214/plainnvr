@@ -1,6 +1,8 @@
 import io
 import json
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from email.message import Message
 import unittest
 from unittest.mock import patch
@@ -199,6 +201,68 @@ class MediaHealthTests(unittest.TestCase):
             self.manager.reconcile([self.camera])
         start.assert_called_once_with([self.camera])
         self.assertEqual(self.manager.stream_keys, {})
+
+    def test_unexpected_exit_persists_redacted_reason_and_codec_snapshot(self):
+        with TemporaryDirectory() as folder:
+            manager = server.Go2RTCManager()
+            manager.data_dir = Path(folder)
+            manager.incident_path = Path(folder) / "go2rtc-incidents.jsonl"
+            manager.codec_snapshot = {"abc": {"video": ["h264"], "consumers": 2}}
+            process = Mock(pid=321, stdout=io.StringIO(
+                "panic: bad rtsp://user:password@camera/live?token=private\n"
+                "github.com/AlexxIT/go2rtc/pkg/mjpeg/rtp.go:39 +0x4e8\n"
+            ))
+            process.wait.return_value = 2
+            manager.process = process
+            manager._capture_logs(process)
+            record = json.loads(manager.incident_path.read_text().splitlines()[-1])
+            self.assertEqual(record["event"], "exited")
+            self.assertEqual(record["pid"], 321)
+            self.assertEqual(record["return_code"], 2)
+            self.assertFalse(record["expected"])
+            self.assertEqual(record["codecs"]["abc"]["video"], ["h264"])
+            self.assertIn("pkg/mjpeg/rtp.go:39", str(record))
+            self.assertNotIn("password", manager.incident_path.read_text())
+            self.assertNotIn("private", manager.incident_path.read_text())
+
+    def test_watchdog_records_dead_child_without_disabling_restart(self):
+        with TemporaryDirectory() as folder:
+            manager = server.Go2RTCManager()
+            manager.data_dir = Path(folder)
+            manager.incident_path = Path(folder) / "go2rtc-incidents.jsonl"
+            manager.process = Mock(pid=123)
+            manager.process.poll.return_value = 1
+            with patch.object(manager, "start", return_value=True) as start:
+                manager.reconcile([])
+            start.assert_called_once_with([])
+            event = json.loads(manager.incident_path.read_text().splitlines()[0])
+            self.assertEqual(event["event"], "watchdog-restart")
+            self.assertEqual(event["previous_pid"], 123)
+            self.assertEqual(event["previous_return_code"], 1)
+
+    def test_restart_counter_tracks_actual_child_replacements(self):
+        with TemporaryDirectory() as folder:
+            manager = server.Go2RTCManager()
+            manager.data_dir = Path(folder)
+            manager.config_path = Path(folder) / "go2rtc.json"
+            manager.incident_path = Path(folder) / "go2rtc-incidents.jsonl"
+            manager.log_level_provider = lambda: "info"
+            first = Mock(pid=100, stdout=io.StringIO())
+            second = Mock(pid=200, stdout=io.StringIO())
+            first.poll.return_value = None
+            second.poll.return_value = None
+            with patch.object(manager, "binary_path", return_value="/usr/bin/go2rtc"), \
+                 patch.object(server.subprocess, "Popen", side_effect=[first, second]), \
+                 patch.object(manager, "_capture_logs"), \
+                 patch.object(manager, "_request", return_value=b"{}"):
+                self.assertTrue(manager.start([]))
+                self.assertEqual(manager.status()["restart_count"], 0)
+                first.poll.return_value = 2
+                self.assertTrue(manager.start([]))
+            self.assertEqual(manager.status()["pid"], 200)
+            self.assertEqual(manager.status()["restart_count"], 1)
+            self.assertEqual([json.loads(line)["event"] for line in manager.incident_path.read_text().splitlines()],
+                             ["started", "started"])
 
 
 if __name__ == "__main__":
