@@ -1,0 +1,46 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "nb_read_packets": "29"
+        },
+        {
+            "codec_name": "opus",
+            "nb_read_packets": "100"
+        }
+    ]
+}
+Bundled ffprobe received ordinary H.264 and Opus RTP over RTSP/TCP
+Bundled FFmpeg decoded H.264 video and Opus audio from the normal RTSP fixture
+aac
+Ordinary ADTS AAC remultiplexed to MP4, sought and decoded
+WebRTC accepted 20 normal RTP packets of audio/opus
+WebRTC accepted 20 normal RTP packets of video/H264
+Authenticated recording playback URL /media/823c192ffed54e96b273b75d0c3dc45b/20261211T122627.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264"
+        },
+        {
+            "codec_name": "aac"
+        }
+    ],
+    "format": {
+        "duration": "11.088333"
+    }
+}
+Bundled FFmpeg played the recording and sought to four seconds with decoded output
+Playback range HTTP 206
