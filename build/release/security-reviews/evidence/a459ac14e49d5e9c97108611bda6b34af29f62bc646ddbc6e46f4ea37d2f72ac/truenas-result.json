@@ -1,0 +1,19 @@
+{
+  "catalog_change": "private local catalog copy; no public catalog edit",
+  "known_defect": "Issue #51: unfinished MP4 may list before finalization",
+  "original_recording_sha256": "57280bfc32f04d5edb76acf5c156faa9d3903d765f132a6eb0643b813682a710",
+  "passed": [
+    "configuration and SQLite integrity",
+    "original recording checksum and playback",
+    "UID/GID 568 and volume mappings",
+    "WebRTC H.264 and Opus",
+    "ONVIF discovery and Stop",
+    "new finalized recording and seek",
+    "app restart",
+    "rollback to public app 1.0.18"
+  ],
+  "platform": "TrueNAS SCALE 25.10.8 disposable QEMU VM",
+  "qualified_image": "sha256:a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac",
+  "starting_catalog_app": "Community PlainNVR 1.0.18",
+  "starting_image": "sha256:09ea6edf1fad0268e569a65a0819e6b50f3f17f845332671a42359f862c371d3"
+}
