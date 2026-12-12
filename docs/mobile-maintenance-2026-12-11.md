@@ -36,9 +36,11 @@ equivalent Android maintenance. It is based on `main`
   and reconnecting between two video-only cameras, and authenticated remote
   recording playback and seeking. A follow-up isolated fixture returned HTTP
   101 for all nine traced WebSocket upgrades, and AAC camera switching decoded
-  video. The earlier 502/503 did not recur; its backend trigger remains
-  unresolved. The AAC live audio counter remained flat, while a separate Opus
-  feed advanced the audio counter. Physical audible output remains unverified.
+  video. The earlier 502/503 did not recur in that run; its backend trigger
+  remains unresolved. The original AAC live audio counter stayed flat while
+  Opus advanced. The later iPhone-only HLS handoff fix measured actual AAC
+  output from the simulator app, as detailed below. Physical audible output
+  remains unverified.
   Sign-in and account setup now allow a 16-second request and a 26-second
   overall deadline; quick connection and session checks retain five/eight
   seconds. Eleven HTTP fixtures passed, including an 11-second credential
@@ -62,7 +64,8 @@ Docker manifests: 0.1.8
 - Android Media3 remains stable 1.11.1. Resolved Guava was constrained to
   33.8.0-android for the applicable 2026 advisories. The Android package ID
   remains `com.versarepair.plainnvr_companion`; the candidate uses version
-  0.1.1, code 2, and is unsigned.
+  0.1.1, code 2. The APK is an unsigned engineering artifact; the AAB was
+  subsequently signed with the existing Play upload key as detailed below.
 - The original archived runtime dependency listing predates that constraint
   and shows Guava 33.3.1-android. A fresh graph from the current maintenance
   source resolves 33.8.0-android and failureaccess 1.0.3. Reassembling the
@@ -80,17 +83,21 @@ Docker manifests: 0.1.8
   A matching PKCS#12 upload-key archive and certificate were located in the
   owner's credential store; the certificate fingerprint independently matches
   Play Console. Two existing signed AAB copies from the initial Android work
-  also carry that upload certificate. Its import password has not yet been
-  recovered. Code 2 remains
-  an unsigned engineering candidate until the existing key is unlocked and a
-  signed in-place update is tested. Do not reset the Play upload key merely
-  to advance this release.
+  also carry that upload certificate. The owner unlocked alias `key0` only at
+  a local terminal prompt and signed the code 2 AAB with the existing key.
+  The resulting private artifact is
+  `Android/PlainNVR-Android-0.1.1-code2-signed.aab`, SHA-256
+  `73e40b055f451886cb2f81c2a94dea36ec9fcf62f0b9132ce36b97f12c6e5194`.
+  `jarsigner` reports `jar verified` with the expected self-signed upload-key
+  warning, and the extracted certificate fingerprint
+  matches Play Console. All 107 non-signature bundle entries match the unsigned
+  AAB by SHA-256. No Play upload or in-place store update has occurred.
 - The offline `:app:bundleRelease` task produced an unsigned AAB for 0.1.1
   code 2, SHA-256
   `5d6131a448d487464d1761e1574de4b15c209ca91776a7e6182c5db682f2999c`.
   `jarsigner -verify` confirms it is unsigned. It is preserved as
   `Android/PlainNVR-Android-0.1.1-code2-unsigned.aab` in the private mobile
-  archive; the owner must unlock the existing upload key at a local prompt.
+  archive.
 - The reviewed CVE-2026-148124 fix changes Chromium Blink's browser
   Encoded Transform implementation. PlainNVR's native Apple WebRTC package
   does not bundle Blink, so this Chrome advisory does not apply to its native
