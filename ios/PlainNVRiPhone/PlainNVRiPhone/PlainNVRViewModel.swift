@@ -26,6 +26,8 @@ enum PlainNVRConnectionAttempt {
 final class PlainNVRViewModel: ObservableObject {
     private static let serverDefaultsKey = "PlainNVRServerAddress"
     private static let connectionDeadline: Duration = .seconds(8)
+    // Credential verification may take longer on a busy server.
+    private static let signInDeadline: Duration = .seconds(26)
 
     @Published var serverAddress: String {
         didSet {
@@ -151,6 +153,8 @@ final class PlainNVRViewModel: ObservableObject {
             try Task.checkCancellation()
             let attempt = try PlainNVRClient(serverAddress: address, traffic: .interactiveConnection)
             defer { attempt.cancelInteractiveRequests() }
+            let hasCredentials = !enteredUsername.isEmpty && !enteredPassword.isEmpty
+            let deadline = operation == .signIn && hasCredentials ? Self.signInDeadline : Self.connectionDeadline
             let result = try await withThrowingTaskGroup(of: ConnectionResult.self) { group in
                 group.addTask {
                     if operation == .test {
@@ -177,7 +181,7 @@ final class PlainNVRViewModel: ObservableObject {
                     return ConnectionResult(auth: auth, status: status, needsCredentials: needsCredentials)
                 }
                 group.addTask {
-                    try await Task.sleep(for: Self.connectionDeadline)
+                    try await Task.sleep(for: deadline)
                     throw PlainNVRClientError.server("PlainNVR did not respond in time. Check the address and connection, then try again.")
                 }
                 defer { group.cancelAll() }

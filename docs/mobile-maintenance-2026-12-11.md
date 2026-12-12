@@ -28,18 +28,21 @@ equivalent Android maintenance. It is based on `main`
   generated zero PTZ requests. Both Apple targets built.
 - WebRTC 159.0.0: both targets built against pinned package revisions, and
   native iPhone-simulator and macOS playback smoke checks decoded disposable
-  video. A separate UI XCTest run failed to launch, so the gesture and startup
-  UI results remain from the 153.0.0 run before this dependency-only update.
+  video. A completed warm-simulator UI run passed both targeted XCTest cases
+  for startup controls, rotation, zoom gestures and camera switching. The
+  synthetic PTZ fixture saw only two expected optical zoom requests.
 - Against the exact qualified Docker 0.1.9 image, the iPhone simulator passed
   sign-in, saved-session restoration, logout, native WebRTC video, switching
   and reconnecting between two video-only cameras, and authenticated remote
-  recording playback and seeking. Switching to a synthetic feed carrying AAC
-  returned HTTP 502/503 at the disposable server's WebSocket handshake before
-  the client sent its WebRTC offer. The saved trace does not identify the
-  server or relay cause; AAC switching and audible output remain unverified.
-  A slow disposable login fixture exceeded the intended five-second
-  interactive deadline. The WebRTC 159 UI XCTest retry stalled before its
-  assertions, so physical-device and exact-SDK gesture coverage remain open.
+  recording playback and seeking. A follow-up isolated fixture returned HTTP
+  101 for all nine traced WebSocket upgrades, and AAC camera switching decoded
+  video. The earlier 502/503 did not recur; its backend trigger remains
+  unresolved. The AAC live audio counter remained flat, while a separate Opus
+  feed advanced the audio counter. Physical audible output remains unverified.
+  Sign-in and account setup now allow a 16-second request and a 26-second
+  overall deadline; quick connection and session checks retain five/eight
+  seconds. Eleven HTTP fixtures passed, including an 11-second credential
+  response, real cancellation, and one POST on a stalled login.
 - Android: `testDebugUnitTest`, `connectedDebugAndroidTest` (four device tests),
   `assembleDebug` and `assembleRelease` passed. The delayed-server device test
   checked immediate UI access and that Cancel closed the socket before timeout.
@@ -73,7 +76,9 @@ Docker manifests: 0.1.8
   its exact provenance and smoke results are in the private Apple handoff.
 - iPhone retains `com.versarepair.PlainNVRiPhone` and Xcode team
   `2XC4MPD9AK`. The unsigned WebRTC 159 candidate uses provisional version
-  1.0.1 (2026121102). The public App Store marketing version is 1.0, and a
+  1.0.1 (2026121103), ZIP SHA-256
+  `f6d6512410470f5a70b416d5882c15e787d915f72c91f8094078a815cc1549d2`.
+  The public App Store marketing version is 1.0, and a
   paired iPhone has developer build 1.0 (2026092302). The current live App
   Store and TestFlight build numbers remain unverified without App Store
   Connect access. Local automatic development signing is available, but no
@@ -81,8 +86,7 @@ Docker manifests: 0.1.8
 - Android still uses HLS. Native WebRTC parity is tracked separately in
   [issue #64](https://github.com/endless1233214/plainnvr/issues/64).
 
-Physical Wi-Fi and VPN transitions, physical optical PTZ, a signed store
-upgrade, the exact WebRTC 159 UI gesture suite, and live AAC switching remain
-unverified. The detailed iPhone 0.1.9 and release identity records are in the
-private Apple WebRTC 159 handoff. No store submission or server build is part
-of this candidate.
+Physical Wi-Fi and VPN transitions, physical optical PTZ, audible output and a
+signed store upgrade remain unverified. The detailed iPhone 0.1.9, login
+deadline and release identity records are in the private Apple WebRTC 159
+handoff. No store submission or server build is part of this candidate.
