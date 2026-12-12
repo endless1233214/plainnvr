@@ -1,6 +1,13 @@
 name: Validate PlainNVR release controls
 
 on:
+  workflow_dispatch:
+    inputs:
+      os_vault_fixture:
+        description: Run the disposable private OS vault credential check
+        type: boolean
+        required: true
+        default: false
   pull_request:
     branches: [main, development/docker, development/os]
   push:
@@ -24,3 +31,54 @@ jobs:
         run: |
           bash build/release/test-private-os-stage.sh build/release/private-os-stage.sh
           bash build/release/test-private-docker-stage.sh
+
+  os_vault_write_fixture:
+    if: github.event_name == 'workflow_dispatch' && inputs.os_vault_fixture && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    environment: plainnvr-os-official-signing
+    outputs:
+      archive_sha256: ${{ steps.fixture.outputs.archive_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Upload disposable bytes with vault write credential
+        id: fixture
+        env:
+          OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+          OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_WRITE_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          mkdir official
+          printf 'PlainNVR disposable OS vault fixture for run %s\n' "$GITHUB_RUN_ID" > official/disposable-fixture.txt
+          (cd official && sha256sum disposable-fixture.txt > SHA256SUMS)
+          bash build/release/private-os-stage.sh check
+          bash build/release/private-os-stage.sh put
+          archive_sha256="$(sed -n 's/^Private archive SHA-256 `\([0-9a-f]\{64\}\)`$/\1/p' "$GITHUB_STEP_SUMMARY")"
+          [[ "$archive_sha256" =~ ^[0-9a-f]{64}$ ]]
+          printf 'archive_sha256=%s\n' "$archive_sha256" >> "$GITHUB_OUTPUT"
+
+  os_vault_read_fixture:
+    needs: os_vault_write_fixture
+    runs-on: ubuntu-24.04
+    environment: plainnvr-os-publication
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore and verify disposable bytes with vault read credential
+        env:
+          OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}
+          OS_STAGE_RELEASE_ID: ${{ vars.PLAINNVR_OS_STAGE_RELEASE_ID }}
+          OS_STAGE_TOKEN: ${{ secrets.PLAINNVR_OS_STAGE_READ_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          ARTIFACT_ID: ${{ github.run_id }}
+          ARCHIVE_SHA256: ${{ needs.os_vault_write_fixture.outputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          bash build/release/private-os-stage.sh check
+          bash build/release/private-os-stage.sh get restored.zip
+          test "$(unzip -p restored.zip disposable-fixture.txt)" = "PlainNVR disposable OS vault fixture for run $GITHUB_RUN_ID"
+          unzip -p restored.zip SHA256SUMS | grep -Fx "$(unzip -p restored.zip disposable-fixture.txt | sha256sum | cut -d ' ' -f 1)  disposable-fixture.txt"
