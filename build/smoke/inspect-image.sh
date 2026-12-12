@@ -99,6 +99,12 @@ printf 'binary_sha256=%s\n' "$(sha256sum "$scratch/go2rtc" | cut -d ' ' -f 1)" |
   grep -Fx -f - "$scratch/go2rtc-build.txt"
 printf 'patch_sha256=%s\n' "$(sha256sum build/go2rtc/rtsp-message-bounds.patch | cut -d ' ' -f 1)" |
   grep -Fx -f - "$scratch/go2rtc-build.txt"
+printf 'mjpeg_patch_sha256=%s\n' "$(sha256sum build/go2rtc/mjpeg-fragment-bounds.patch | cut -d ' ' -f 1)" |
+  grep -Fx -f - "$scratch/go2rtc-build.txt"
+docker run --rm --entrypoint /bin/cat "$image" /usr/share/plainnvr/python-http/provenance.txt |
+  grep -Fx "patched_sha256=$(docker run --rm --entrypoint sha256sum "$image" /usr/local/lib/python3.14/http/client.py | cut -d ' ' -f 1)"
+docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+  --entrypoint /usr/local/bin/python "$image" -I -B /usr/share/plainnvr/python-http/test-client.py
 docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
   --entrypoint /bin/cat "$image" /usr/share/plainnvr/python-expat/plainnvr-patches.lock |
   cmp - build/python-expat/patches.lock

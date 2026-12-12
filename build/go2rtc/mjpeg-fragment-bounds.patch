@@ -1,0 +1,168 @@
+--- a/pkg/mjpeg/rtp.go
++++ b/pkg/mjpeg/rtp.go
+@@ -11,19 +11,41 @@
+ )
+ 
+ func RTPDepay(handlerFunc core.HandlerFunc) core.HandlerFunc {
+-	buf := make([]byte, 0, 512*1024) // 512K
++	const maxFrameSize = 16 * 1024 * 1024
++	buf := make([]byte, 0, 512*1024)
++	var nextOffset int
++	var timestamp uint32
++	var ssrc uint32
+ 
+ 	return func(packet *rtp.Packet) {
+-		//log.Printf("[RTP] codec: %s, size: %6d, ts: %10d, pt: %2d, ssrc: %d, seq: %d, mark: %v", track.Codec.Name, len(packet.Payload), packet.Timestamp, packet.PayloadType, packet.SSRC, packet.SequenceNumber, packet.Marker)
+-
+ 		// https://www.rfc-editor.org/rfc/rfc2435#section-3.1
+ 		b := packet.Payload
++		if len(b) < 8 {
++			buf = buf[:0]
++			return
++		}
++		offset := int(b[1])<<16 | int(b[2])<<8 | int(b[3])
++		if offset == 0 {
++			// A new frame replaces any incomplete one.
++			buf = buf[:0]
++			nextOffset = 0
++			timestamp, ssrc = packet.Timestamp, packet.SSRC
++		} else if len(buf) == 0 || offset != nextOffset ||
++			packet.Timestamp != timestamp || packet.SSRC != ssrc {
++			// A consumer may join halfway through a frame. Wait for its start.
++			buf = buf[:0]
++			return
++		}
+ 
+ 		// 3.1.  JPEG header
+ 		t := b[4]
+ 
+ 		// 3.1.7.  Restart Marker header
+ 		if 64 <= t && t <= 127 {
++			if len(b) < 12 {
++				buf = buf[:0]
++				return
++			}
+ 			b = b[12:] // skip it
+ 		} else {
+ 			b = b[8:]
+@@ -35,6 +57,11 @@
+ 			// 3.1.8.  Quantization Table header
+ 			q := packet.Payload[5]
+ 			if q >= 128 {
++				// Only the supported pair of 8-bit quantization tables is
++				// accepted. A short or unsupported header cannot be sliced.
++				if len(b) < 132 || b[1] != 0 || binary.BigEndian.Uint16(b[2:4]) != 128 {
++					return
++				}
+ 				lqt = b[4:68]
+ 				cqt = b[68:132]
+ 				b = b[132:]
+@@ -66,13 +93,18 @@
+ 		}
+ 
+ 		// 3.1.9.  JPEG Payload
++		if len(b) == 0 || len(buf)+len(b)+2 > maxFrameSize {
++			buf = buf[:0]
++			return
++		}
+ 		buf = append(buf, b...)
++		nextOffset = offset + len(b)
+ 
+ 		if !packet.Marker {
+ 			return
+ 		}
+ 
+-		if end := buf[len(buf)-2:]; end[0] != 0xFF && end[1] != 0xD9 {
++		if end := buf[len(buf)-2:]; end[0] != 0xFF || end[1] != 0xD9 {
+ 			buf = append(buf, 0xFF, 0xD9)
+ 		}
+ 
+--- /dev/null
++++ b/pkg/mjpeg/rtp_fragment_test.go
+@@ -0,0 +1,86 @@
++package mjpeg
++
++import (
++	"bytes"
++	"testing"
++
++	"github.com/AlexxIT/go2rtc/pkg/core"
++	"github.com/pion/rtp"
++)
++
++func jpegPacket(offset int, q byte, scan []byte, marker bool) *rtp.Packet {
++	payload := []byte{0, byte(offset >> 16), byte(offset >> 8), byte(offset), 1, q, 2, 2}
++	if offset == 0 && q >= 128 {
++		payload = append(payload, 0, 0, 0, 128)
++		payload = append(payload, bytes.Repeat([]byte{1}, 128)...)
++	}
++	payload = append(payload, scan...)
++	return &rtp.Packet{Header: rtp.Header{Version: 2, Timestamp: 1, SSRC: 2, Marker: marker}, Payload: payload}
++}
++
++func TestRTPDepayDropsMidframeAndRecovers(t *testing.T) {
++	var frames [][]byte
++	depay := RTPDepay(func(packet *core.Packet) {
++		frames = append(frames, append([]byte(nil), packet.Payload...))
++	})
++	// A second consumer can receive a short final fragment before frame start.
++	depay(jpegPacket(50, 255, []byte{1, 2}, true))
++	if len(frames) != 0 {
++		t.Fatal("emitted a partial frame")
++	}
++	depay(jpegPacket(0, 255, []byte{3, 4}, true))
++	if len(frames) != 1 || !bytes.HasPrefix(frames[0], []byte{0xff, 0xd8}) ||
++		!bytes.HasSuffix(frames[0], []byte{0xff, 0xd9}) {
++		t.Fatal("valid frame did not recover")
++	}
++}
++
++func TestRTPDepayFragmentBoundaries(t *testing.T) {
++	var frames [][]byte
++	depay := RTPDepay(func(packet *core.Packet) {
++		frames = append(frames, append([]byte(nil), packet.Payload...))
++	})
++	depay(jpegPacket(0, 50, []byte{1, 2}, false))
++	depay(jpegPacket(2, 50, []byte{3, 4}, true))
++	if len(frames) != 1 || !bytes.HasSuffix(frames[0], []byte{1, 2, 3, 4, 0xff, 0xd9}) {
++		t.Fatalf("valid fragmented frame was lost: %d frames", len(frames))
++	}
++	depay(jpegPacket(0, 50, []byte{5}, false))
++	depay(jpegPacket(9, 50, []byte{6}, true)) // gap: discard incomplete frame
++	depay(jpegPacket(0, 50, []byte{7}, true))
++	if len(frames) != 2 || !bytes.HasSuffix(frames[1], []byte{7, 0xff, 0xd9}) {
++		t.Fatal("did not recover after a missing fragment")
++	}
++}
++
++func TestRTPDepayMalformedHeadersRecover(t *testing.T) {
++	var count int
++	depay := RTPDepay(func(*core.Packet) { count++ })
++	depay(&rtp.Packet{Payload: []byte{1}})
++	emptyScan := jpegPacket(0, 255, nil, true)
++	depay(emptyScan)
++	depay(jpegPacket(0, 50, []byte{1}, false))
++	restart := jpegPacket(1, 50, []byte{2}, true)
++	restart.Payload[4] = 64
++	depay(restart)
++	shortTables := jpegPacket(0, 255, []byte{1}, true)
++	shortTables.Payload = shortTables.Payload[:40]
++	depay(shortTables)
++	badLength := jpegPacket(0, 255, []byte{1}, true)
++	badLength.Payload[11] = 127
++	depay(badLength)
++	depay(jpegPacket(0, 50, []byte{9}, true))
++	if count != 1 {
++		t.Fatalf("want one recovered frame, got %d", count)
++	}
++}
++
++func TestRTPDepayBoundsIncompleteFrame(t *testing.T) {
++	var count int
++	depay := RTPDepay(func(*core.Packet) { count++ })
++	depay(jpegPacket(0, 50, bytes.Repeat([]byte{1}, 16*1024*1024), false))
++	depay(jpegPacket(0, 50, []byte{2}, true))
++	if count != 1 {
++		t.Fatalf("oversized frame prevented recovery: %d frames", count)
++	}
++}

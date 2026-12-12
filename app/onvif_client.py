@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import http.client
 from html import escape as html_escape
 import ipaddress
 import re
@@ -302,6 +303,9 @@ def _http_open(request, url, credentials, timeout):
         username, password = credentials
         manager = urllib_request.HTTPPasswordMgrWithDefaultRealm()
         manager.add_password(None, url, username, password)
+        # Let the digest handler replace the initial Basic challenge response.
+        request.remove_header("Authorization")
+        exc.close()
         opener = urllib_request.build_opener(urllib_request.HTTPDigestAuthHandler(manager))
         return opener.open(request, timeout=timeout)
 
@@ -344,7 +348,7 @@ def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None):
         except urllib_error.HTTPError as exc:
             detail = exc.read(8192).decode("utf-8", errors="replace").strip()
             raise OnvifError(f"HTTP {exc.code}: {detail or exc.reason}") from exc
-        except (TimeoutError, OSError, urllib_error.URLError) as exc:
+        except (TimeoutError, OSError, urllib_error.URLError, http.client.HTTPException) as exc:
             raise OnvifError(str(exc)) from exc
 
         fault = fault_message(data)
