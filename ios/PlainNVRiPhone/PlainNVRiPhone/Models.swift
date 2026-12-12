@@ -27,6 +27,12 @@ struct LiveRelayStatus: Decodable {
     let webrtcPort: Int?
 }
 
+enum LiveZoomMode: Hashable {
+    case digital
+    case hardware
+    case none
+}
+
 struct Camera: Decodable, Identifiable, Hashable {
     let id: String
     let name: String
@@ -97,23 +103,24 @@ struct Camera: Decodable, Identifiable, Hashable {
         }
     }
 
-    var resolvedZoomMode: String {
-        switch ptzZoomMode ?? "auto" {
-        case "digital", "hardware", "none":
-            return ptzZoomMode ?? "auto"
+    var resolvedZoomMode: LiveZoomMode {
+        switch ptzZoomMode {
+        case "digital":
+            return .digital
+        case "none":
+            return .none
         default:
-            return usesDirectStepperPTZ ? "digital" : "hardware"
+            break
         }
-    }
 
-    var usesDigitalZoom: Bool {
-        resolvedZoomMode == "digital"
-    }
-
-    var usesHardwareZoom: Bool {
-        resolvedZoomMode == "hardware"
-            && !usesDirectStepperPTZ
-            && supportsPTZFeature("zoom")
+        guard supportsPTZ, !usesDirectStepperPTZ else { return .digital }
+        let features = ptzFeatures ?? []
+        // An explicit hardware setting can support older servers that do not
+        // report features, while a known pan/tilt-only camera stays digital.
+        if features.contains("zoom") || (features.isEmpty && ptzZoomMode == "hardware") {
+            return .hardware
+        }
+        return .digital
     }
 }
 

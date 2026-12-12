@@ -12,9 +12,7 @@ struct ContentView: View {
             }
         }
         .task {
-            if viewModel.connectionState == .checking {
-                await viewModel.bootstrap()
-            }
+            viewModel.restoreSavedSession()
         }
         .alert(
             "PlainNVR",
@@ -49,11 +47,10 @@ struct SignInView: View {
                         .autocorrectionDisabled()
 
                     Button {
-                        Task { await viewModel.testConnection() }
+                        viewModel.testConnection()
                     } label: {
                         Label("Test Connection", systemImage: "network")
                     }
-                    .disabled(viewModel.isBusy)
 
                     if let url = webURL {
                         Button {
@@ -63,6 +60,8 @@ struct SignInView: View {
                         }
                     }
                 }
+
+                ConnectionAttemptFeedback()
 
                 Section(viewModel.setupRequired ? "Create Account" : "Sign In") {
                     TextField("Username", text: $viewModel.username)
@@ -74,17 +73,16 @@ struct SignInView: View {
                         .textContentType(viewModel.setupRequired ? .newPassword : .password)
 
                     Button {
-                        Task { await viewModel.connectOrSignIn() }
+                        viewModel.connectOrSignIn()
                     } label: {
                         Label(viewModel.setupRequired ? "Create Account" : "Sign In", systemImage: "person.crop.circle.badge.checkmark")
                     }
-                    .disabled(viewModel.isBusy)
                 }
             }
             .navigationTitle("PlainNVR")
             .toolbar {
-                if viewModel.isBusy {
-                    ProgressView()
+                if viewModel.connectionAttempt != nil {
+                    Button("Cancel", action: viewModel.cancelConnectionAttempt)
                 }
             }
         }
@@ -95,6 +93,20 @@ struct SignInView: View {
             return nil
         }
         return URL(string: normalized)
+    }
+}
+
+private struct ConnectionAttemptFeedback: View {
+    @EnvironmentObject private var viewModel: PlainNVRViewModel
+
+    var body: some View {
+        if let attempt = viewModel.connectionAttempt {
+            ProgressView(attempt.label)
+        } else if let message = viewModel.connectionMessage {
+            Text(message)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 
@@ -358,9 +370,9 @@ struct LiveView: View {
             relayPort: viewModel.status?.go2rtc?.webrtcPort,
             isMuted: isMuted,
             rotationDegrees: camera.normalizedViewRotation,
-            viewerZoomEnabled: !camera.usesHardwareZoom,
+            zoomMode: camera.resolvedZoomMode,
             onZoomGesture: { action in
-                sendHardwareZoom(action, camera: camera)
+                Task { await viewModel.sendHardwareZoom(action, cameraID: camera.id) }
             },
             onTap: {
                 revealLandscapePTZControls(for: camera)
@@ -368,13 +380,7 @@ struct LiveView: View {
             onStatus: viewModel.updateLivePlayerStatus,
             onFailure: viewModel.updateLivePlayerFailure
         )
-    }
-
-    private func sendHardwareZoom(_ action: String, camera: Camera) {
-        guard camera.usesHardwareZoom else { return }
-        Task {
-            await viewModel.sendPTZ(action: action)
-        }
+        .id(camera.id)
     }
 
     private func revealLandscapePTZControls(for camera: Camera) {
@@ -594,9 +600,9 @@ struct LivePlayerSurface: View {
             relayPort: viewModel.status?.go2rtc?.webrtcPort,
             isMuted: isMuted,
             rotationDegrees: camera.normalizedViewRotation,
-            viewerZoomEnabled: !camera.usesHardwareZoom,
+            zoomMode: camera.resolvedZoomMode,
             onZoomGesture: { action in
-                sendHardwareZoom(action)
+                Task { await viewModel.sendHardwareZoom(action, cameraID: camera.id) }
             },
             onTap: {
                 revealPTZControls()
@@ -604,13 +610,7 @@ struct LivePlayerSurface: View {
             onStatus: viewModel.updateLivePlayerStatus,
             onFailure: viewModel.updateLivePlayerFailure
         )
-    }
-
-    private func sendHardwareZoom(_ action: String) {
-        guard camera.usesHardwareZoom else { return }
-        Task {
-            await viewModel.sendPTZ(action: action)
-        }
+        .id(camera.id)
     }
 
     private func revealPTZControls() {
@@ -820,7 +820,7 @@ struct SettingsView: View {
                         .autocorrectionDisabled()
 
                     Button {
-                        Task { await viewModel.bootstrap() }
+                        viewModel.testConnection()
                     } label: {
                         Label("Reconnect", systemImage: "arrow.triangle.2.circlepath")
                     }
@@ -834,6 +834,8 @@ struct SettingsView: View {
                     }
                 }
 
+                ConnectionAttemptFeedback()
+
                 Section("Account") {
                     LabeledContent("Signed In", value: viewModel.currentUsername)
 
@@ -845,6 +847,11 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .toolbar {
+                if viewModel.connectionAttempt != nil {
+                    Button("Cancel", action: viewModel.cancelConnectionAttempt)
+                }
+            }
         }
     }
 }

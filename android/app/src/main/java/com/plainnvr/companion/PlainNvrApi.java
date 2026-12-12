@@ -11,6 +11,7 @@ import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.concurrent.CancellationException;
 
 /** Only endpoints already implemented by PlainNVR's http_api.py are used here. */
 final class PlainNvrApi {
@@ -37,27 +38,58 @@ final class PlainNvrApi {
 
     String url(String path) { return origin + path; }
 
+    static final class RequestHandle {
+        private volatile HttpURLConnection connection;
+        private volatile boolean cancelled;
+
+        void cancel() {
+            cancelled = true;
+            HttpURLConnection active = connection;
+            if (active != null) active.disconnect();
+        }
+
+        private void check() {
+            if (cancelled || Thread.currentThread().isInterrupted()) throw new CancellationException();
+        }
+    }
+
     JSONObject get(String path) throws IOException, JSONException { return request("GET", path, null); }
     JSONObject post(String path, JSONObject body) throws IOException, JSONException { return request("POST", path, body); }
 
+    JSONObject get(String path, RequestHandle handle) throws IOException, JSONException {
+        return request("GET", path, null, handle);
+    }
+
+    JSONObject post(String path, JSONObject body, RequestHandle handle) throws IOException, JSONException {
+        return request("POST", path, body, handle);
+    }
+
     JSONObject request(String method, String path, JSONObject body) throws IOException, JSONException {
+        return request(method, path, body, null);
+    }
+
+    private JSONObject request(String method, String path, JSONObject body, RequestHandle handle)
+            throws IOException, JSONException {
+        if (handle != null) handle.check();
         HttpURLConnection connection = (HttpURLConnection) new URL(url(path)).openConnection();
-        connection.setRequestMethod(method);
-        connection.setConnectTimeout(12000);
-        connection.setReadTimeout(30000);
-        connection.setRequestProperty("Accept", "application/json");
-        connection.setUseCaches(false);
-        if (!sessionCookie.isEmpty()) connection.setRequestProperty("Cookie", sessionCookie);
-        if (body != null) {
-            connection.setDoOutput(true);
-            connection.setRequestProperty("Content-Type", "application/json");
-            byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
-            connection.getOutputStream().write(bytes);
-        }
         try {
+            if (handle != null) { handle.connection = connection; handle.check(); }
+            connection.setRequestMethod(method);
+            connection.setConnectTimeout(handle == null ? 12000 : 5000);
+            connection.setReadTimeout(handle == null ? 30000 : 8000);
+            connection.setRequestProperty("Accept", "application/json");
+            connection.setUseCaches(false);
+            if (!sessionCookie.isEmpty()) connection.setRequestProperty("Cookie", sessionCookie);
+            if (body != null) {
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json");
+                byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
+                connection.getOutputStream().write(bytes);
+            }
             int code = connection.getResponseCode();
+            if (handle != null) handle.check();
             String setCookie = connection.getHeaderField("Set-Cookie");
-            if (setCookie != null) {
+            if (setCookie != null && (handle == null || !handle.cancelled)) {
                 int semicolon = setCookie.indexOf(';');
                 String pair = (semicolon < 0 ? setCookie : setCookie.substring(0, semicolon)).trim();
                 int equals = pair.indexOf('=');
@@ -71,6 +103,7 @@ final class PlainNvrApi {
                 while ((count = stream.read(buffer)) != -1) output.write(buffer, 0, count);
                 stream.close();
             }
+            if (handle != null) handle.check();
             String response = new String(output.toByteArray(), StandardCharsets.UTF_8);
             JSONObject json = response.isEmpty() ? new JSONObject() : new JSONObject(response);
             if (code < 200 || code >= 300) {
@@ -79,6 +112,7 @@ final class PlainNvrApi {
             return json;
         } finally {
             connection.disconnect();
+            if (handle != null) handle.connection = null;
         }
     }
 

@@ -3,23 +3,50 @@ import Photos
 import SwiftUI
 
 enum PlainNVRConnectionState: Equatable {
-    case checking
     case signedOut
     case setupRequired
     case signedIn
 }
 
+enum PlainNVRConnectionAttempt {
+    case restore
+    case test
+    case signIn
+
+    var label: String {
+        switch self {
+        case .restore: "Restoring session…"
+        case .test: "Checking server…"
+        case .signIn: "Signing in…"
+        }
+    }
+}
+
 @MainActor
 final class PlainNVRViewModel: ObservableObject {
     private static let serverDefaultsKey = "PlainNVRServerAddress"
-    private static let defaultServerAddress = ""
+    private static let connectionDeadline: Duration = .seconds(8)
+    // Credential verification may take longer on a busy server.
+    private static let signInDeadline: Duration = .seconds(26)
 
-    @Published var serverAddress: String
+    @Published var serverAddress: String {
+        didSet {
+            guard serverAddress != oldValue else { return }
+            cancelConnectionAttempt()
+            connectionMessage = nil
+            if connectionState != .signedIn {
+                authState = nil
+                connectionState = .signedOut
+            }
+        }
+    }
     @Published var username = ""
     @Published var password = ""
     @Published var isBusy = false
     @Published var errorMessage: String?
-    @Published var connectionState: PlainNVRConnectionState = .checking
+    @Published private(set) var connectionState: PlainNVRConnectionState = .signedOut
+    @Published private(set) var connectionAttempt: PlainNVRConnectionAttempt?
+    @Published private(set) var connectionMessage: String?
     @Published private(set) var authState: AuthState?
     @Published private(set) var status: StatusResponse?
     @Published private(set) var coverage: RecordingCoverage?
@@ -31,12 +58,15 @@ final class PlainNVRViewModel: ObservableObject {
     @Published var liveStatusMessage: String?
     @Published private(set) var liveReloadID = 0
 
+    private let defaults: UserDefaults
     private var client: PlainNVRClient?
+    private var attemptID: UUID?
+    private var connectionTask: Task<Void, Never>?
+    private var didCheckSavedSession = false
 
-    init() {
-        serverAddress = UserDefaults.standard.string(
-            forKey: Self.serverDefaultsKey
-        ) ?? ""
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        serverAddress = defaults.string(forKey: Self.serverDefaultsKey) ?? ""
     }
 
     var cameras: [Camera] {
@@ -60,103 +90,144 @@ final class PlainNVRViewModel: ObservableObject {
         PlainNVRFormat.apiDate(selectedRecordingDate)
     }
 
-    func bootstrap() async {
-        let trimmedServerAddress = serverAddress.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
+    func restoreSavedSession() {
+        guard !didCheckSavedSession else { return }
+        didCheckSavedSession = true
+        let saved = defaults.string(forKey: Self.serverDefaultsKey)
+        guard let saved, !saved.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              saved == serverAddress, connectionAttempt == nil else { return }
+        startConnectionAttempt(.restore)
+    }
 
-        guard !trimmedServerAddress.isEmpty else {
-            connectionState = .signedOut
-            errorMessage = nil
-            return
-        }
+    func testConnection() {
+        startConnectionAttempt(.test)
+    }
 
-        await runBusy {
-            do {
-                let client = try configuredClient()
-                _ = try await client.health()
-                let state = try await client.authState()
-                authState = state
-                username = state.username ?? username
-                connectionState = state.authenticated ? .signedIn : (state.setupRequired ? .setupRequired : .signedOut)
+    func connectOrSignIn() {
+        startConnectionAttempt(.signIn)
+    }
 
-                if state.authenticated {
-                    try await refreshStatus(using: client)
-                }
-            } catch {
-                connectionState = .signedOut
-                errorMessage = userFacingError(error)
-            }
+    func cancelConnectionAttempt() {
+        attemptID = nil
+        connectionTask?.cancel()
+        connectionTask = nil
+        connectionAttempt = nil
+    }
+
+    private func startConnectionAttempt(_ operation: PlainNVRConnectionAttempt) {
+        cancelConnectionAttempt()
+        connectionMessage = nil
+        let address = serverAddress
+        let enteredUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
+        let enteredPassword = password
+        let id = UUID()
+        attemptID = id
+        connectionAttempt = operation
+        connectionTask = Task { [weak self] in
+            guard let self else { return }
+            await performConnectionAttempt(
+                operation, id: id, address: address, username: enteredUsername, password: enteredPassword
+            )
         }
     }
 
-    func connectOrSignIn() async {
-        await runBusy {
-            do {
-                let client = try configuredClient()
-                _ = try await client.health()
-                let state = try await client.authState()
-                authState = state
+    private struct ConnectionResult {
+        let auth: AuthState
+        let status: StatusResponse?
+        let needsCredentials: Bool
+    }
 
-                if state.authenticated {
-                    connectionState = .signedIn
-                    try await refreshStatus(using: client)
-                    return
+    private func performConnectionAttempt(
+        _ operation: PlainNVRConnectionAttempt, id: UUID, address: String, username enteredUsername: String,
+        password enteredPassword: String
+    ) async {
+        defer {
+            if attemptID == id {
+                attemptID = nil
+                connectionTask = nil
+                connectionAttempt = nil
+            }
+        }
+
+        do {
+            try Task.checkCancellation()
+            let attempt = try PlainNVRClient(serverAddress: address, traffic: .interactiveConnection)
+            defer { attempt.cancelInteractiveRequests() }
+            let hasCredentials = !enteredUsername.isEmpty && !enteredPassword.isEmpty
+            let deadline = operation == .signIn && hasCredentials ? Self.signInDeadline : Self.connectionDeadline
+            let result = try await withThrowingTaskGroup(of: ConnectionResult.self) { group in
+                group.addTask {
+                    if operation == .test {
+                        let health = try await attempt.health()
+                        guard health.ok else { throw PlainNVRClientError.invalidResponse }
+                    }
+
+                    var auth = try await attempt.authState()
+                    var needsCredentials = false
+                    if operation == .signIn, !auth.authenticated {
+                        if enteredUsername.isEmpty || enteredPassword.isEmpty {
+                            needsCredentials = true
+                        } else {
+                            try Task.checkCancellation()
+                            let response = try await attempt.login(
+                                username: enteredUsername, password: enteredPassword, setupRequired: auth.setupRequired
+                            )
+                            guard response.ok else { throw PlainNVRClientError.invalidResponse }
+                            auth = AuthState(authenticated: true, setupRequired: false, username: response.username)
+                        }
+                    }
+
+                    let status = auth.authenticated ? try await attempt.status() : nil
+                    return ConnectionResult(auth: auth, status: status, needsCredentials: needsCredentials)
                 }
-
-                let trimmedUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !trimmedUsername.isEmpty, !password.isEmpty else {
-                    connectionState = state.setupRequired ? .setupRequired : .signedOut
-                    errorMessage = "Enter your PlainNVR username and password."
-                    return
+                group.addTask {
+                    try await Task.sleep(for: deadline)
+                    throw PlainNVRClientError.server("PlainNVR did not respond in time. Check the address and connection, then try again.")
                 }
+                defer { group.cancelAll() }
+                guard let result = try await group.next() else { throw CancellationError() }
+                return result
+            }
+            guard attemptID == id, !Task.isCancelled else { return }
 
-                let response = try await client.login(
-                    username: trimmedUsername,
-                    password: password,
-                    setupRequired: state.setupRequired
-                )
+            let acceptedClient = try PlainNVRClient(serverAddress: address)
+            attempt.commitInteractiveCookies()
+            client = result.auth.authenticated ? acceptedClient : nil
+            defaults.set(acceptedClient.serverAddress, forKey: Self.serverDefaultsKey)
+            authState = result.auth
+            if let username = result.auth.username {
+                self.username = username
+            }
+            if result.auth.authenticated, password == enteredPassword {
                 password = ""
-                username = response.username
-                authState = AuthState(authenticated: true, setupRequired: false, username: response.username)
-                connectionState = .signedIn
-                try await refreshStatus(using: client)
-            } catch {
-                connectionState = .signedOut
-                errorMessage = userFacingError(error)
             }
-        }
-    }
-
-    func testConnection() async {
-        await runBusy {
-            do {
-                let client = try configuredClient()
-                _ = try await client.health()
-                let state = try await client.authState()
-                authState = state
-                username = state.username ?? username
-                connectionState = state.authenticated ? .signedIn : (state.setupRequired ? .setupRequired : .signedOut)
-
-                if state.authenticated {
-                    try await refreshStatus(using: client)
-                    errorMessage = "PlainNVR is reachable and signed in."
-                } else if state.setupRequired {
-                    errorMessage = "PlainNVR is reachable. Create the first account to continue."
-                } else {
-                    errorMessage = "PlainNVR is reachable. Sign in to continue."
-                }
-            } catch {
-                connectionState = .signedOut
-                errorMessage = userFacingError(error)
+            if let status = result.status {
+                applyStatus(status)
+            } else {
+                status = nil
+                selectedCameraID = nil
             }
+            connectionState = result.auth.authenticated ? .signedIn : (result.auth.setupRequired ? .setupRequired : .signedOut)
+
+            if result.needsCredentials {
+                connectionMessage = "Enter your PlainNVR username and password."
+            } else if operation == .test {
+                connectionMessage = result.auth.authenticated
+                    ? "PlainNVR is reachable and signed in."
+                    : (result.auth.setupRequired
+                        ? "PlainNVR is reachable. Create the first account to continue."
+                        : "PlainNVR is reachable. Sign in to continue.")
+            }
+        } catch {
+            guard attemptID == id, !Task.isCancelled, !(error is CancellationError) else { return }
+            connectionMessage = userFacingError(error)
         }
     }
 
     func refreshAll(includeRecordings: Bool = false) async {
         await runBusy {
             do {
-                let client = try configuredClient()
+                guard let client else { return }
                 try await refreshStatus(using: client)
                 if includeRecordings {
                     await refreshCoverageAndSegments()
@@ -260,6 +331,13 @@ final class PlainNVRViewModel: ObservableObject {
         }
     }
 
+    func sendHardwareZoom(_ action: String, cameraID: String) async {
+        guard let camera = selectedCamera,
+              camera.id == cameraID,
+              camera.resolvedZoomMode == .hardware else { return }
+        await sendPTZ(action: action)
+    }
+
     func beginPTZ(action: String) async {
         await sendPTZ(action: action, continuous: true)
     }
@@ -309,7 +387,9 @@ final class PlainNVRViewModel: ObservableObject {
     }
 
     func logout() async {
+        cancelConnectionAttempt()
         await runBusy {
+            let signedInClient = client
             do {
                 if let client {
                     try await client.logout()
@@ -318,6 +398,8 @@ final class PlainNVRViewModel: ObservableObject {
                 errorMessage = userFacingError(error)
             }
 
+            guard client === signedInClient else { return }
+            client = nil
             authState = nil
             status = nil
             coverage = nil
@@ -354,20 +436,17 @@ final class PlainNVRViewModel: ObservableObject {
         try await PhotoLibrarySaver.saveVideo(fileURL)
     }
 
-    private func configuredClient() throws -> PlainNVRClient {
-        let client = try PlainNVRClient(serverAddress: serverAddress)
-        self.client = client
-        serverAddress = client.serverAddress
-        UserDefaults.standard.set(client.serverAddress, forKey: Self.serverDefaultsKey)
-        return client
-    }
-
     private func bumpLiveReload() {
         liveReloadID &+= 1
     }
 
     private func refreshStatus(using client: PlainNVRClient) async throws {
         let response = try await client.status()
+        guard self.client === client else { return }
+        applyStatus(response)
+    }
+
+    private func applyStatus(_ response: StatusResponse) {
         status = response
 
         if let selectedCameraID, response.cameras.contains(where: { $0.id == selectedCameraID }) {
