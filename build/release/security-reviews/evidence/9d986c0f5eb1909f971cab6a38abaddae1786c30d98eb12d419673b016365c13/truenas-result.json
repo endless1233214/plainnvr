@@ -1,0 +1,24 @@
+{
+  "catalog_change": "private local copy, image manifest only; no public catalog update",
+  "known_defect": "Issue #51: an unfinished MP4 can be listed before its moov atom is written; the segment became playable after finalization",
+  "original_recording_sha256": "e88fdc4b063c0a3ac294d2799f03d076a19be3b37a3c12130386f7ba16e1f9c9",
+  "passed": [
+    "administrator and camera configuration",
+    "SQLite integrity",
+    "original recording checksum",
+    "new finalized recording and retention",
+    "ixVolume and host-path storage",
+    "UID/GID 568",
+    "RTSP reconnect",
+    "ONVIF discovery and camera Stop",
+    "WebRTC audio/video over published UDP",
+    "playback and seeking",
+    "application restart",
+    "rollback to app 1.0.17 with original data"
+  ],
+  "platform": "TrueNAS SCALE 25.10.8 disposable QEMU VM",
+  "private_evidence_tar_sha256": "sha256:027d456fb77e42311146e81ff528988d9bf290bc5c26ac5e67d281be517f0e10",
+  "qualified_image": "sha256:9d986c0f5eb1909f971cab6a38abaddae1786c30d98eb12d419673b016365c13",
+  "starting_catalog_app": "Community PlainNVR 1.0.17",
+  "starting_image": "sha256:9acf708b9d668b7bee4087ab7bfa106ccac756fe10a36ae035bc83b2e7a2706b"
+}

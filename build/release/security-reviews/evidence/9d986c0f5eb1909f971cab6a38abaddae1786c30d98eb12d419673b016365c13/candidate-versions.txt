@@ -1,0 +1,168 @@
+Commit f51b6e102506b357ea67ec40230b408677d4c0cf
+Loaded Docker image ID sha256:0c0068efda3547502ce4d7aeb696a25403d1b8e867517b36ad684dbf1437d265
+Linux/amd64 image manifest sha256:9d986c0f5eb1909f971cab6a38abaddae1786c30d98eb12d419673b016365c13
+Image config sha256:2cc1d7cb369d9b3188a01172b22910ee2ee462e1bedca503277f7f3c8b44fc0f
+/tmp/tmp.vGirTx9Jo7/go2rtc: go1.27.5
+	path	github.com/AlexxIT/go2rtc
+	mod	github.com/AlexxIT/go2rtc	(devel)	
+	dep	github.com/eclipse/paho.mqtt.golang	v1.5.2	h1:4pcXsR3nR9gJuHCpBC8UF6rTehpIoHrYRm+hGOCq7ZM=
+	dep	github.com/expr-lang/expr	v1.18.1	h1:mu6I2eTkwUgMP+Q4KgS9Ipc1CrukUpRrG9PsQYPv9js=
+	dep	github.com/google/uuid	v1.6.0	h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+	dep	github.com/gorilla/websocket	v1.5.4-0.20240701034025-d67f41855da4	h1:PYKzliEgITjLJoJqbV90S0YRaG8LNAsICH6fp6MApC0=
+	dep	github.com/mattn/go-colorable	v0.1.14	h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
+	dep	github.com/mattn/go-isatty	v0.0.20	h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+	dep	github.com/miekg/dns	v1.1.70	h1:DZ4u2AV35VJxdD9Fo9fIWm119BsQL5cZU1cQ9s0LkqA=
+	dep	github.com/pion/datachannel	v1.6.4	h1:yFynqnFQ2Z+R01+kJmcU6SAMemRst972ZjKJVtb8/4Y=
+	dep	github.com/pion/dtls/v3	v3.1.16	h1:xZgZsNO24nM3wNGHvmKCt/6J6nwy6KORjFY0YlQGDdA=
+	dep	github.com/pion/ice/v4	v4.4.9	h1:lZH1vq+mdXfxuZhcbarK6kcLkBbijgILFN+/CdDi3Ws=
+	dep	github.com/pion/interceptor	v0.1.51	h1:PU09y6RghjWXR4AYJ+AVNyDX7EmgIZuDFMGDl6smKQA=
+	dep	github.com/pion/logging	v0.2.4	h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8=
+	dep	github.com/pion/mdns/v2	v2.2.2	h1:qq9Kj3PnjF0mfSwd8Icu0CXy5aoYdQKnNUIsGPeUpgk=
+	dep	github.com/pion/randutil	v0.1.0	h1:CFG1UdESneORglEsnimhUjf33Rwjubwj6xfiOXBa3mA=
+	dep	github.com/pion/rtcp	v1.2.20	h1:ZxQpb1Z3st9W5Rts4PjGoC3ynDhUtQ9B/itKJho8h2I=
+	dep	github.com/pion/rtp	v1.10.6	h1:1qs356bmniSc89gTF1KFdI0kej7qTdIUSnHOXu3P2EY=
+	dep	github.com/pion/sctp	v1.12.1	h1:C9av2iqCNGUeO5gAro4lNdknZxdQojIyV1v/EdI4gzw=
+	dep	github.com/pion/sdp/v3	v3.0.20	h1:TS6DViqcmp+49f0+mjw9anbr9xY3vJtsZewxAvlMCRQ=
+	dep	github.com/pion/srtp/v3	v3.1.3	h1:O3sfbfWfq/OyEaXRbX02Z0SNQRijS9nDdc/DEb8jxlU=
+	dep	github.com/pion/stun/v3	v3.1.7	h1:uRXMTlGLf89WgItGNyZ6aR5jMTX0NBbybXADpQCzn+E=
+	dep	github.com/pion/stun/v4	v4.0.1	h1:S2ggK4hsUJJKoZfpL90uIqIRTj6xJ0NOIEkXgcpQif0=
+	dep	github.com/pion/transport/v4	v4.1.0	h1:8S+nF2reM2cJuqC6g78OVy2BBgmbdns+acx3jA97BvQ=
+	dep	github.com/pion/transport/v5	v5.1.5	h1:73fa352Y9dq85kCd9rzyBV7wd/qhAiBIuTtwzWO3WS0=
+	dep	github.com/pion/turn/v5	v5.1.3	h1:dxBq+M6o5DCxIjtiBQNvtHkKshS+xlJbXwgc1MKzBH8=
+	dep	github.com/pion/webrtc/v4	v4.2.29	h1:uL1F7paed+teOlkBKaO2GO3H70paTa22FeJLy5iOG74=
+	dep	github.com/rs/zerolog	v1.34.0	h1:k43nTLIwcTVQAncfCw4KZ2VY6ukYoZaBPNOE8txlOeY=
+	dep	github.com/sigurn/crc16	v0.0.0-20240131213347-83fcde1e29d1	h1:NVK+OqnavpyFmUiKfUMHrpvbCi2VFoWTrcpI7aDaJ2I=
+	dep	github.com/sigurn/crc8	v0.0.0-20220107193325-2243fe600f9f	h1:1R9KdKjCNSd7F8iGTxIpoID9prlYH8nuNYKt0XvweHA=
+	dep	github.com/tadglines/go-pkgs	v0.0.0-20210623144937-b983b20f54f9	h1:aeN+ghOV0b2VCmKKO3gqnDQ8mLbpABZgRR2FVYx4ouI=
+	dep	github.com/wlynxg/anet	v0.0.5	h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=
+	dep	golang.org/x/crypto	v0.60.0	h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+	dep	golang.org/x/net	v0.64.0	h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
+	dep	golang.org/x/sync	v0.22.0	h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
+	dep	golang.org/x/sys	v0.50.0	h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+	dep	golang.org/x/time	v0.14.0	h1:MRx4UaLrDotUKUdCIqzPC48t1Y9hANFKIRpNx+Te8PI=
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+/tmp/tmp.vGirTx9Jo7/go2rtc: go1.27.5
+7e78c0139c91b451f7632704fc8121ac745018a7ecc2cca31057a065bdde6ce8  /tmp/tmp.vGirTx9Jo7/go2rtc
+Scanning your binary for known vulnerabilities...
+
+Fetching vulnerabilities from the database...
+
+Checking the binary against the vulnerabilities...
+
+The package pattern matched the following root package:
+  github.com/AlexxIT/go2rtc
+Govulncheck scanned the following 37 modules and the go1.27.5 standard library:
+  github.com/AlexxIT/go2rtc@(devel)
+  github.com/eclipse/paho.mqtt.golang@v1.5.2
+  github.com/expr-lang/expr@v1.18.1
+  github.com/google/uuid@v1.6.0
+  github.com/gorilla/websocket@v1.5.4-0.20240701034025-d67f41855da4
+  github.com/mattn/go-colorable@v0.1.14
+  github.com/mattn/go-isatty@v0.0.20
+  github.com/miekg/dns@v1.1.70
+  github.com/pion/datachannel@v1.6.4
+  github.com/pion/dtls/v3@v3.1.16
+  github.com/pion/ice/v4@v4.4.9
+  github.com/pion/interceptor@v0.1.51
+  github.com/pion/logging@v0.2.4
+  github.com/pion/mdns/v2@v2.2.2
+  github.com/pion/randutil@v0.1.0
+  github.com/pion/rtcp@v1.2.20
+  github.com/pion/rtp@v1.10.6
+  github.com/pion/sctp@v1.12.1
+  github.com/pion/sdp/v3@v3.0.20
+  github.com/pion/srtp/v3@v3.1.3
+  github.com/pion/stun/v3@v3.1.7
+  github.com/pion/stun/v4@v4.0.1
+  github.com/pion/transport/v4@v4.1.0
+  github.com/pion/transport/v5@v5.1.5
+  github.com/pion/turn/v5@v5.1.3
+  github.com/pion/webrtc/v4@v4.2.29
+  github.com/rs/zerolog@v1.34.0
+  github.com/sigurn/crc16@v0.0.0-20240131213347-83fcde1e29d1
+  github.com/sigurn/crc8@v0.0.0-20220107193325-2243fe600f9f
+  github.com/tadglines/go-pkgs@v0.0.0-20210623144937-b983b20f54f9
+  github.com/wlynxg/anet@v0.0.5
+  golang.org/x/crypto@v0.60.0
+  golang.org/x/net@v0.64.0
+  golang.org/x/sync@v0.22.0
+  golang.org/x/sys@v0.50.0
+  golang.org/x/time@v0.14.0
+  gopkg.in/yaml.v3@v3.0.1
+
+No vulnerabilities found.
+/tmp/tmp.vGirTx9Jo7/plainnvr-tapoctl: go1.27.5
+	path	plainnvr.local/tapoctl
+	mod	plainnvr.local/tapoctl	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,httpservecontentmaxranges=1,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+/tmp/tmp.vGirTx9Jo7/plainnvr-tapoctl: go1.27.5
+30f32ded8d5cc2369edf1a5fcab17c4e272268904eac85ae73a0fbf07166f2ec  /tmp/tmp.vGirTx9Jo7/plainnvr-tapoctl
+Scanning your binary for known vulnerabilities...
+
+Fetching vulnerabilities from the database...
+
+Checking the binary against the vulnerabilities...
+
+The package pattern matched the following root package:
+  plainnvr.local/tapoctl
+Govulncheck scanned the following 1 modules and the go1.27.5 standard library:
+  plainnvr.local/tapoctl@(devel)
+
+No vulnerabilities found.
+3.24.4
+https://dl-cdn.alpinelinux.org/alpine/v3.24/main
+https://dl-cdn.alpinelinux.org/alpine/v3.24/community
+https://dl-cdn.alpinelinux.org/alpine/v3.24/main
+https://dl-cdn.alpinelinux.org/alpine/v3.24/community
+busybox-1.37.0-r32
+busybox-binsh-1.37.0-r32
+ssl_client-1.37.0-r32
+libssl3-3.5.10-r0
+libcrypto3-3.5.10-r0
+zlib-1.4-r0
+ffmpeg version 9.0.3 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 15.2.0 (Alpine 15.2.0)
+configuration: --prefix=/opt/ffmpeg --disable-autodetect --disable-debug --disable-doc --disable-ffplay --disable-everything --enable-network --enable-openssl --enable-version3 --enable-protocol='file,pipe,rtp,tcp,udp,rtsp,http,https,tls,crypto' --enable-demuxer='rtsp,rtp,sdp,mov,mpegts,hls,mjpeg,aac,matroska' --enable-muxer='segment,mp4,rtsp,rtp,mpegts,image2pipe,rawvideo,null' --enable-decoder='h264,hevc,mjpeg,aac,aac_latm,pcm_alaw,pcm_mulaw,pcm_s16le,opus,vorbis,vp8,vp9,av1' --enable-encoder='aac,mjpeg,pcm_s16le,rawvideo' --enable-parser='h264,hevc,aac,aac_latm,mjpeg,opus,vp8,vp9,av1' --enable-filter='hue,scale,format,aresample,aformat,anull,null,transpose,rotate,fps,buffer,buffersink,abuffer,abuffersink' --enable-bsf='aac_adtstoasc,h264_mp4toannexb,hevc_mp4toannexb,extract_extradata'
+libavutil      61.  1.103 / 61.  1.103
+libavcodec     63.  1.103 / 63.  1.103
+libavformat    63.  1.103 / 63.  1.103
+libavdevice    63.  1.103 / 63.  1.103
+libavfilter    12.  1.103 / 12.  1.103
+libswscale     10.  1.103 / 10.  1.103
+libswresample   7.  1.103 /  7.  1.103
+
+Exiting with exit code 0
+ffprobe version 9.0.3 Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 15.2.0 (Alpine 15.2.0)
+configuration: --prefix=/opt/ffmpeg --disable-autodetect --disable-debug --disable-doc --disable-ffplay --disable-everything --enable-network --enable-openssl --enable-version3 --enable-protocol='file,pipe,rtp,tcp,udp,rtsp,http,https,tls,crypto' --enable-demuxer='rtsp,rtp,sdp,mov,mpegts,hls,mjpeg,aac,matroska' --enable-muxer='segment,mp4,rtsp,rtp,mpegts,image2pipe,rawvideo,null' --enable-decoder='h264,hevc,mjpeg,aac,aac_latm,pcm_alaw,pcm_mulaw,pcm_s16le,opus,vorbis,vp8,vp9,av1' --enable-encoder='aac,mjpeg,pcm_s16le,rawvideo' --enable-parser='h264,hevc,aac,aac_latm,mjpeg,opus,vp8,vp9,av1' --enable-filter='hue,scale,format,aresample,aformat,anull,null,transpose,rotate,fps,buffer,buffersink,abuffer,abuffersink' --enable-bsf='aac_adtstoasc,h264_mp4toannexb,hevc_mp4toannexb,extract_extradata'
+libavutil      61.  1.103 / 61.  1.103
+libavcodec     63.  1.103 / 63.  1.103
+libavformat    63.  1.103 / 63.  1.103
+libavdevice    63.  1.103 / 63.  1.103
+libavfilter    12.  1.103 / 12.  1.103
+libswscale     10.  1.103 / 10.  1.103
+libswresample   7.  1.103 /  7.  1.103
+CPython 3.14.11, Expat expat_2.11.0
+{"cpython_sha256": "a79bf38761297994405e72d86bedfa7fe1b305b6d32d4d4c6edef454e25d7218", "expat": "2.11.0", "expat_build": {"xml_char_bytes": 1, "xml_ge": true, "xml_unicode": false}, "loaded_libexpat": "/usr/local/lib/plainnvr-expat/libexpat.so.1.14.0", "loaded_libexpat_sha256": "e780891e85628c7864509c746279a9d1119974f49a97f2ef7854c99e0008b59e", "loaded_libpython_sha256": "515d10050f541582091fbb157832d105a9542a95f453719a764b316f56ffa090", "pyexpat_sha256": "0429d01cae5efc9ee8377d307e58658f46b97b3864af102d3df894fefbac90f4"}
+OpenSSL 3.5.10 1 Dec 2026, SQLite 3.54.1, zlib 1.4
+upstream_version=1.9.14
+source_sha256=e3d59e553dfd0085889a2956281cfc0fd78bb7b4d6269d1c90c217d2ffcf2c7b
+patch_sha256=98517f02624b0057bffc324770bd31be3e1f7c61a6fc506446861c7d207ee40e
+binary_sha256=7e78c0139c91b451f7632704fc8121ac745018a7ecc2cca31057a065bdde6ce8
+binary_sha256=7e78c0139c91b451f7632704fc8121ac745018a7ecc2cca31057a065bdde6ce8
+patch_sha256=98517f02624b0057bffc324770bd31be3e1f7c61a6fc506446861c7d207ee40e

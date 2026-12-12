@@ -1,0 +1,3 @@
+Original Actions run 48780860888, attempt 1, artifact 16521062746, exact source f51b6e102506b357ea67ec40230b408677d4c0cf.
+GitHub artifact API digest and independently archived ZIP SHA-256 both equal sha256:bae6ee229e6f5f607df0a2addd75485f8b464fb8e72856cb1742710727c12002.
+The ZIP's three evidence files match the archived raw copies; OCI manifest, config and 20 layers were independently verified.

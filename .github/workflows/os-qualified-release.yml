@@ -156,7 +156,7 @@ jobs:
           ISO_SHA256: ${{ inputs.installer_sha256 }}
           BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
         run: python3 build/release/verify-security-review.py os
-      - name: Confirm the staging destination is a private owner-controlled draft
+      - name: Confirm the staging destination is a private owner-controlled prerelease
         env:
           OWNER: ${{ github.repository_owner }}
           OS_STAGE_REPO: ${{ vars.PLAINNVR_OS_STAGE_REPOSITORY }}

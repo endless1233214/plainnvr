@@ -1,0 +1,15 @@
+{
+  "source": "f51b6e102506b357ea67ec40230b408677d4c0cf",
+  "source_tree": "deaec3b65a6a85e7e0d3694875744e4c5095e9b8",
+  "run_id": 48780860888,
+  "artifact_id": 16521062746,
+  "original_zip_sha256": "bae6ee229e6f5f607df0a2addd75485f8b464fb8e72856cb1742710727c12002",
+  "oci_archive_sha256": "f96a23fb1036862b648b10048ff6ec636035d77ca81334ae2cd8d560d4cbb8bf",
+  "linux_amd64_manifest": "sha256:9d986c0f5eb1909f971cab6a38abaddae1786c30d98eb12d419673b016365c13",
+  "config": "sha256:2cc1d7cb369d9b3188a01172b22910ee2ee462e1bedca503277f7f3c8b44fc0f",
+  "verified_compressed_blobs": 22,
+  "verified_layers": 20,
+  "verified_uncompressed_diff_ids": 20,
+  "source_label_matches": true,
+  "original_run_verifier": "passed against archived GitHub API run, workflow, attempt jobs and artifact records"
+}
