@@ -28,9 +28,11 @@ private struct MacSignInView: View {
 
     var body: some View {
         VStack(spacing: 22) {
-            Image(systemName: "video.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.blue)
+            Image("PlainNVRLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 108, height: 108)
+                .accessibilityHidden(true)
             VStack(spacing: 6) {
                 Text("PlainNVR").font(.largeTitle.bold())
                 Text("Your cameras, in one place.").foregroundStyle(.secondary)
