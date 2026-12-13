@@ -11,11 +11,7 @@ struct MacContentView: View {
                 MacSignInView()
             }
         }
-        .task {
-            if viewModel.connectionState == .checking {
-                await viewModel.bootstrap()
-            }
-        }
+        .task { viewModel.restoreSavedSession() }
         .alert("PlainNVR", isPresented: Binding(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { viewModel.errorMessage = nil } }
@@ -47,14 +43,27 @@ private struct MacSignInView: View {
                 SecureField("Password", text: $viewModel.password)
                     .textFieldStyle(.roundedBorder)
                 HStack {
-                    Button("Test Connection") { Task { await viewModel.testConnection() } }
+                    Button("Test Connection") { viewModel.testConnection() }
                     Spacer()
                     Button(viewModel.setupRequired ? "Create Account" : "Sign In") {
-                        Task { await viewModel.connectOrSignIn() }
+                        viewModel.connectOrSignIn()
                     }
                     .buttonStyle(.borderedProminent)
                 }
-                if viewModel.isBusy { ProgressView().controlSize(.small) }
+                if let attempt = viewModel.connectionAttempt {
+                    HStack {
+                        ProgressView().controlSize(.small)
+                        Text(attempt.label).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Cancel") { viewModel.cancelConnectionAttempt() }
+                            .keyboardShortcut(.cancelAction)
+                            .accessibilityIdentifier("connection.cancel")
+                    }
+                }
+                if let message = viewModel.connectionMessage {
+                    Text(message).font(.callout).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("connection.message")
+                }
             }
             .frame(width: 390)
         }

@@ -24,7 +24,12 @@ struct MacRecordingsView: View {
                 List(viewModel.segments, selection: Binding(
                     get: { viewModel.activeSegment?.id },
                     set: { id in
-                        guard let id, let segment = viewModel.segments.first(where: { $0.id == id }) else { return }
+                        guard let id, let segment = viewModel.segments.first(where: { $0.id == id }) else {
+                            viewModel.activeSegment = nil
+                            player.pause()
+                            player.replaceCurrentItem(with: nil)
+                            return
+                        }
                         viewModel.activeSegment = segment
                         if let url = viewModel.playbackURL(for: segment) { player.replaceCurrentItem(with: AVPlayerItem(url: url)); player.play() }
                     }
@@ -46,6 +51,15 @@ struct MacRecordingsView: View {
             .padding(.horizontal)
         }
         .task { await viewModel.loadRecordingBrowserIfNeeded() }
+        .onChange(of: viewModel.selectedCameraID) { _, _ in clearPlayback() }
+        .onChange(of: viewModel.selectedRecordingDate) { _, _ in clearPlayback() }
+        .onDisappear { clearPlayback() }
         .navigationTitle("Recordings")
+    }
+
+    private func clearPlayback() {
+        player.pause()
+        player.replaceCurrentItem(with: nil)
+        viewModel.activeSegment = nil
     }
 }

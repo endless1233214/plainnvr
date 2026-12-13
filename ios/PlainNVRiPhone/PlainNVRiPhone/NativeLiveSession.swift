@@ -15,10 +15,8 @@ final class NativeLiveSession: NSObject, ObservableObject {
     @Published private(set) var status = "Connecting live video…"
     @Published private(set) var failure: String?
     @Published private(set) var hasVideo = false
-    #if os(iOS)
     @Published private(set) var hasIncomingAudio = false
     private var checkingAudio = false
-    #endif
 
     private static let factory: RTCPeerConnectionFactory = {
         RTCInitializeSSL()
@@ -183,9 +181,7 @@ final class NativeLiveSession: NSObject, ObservableObject {
             Task { @MainActor in
                 guard let self else { return }
                 let age = Date().timeIntervalSince(self.lastFrameAt)
-                #if os(iOS)
                 self.checkIncomingAudio()
-                #endif
                 if !self.hasVideo {
                     self.diagnostic("connecting-http-\((self.socket?.response as? HTTPURLResponse)?.statusCode ?? 0)")
                 }
@@ -235,13 +231,10 @@ final class NativeLiveSession: NSObject, ObservableObject {
         serverCandidates = []
         offerSent = false
         hasVideo = false
-        #if os(iOS)
         hasIncomingAudio = false
         checkingAudio = false
-        #endif
     }
 
-    #if os(iOS)
     private func checkIncomingAudio() {
         guard hasVideo, !hasIncomingAudio, !checkingAudio, audioTrack != nil, let peer else { return }
         checkingAudio = true
@@ -259,7 +252,6 @@ final class NativeLiveSession: NSObject, ObservableObject {
             }
         }
     }
-    #endif
 
     private func send(type: String, value: String, generation expectedGeneration: UUID) async throws {
         guard generation == expectedGeneration, let socket else { throw CancellationError() }
