@@ -167,7 +167,12 @@ class SecurityReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "separate exact-artifact owner decision"):
             self.read("os")
         write_decision()
-        self.assertEqual(self.read("os")["product"], "os")
+        # The fixture has no real PR or token; exercise the production-only
+        # live-review call without making a network request in CI.
+        with mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}), \
+                mock.patch.object(verify, "verify_live_independent_review") as live_review:
+            self.assertEqual(self.read("os")["product"], "os")
+            live_review.assert_called_once()
         decision["independent_review"]["reviewer"] = "fixture-owner"
         write_decision()
         with self.assertRaisesRegex(ValueError, "independent exact-artifact review"):
