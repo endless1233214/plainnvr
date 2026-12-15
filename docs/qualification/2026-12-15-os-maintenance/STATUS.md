@@ -10,6 +10,8 @@
 
 At `192.168.1.118:8787` on December 15, the authenticated dashboard reported OS 0.2.3, healthy slot A, slot B 0.2.3, four active recorders, and about 40.7 GB free of 397.8 GB. The Events view showed repeated RTSP timeouts, 404 input failures, empty FFmpeg outputs, stale-output restarts and source-replacement restarts around 13:00–13:11 local. These establish a current interruption but do not identify whether the upstream camera, go2rtc, or their interaction caused each 404. OS service logs require an administrator unlock; no unlock or appliance mutation was performed. SSH port 22 refused the connection. The exact installed GRUB package, ESP loader bytes, Secure Boot state and persistent-data paths remain unverified on this appliance.
 
+Source review found that the iPhone HLS player reopens a failed or stalled item after three seconds and reopens one with no playback progress for twelve seconds. Its native WebRTC session retries after fifteen seconds while HLS remains available. Those paths are present in the existing signed mobile build's source lineage, but a physical Apple-client interruption/recovery run against the candidate OS has not been performed; the current incident's client behavior is still unknown.
+
 ## Source changes and fixture evidence
 
 - FFmpeg stderr is drained continuously into an 8 KiB tail. Its last error is redacted before becoming an event. A disposable child emitted 1 MiB of stderr and exited without pipe blockage.

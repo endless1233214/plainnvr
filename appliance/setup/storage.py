@@ -194,9 +194,12 @@ def validate(request):
         selected = next((p for p in devices['pools'] if p['id'] == request.get('pool_id')), None)
         if not selected:
             raise ValueError('That exported pool is unavailable.')
-        if request.get('confirmation') != f'IMPORT {selected["name"]}':
+        # Imported pool names come from on-disk metadata, not the setup form.
+        # Apply the same command and systemd-safe grammar used for new pools.
+        pool = named(selected['name'])
+        if request.get('confirmation') != f'IMPORT {pool}':
             raise ValueError(f'Type IMPORT {selected["name"]} to confirm pool import.')
-        plan.update(pool=selected['name'], pool_id=selected['id'])
+        plan.update(pool=pool, pool_id=selected['id'])
     if mode.startswith('zfs-'):
         plan['dataset'] = named(request.get('dataset'))
     return plan

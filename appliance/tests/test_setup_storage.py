@@ -56,6 +56,18 @@ class StorageSafety(unittest.TestCase):
         with self.assertRaises(ValueError):
             storage.validate(self.selection(mode='filesystem', uuid='unknown'))
 
+    @patch.object(storage, 'inventory')
+    def test_exported_pool_name_is_validated_before_import(self, inventory):
+        inventory.return_value = {'disks': [], 'filesystems': [], 'pools': [
+            {'id': '42', 'name': 'valid_pool'}], 'zfs_available': True}
+        request = self.selection(mode='zfs-import', pool_id='42', dataset='recordings',
+                                 confirmation='IMPORT valid_pool')
+        self.assertEqual(storage.validate(request)['pool'], 'valid_pool')
+        for unsafe in ('-o', 'pool/name', 'pool\n[Service]', 'pool name'):
+            with self.subTest(unsafe=unsafe), self.assertRaises(ValueError):
+                inventory.return_value['pools'][0]['name'] = unsafe
+                storage.validate(dict(request, confirmation=f'IMPORT {unsafe}'))
+
     def test_symlink_cannot_escape_selected_volume(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
