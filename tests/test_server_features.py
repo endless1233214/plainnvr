@@ -175,10 +175,12 @@ assert sock.sent.endswith(b'{}')
                         "tapo_host": "192.168.1.199",
                         "tapo_username": "owner@example.test",
                         "tapo_password": "owner-secret",
+                        "tapo_certificate_sha256": "ABCDEF01" * 8,
                     }
                 )
                 self.assertTrue(camera["tapo_password_set"])
                 self.assertNotIn("tapo_password", camera)
+                self.assertEqual(camera["tapo_certificate_sha256"], "abcdef01" * 8)
                 with server.db_conn() as conn:
                     row = conn.execute(
                         "SELECT tapo_password FROM cameras "
@@ -195,6 +197,7 @@ assert sock.sent.endswith(b'{}')
                     {"name": "Tapo Front"},
                 )
                 self.assertTrue(updated["tapo_password_set"])
+                self.assertEqual(updated["tapo_certificate_sha256"], "abcdef01" * 8)
                 with server.db_conn() as conn:
                     row = conn.execute(
                         "SELECT tapo_password FROM cameras "

@@ -10,8 +10,10 @@ from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 
 try:
     from app import appliance_api
+    from app.recording import is_finalized_mp4
 except ModuleNotFoundError:
     import appliance_api
+    from recording import is_finalized_mp4
 
 
 def do_GET(handler, app):
@@ -1859,6 +1861,9 @@ def handle_media(
         return
 
     size = target.stat().st_size
+    if not is_finalized_mp4(target, size):
+        handler.send_error(HTTPStatus.NOT_FOUND)
+        return
     start = 0
     end = size - 1
     status = HTTPStatus.OK

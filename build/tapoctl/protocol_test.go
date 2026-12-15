@@ -1,0 +1,74 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"crypto/tls"
+	"encoding/hex"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestPinnedTLSCertificate(t *testing.T) {
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	defer server.Close()
+	sum := sha256.Sum256(server.Certificate().Raw)
+	correct := hex.EncodeToString(sum[:])
+
+	connect := func(pin string) (*cameraClient, error) {
+		client, err := newCameraClient("127.0.0.1", "user", "password", pin, 3*time.Second)
+		if err != nil {
+			return nil, err
+		}
+		transport := client.http.Transport.(*http.Transport)
+		transport.DialContext = func(ctx context.Context, network, _ string) (net.Conn, error) {
+			return (&net.Dialer{}).DialContext(ctx, network, server.Listener.Addr().String())
+		}
+		return client, nil
+	}
+	client, err := connect(correct)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = client.post("/", map[string]any{"fixture": true}, nil); err != nil {
+		t.Fatalf("matching pin was rejected: %v", err)
+	}
+	wrong, err := connect(strings.Repeat("0", 64))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = wrong.post("/", map[string]any{"fixture": true}, nil); err == nil || !strings.Contains(err.Error(), "certificate") {
+		t.Fatalf("mismatched pin was not rejected: %v", err)
+	}
+	if _, err = connect(""); err == nil {
+		t.Fatal("missing certificate pin was accepted")
+	}
+}
+
+func TestTLS10IsRejected(t *testing.T) {
+	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	server.TLS = &tls.Config{MinVersion: tls.VersionTLS10, MaxVersion: tls.VersionTLS10}
+	server.StartTLS()
+	defer server.Close()
+	sum := sha256.Sum256(server.Certificate().Raw)
+	client, err := newCameraClient("127.0.0.1", "user", "password", hex.EncodeToString(sum[:]), 3*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	transport := client.http.Transport.(*http.Transport)
+	transport.DialContext = func(ctx context.Context, network, _ string) (net.Conn, error) {
+		return (&net.Dialer{}).DialContext(ctx, network, server.Listener.Addr().String())
+	}
+	if _, err = client.post("/", map[string]any{"fixture": true}, nil); err == nil {
+		t.Fatal("TLS 1.0 peer was accepted")
+	}
+}

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import uuid
 from datetime import datetime, timedelta
 
@@ -120,6 +121,9 @@ def camera_from_row(
     )
     data["tapo_username"] = str(
         data.get("tapo_username") or ""
+    )
+    data["tapo_certificate_sha256"] = str(
+        data.get("tapo_certificate_sha256") or ""
     )
     data["audio_url"] = (
         data.get("audio_url") or ""
@@ -353,6 +357,9 @@ def validate_camera_payload(
     tapo_password = str(
         payload.get("tapo_password", "")
     )
+    tapo_certificate_sha256 = str(
+        payload.get("tapo_certificate_sha256", "") or ""
+    ).strip().lower()
 
     if not partial or "name" in payload:
         if not name:
@@ -562,6 +569,10 @@ def validate_camera_payload(
         errors["tapo_password"] = (
             "Tapo control password is too long."
         )
+    if tapo_certificate_sha256 and not re.fullmatch(r"[a-f0-9]{64}", tapo_certificate_sha256):
+        errors["tapo_certificate_sha256"] = (
+            "Enter the camera TLS certificate SHA-256 as 64 hexadecimal characters."
+        )
 
     if errors:
         raise ValueError(
@@ -641,13 +652,14 @@ def create_camera(
                 tapo_host,
                 tapo_username,
                 tapo_password,
+                tapo_certificate_sha256,
                 created_at, updated_at
             )
             VALUES (
                 ?, ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?, ?, ?, ?,
-                ?, ?, ?
+                ?, ?, ?, ?
             )
             """,
             (
@@ -746,6 +758,7 @@ def create_camera(
                         "tapo_password", ""
                     )
                 ),
+                str(payload.get("tapo_certificate_sha256", "") or "").strip().lower(),
                 now,
                 now,
             ),
@@ -916,6 +929,7 @@ def update_camera(
                 tapo_host = ?,
                 tapo_username = ?,
                 tapo_password = ?,
+                tapo_certificate_sha256 = ?,
                 onvif_json = ?,
                 onvif_updated_at = ?,
                 updated_at = ?
@@ -1013,6 +1027,7 @@ def update_camera(
                     )
                 ).strip(),
                 tapo_password,
+                str(merged.get("tapo_certificate_sha256", "") or "").strip().lower(),
                 onvif_json,
                 onvif_updated_at,
                 iso_now(),

@@ -1,0 +1,24 @@
+# PlainNVR OS maintenance checkpoint — 2026-12-15
+
+## Identities and preservation
+
+- Frozen revision 23 source: `c1b2c9d9de663a8d33d199502bfdc89c4206f8f8`, integrated through PR #80. Original ISO SHA-256: `9bfa07440b349eb05b8e1d61406a3f1e159ae173a4e2265cc6d0af25d0bb74b3`. Original test-key RAUC SHA-256: `6172f870a7745df5a3ed0610f8b0cf052e345d1f20e9d74892ff4df445493730`. Preserve `Y:\PlainNVR-qualification-owner-review\os-revision23-2026-12-12` unchanged.
+- This work starts from `main` `73b7028ddbf3d248bf354a2102985e0156eec243` in a separate worktree. The root `VERSION` is Docker 0.1.10 and OS version is 0.2.4, installer revision 23. The OS build copies the current `app/` and `static/` into the staged root, so a new native runtime/ISO build is required to incorporate this work. No replacement artifact has been built.
+- A source comparison from revision 23 to main found no shared `static/` change and one shared runtime change, `app/media_relay.py`, which adds bounded private go2rtc incident diagnostics. The revision 23 A/B update hooks remain source-identical. The new recorder and MP4 changes in this branch are additional maintenance changes, not part of revision 23's qualification.
+
+## Production observations, read only
+
+At `192.168.1.118:8787` on December 15, the authenticated dashboard reported OS 0.2.3, healthy slot A, slot B 0.2.3, four active recorders, and about 40.7 GB free of 397.8 GB. The Events view showed repeated RTSP timeouts, 404 input failures, empty FFmpeg outputs, stale-output restarts and source-replacement restarts around 13:00–13:11 local. These establish a current interruption but do not identify whether the upstream camera, go2rtc, or their interaction caused each 404. OS service logs require an administrator unlock; no unlock or appliance mutation was performed. SSH port 22 refused the connection. The exact installed GRUB package, ESP loader bytes, Secure Boot state and persistent-data paths remain unverified on this appliance.
+
+## Source changes and fixture evidence
+
+- FFmpeg stderr is drained continuously into an 8 KiB tail. Its last error is redacted before becoming an event. A disposable child emitted 1 MiB of stderr and exited without pipe blockage.
+- MP4 listing, coverage and playback now require structurally complete top-level `moov` and `mdat` boxes. A synthetic truncated segment was excluded and became eligible after completion. This addresses premature exposure; it does not repair already damaged recordings.
+- Disposable container rehearsal used the published Docker 0.1.10 digest `sha256:a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac` for native go2rtc/FFmpeg, this branch's `app/` and `static/`, and a synthetic H.264 RTSP publisher. After stopping and restarting the publisher, HLS playlist and a 1,128-byte media segment were fetched again; finalized recordings increased from one to three. No physical camera or production endpoint was involved. This exercises the shared runtime, not the OS root filesystem, Secure Boot, or Apple's native client.
+- The Tapo control channel now requires an enrolled SHA-256 TLS certificate fingerprint and TLS 1.2. Existing unpinned control settings fail closed until the owner verifies and enrolls a certificate; ordinary RTSP recording is unaffected by that check. Disposable TLS fixtures passed matching-pin, wrong-pin and TLS 1.0 refusal tests. Physical camera compatibility and exact new binary review remain gates.
+- Python application suite: 91 tests passed. Appliance suite: 61 tests passed, 7 skipped. Security review verifier: 11 tests passed. Tapo Go tests and JavaScript syntax passed. These are source/fixture checks, not a new OS artifact or physical Apple playback qualification.
+- Historical revision 23 disposable VM evidence qualifies its exact ISO and test bundle for clean installation, A/B trial, manual rollback, watchdog fallback, interrupted RAUC write, SQLite and recording preservation, and CIFS identity. It cannot qualify changed bytes. The newer source needs a fresh signed disposable VM receipt before release.
+
+## Release state
+
+No new ISO, bundle, official signature, publication or production deployment exists. [Security ledger](SECURITY-LEDGER.md) records open findings and assessment limits. [GRUB owner draft](GRUB-OWNER-DECISION-DRAFT.md) is deliberately unsigned and undecided. [Production plan](PRODUCTION-UPGRADE-PLAN.md) has preflight and stop conditions. The shortest possible path is a signed, artifact-verified RAUC A/B upgrade that leaves the installed EFI loader binary in place. The hook updates ESP kernel/initramfs/menu files and may apply an exact-hash-guarded boot-generator policy migration to the booted old slot. It is therefore a rootfs-payload upgrade, not a literal rootfs-only write. This path remains conditional on production preflight, complete security review, a new disposable VM qualification, independent GRUB review and the owner's separate approvals.

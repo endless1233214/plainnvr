@@ -4,9 +4,12 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
 	"crypto/tls"
 	"encoding/base64"
 	"encoding/binary"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -66,13 +69,20 @@ func validatedCameraAddress(host string) (string, error) {
 	return address.String(), nil
 }
 
-func newCameraClient(host, username, password string, timeout time.Duration) (*cameraClient, error) {
+func newCameraClient(host, username, password, certificateSHA256 string, timeout time.Duration) (*cameraClient, error) {
 	host, err := validatedCameraAddress(host)
 	if err != nil {
 		return nil, err
 	}
 	if username == "" || password == "" {
 		return nil, errors.New("camera-local username and password are required")
+	}
+	if len(certificateSHA256) != 64 {
+		return nil, errors.New("a verified camera TLS certificate SHA-256 is required")
+	}
+	trustedCertificate, err := hex.DecodeString(certificateSHA256)
+	if err != nil {
+		return nil, errors.New("camera TLS certificate SHA-256 must be hexadecimal")
 	}
 	dialer := &net.Dialer{Timeout: timeout}
 	transport := &http.Transport{
@@ -81,9 +91,21 @@ func newCameraClient(host, username, password string, timeout time.Duration) (*c
 			return dialer.DialContext(ctx, network, net.JoinHostPort(host, "443"))
 		},
 		TLSClientConfig: &tls.Config{
-			MinVersion:         tls.VersionTLS10,
-			InsecureSkipVerify: true, // Device certificates are self-signed; the pinned IP is validated above.
+			MinVersion: tls.VersionTLS12,
+			// Self-signed devices use an explicit, owner-verified certificate pin.
+			// Go's default CA/hostname verifier cannot validate those certificates.
+			InsecureSkipVerify: true,
 			ServerName:         host,
+			VerifyConnection: func(state tls.ConnectionState) error {
+				if len(state.PeerCertificates) == 0 {
+					return errors.New("camera provided no TLS certificate")
+				}
+				actual := sha256.Sum256(state.PeerCertificates[0].Raw)
+				if subtle.ConstantTimeCompare(actual[:], trustedCertificate) != 1 {
+					return errors.New("camera TLS certificate does not match the enrolled fingerprint")
+				}
+				return nil
+			},
 		},
 		DisableKeepAlives: true,
 	}

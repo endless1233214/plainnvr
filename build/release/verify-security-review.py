@@ -1,20 +1,22 @@
 """Require a current protected-branch security decision for exact release bytes."""
+import base64
 import hashlib
 import json
 import os
 import re
 import sys
+from urllib import request as urllib_request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DIGEST = r"sha256:[a-f0-9]{64}"
-ADVISORY = r"(?:CVE-[0-9]{4}-[0-9]{4,}|GHSA(?:-[a-z0-9]{4}){3}|GO-[0-9]{4}-[0-9]+)"
+ADVISORY = r"(?:CVE-[0-9]{4}-[0-9]{4,}|GHSA(?:-[a-z0-9]{4}){3}|GO-[0-9]{4}-[0-9]+|CODEQL-[0-9]+)"
 EVIDENCE_FILE = r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
 MAX_AGE = timedelta(days=7)
 COVERAGE = {
     "docker": {"alpine", "cpython", "expat", "ffmpeg", "go", "go2rtc", "openssl"},
     "os": {"debian-runtime", "installer", "xorg-runtime", "xorg-installer", "kernel", "openssh", "xwayland",
-           "expat", "ffmpeg", "go", "go2rtc"},
+           "expat", "ffmpeg", "go", "go2rtc", "github-alerts"},
 }
 SHARED_FINDINGS = {
     "CVE-2025-25468", "CVE-2025-25469", "CVE-2026-144456", "CVE-2026-145314", "CVE-2026-113351", "CVE-2026-115506", "CVE-2026-117610", "CVE-2026-118370",
@@ -47,8 +49,15 @@ DISPOSITIONS = {
 }
 UNCERTAIN_ATTRIBUTION = {"CVE-2025-25468"}
 OS_CONDITIONAL_DECISION = "CVE-2026-136524"
-OS_CONDITIONAL_SOURCE = "2a3939ab92239379415d0dad3a9a25d9baa4708c"
-OS_CONDITIONAL_INSTALLER = "sha256:74a2bc06e215b3d12effc336277af123bd8a9b325ca4ff44a18a153014fa3485"
+OS_GRUB_CURRENT = {
+    "CVE-2026-138643", "CVE-2026-138623", "CVE-2026-138620", "CVE-2026-136678",
+    "CVE-2026-128422", "CVE-2026-128421", "CVE-2026-128419", "CVE-2026-128418",
+    "CVE-2026-115872", "CVE-2026-113747", "CVE-2026-112817", "CVE-2026-112713",
+    "CVE-2026-103945", "CVE-2026-92728", "CVE-2026-13017",
+    "CVE-2025-4382", "CVE-2024-56738",
+}
+OS_FFMPEG_CURRENT = {f"CVE-2026-151{number:03d}" for number in range(18, 46)} | {"CVE-2026-150646"}
+REQUIRED["os"] |= OS_GRUB_CURRENT | OS_FFMPEG_CURRENT | {f"CODEQL-{number}" for number in range(10, 23)}
 
 
 def require(condition, message):
@@ -117,14 +126,55 @@ def verify_uncertain_attribution(root, path, expected, finding, reviewed, now, f
             f"{advisory} attribution decision must be current and precede the review")
 
 
+def github_json(path):
+    token = os.environ.get("GH_TOKEN", "")
+    require(bool(token), "Independent GRUB review verification needs GH_TOKEN")
+    request = urllib_request.Request(
+        "https://api.github.com/" + path,
+        headers={"Authorization": "Bearer " + token,
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28"},
+    )
+    with urllib_request.urlopen(request, timeout=10) as response:
+        return json.load(response)
+
+
+def verify_live_independent_review(expected, independent):
+    number = independent["pull_request"].rsplit("/", 1)[1]
+    repo = f"repos/{expected['reviewer']}/plainnvr/pulls/{number}"
+    pull = github_json(repo)
+    require(pull.get("merged_at") and pull.get("base", {}).get("ref") == "main",
+            "Independent GRUB review PR must be merged into protected main")
+    head = pull.get("head", {}).get("sha")
+    require(re.fullmatch(r"[a-f0-9]{40}", head or ""), "Invalid independent review PR head")
+    files = github_json(repo + "/files?per_page=100")
+    draft_path = independent["draft_path"]
+    require(any(item.get("filename") == draft_path for item in files),
+            "Independent review PR did not include the exact risk draft")
+    content = github_json(f"repos/{expected['reviewer']}/plainnvr/contents/{draft_path}?ref={head}")
+    draft = base64.b64decode(content["content"])
+    require("sha256:" + hashlib.sha256(draft).hexdigest() == independent["draft_sha256"],
+            "Independently reviewed risk draft digest mismatch")
+    draft_text = draft.decode("utf-8")
+    require(all(value in draft_text for value in (
+                OS_CONDITIONAL_DECISION, expected["source_commit"],
+                expected["artifacts"]["installer"], expected["artifacts"]["bundle"])),
+            "Independently reviewed risk draft lacks exact artifact identities")
+    reviews = github_json(repo + "/reviews?per_page=100")
+    require(any(review.get("state") == "APPROVED"
+                and review.get("user", {}).get("login", "").casefold() == independent["reviewer"].casefold()
+                and review.get("commit_id") == head
+                and datetime.fromisoformat(review["submitted_at"].replace("Z", "+00:00"))
+                    == datetime.fromisoformat(independent["reviewed_at"])
+                for review in reviews),
+            "No current independent approval of the exact decision PR head")
+
+
 def verify_os_conditional_decision(root, path, expected, finding, reviewed, now, files):
-    """Permit only the owner's exact revision 22 GRUB installer-media decision."""
+    """Require a separate, independently reviewed owner decision for exact OS bytes."""
     advisory = finding["id"]
-    require(advisory == OS_CONDITIONAL_DECISION
-            and expected["product"] == "os"
-            and expected["source_commit"] == OS_CONDITIONAL_SOURCE
-            and expected["artifacts"]["installer"] == OS_CONDITIONAL_INSTALLER,
-            "Conditional risk decision is limited to the frozen revision 22 OS installer")
+    require(advisory == OS_CONDITIONAL_DECISION and expected["product"] == "os",
+            "Conditional risk decision is limited to the reviewed OS GRUB advisory")
     decision_path = root / "decisions" / f"{path.stem}-{advisory}.json"
     require(decision_path.is_file() and not decision_path.is_symlink(),
             f"{advisory} needs a separate exact-artifact owner decision")
@@ -137,16 +187,37 @@ def verify_os_conditional_decision(root, path, expected, finding, reviewed, now,
             and decision.get("decision") == "accept-conditional-installer-media-risk"
             and decision.get("affected_unpatched") is True,
             f"{advisory} needs the owner's explicit affected, unpatched, exact-artifact decision")
-    for field in ("exposure_conditions", "controlled_media", "remaining_risk", "secure_boot_limit", "monitoring"):
+    for field in ("exposure_conditions", "controlled_media", "remaining_risk", "secure_boot_limit",
+                  "installed_boot_exposure", "monitoring"):
         require(isinstance(decision.get(field), str) and decision[field].strip(),
                 f"{advisory} conditional decision lacks {field}")
+    independent = decision.get("independent_review")
+    require(isinstance(independent, dict)
+            and isinstance(independent.get("reviewer"), str)
+            and independent["reviewer"].strip()
+            and independent["reviewer"].casefold() != expected["reviewer"].casefold()
+            and re.fullmatch(r"https://github\.com/" + re.escape(expected["reviewer"])
+                             + r"/plainnvr/pull/[1-9][0-9]*", independent.get("pull_request", ""))
+            and re.fullmatch(r"docs/qualification/[A-Za-z0-9_./-]+/GRUB-OWNER-DECISION-DRAFT\.md",
+                             independent.get("draft_path", ""))
+            and ".." not in independent["draft_path"].split("/")
+            and re.fullmatch(DIGEST, independent.get("draft_sha256", ""))
+            and independent.get("conclusion") == "approved-exact-artifact-risk",
+            f"{advisory} needs an independent exact-artifact review")
+    independently_reviewed = datetime.fromisoformat(independent["reviewed_at"])
+    require(independently_reviewed.utcoffset() is not None
+            and now - MAX_AGE <= independently_reviewed <= reviewed,
+            f"{advisory} independent review must be current and precede the security review")
     require(decision["evidence_ref"] == finding["evidence"]
             and decision["evidence_file"] == finding["evidence_file"]
             and decision["evidence_sha256"] == files[finding["evidence_file"]],
             f"{advisory} conditional decision lacks matching immutable evidence")
     decided = datetime.fromisoformat(decision["decided_at"])
-    require(decided.utcoffset() is not None and now - MAX_AGE <= decided <= reviewed,
+    require(decided.utcoffset() is not None and independently_reviewed <= decided
+            and now - MAX_AGE <= decided <= reviewed,
             f"{advisory} conditional decision must be current and precede the review")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        verify_live_independent_review(expected, independent)
 
 
 def read_review(kind, env, root=Path("build/release/security-reviews"), now=None):
