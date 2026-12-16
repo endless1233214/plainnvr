@@ -1,0 +1,35 @@
+# OS 0.2.4 revision 24 candidate — 2026-12-16
+
+**Qualification candidate, not an approved release.** Artifact source commit `3c21c3ddde1fb6644ffd56288a7644b0a07f4821`; source tar SHA-256 `1a358a0c3e98b41024534482b8a20e18b5f8ec7c13b85ba2d877a58e7a95a8cf`. The immutable artifact copies and synthetic evidence are at `Y:\PlainNVR-qualification-owner-review\os-revision24-2026-12-16`. Frozen revision 23 was read and copied for input provenance, never rewritten.
+
+| Artifact | SHA-256 | Scope |
+| --- | --- | --- |
+| `plainnvr-os-0.2.4-installer24-amd64.hybrid.iso` | `c0d3be6c3c9b43e8febf701dbde6ad31feaf753623ebd8e0f9792934025dd69d` | Unsigned PlainNVR installer candidate containing Debian signed EFI components; not officially published. |
+| `plainnvr-os-0.2.4-amd64.CI-TEST.raucb` | `2b5a8aaa4fba10f881bbcfc2473527c4dd346de13aaec524c784c6ee2a4bfa5c` | Verity RAUC qualification bundle signed only by a disposable VM certificate; never enroll it on production. |
+| Disposable certificate DER | `70ac404e3c1e462890a1ba0732f73433c0f286a03150fb651d3e8aecacb01d68` | `/CN=PlainNVR revision 24 disposable VM signer/`; public PEM file SHA-256 `2de9c010840d1356efb6fbf5c8437cb83fad7dbd024d5ce00ecfa08fb5e54d06`. Its private key was removed from the disposable builder after signing. |
+
+The build's installer checks passed for the pinned security package inventory, text and graphical installer initrds, offline udebs, Wi-Fi package staging, exact kernel ABI `6.12.121+deb13-amd64`, Chromium, OpenSSH and the RAUC policy. The archived ISO was read back at the same hash. The factory root and bundle retain the official RAUC public certificate SHA-256 `a8e279739cfae46ef7f51b33bb01a6cd37fd196d8657c6d1cddb1070d74ddea2`; both the builder and disposable VM confirmed that this official trust rejects the test bundle. The revision 24 build did not place a private MOK key or SSH host key in the staged root.
+
+A separate no-network QEMU/OVMF boot of this exact ISO reached the signed Debian GRUB text menu, booted the default live installer kernel and displayed the PlainNVR installer locale page. The serial log and boot/menu screenshots are archived under `evidence/rev24-iso-smoke-*`. No installation was started on that VM; the prior revision 23 clean-install qualification is retained without repeating an unaffected full installation.
+
+The staged app and static trees are byte-identical to source commit `3c21c3d`. Native `ffmpeg` SHA-256 `2020bdf2fd500d9fa41dd8045f41baac9be80d58b7f713294f93d5a662c40625`, `ffprobe` `e9b4558f13e216d17b79f471276d4d895e91b4967bcd917c4cca412366648690`, `go2rtc` `6e3f723021a5d41f4ffb5e70fe7b91f624522ba69e26aefe690c47a9544f2b4b` and `plainnvr-tapoctl` `d5c9087d7fe3a7affe02d0613f36d89c92e50ee82a0060b4644d4265c05ac8a8` match the built runtime inputs. The exact staged FFmpeg rejected the invalid color-primaries fixture without crashing; the final native build passed the odd-width Bayer hflip regression, and its component header excludes the other 27 current filter advisory paths. The release-control suite passed 46 tests after making PR-specific CodeQL #23 mandatory.
+
+## Disposable VM qualification
+
+The copied, verified revision 23 upgrade VM began in OS 0.2.3 slot A, using a separate 100 GB qcow2 overlay and synthetic camera fixture. Before upgrade, `storage.json`, `runtime.env` and `ab.json` SHA-256 were `edb97615df7520696f5af0730458f27209e469bb06d957e7752db1a954b2186d`, `764fda3b870f6e505deae05c2408bc1c8d40856952dd6af809319a9a45c5e5e2` and `86e5a0fb4c71fb435811cce6968f7cef7a4dc5657a3e72e446965b20a65d39d6`; all three were unchanged in the healthy revision 24 trial. The original playable H.264/AAC recording SHA-256 `af5832ecc0c599a0044ccadb3b760aca0c3fc65310001b805c5b2621d9e7758c` remained available through the playback API throughout.
+
+| Case | Observed result |
+| --- | --- |
+| Signed 0.2.3 → 0.2.4 A/B update | **Pass.** Official RAUC trust rejected the disposable signer. The disposable test certificate accepted the exact bundle, slot B booted 0.2.4 and kernel `6.12.121+deb13-amd64`, then marked healthy. |
+| Recording, database and configuration migration | **Pass.** Camera settings remained, SQLite `integrity_check` returned `ok`, the original recording SHA matched, and the three persistent configuration file hashes remained identical in slot B. |
+| Boot configuration | **Pass for this VM.** The installed `/EFI/PlainNVR/grubx64.efi` and `/EFI/BOOT/BOOTX64.EFI` both retained pre-upgrade SHA-256 `00ad5d3a9419b573f06ead75a110c46d42bb658ea6ce3c5bd5fd1a1c9b14ed75`. The A/B `grub.cfg` changed as expected to select the trial. Disposable OVMF had no Secure Boot variable; no enablement prerequisite was introduced. This does not prove the physical appliance's loader bytes or firmware trust. |
+| RTSP interruption and go2rtc restart | **Pass with synthetic media.** HLS media returned 4,324 bytes before RTSP interruption, 4,324 bytes after publisher recovery and 3,948 bytes after the managed go2rtc process was killed and replaced (PID 675 → 1262). A new finalized recording appeared (count 1 → 2). |
+| Manual rollback | **Pass.** The normal authenticated API returned to healthy 0.2.3 slot A with original media and database intact. |
+| Failed trial fallback | **Pass.** An isolated slot B service failure caused the health service to restore slot A automatically; original media and database remained intact. |
+| Interrupted active write | **Pass.** QMP reset was issued only after RAUC D-Bus reported `installing` while A was running and B was being written. Slot A returned with `rolled-back` status and the original data intact. |
+
+Evidence: `evidence/vm-r24-logs`, `evidence/artifact-inspection`, `evidence/iso-3c21-build.log`, `evidence/runtime-final-build.log`, `evidence/runtime-final-hflip-test.log` and the synthetic harness in the revision 24 owner archive. The preserved revision 23 clean installer and unrelated qualifications are reused where bytes and scope permit; this run did not repeat a clean installation. Apple client behavior was covered by the focused source/browser tests, while this exact VM test verified the HLS proxy and media recovery, not playback on a physical Apple device.
+
+## Release gates still open
+
+The [security ledger](SECURITY-LEDGER.md) and [GRUB owner decision draft](GRUB-OWNER-DECISION-DRAFT.md) are not approval. Debian still marks 18 GRUB advisories open for the exact signed GRUB bytes, and the physical appliance loader remains uninspected. The GRUB draft needs artifact-specific, per-ID applicability and a real independent review before the owner can consider any conditional acceptance. Current PR CodeQL #23 remains open until its mandatory certificate pin design receives independent security disposition or a suitable corrected implementation. The FFmpeg backports need independent patch review. A fresh package inventory screen identified additional Debian tracker matches that need delta triage; no non-GRUB issue is waived by the GRUB process. Official RAUC signing, public publication and production deployment require separate later owner approvals. Do not enroll the disposable test certificate on production.

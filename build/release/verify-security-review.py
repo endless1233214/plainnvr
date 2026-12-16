@@ -58,7 +58,7 @@ OS_GRUB_CURRENT = {
 }
 OS_CONDITIONAL_ADVISORIES = OS_GRUB_CURRENT | {OS_CONDITIONAL_DECISION}
 OS_FFMPEG_CURRENT = {f"CVE-2026-151{number:03d}" for number in range(18, 46)} | {"CVE-2026-150003", "CVE-2026-150646"}
-REQUIRED["os"] |= OS_GRUB_CURRENT | OS_FFMPEG_CURRENT | {f"CODEQL-{number}" for number in range(10, 23)}
+REQUIRED["os"] |= OS_GRUB_CURRENT | OS_FFMPEG_CURRENT | {f"CODEQL-{number}" for number in range(10, 24)}
 
 
 def require(condition, message):
