@@ -112,7 +112,7 @@ chmod +x config/includes.chroot/usr/lib/plainnvr/boot-mirror config/includes.chr
 chmod +x config/hooks/live/*.hook.chroot config/includes.chroot/usr/lib/plainnvr/finish-install
 chmod +x config/hooks/live/*.hook.binary
 chmod +x config/includes.chroot/usr/lib/plainnvr/installer/session config/includes.chroot/usr/lib/plainnvr/installer/launch config/includes.chroot/usr/lib/plainnvr/installer/gparted-session config/includes.chroot/usr/lib/plainnvr/installer/prepare-media
-sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror"
+sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror" "$packages"
 sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
 lb build
 test -s binary/live/filesystem.squashfs
