@@ -5,6 +5,7 @@ import os
 import pwd
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 STATE = Path('/var/lib/plainnvr-setup')
@@ -23,14 +24,7 @@ def smb_options(plan):
 def save_smb_credentials(plan, password):
     if not isinstance(password, str) or not password or len(password) > 1024 or any(c in password for c in '\r\n\x00'):
         raise ValueError('Enter the SMB password without line breaks.')
-    SMB_CREDENTIALS.parent.mkdir(parents=True, exist_ok=True)
-    temporary = SMB_CREDENTIALS.with_suffix('.tmp')
-    with open(temporary, 'w', encoding='utf-8') as stream:
-        os.chmod(temporary, 0o600)
-        stream.write(f'username={plan["smb_username"]}\npassword={password}\ndomain={plan["smb_domain"]}\n')
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(temporary, SMB_CREDENTIALS)
+    save_private_text(SMB_CREDENTIALS, f'username={plan["smb_username"]}\npassword={password}\ndomain={plan["smb_domain"]}\n')
 
 
 def run(*args, timeout=90):
@@ -40,15 +34,21 @@ def run(*args, timeout=90):
     return result.stdout.strip()
 
 
-def save_json(path, value):
+def save_private_text(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix('.tmp')
-    with open(temporary, 'w', encoding='utf-8') as stream:
-        os.chmod(temporary, 0o600)
-        json.dump(value, stream)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    descriptor, temporary = tempfile.mkstemp(prefix=f'.{path.name}.', dir=path.parent, text=True)
+    try:
+        with os.fdopen(descriptor, 'w', encoding='utf-8') as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+def save_json(path, value):
+    save_private_text(path, json.dumps(value))
 
 
 def subdirectory(value):
