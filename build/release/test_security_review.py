@@ -140,7 +140,7 @@ class SecurityReviewTests(unittest.TestCase):
         fields = ("product", "version", "source_commit", "artifacts", "reviewer")
         decision = {key: self.record[key] for key in fields}
         decision.update(advisory=verify.OS_CONDITIONAL_DECISION,
-                        decision="accept-conditional-installer-media-risk", affected_unpatched=True,
+                        decision="accept-conditional-grub-risk", affected_unpatched=True,
                         exposure_conditions="Writable unsigned installer boot material under signed GRUB.",
                         controlled_media="Verify ISO checksum and control removable media.",
                         remaining_risk="The Debian GRUB package remains vulnerable.",
@@ -210,6 +210,17 @@ class SecurityReviewTests(unittest.TestCase):
         other["status"] = "owner-accepted-conditional"
         with self.assertRaisesRegex(ValueError, "without clearance"):
             self.read("os")
+        other["status"] = "fixed"
+        extra = self.findings["CVE-2026-138620"]
+        extra["status"] = "owner-accepted-conditional"
+        with self.assertRaisesRegex(ValueError, "separate exact-artifact owner decision"):
+            self.read("os")
+        decision["advisory"] = extra["id"]
+        decision["evidence_ref"] = extra["evidence"]
+        extra_data = json.dumps(decision).encode()
+        (folder / (self.artifact + "-" + extra["id"] + ".json")).write_bytes(extra_data)
+        extra["decision_sha256"] = "sha256:" + hashlib.sha256(extra_data).hexdigest()
+        self.assertEqual(self.read("os")["product"], "os")
 
     def test_required_and_new_tracked_findings(self):
         self.write_decision()
@@ -255,10 +266,10 @@ class SecurityReviewTests(unittest.TestCase):
             expected = {"reviewer": "fixture-owner", "source_commit": "b" * 40,
                         "artifacts": {"installer": "sha256:" + "e" * 64,
                                       "bundle": "sha256:" + "a" * 64}}
-            verify.verify_live_independent_review(expected, independent)
+            verify.verify_live_independent_review(expected, independent, verify.OS_CONDITIONAL_DECISION)
             independent["draft_sha256"] = "sha256:" + "0" * 64
             with self.assertRaisesRegex(ValueError, "digest mismatch"):
-                verify.verify_live_independent_review(expected, independent)
+                verify.verify_live_independent_review(expected, independent, verify.OS_CONDITIONAL_DECISION)
 
     def test_verified_evidence_is_required_for_every_scope(self):
         self.write_decision()

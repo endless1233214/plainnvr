@@ -109,9 +109,12 @@ tar -xJf "$work_dir/ffmpeg.tar.xz" -C "$work_dir/ffmpeg" --strip-components=1
     cd "$work_dir/ffmpeg"
     patch -p1 < "$repo_dir/build/ffmpeg/mov-seek-bounds.patch"
     sh "$repo_dir/build/ffmpeg/test-mov-seek-bounds.sh"
+    patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/ffmpeg/color-map-primaries-validation.patch"
     FFMPEG_PREFIX=/opt/plainnvr/current/ffmpeg \
         FFMPEG_DESTDIR="$stage" \
         sh "$repo_dir/build/ffmpeg/configure.sh"
+    sh "$repo_dir/build/ffmpeg/test-color-map-primaries.sh" \
+        "$release/ffmpeg/bin/ffmpeg"
     mkdir -p "$release/licenses/ffmpeg" "$release/share/plainnvr"
     cp COPYING.LGPLv3 "$release/licenses/ffmpeg/"
     cp config_components.h "$release/share/plainnvr/ffmpeg-config-components.h"

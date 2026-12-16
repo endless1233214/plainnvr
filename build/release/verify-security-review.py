@@ -56,6 +56,7 @@ OS_GRUB_CURRENT = {
     "CVE-2026-103945", "CVE-2026-92728", "CVE-2026-13017",
     "CVE-2025-4382", "CVE-2024-56738",
 }
+OS_CONDITIONAL_ADVISORIES = OS_GRUB_CURRENT | {OS_CONDITIONAL_DECISION}
 OS_FFMPEG_CURRENT = {f"CVE-2026-151{number:03d}" for number in range(18, 46)} | {"CVE-2026-150003", "CVE-2026-150646"}
 REQUIRED["os"] |= OS_GRUB_CURRENT | OS_FFMPEG_CURRENT | {f"CODEQL-{number}" for number in range(10, 23)}
 
@@ -139,7 +140,7 @@ def github_json(path):
         return json.load(response)
 
 
-def verify_live_independent_review(expected, independent):
+def verify_live_independent_review(expected, independent, advisory):
     number = independent["pull_request"].rsplit("/", 1)[1]
     repo = f"repos/{expected['reviewer']}/plainnvr/pulls/{number}"
     pull = github_json(repo)
@@ -157,7 +158,7 @@ def verify_live_independent_review(expected, independent):
             "Independently reviewed risk draft digest mismatch")
     draft_text = draft.decode("utf-8")
     require(all(value in draft_text for value in (
-                OS_CONDITIONAL_DECISION, expected["source_commit"],
+                advisory, expected["source_commit"],
                 expected["artifacts"]["installer"], expected["artifacts"]["bundle"])),
             "Independently reviewed risk draft lacks exact artifact identities")
     reviews = github_json(repo + "/reviews?per_page=100")
@@ -173,8 +174,8 @@ def verify_live_independent_review(expected, independent):
 def verify_os_conditional_decision(root, path, expected, finding, reviewed, now, files):
     """Require a separate, independently reviewed owner decision for exact OS bytes."""
     advisory = finding["id"]
-    require(advisory == OS_CONDITIONAL_DECISION and expected["product"] == "os",
-            "Conditional risk decision is limited to the reviewed OS GRUB advisory")
+    require(advisory in OS_CONDITIONAL_ADVISORIES and expected["product"] == "os",
+            "Conditional risk decision is limited to individually reviewed OS GRUB advisories")
     decision_path = root / "decisions" / f"{path.stem}-{advisory}.json"
     require(decision_path.is_file() and not decision_path.is_symlink(),
             f"{advisory} needs a separate exact-artifact owner decision")
@@ -184,7 +185,7 @@ def verify_os_conditional_decision(root, path, expected, finding, reviewed, now,
     decision = json.loads(data)
     require(all(decision.get(key) == value for key, value in expected.items())
             and decision.get("advisory") == advisory
-            and decision.get("decision") == "accept-conditional-installer-media-risk"
+            and decision.get("decision") == "accept-conditional-grub-risk"
             and decision.get("affected_unpatched") is True,
             f"{advisory} needs the owner's explicit affected, unpatched, exact-artifact decision")
     for field in ("exposure_conditions", "controlled_media", "remaining_risk", "secure_boot_limit",
@@ -217,7 +218,7 @@ def verify_os_conditional_decision(root, path, expected, finding, reviewed, now,
             and now - MAX_AGE <= decided <= reviewed,
             f"{advisory} conditional decision must be current and precede the review")
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        verify_live_independent_review(expected, independent)
+        verify_live_independent_review(expected, independent, advisory)
 
 
 def read_review(kind, env, root=Path("build/release/security-reviews"), now=None):
@@ -254,7 +255,7 @@ def read_review(kind, env, root=Path("build/release/security-reviews"), now=None
         require(advisory not in seen, f"Duplicate advisory ID or alias: {advisory}")
         seen.add(advisory)
         applicability = finding["applicability"]
-        conditional = (kind == "os" and advisory == OS_CONDITIONAL_DECISION
+        conditional = (kind == "os" and advisory in OS_CONDITIONAL_ADVISORIES
                        and applicability == "confirmed-applicable"
                        and finding["status"] == "owner-accepted-conditional")
         require(conditional or (applicability in DISPOSITIONS and DISPOSITIONS[applicability] == finding["status"]),

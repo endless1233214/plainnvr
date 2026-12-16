@@ -1,31 +1,58 @@
-# Draft for independent review — GRUB CVE-2026-136524
+# Draft for independent review — outstanding GRUB advisories
 
-**No decision has been made.** This is an owner-review template, not an acceptance, signing approval, publication approval or deployment approval. Revision 23's withdrawn decision remains withdrawn. Do not reuse its ISO or test-bundle identities for a new release.
+**No decision has been made.** This template is not risk acceptance or approval to sign, publish or deploy. The withdrawn revision 23 decision remains withdrawn; its ISO, bundle and evidence remain frozen.
 
-## Candidate identity — fill from final immutable bytes
+## Exact candidate identity
+
+Fill these fields only from final immutable revision 24 bytes. Any changed byte invalidates the review.
 
 | Field | Required value |
 | --- | --- |
-| OS version and installer revision | Pending replacement build |
-| Source commit | Pending reviewed commit |
-| Installer ISO SHA-256 | Pending exact native build |
-| Stage-specific RAUC SHA-256 | Pending exact signed or test-key bundle |
-| Installer EFI loader/module hashes and signatures | Pending ISO extraction and signature-chain evidence |
-| Installed appliance loader and Secure Boot state | Production Secure Boot disabled; direct `\EFI\PlainNVR\grubx64.efi` boot; installed loader bytes/hash/signature pending read-only ESP inspection. See [inventory](PRODUCTION-INVENTORY.md). |
-| Independent reviewer and protected PR | Pending a real review of these exact bytes |
+| OS version and installer revision | 0.2.4, installer revision 24 |
+| Reviewed source commit | Pending final commit |
+| Installer ISO SHA-256 | Pending exact build |
+| Qualification RAUC SHA-256 and signing identity | Pending exact test bundle; production must never trust its test key |
+| Official RAUC SHA-256 and signing identity | Pending separate signing approval |
+| Installer EFI loader, modules, menu and signature hashes | Pending ISO extraction and signature inspection |
+| Installed appliance loader | Direct `\\EFI\\PlainNVR\\grubx64.efi`; bytes and signature uninspected; Secure Boot disabled at read-only inventory |
+| Independent reviewer, PR and draft SHA-256 | Pending real review of exact bytes |
 
-## Risk statement to review
+## Advisory-by-advisory scope
 
-Debian Trixie `grub2` 2.12-9+deb13u4 remains [vulnerable to CVE-2026-136524](https://security-tracker.debian.org/tracker/CVE-2026-136524). An attacker able to alter unsigned GRUB support files on controlled boot media or the ESP may use the signed GRUB path to execute native code during Secure Boot. Checksum-verified, physically controlled installation media and a root-owned, normally unmounted ESP reduce opportunities but do not correct the defect. Production currently has older GRUB packages, Secure Boot **disabled**, and a direct loader whose exact bytes have not been read. Revision 23 VM evidence showed its installed unsigned loader was rejected by Secure Boot-capable OVMF. A RAUC update leaves the EFI loader binary in place while updating its kernel, initramfs and menu files. It cannot repair an old GRUB loader, establish Secure Boot or qualify the installed boot chain by updating only the inactive root.
+[Debian's GRUB tracker](https://security-tracker.debian.org/tracker/source-package/grub2) currently marks Trixie `2.12-9+deb13u4` vulnerable to the IDs below. Package status alone does not prove an active exploit path in the installer or installed boot chain. Record a separate disposition and evidence for **each** ID. Only a confirmed applicable, unpatched finding may be proposed for conditional acceptance. A supported signed correction takes precedence.
 
-The preferred outcome remains a supported, appropriately signed Debian correction. The retained upstream source patch is narrowly scoped and passes source-level application to Debian 2.12, but an unsigned local rebuild is not a trusted Secure Boot replacement. If no trusted correction exists at final review, this draft may be considered only for a precisely identified installer and bundle, with the remaining installed-loader exposure recorded separately.
+| Advisory | Exact-artifact path to review | Disposition |
+| --- | --- | --- |
+| CVE-2026-136524 | Signed GRUB with alterable unsigned support files; installer and installed loader separately | Pending |
+| CVE-2026-138643 | Filesystem prerequisite, FAT/ext4 configuration, modules and alternative media | Pending |
+| CVE-2026-138623 | Filesystem prerequisite, FAT/ext4 configuration, modules and alternative media | Pending |
+| CVE-2026-138620 | Graphics/theme viewport parser, shipped theme, console menu and embedded `gfxmenu` | Pending |
+| CVE-2026-136678 | XFS parser, embedded/separate modules and supported media | Pending |
+| CVE-2026-128422 | XZ decompression, embedded `xzio` and untrusted compressed files | Pending |
+| CVE-2026-128421 | Upstream affected subsystem and loader/module reachability | Pending |
+| CVE-2026-128419 | Upstream affected subsystem and loader/module reachability | Pending |
+| CVE-2026-128418 | Upstream affected subsystem and loader/module reachability | Pending |
+| CVE-2026-115872 | LUKS1 key recovery and configured boot path | Pending |
+| CVE-2026-113747 | IPv4 fragment reassembly and any network boot path | Pending |
+| CVE-2026-112817 | Upstream affected subsystem and loader/module reachability | Pending |
+| CVE-2026-112713 | Upstream affected subsystem and loader/module reachability | Pending |
+| CVE-2026-103945 | TCP receive queue and any network boot path | Pending |
+| CVE-2026-92728 | DNS parser and any network boot path | Pending |
+| CVE-2026-13017 | LUKS2 keyslot parser and configured boot path | Pending |
+| CVE-2025-4382 | Upstream affected subsystem and loader/module reachability | Pending |
+| CVE-2024-56738 | Upstream affected subsystem and loader/module reachability | Pending |
 
-## Controls and stop conditions
+The frozen revision 23 [read-only inspection](GRUB-REV23-INSPECTION.md) found `xzio`, `gfxmenu` and `btrfs` names in its signed loader, though its active menu was console based. This guides the new inspection but cannot clear revision 24. Disabled Secure Boot does not make a GRUB parser defect harmless: boot compromise remains possible. A rootfs-payload RAUC update does not replace the ESP loader.
 
-1. Independently verify the final installer, root filesystem, RAUC contents, EFI signatures, package inventory and all current advisories. Distinguish the signed installer loader from the installed appliance loader. Do not use a test key or disable Secure Boot on production.
-2. Keep ISO distribution checksum-verified and access-controlled. Record who can alter the media and how it is verified before boot. Do not claim that controlled media removes the vulnerability.
-3. Confirm all non-GRUB applicable findings are fixed, and disposition each separate GRUB ID. The CVE-2026-136524 exception does not waive another finding.
-4. Obtain an actual independent approval on the protected exact-artifact risk-draft PR. The current `main` ruleset requires zero approvals and must be strengthened and verified before relying on this route. Record independent review identity, PR, conclusion, date, draft path and SHA-256 in the later owner decision; release CI verifies the merged PR head, review and draft bytes.
-5. Only after that review, ask the owner whether to make an exact-artifact conditional decision. The owner may decline. Official signing, public publication and production deployment each remain separate later approvals.
+## Conditional risk and release controls
 
-The release verifier accepts this single CVE conditionally only when a current owner decision JSON matches the exact source, ISO, bundle and evidence hash. Until such a decision exists, its status must remain outstanding and the release gate must fail.
+For each applicable unpatched ID, describe attacker prerequisites, boot stage, effects, mitigations and remaining exposure on the **exact ISO and bundle**. Controlled, checksum-verified installer media, physical access control and a normally unmounted, root-owned ESP reduce alteration opportunities; they do not correct a defect. Distinguish newly installed exposure from that of the existing 0.2.3 appliance, whose loader bytes are uninspected and whose firmware Secure Boot is disabled. Do not claim that the upgrade establishes a trusted firmware boot chain.
+
+Preserve the appliance's current boot configuration during A/B upgrade. **Secure Boot enablement is not an upgrade prerequisite.** Do not install an unsigned GRUB replacement, enroll a disposable test key on production, bypass RAUC signatures, or replace the loader through an ostensibly rootfs-only update. The payload's ESP kernel/initramfs/menu writes need separate qualification and rollback evidence.
+
+1. Inspect final installer, factory root, RAUC payload, loader/modules and signatures; verify package inventory and every advisory above. Resolve other applicable security findings independently.
+2. Produce an evidence-indexed draft with final source commit, ISO and bundle digests, per-ID dispositions, installed-loader uncertainty, controls and stop conditions. Obtain a real independent review in a distinct PR on its final head and verify branch protection before relying on it.
+3. Request a separate exact-artifact owner decision for **each** confirmed applicable unpatched GRUB ID. The owner may decline. The release verifier requires per-ID decisions and live independent-review proof; no decision files exist now.
+4. Obtain separate later owner approvals for official signing, public publication and production deployment. Changed artifacts or a new applicable advisory require renewed assessment.
+
+Until these steps finish, the GRUB findings remain outstanding and the release gate must fail. This draft records no residual-risk acceptance.
