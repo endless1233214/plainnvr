@@ -56,7 +56,7 @@ OS_GRUB_CURRENT = {
     "CVE-2026-103945", "CVE-2026-92728", "CVE-2026-13017",
     "CVE-2025-4382", "CVE-2024-56738",
 }
-OS_FFMPEG_CURRENT = {f"CVE-2026-151{number:03d}" for number in range(18, 46)} | {"CVE-2026-150646"}
+OS_FFMPEG_CURRENT = {f"CVE-2026-151{number:03d}" for number in range(18, 46)} | {"CVE-2026-150003", "CVE-2026-150646"}
 REQUIRED["os"] |= OS_GRUB_CURRENT | OS_FFMPEG_CURRENT | {f"CODEQL-{number}" for number in range(10, 23)}
 
 
