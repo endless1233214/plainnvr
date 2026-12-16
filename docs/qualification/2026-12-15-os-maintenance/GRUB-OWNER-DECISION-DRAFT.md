@@ -11,12 +11,12 @@
 | Installer ISO SHA-256 | Pending exact native build |
 | Stage-specific RAUC SHA-256 | Pending exact signed or test-key bundle |
 | Installer EFI loader/module hashes and signatures | Pending ISO extraction and signature-chain evidence |
-| Installed appliance loader and Secure Boot state | Pending read-only administrator inventory |
+| Installed appliance loader and Secure Boot state | Production Secure Boot disabled; direct `\EFI\PlainNVR\grubx64.efi` boot; installed loader bytes/hash/signature pending read-only ESP inspection. See [inventory](PRODUCTION-INVENTORY.md). |
 | Independent reviewer and protected PR | Pending a real review of these exact bytes |
 
 ## Risk statement to review
 
-Debian Trixie `grub2` 2.12-9+deb13u4 remains [vulnerable to CVE-2026-136524](https://security-tracker.debian.org/tracker/CVE-2026-136524). An attacker able to alter unsigned GRUB support files on controlled boot media or the ESP may use the signed GRUB path to execute native code during Secure Boot. Checksum-verified, physically controlled installation media and a root-owned, normally unmounted ESP reduce opportunities but do not correct the defect. The installed appliance's actual Secure Boot state and EFI loader must be verified; revision 23 VM evidence showed its installed unsigned loader was rejected by Secure Boot-capable OVMF. A RAUC update leaves the EFI loader binary in place while updating its kernel, initramfs and menu files. It cannot repair an old GRUB loader by updating only the inactive root.
+Debian Trixie `grub2` 2.12-9+deb13u4 remains [vulnerable to CVE-2026-136524](https://security-tracker.debian.org/tracker/CVE-2026-136524). An attacker able to alter unsigned GRUB support files on controlled boot media or the ESP may use the signed GRUB path to execute native code during Secure Boot. Checksum-verified, physically controlled installation media and a root-owned, normally unmounted ESP reduce opportunities but do not correct the defect. Production currently has older GRUB packages, Secure Boot **disabled**, and a direct loader whose exact bytes have not been read. Revision 23 VM evidence showed its installed unsigned loader was rejected by Secure Boot-capable OVMF. A RAUC update leaves the EFI loader binary in place while updating its kernel, initramfs and menu files. It cannot repair an old GRUB loader, establish Secure Boot or qualify the installed boot chain by updating only the inactive root.
 
 The preferred outcome remains a supported, appropriately signed Debian correction. The retained upstream source patch is narrowly scoped and passes source-level application to Debian 2.12, but an unsigned local rebuild is not a trusted Secure Boot replacement. If no trusted correction exists at final review, this draft may be considered only for a precisely identified installer and bundle, with the remaining installed-loader exposure recorded separately.
 
