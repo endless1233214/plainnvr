@@ -3,6 +3,7 @@ import hashlib
 import base64
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
 from unittest import mock
@@ -220,7 +221,12 @@ class SecurityReviewTests(unittest.TestCase):
         extra_data = json.dumps(decision).encode()
         (folder / (self.artifact + "-" + extra["id"] + ".json")).write_bytes(extra_data)
         extra["decision_sha256"] = "sha256:" + hashlib.sha256(extra_data).hexdigest()
-        self.assertEqual(self.read("os")["product"], "os")
+        with mock.patch.object(verify, "verify_live_independent_review") as live_review:
+            self.assertEqual(self.read("os")["product"], "os")
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                live_review.assert_called_once_with(
+                    {key: self.record[key] for key in fields},
+                    decision["independent_review"], extra["id"])
 
     def test_required_and_new_tracked_findings(self):
         self.write_decision()
