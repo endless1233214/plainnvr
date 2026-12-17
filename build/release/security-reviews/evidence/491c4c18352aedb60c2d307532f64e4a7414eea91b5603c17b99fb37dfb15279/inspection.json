@@ -1,0 +1,144 @@
+{
+  "manifest": "491c4c18352aedb60c2d307532f64e4a7414eea91b5603c17b99fb37dfb15279",
+  "config": "sha256:272175f37ec9695dcded681af907616f7f2f5aaf826f12cd2f41a6a6e0c07c45",
+  "layers_and_diff_ids": [
+    [
+      "94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+      "75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+    ],
+    [
+      "6e44a44d68555db850b2acdbcedd8757a19cbd594b4fd8858b61ec9a2793b883",
+      "05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46"
+    ],
+    [
+      "ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+      "628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+    ],
+    [
+      "6412d4a060ff5e67282efb751b7a94a6ac743546dec1d4b756559e8e4b3fa0b4",
+      "cf07589cb7e327bee6026a9874f5ddc23622ee93c09b31cd538556ade866c02a"
+    ],
+    [
+      "00039f7c36dabb07e1734946f5eb887b02e2ff5604c18a2b662751480135dc98",
+      "2024b4f07a141209d49a873825174b3f77a5d45f2aaf63c591e3468e92e7fbff"
+    ],
+    [
+      "3264148d8aa3a451ea395505cca452254dbc075f1d8da82cc3b6d8f9cd409553",
+      "30f39c01c9124d273945877a249b144966ed41c04f41fb456cd2730e77de1e4f"
+    ],
+    [
+      "986f9cd488d8253999f55a8ed907a7d1e4e7a93424f8a216ed40b1c64d54fc0c",
+      "a9dc1c49b90766854fbaeaa01f11e2788157455d3924807a6aec0fe4d488aa07"
+    ],
+    [
+      "2516c899ce6554c4bc7bcca303c0811c9c39594fdb55aee3651527edcab4dfd8",
+      "26f8430d207f786150c39af03abe3fbd8eabef3492909d78558169820d44bb60"
+    ],
+    [
+      "8e1f3364115e3d897f5958180c019fe882d1d1be728dd5b3c857dbb03408067d",
+      "3b3c71b14779fba52afffb1dcaf858fd3f2368e93922c624f26cd30def9ae287"
+    ],
+    [
+      "a5127948021633456cc201ad4df48fd5f149b44109e5d380ed8d0d5f0e839d3f",
+      "30b7de4055dc971690617f43319c341ed38effc9cf38512da1251664e3da7dc5"
+    ],
+    [
+      "c4da3018e6314967cd400de6f4966449dfe9b41099fa0640e2cc3a7743964771",
+      "7d71ea5b637833d592bdc1ba57013edac67c051a6641f08a23b00d1a22243e90"
+    ],
+    [
+      "ebe88476e1b50ba68c44d0bd186ccc6efbc171d0f9fe362c3bc2c90584ed9e45",
+      "675b13600a45de9ee06381a1ea39115d2e476926d76416aebb4ff4f9ee4fe7e4"
+    ],
+    [
+      "3667eeb4e0a5c4499da6606831388e39bb3a6aa9a9fc34bf48f9fe3404a90711",
+      "5bde9a72236eabb2d1fb4297629b17847bb8d8843cfd415c2946e19a80b5939f"
+    ],
+    [
+      "8890102260a35050917ee0f505c3ee5990908a25161e668222f76af6f9fb22d3",
+      "a3d116b46187fe9dbb2167b6b6659dc04ccdd9cc83cded248f617eb5a9149670"
+    ],
+    [
+      "11fbcd0d8b9a9dfef9a0c3cc3185b3e7726a786ae8d595f4e42636b7b905ef3e",
+      "0edd8cbe35898639aea6ba807435b36605363d9f82e4febe71dbe0b5251edbd2"
+    ],
+    [
+      "3560e05437dc8f8002acf3e9d55c513b964a1fbe1a3098a79579f00500a12db7",
+      "9f9fea48bbfb853c49c1b0317b790fa22ae4677fb434f44188eaab34b4a2e120"
+    ],
+    [
+      "ca6a7498ee495eba2505d65de354c2796a4d8466d472a60c054a0431368e7b78",
+      "90a118634d23eeaafe029b0e3784637a8b4e0151e78c3d6e20fcc5da552b400f"
+    ],
+    [
+      "4e0c8b664be6a2c7bff09384f63995d9b6e8d6671c0a94fe4af5177d0a2ff2aa",
+      "9b4c3567e8b2aa52f93effc6ffe93e0136eb6e88f0b3d8b586bd17b0ab75ffa9"
+    ],
+    [
+      "f084c17240982edce7fa8b00333e2d422aedef69bc65c64cdc7468cac78edde9",
+      "da609fcc039f8dca13617141c238b955f748b6ed22dc2d9e6707f90ca0c58678"
+    ],
+    [
+      "4eed9cdd6950da1c7add5ba99dd79e1879852698372dbf761e7360c24b0afbc9",
+      "b1025c0f99dba1affd8e55a17450d95b82ee833b974c6015a1a8661c1f486d68"
+    ],
+    [
+      "89cf647cb2eb08ab6c10b4767b3a3dd6650aee797cb56c5b10a498be762a136d",
+      "81b8a2e6d019c0b17be071784136965f14fbe50f3274af509f2f75d30750ef5c"
+    ]
+  ],
+  "sha256": {
+    "lib/apk/db/installed": "0b83b98dabbd1b0f9c87e864d1caae21e07dbbce41ac19339bd4fb3db6513d22",
+    "usr/local/bin/idle3.14": "313cf81a73b5ba46aa9c3a2901053718e47172581cfc367d7cf43030033bec2c",
+    "usr/local/bin/pip3": "119a5b7c51818dcbcbb8a78b7aa99274cf4c2f145c4fca36d3afc180b4a4d7aa",
+    "usr/local/bin/pip3.14": "119a5b7c51818dcbcbb8a78b7aa99274cf4c2f145c4fca36d3afc180b4a4d7aa",
+    "usr/local/bin/pydoc3.14": "11516c952df26d59a164b9930ab02aea974b57f4f66bbb2f2c4d6ec37c72a910",
+    "usr/local/bin/python3.14": "a79bf38761297994405e72d86bedfa7fe1b305b6d32d4d4c6edef454e25d7218",
+    "usr/local/bin/python3.14-config": "265e06000fb6e3a3b4b11510fb3117f153ca37b9d3347316a214420eea2df912",
+    "usr/local/lib/python3.14/http/client.py": "3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a",
+    "usr/local/bin/.wh.pip": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/local/bin/.wh.pip3": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/local/bin/.wh.pip3.14": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/local/bin/go2rtc": "6e3f723021a5d41f4ffb5e70fe7b91f624522ba69e26aefe690c47a9544f2b4b",
+    "usr/local/bin/plainnvr-tapoctl": "d5c9087d7fe3a7affe02d0613f36d89c92e50ee82a0060b4644d4265c05ac8a8",
+    "usr/local/bin/ffmpeg": "3b84c1e6edba62b488747d07c7656e2fbba3edb0b22091e8986dfcf5924befc8",
+    "usr/local/bin/ffprobe": "2b883a22e10d29e69f30ceaa927ef2d65f07012c40f41dab459659ded07800d1",
+    "usr/share/plainnvr/ffmpeg-config-components.h": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149"
+  },
+  "flags": {
+    "CONFIG_TREMOLO_FILTER": "0",
+    "CONFIG_DRAWGRAPH_FILTER": "0",
+    "CONFIG_ADRAWGRAPH_FILTER": "0",
+    "CONFIG_V360_FILTER": "0",
+    "CONFIG_LADSPA_FILTER": "0",
+    "CONFIG_FLANGER_FILTER": "0",
+    "CONFIG_VIBRATO_FILTER": "0",
+    "CONFIG_STEREO3D_FILTER": "0",
+    "CONFIG_MCOMPAND_FILTER": "0",
+    "CONFIG_DRAWVG_FILTER": "0",
+    "CONFIG_VAGUEDENOISER_FILTER": "0",
+    "CONFIG_SHOWFREQS_FILTER": "0",
+    "CONFIG_HEADPHONE_FILTER": "0",
+    "CONFIG_DRAWTEXT_FILTER": "0",
+    "CONFIG_QRENCODE_FILTER": "0",
+    "CONFIG_QRENCODESRC_FILTER": "0",
+    "CONFIG_AECHO_FILTER": "0",
+    "CONFIG_HFLIP_FILTER": "1",
+    "CONFIG_SHOWVOLUME_FILTER": "0",
+    "CONFIG_REMOVELOGO_FILTER": "0",
+    "CONFIG_WAVEFORM_FILTER": "0",
+    "CONFIG_SMARTBLUR_FILTER": "0",
+    "CONFIG_REMOVEGRAIN_FILTER": "0",
+    "CONFIG_SWAPUV_FILTER": "0",
+    "CONFIG_DCTDNOIZ_FILTER": "0",
+    "CONFIG_HISTOGRAM_FILTER": "0",
+    "CONFIG_THISTOGRAM_FILTER": "0",
+    "CONFIG_MOVIE_FILTER": "0",
+    "CONFIG_AMOVIE_FILTER": "0",
+    "CONFIG_DASH_DEMUXER": "0",
+    "CONFIG_XWD_ENCODER": "0",
+    "CONFIG_MPEG1VIDEO_DECODER": "0",
+    "CONFIG_MPEG2VIDEO_DECODER": "0"
+  },
+  "appliance_paths_found": false
+}

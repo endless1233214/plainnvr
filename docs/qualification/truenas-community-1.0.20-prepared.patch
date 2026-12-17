@@ -1,0 +1,26 @@
+diff --git a/ix-dev/community/plainnvr/app.yaml b/ix-dev/community/plainnvr/app.yaml
+--- a/ix-dev/community/plainnvr/app.yaml
++++ b/ix-dev/community/plainnvr/app.yaml
+@@ -1,4 +1,4 @@
+-app_version: 0.1.10
++app_version: 0.1.11
+ capabilities: []
+ categories:
+ - security
+@@ -37,3 +37,3 @@
+ title: PlainNVR
+ train: community
+-version: 1.0.19
++version: 1.0.20
+diff --git a/ix-dev/community/plainnvr/ix_values.yaml b/ix-dev/community/plainnvr/ix_values.yaml
+--- a/ix-dev/community/plainnvr/ix_values.yaml
++++ b/ix-dev/community/plainnvr/ix_values.yaml
+@@ -1,7 +1,7 @@
+ images:
+   image:
+     repository: ghcr.io/endless1233214/plainnvr
+-    tag: "0.1.10@sha256:a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac"
++    tag: "0.1.11-amd64@sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad"
+   container_utils_image:
+     repository: ghcr.io/truenas/containers/container-utils
+     tag: "1.1.2@sha256:6ddfdc314af9d18cfacb836ad266ef0ed91fecaa3686b20be72e464972860c08"

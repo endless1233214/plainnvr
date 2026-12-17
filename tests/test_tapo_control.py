@@ -18,6 +18,7 @@ class TapoControlTests(unittest.TestCase):
             "tapo_host": "",
             "tapo_username": "account@example.test",
             "tapo_password": "control-secret",
+            "tapo_certificate_sha256": "a" * 64,
             **overrides,
         }
 
@@ -38,6 +39,7 @@ class TapoControlTests(unittest.TestCase):
         self.assertNotIn("control-secret", args[0])
         request = json.loads(kwargs["input"])
         self.assertEqual(request["host"], "192.168.1.199")
+        self.assertEqual(request["certificate_sha256"], "a" * 64)
         self.assertEqual(
             request["password"],
             "control-secret",
@@ -95,6 +97,12 @@ class TapoControlTests(unittest.TestCase):
                 "raw_rpc",
                 {},
             )
+        run.assert_not_called()
+
+    @mock.patch.object(tapo_control.subprocess, "run")
+    def test_unenrolled_certificate_fails_before_helper(self, run):
+        with self.assertRaisesRegex(ValueError, "verified Tapo TLS certificate"):
+            tapo_control.control_request(self.camera(tapo_certificate_sha256=""), "probe")
         run.assert_not_called()
 
     @mock.patch.object(tapo_control.subprocess, "run")

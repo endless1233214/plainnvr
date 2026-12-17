@@ -33,7 +33,7 @@ RUN go mod download && go mod verify \
     && go list -deps . > /compiled-packages.txt \
     && ! grep -q '^golang.org/x/crypto/openpgp' /compiled-packages.txt \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /go2rtc . \
-    && sh /write-go2rtc-provenance.sh /go2rtc /rtsp-message-bounds.patch /mjpeg-fragment-bounds.patch > /go2rtc-build.txt
+    && sh /write-go2rtc-provenance.sh /go2rtc /rtsp-message-bounds.patch /mjpeg-fragment-bounds.patch /rtsp-regressions.patch > /go2rtc-build.txt
 COPY build/go2rtc/collect-licenses.sh /collect-licenses.sh
 RUN sh /collect-licenses.sh
 
@@ -48,8 +48,25 @@ WORKDIR /src
 COPY build/ffmpeg/configure.sh /configure.sh
 COPY build/ffmpeg/mov-seek-bounds.patch /mov-seek-bounds.patch
 COPY build/ffmpeg/test-mov-seek-bounds.sh /test-mov-seek-bounds.sh
-RUN patch -p1 < /mov-seek-bounds.patch && sh /test-mov-seek-bounds.sh
-RUN sh /configure.sh
+COPY build/ffmpeg/color-map-primaries-validation.patch /color-map-primaries-validation.patch
+COPY build/ffmpeg/hflip-odd-bayer.patch /hflip-odd-bayer.patch
+COPY build/ffmpeg/check-advisory-filters.sh /check-advisory-filters.sh
+COPY build/ffmpeg/test-color-map-primaries.sh build/ffmpeg/test-hflip-odd-bayer.c /build/ffmpeg/
+COPY build/ffmpeg/fixtures/h264-primaries13.mkv /build/ffmpeg/fixtures/
+RUN sed -i 's/\r$//' /configure.sh /test-mov-seek-bounds.sh \
+      /check-advisory-filters.sh /build/ffmpeg/test-color-map-primaries.sh \
+    && patch -p1 --batch --forward --fuzz=0 < /mov-seek-bounds.patch \
+    && sh /test-mov-seek-bounds.sh \
+    && patch -p1 --batch --forward --fuzz=0 < /color-map-primaries-validation.patch \
+    && patch -p1 --batch --forward --fuzz=0 < /hflip-odd-bayer.patch
+RUN sh /configure.sh \
+    && sh /check-advisory-filters.sh config_components.h \
+    && sh /build/ffmpeg/test-color-map-primaries.sh /opt/ffmpeg/bin/ffmpeg
+RUN apk add --no-cache zlib-dev bzip2-dev xz-dev \
+    && cc -I/opt/ffmpeg/include /build/ffmpeg/test-hflip-odd-bayer.c \
+      -Wl,--start-group /opt/ffmpeg/lib/*.a -Wl,--end-group \
+      -lm -pthread -lssl -lcrypto -lz -lbz2 -llzma -o /tmp/test-hflip-odd-bayer \
+    && /tmp/test-hflip-odd-bayer
 
 FROM ${PYTHON_IMAGE} AS python-expat-build
 RUN apk add --no-cache bash build-base curl gnupg linux-headers pkgconf
@@ -67,7 +84,7 @@ COPY --from=python-expat-build /runtime/ /
 COPY --from=python-http-build /runtime/ /
 
 FROM python-runtime
-RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \
+RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' 'sqlite-libs>=3.54.1-r1' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc
 COPY --from=go2rtc-build /go2rtc-build.txt /usr/share/plainnvr/go2rtc-build.txt

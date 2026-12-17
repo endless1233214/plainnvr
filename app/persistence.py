@@ -138,6 +138,11 @@ def ensure_camera_schema(conn):
             "ALTER TABLE cameras ADD COLUMN "
             "tapo_password TEXT NOT NULL DEFAULT ''",
         ),
+        (
+            "tapo_certificate_sha256",
+            "ALTER TABLE cameras ADD COLUMN "
+            "tapo_certificate_sha256 TEXT NOT NULL DEFAULT ''",
+        ),
     )
     for column, statement in migrations:
         if column not in columns:
@@ -670,6 +675,7 @@ def init_db(
                 tapo_host TEXT NOT NULL DEFAULT '',
                 tapo_username TEXT NOT NULL DEFAULT '',
                 tapo_password TEXT NOT NULL DEFAULT '',
+                tapo_certificate_sha256 TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             )

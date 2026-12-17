@@ -151,6 +151,7 @@ jobs:
         run: bash appliance/update/release-artifacts.sh candidate
       - name: Recheck current candidate security review after approval
         env:
+          GH_TOKEN: ${{ github.token }}
           SOURCE: ${{ inputs.source_commit }}
           VERSION: ${{ inputs.version }}
           ISO_SHA256: ${{ inputs.installer_sha256 }}

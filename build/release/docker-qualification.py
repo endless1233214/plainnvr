@@ -43,7 +43,8 @@ def file_digest(path):
         return "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verify_run(repo, source, run_id, artifact_id, archive_digest, get=api):
+def verify_run(repo, source, run_id, artifact_id, archive_digest, get=api,
+               allow_amd64_only=False):
     actions = f"repos/{repo}/actions"
     run = get(f"{actions}/runs/{run_id}")
     qualifier = run["path"]
@@ -54,11 +55,19 @@ def verify_run(repo, source, run_id, artifact_id, archive_digest, get=api):
         and str(run["id"]) == run_id
         and (qualifier != LEGACY_QUALIFIER or workflow["id"] == LEGACY_WORKFLOW_ID)
         and run["event"] == "pull_request" and run["head_sha"] == source
-        and run["head_repository"]["full_name"] == repo and run["conclusion"] == "success",
-        "Expected a successful native PR qualification for the reviewed source",
+        and run["head_repository"]["full_name"] == repo and run["status"] == "completed"
+        and run["conclusion"] in (("success", "failure") if allow_amd64_only else ("success",)),
+        "Expected a completed native PR qualification for the reviewed source",
     )
     attempt = run["run_attempt"]
     jobs = get(f"{actions}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")["jobs"]
+    if run["conclusion"] == "failure":
+        # An AMD64-only publication may use a fully successful AMD64 job from
+        # the combined run only when ARM64 is the sole failed job.
+        require(allow_amd64_only and qualifier == QUALIFIER
+                and len(jobs) == 2 and {job["name"] for job in jobs} == {"test", "arm64"}
+                and next(job for job in jobs if job["name"] == "arm64")["conclusion"] == "failure",
+                "Combined run failed for reasons beyond the pending ARM64 job")
     matches = [job for job in jobs if job["name"] == "test"]
     require(len(matches) == 1 and matches[0]["conclusion"] == "success", "Native qualification job did not pass")
     checked = {step["name"] for step in matches[0]["steps"] if step["conclusion"] == "success"}
@@ -182,7 +191,8 @@ def verify_restored(env, directory):
         f"{actions}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100": snapshot["jobs"],
         f"{actions}/artifacts/{artifact_id}": snapshot["artifact"],
     }
-    verify_run(repo, receipt["source"], run_id, artifact_id, receipt["archive_digest"], endpoints.__getitem__)
+    verify_run(repo, receipt["source"], run_id, artifact_id, receipt["archive_digest"],
+               endpoints.__getitem__, allow_amd64_only=env["OPERATION"] == "publish-amd64")
     return archive_path
 
 
@@ -197,7 +207,14 @@ def verify_inputs(env):
     require(re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version), "Invalid version")
     require(re.fullmatch(r"[a-f0-9]{40}", source), "Invalid source commit")
     require(re.fullmatch(HEX_DIGEST, manifest), "Invalid OCI manifest digest")
-    require(env["OPERATION"] in ("publish-version", "promote-latest"), "Invalid operation")
+    require(env["OPERATION"] in ("publish-version", "publish-amd64", "promote-latest"), "Invalid operation")
+    parts = tuple(int(part) for part in version.split("."))
+    if parts >= (0, 1, 11):
+        require(env["OPERATION"] == "publish-amd64",
+                "Docker 0.1.11 and later require architecture-specific publication controls")
+    else:
+        require(env["OPERATION"] != "publish-amd64",
+                "Architecture-specific publication starts with Docker 0.1.11")
     verify_release_history(env)
     release = api(f"repos/{repo}/contents/VERSION?ref={source}")
     require(base64.b64decode(release["content"]).decode().strip() == version, "Source VERSION does not match")
@@ -219,7 +236,8 @@ def verify_inputs(env):
         require(re.fullmatch(r"[0-9]+", env["RESTORE_ARTIFACT_ID"]), "Invalid restore transfer artifact ID")
         restore_receipt(env)
     else:
-        verify_run(repo, source, run_id, artifact_id, archive)
+        verify_run(repo, source, run_id, artifact_id, archive,
+                   allow_amd64_only=env["OPERATION"] == "publish-amd64")
 
 
 def extract_transfer(transfer, directory):

@@ -1,0 +1,12 @@
+--- a/libswscale/cms.c
++++ b/libswscale/cms.c
+@@ -691,3 +691,9 @@
++    /* Reject unassigned input metadata before gamut_from_colorspace()
++     * dereferences the primaries descriptor. */
++    if (!av_csp_primaries_desc_from_id(map->src.prim) ||
++        !av_csp_primaries_desc_from_id(map->dst.prim))
++        return AVERROR(EINVAL);
++
+     CmsCtx ctx = {
+         .map            = *map,
+         .input          = input,

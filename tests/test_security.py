@@ -198,7 +198,7 @@ class RecordingRangeTests(unittest.TestCase):
             for value, status, body in [('bytes=-3', 206, b'789'), ('bytes=5-', 206, b'56789'), ('bytes=2-4', 206, b'234'), ('bytes=50-', 416, b''), ('bytes=4-2', 416, b''), ('bytes=-0', 416, b''), ('bytes=0-1,3-4', 200, b'0123456789')]:
                 with self.subTest(value=value):
                     handler = CapturedHandler({'Range': value})
-                    with patch.object(server, 'get_camera', return_value={'id': 'abc'}), patch.object(server, 'camera_dir', return_value=root):
+                    with patch.object(server, 'get_camera', return_value={'id': 'abc'}), patch.object(server, 'camera_dir', return_value=root), patch('app.http_api.is_finalized_mp4', return_value=True):
                         handler.handle_media('/media/abc/20260919T120000.mp4')
                     self.assertEqual(handler.status, status)
                     self.assertEqual(handler.wfile.getvalue(), body)
