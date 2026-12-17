@@ -1,17 +1,17 @@
 {
-  "state": "draft-pending-independent-review; not accepted by release verifier",
+  "state": "superseded, prohibited for publication",
   "product": "docker",
   "version": "0.1.11",
   "source_commit": "f4607d4a2c2e3b437b49eae0f974c3e6e8427c83",
   "artifacts": {
-    "manifest": "sha256:491c4c18352aedb60c2d307532f64e4a7414eea91b5603c17b99fb37dfb15279",
-    "oci_tar_sha256": "sha256:28717faf109ddbaf5605d1e7290e14673ee51b11ae28cc80547d384509b28f16",
-    "actions_zip_sha256": "sha256:3e2808aad07ed41fc09b5d54c96c295bd60be3a007c5d88642b9e79a0ea20c11"
+    "manifest": "sha256:491c4c18352aedb60c2d307532f64e4a7414eea91b5603c17b99fb37dfb15279"
   },
   "qualification": {
     "run_id": 49945203412,
     "artifact_id": 17067119606,
-    "truenas_report": "Y:/PlainNVR-qualification-owner-review/docker-0.1.11-2026-12-16/DOCKER-0111-CANDIDATE.md"
+    "truenas_report": "Y:/PlainNVR-qualification-owner-review/docker-0.1.11-2026-12-16/DOCKER-0111-CANDIDATE.md",
+    "oci_tar_sha256": "sha256:28717faf109ddbaf5605d1e7290e14673ee51b11ae28cc80547d384509b28f16",
+    "actions_zip_sha256": "sha256:3e2808aad07ed41fc09b5d54c96c295bd60be3a007c5d88642b9e79a0ea20c11"
   },
   "required_coverage": [
     "alpine",
@@ -22,80 +22,622 @@
     "go2rtc",
     "openssl"
   ],
-  "required_findings_pending_independent_disposition": [
-    "CODEQL-10",
-    "CODEQL-11",
-    "CODEQL-12",
-    "CODEQL-13",
-    "CODEQL-14",
-    "CODEQL-15",
-    "CODEQL-16",
-    "CODEQL-17",
-    "CODEQL-18",
-    "CODEQL-19",
-    "CODEQL-20",
-    "CODEQL-21",
-    "CODEQL-22",
-    "CODEQL-23",
-    "CVE-2025-25468",
-    "CVE-2025-25469",
-    "CVE-2026-103995",
-    "CVE-2026-113351",
-    "CVE-2026-114583",
-    "CVE-2026-115506",
-    "CVE-2026-115557",
-    "CVE-2026-116566",
-    "CVE-2026-117610",
-    "CVE-2026-118370",
-    "CVE-2026-119586",
-    "CVE-2026-137951",
-    "CVE-2026-137992",
-    "CVE-2026-139881",
-    "CVE-2026-141595",
-    "CVE-2026-141596",
-    "CVE-2026-144456",
-    "CVE-2026-145314",
-    "CVE-2026-150003",
-    "CVE-2026-150646",
-    "CVE-2026-151018",
-    "CVE-2026-151019",
-    "CVE-2026-151020",
-    "CVE-2026-151021",
-    "CVE-2026-151022",
-    "CVE-2026-151023",
-    "CVE-2026-151024",
-    "CVE-2026-151025",
-    "CVE-2026-151026",
-    "CVE-2026-151027",
-    "CVE-2026-151028",
-    "CVE-2026-151029",
-    "CVE-2026-151030",
-    "CVE-2026-151031",
-    "CVE-2026-151032",
-    "CVE-2026-151033",
-    "CVE-2026-151034",
-    "CVE-2026-151035",
-    "CVE-2026-151036",
-    "CVE-2026-151037",
-    "CVE-2026-151038",
-    "CVE-2026-151039",
-    "CVE-2026-151040",
-    "CVE-2026-151041",
-    "CVE-2026-151042",
-    "CVE-2026-151043",
-    "CVE-2026-151044",
-    "CVE-2026-151045",
-    "CVE-2026-97044",
-    "CVE-2026-97047",
-    "CVE-2026-97048",
-    "CVE-2026-97049",
-    "CVE-2026-97050",
-    "CVE-2026-97053",
-    "GHSA-4xp7-86rr-9758",
-    "GO-2026-5932",
-    "GO-2026-6278"
-  ],
   "reviewed_at": null,
-  "findings": [],
-  "owner_risk_acceptance": null
+  "findings": [
+    {
+      "id": "CODEQL-10",
+      "applicability": "pending",
+      "status": "open",
+      "basis": "Pinned initial TLS, but redirect following can break the secure transport assumption. Superseded helper. See review.md.",
+      "evidence_file": "review.md",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/10"
+    },
+    {
+      "id": "CODEQL-11",
+      "applicability": "confirmed-applicable",
+      "status": "fixed",
+      "basis": "TLS 1.2 minimum on the shared camera transport. TLS 1.0 rejection fixture passed.",
+      "evidence_file": "review.md",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/11"
+    },
+    {
+      "id": "CODEQL-12",
+      "applicability": "pending",
+      "status": "open",
+      "basis": "Pinned initial TLS, but redirect following can break the secure transport assumption. Superseded helper. See review.md.",
+      "evidence_file": "review.md",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/12"
+    },
+    {
+      "id": "CODEQL-13",
+      "applicability": "pending",
+      "status": "open",
+      "basis": "Pinned initial TLS, but redirect following can break the secure transport assumption. Superseded helper. See review.md.",
+      "evidence_file": "review.md",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/13"
+    },
+    {
+      "id": "CODEQL-14",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/14"
+    },
+    {
+      "id": "CODEQL-15",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/server.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/15"
+    },
+    {
+      "id": "CODEQL-16",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/16"
+    },
+    {
+      "id": "CODEQL-17",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/17"
+    },
+    {
+      "id": "CODEQL-18",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/18"
+    },
+    {
+      "id": "CODEQL-19",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/19"
+    },
+    {
+      "id": "CODEQL-20",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/20"
+    },
+    {
+      "id": "CODEQL-21",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/tests/make_vm_fixtures.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/21"
+    },
+    {
+      "id": "CODEQL-22",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/22"
+    },
+    {
+      "id": "CODEQL-23",
+      "applicability": "pending",
+      "status": "open",
+      "basis": "Pinned initial TLS, but redirect following can break the secure transport assumption. Superseded helper. See review.md.",
+      "evidence_file": "review.md",
+      "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/23"
+    },
+    {
+      "applicability": "uncertain-attribution",
+      "basis": "Ticket 11415 and the cited IAMF fix for ticket 11416 disagree. No distinct libavutil fix or exclusion established. No decision for these bytes.",
+      "evidence": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2025/25xxx/CVE-2025-25468.json",
+      "evidence_file": "review.md",
+      "id": "CVE-2025-25468",
+      "status": "separate-owner-decision"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The cited IAMF failure-path correction is in the signed FFmpeg 9.0.3 source ancestry; the exact binary and configure profile were measured.",
+      "evidence": "https://ffmpeg.org/security.html",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2025-25469",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-103995",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-113351",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://www.python.org/downloads/release/python-31411/",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-114583",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-115506",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://www.python.org/downloads/release/python-31411/",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-115557",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "evidence": "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-116566",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-117610",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-118370",
+      "status": "fixed"
+    },
+    {
+      "id": "CVE-2026-119586",
+      "applicability": "confirmed-applicable",
+      "status": "fixed",
+      "basis": "Measured sqlite-libs 3.54.1-r1 in the original hosted image.",
+      "evidence_file": "candidate-versions.txt",
+      "evidence": "https://secdb.alpinelinux.org/v3.24/main.json"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The actual Expat XML build flags exclude the vulnerable configuration.",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-137951",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-137951",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-137992",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-139881",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-141595",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "evidence": "https://github.com/libexpat/libexpat/commit/c878885fe8fbee8b63ab2d7068be70c83cd7f1b4",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-141596",
+      "status": "fixed"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The published DASH demuxer path is excluded from the measured FFmpeg build profile.",
+      "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-144456",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-144456",
+      "status": "not-applicable"
+    },
+    {
+      "applicability": "not-applicable",
+      "basis": "The published affected FFmpeg range excludes the shipped 9.0.3; the MPEG-1/2 decoder is also disabled in this build.",
+      "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-145314",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-145314",
+      "status": "not-applicable"
+    },
+    {
+      "id": "CVE-2026-150003",
+      "applicability": "confirmed-applicable",
+      "status": "fixed",
+      "basis": "Both primaries descriptors checked before conversion. LUT call paths reviewed and invalid-primaries regression passed.",
+      "evidence_file": "review.md",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-150003"
+    },
+    {
+      "id": "CVE-2026-150646",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Supported command paths expose neither arbitrary bicubic parameters nor RGB4/BGR4 conversion. Generic scaler remains unpatched.",
+      "evidence_file": "review.md",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-150646"
+    },
+    {
+      "id": "CVE-2026-151018",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_TREMOLO_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151018"
+    },
+    {
+      "id": "CVE-2026-151019",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_DRAWGRAPH_FILTER, CONFIG_ADRAWGRAPH_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151019"
+    },
+    {
+      "id": "CVE-2026-151020",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_V360_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151020"
+    },
+    {
+      "id": "CVE-2026-151021",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_V360_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151021"
+    },
+    {
+      "id": "CVE-2026-151022",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_LADSPA_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151022"
+    },
+    {
+      "id": "CVE-2026-151023",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_FLANGER_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151023"
+    },
+    {
+      "id": "CVE-2026-151024",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_VIBRATO_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151024"
+    },
+    {
+      "id": "CVE-2026-151025",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_STEREO3D_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151025"
+    },
+    {
+      "id": "CVE-2026-151026",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_MCOMPAND_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151026"
+    },
+    {
+      "id": "CVE-2026-151027",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_DRAWVG_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151027"
+    },
+    {
+      "id": "CVE-2026-151028",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_VAGUEDENOISER_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151028"
+    },
+    {
+      "id": "CVE-2026-151029",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_SHOWFREQS_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151029"
+    },
+    {
+      "id": "CVE-2026-151030",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_HEADPHONE_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151030"
+    },
+    {
+      "id": "CVE-2026-151031",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_DRAWTEXT_FILTER, CONFIG_QRENCODE_FILTER, CONFIG_QRENCODESRC_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151031"
+    },
+    {
+      "id": "CVE-2026-151032",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_AECHO_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151032"
+    },
+    {
+      "id": "CVE-2026-151033",
+      "applicability": "confirmed-applicable",
+      "status": "fixed",
+      "basis": "HFLIP enabled. Upstream 24f8e5d odd Bayer width correction applied and one-column regression passed.",
+      "evidence_file": "review.md",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151033"
+    },
+    {
+      "id": "CVE-2026-151034",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_SHOWVOLUME_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151034"
+    },
+    {
+      "id": "CVE-2026-151035",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_REMOVELOGO_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151035"
+    },
+    {
+      "id": "CVE-2026-151036",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_WAVEFORM_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151036"
+    },
+    {
+      "id": "CVE-2026-151037",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_SMARTBLUR_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151037"
+    },
+    {
+      "id": "CVE-2026-151038",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_REMOVEGRAIN_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151038"
+    },
+    {
+      "id": "CVE-2026-151039",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_SWAPUV_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151039"
+    },
+    {
+      "id": "CVE-2026-151040",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_HEADPHONE_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151040"
+    },
+    {
+      "id": "CVE-2026-151041",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_DCTDNOIZ_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151041"
+    },
+    {
+      "id": "CVE-2026-151042",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_DCTDNOIZ_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151042"
+    },
+    {
+      "id": "CVE-2026-151043",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_VIBRATO_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151043"
+    },
+    {
+      "id": "CVE-2026-151044",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_HISTOGRAM_FILTER, CONFIG_THISTOGRAM_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151044"
+    },
+    {
+      "id": "CVE-2026-151045",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "Shipped component header disables CONFIG_MOVIE_FILTER, CONFIG_AMOVIE_FILTER.",
+      "evidence_file": "inspection.json",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-151045"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97044",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97047",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97048",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97049",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97050",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "evidence": "https://go.dev/doc/devel/release",
+      "evidence_file": "candidate-versions.txt",
+      "id": "CVE-2026-97053",
+      "status": "fixed"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The shipped go2rtc 1.9.14 binary records the measured shared RTSP parser correction; focused regression coverage was preserved.",
+      "evidence": "https://github.com/blakeblackshear/frigate/security/advisories/GHSA-4xp7-86rr-9758",
+      "evidence_file": "candidate-versions.txt",
+      "id": "GHSA-4xp7-86rr-9758",
+      "status": "fixed"
+    },
+    {
+      "id": "GO-2026-5932",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "x/crypto v0.60.0 is present but the Dockerfile compiled dependency check excludes the affected openpgp package. Tapo uses only the standard library.",
+      "evidence_file": "review.md",
+      "evidence": "https://pkg.go.dev/vuln/GO-2026-5932"
+    },
+    {
+      "applicability": "confirmed-applicable",
+      "basis": "The resolved Gorilla WebSocket correction is present in the shipped go2rtc build information and binary-mode scan found no vulnerability.",
+      "evidence": "https://pkg.go.dev/vuln/GO-2026-6278",
+      "evidence_file": "candidate-versions.txt",
+      "id": "GO-2026-6278",
+      "status": "fixed"
+    }
+  ],
+  "owner_risk_acceptance": null,
+  "reviewer": null,
+  "checks": {
+    "alpine": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "cpython": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "expat": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "ffmpeg": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "go": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "go2rtc": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "openssl": [
+      "candidate-versions.txt",
+      "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ]
+  },
+  "evidence_sha256": "sha256:f3eb99d58b8e47423888e30d7890cbcc418cb064ce8d8361d11cd3d83027fb08"
 }

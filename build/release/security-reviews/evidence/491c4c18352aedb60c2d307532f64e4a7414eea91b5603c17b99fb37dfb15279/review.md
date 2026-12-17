@@ -1,0 +1,5 @@
+# Superseded AMD64 technical review
+
+Hosted run 49945203412, artifact 17067119606. Rechecked the retained OCI tar, 21 layer digests and diff IDs against 491c4c18352aedb60c2d307532f64e4a7414eea91b5603c17b99fb37dfb15279. The independent ZIP inspection was reported by the owner. This manifest must not be published. Its helper allows redirects after certificate verification. A pinned initial TLS connection alone does not ensure transport policy for the next request. Treat the authentication paths as unresolved on these bytes.
+
+The [replacement review](../a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md) documents the shared FFmpeg source and command paths and the enrollment assumptions. Git diff f4607d4..ccd4aa5 changes only protocol.go and its tests in the runtime inputs. The archived package database, component flags, FFmpeg, ffprobe, go2rtc, patched http.client and loaded CPython/Expat measurements match. Tapo differs. No replacement test establishes a redirect fix here. No risk acceptance transfers.

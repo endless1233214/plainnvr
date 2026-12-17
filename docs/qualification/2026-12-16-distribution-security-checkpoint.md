@@ -1,5 +1,15 @@
 # PR #82 distribution security checkpoint (source candidate `f4607d4`)
 
+## Replacement after the Tapo redirect correction
+
+The [current review](../../build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md) and [dispositions](../../build/release/security-reviews/drafts/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad.json) supersede the historical Docker status below. Source ccd4aa59ee73970b5b0bf36e6a2ea43d773759d6, manifest sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad. The AMD64 job and disposable TrueNAS upgrade passed. The go2rtc lock and patch hashes in the shared ledger now use Git LF bytes. The earlier values measured Windows CRLF files.
+
+Of 71 required IDs, 26 are fixed and 43 inapplicable in scope. CODEQL-23 remains open. CVE-2025-25468 requires its own exact-manifest attribution decision. Another 15 tracked advisories are included. The draft is deliberately outside the authoritative review path. Docker requires the repository owner's current exact review, evidence and any separate attribution decision within seven days, protected main ancestry, owner dispatch and the owner-only publish-version environment for publish-amd64. Preserve the source commit in history. A distinct live GitHub reviewer is required by the conditional OS GRUB path only. Existing PR checks remain in force.
+
+The preserved OS revision 24 lacks the redirect correction. Carry it into the next consolidated OS candidate after OS triage. Leave the 18 GRUB decisions separate and preserve appliance boot settings. No signing, release, acceptance or deployment is authorized.
+
+## Historical checkpoint
+
 This is a technical triage record, **not** an independent signoff, owner risk acceptance, or approval to merge, sign, publish or deploy. The revision 23 archive and the built revision 24 bytes are unchanged. The exact Docker AMD64 candidate is the hosted manifest `sha256:491c4c18352aedb60c2d307532f64e4a7414eea91b5603c17b99fb37dfb15279`; ARM64 has no completed image. See the [shared media ledger](2026-12-16-shared-media-ledger.md) and the [OS security ledger](2026-12-15-os-maintenance/SECURITY-LEDGER.md) for artifact evidence.
 
 ## Official package and release control recheck
