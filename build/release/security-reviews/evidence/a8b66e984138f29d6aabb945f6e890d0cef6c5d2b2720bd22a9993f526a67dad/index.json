@@ -13,7 +13,8 @@
     "receipt.json": "sha256:9cfa674db31387ceb48e5802f5defd86c59b4e77da5357076b67b3435809fac1",
     "review.md": "sha256:9aceb86b37dedc53b06d1d2ee664d0d20ff194b98cf92856044d326ae4fad28d",
     "trivy-scan.txt": "sha256:19ef79e5723618a494f829c5c0ba42e117cb30652d0b2983e1405431de8aa69b",
-    "truenas.txt": "sha256:fc601a4334c2849770b563b9b9e7e978c786268ebd322097edc5aff1c0c86035"
+    "truenas.txt": "sha256:fc601a4334c2849770b563b9b9e7e978c786268ebd322097edc5aff1c0c86035",
+    "technical-delta.md": "sha256:8a8c85f3c13f6dae49e2b6e77889a99029aaeb2a97b951efeea4a40206efd22e"
   },
   "tracked_advisories": [
     "CODEQL-10",
@@ -90,6 +91,7 @@
     "CVE-2026-151043",
     "CVE-2026-151044",
     "CVE-2026-151045",
+    "CVE-2026-152923",
     "CVE-2026-16052",
     "CVE-2026-97044",
     "CVE-2026-97047",
@@ -107,5 +109,6 @@
     "candidate-versions.txt": "sha256:188e78b85fd51ae016b33915e03238fd84c910160ed176c66bd35c9d618c1fd2",
     "trivy-scan.txt": "sha256:22f5479e571975881ac4ee02ae53b26ebfbaa87291afbac061ed3d3a17c76f73"
   },
-  "log_format": "Repository copies strip trailing whitespace and use LF. Original hashes refer to the retained hosted logs."
+  "log_format": "Repository copies strip trailing whitespace and use LF. Original hashes refer to the retained hosted logs.",
+  "addendum_collected_at": "2026-12-17T02:57:56.443993+00:00"
 }

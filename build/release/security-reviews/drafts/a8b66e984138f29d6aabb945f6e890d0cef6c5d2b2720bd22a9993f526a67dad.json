@@ -5,7 +5,7 @@
   "artifacts": {
     "manifest": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad"
   },
-  "state": "draft only, blocked on CODEQL-23, CVE-2025-25468 and protected owner review",
+  "state": "Technical dispositions prepared. Awaiting protected owner review. No release authorization.",
   "qualification": {
     "run_id": 49960117453,
     "artifact_id": 17074415428,
@@ -14,13 +14,14 @@
   },
   "reviewer": null,
   "reviewed_at": null,
-  "evidence_sha256": "sha256:33cf0bde994a8cc49efa7b3e4b84123f361de0c11807234e6c20b62073f1c801",
+  "evidence_sha256": "sha256:47f235844752a25ba797ecd0d1b3c34a09c7839599c7c1064143ed79bef2c782",
   "checks": {
     "alpine": [
       "candidate-versions.txt",
       "trivy-scan.txt",
       "review.md",
-      "inspection.json"
+      "inspection.json",
+      "technical-delta.md"
     ],
     "cpython": [
       "candidate-versions.txt",
@@ -55,6 +56,11 @@
     "openssl": [
       "candidate-versions.txt",
       "trivy-scan.txt",
+      "review.md",
+      "inspection.json"
+    ],
+    "github-alerts": [
+      "technical-delta.md",
       "review.md",
       "inspection.json"
     ]
@@ -166,19 +172,20 @@
     },
     {
       "id": "CODEQL-23",
-      "applicability": "pending",
-      "status": "open",
-      "basis": "Default CA verification is disabled. Exact leaf verification compensates only under trusted enrollment. High alert remains open pending repository disposition.",
-      "evidence_file": "review.md",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "The flagged Go default verifier is disabled, but the reported absence of peer authentication does not apply to this pinned client. Mandatory raw leaf SHA-256 comparison in VerifyConnection fails closed before either POST, including resumption. Proxy disabled, TLS >=1.2 and redirects rejected. Requires independently authenticated, device-specific enrollment. No CA, hostname, expiry or revocation guarantee. Reopen on any unpinned path, enrollment compromise or shared device keys. GitHub alert remains open.",
+      "evidence_file": "technical-delta.md",
       "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/23"
     },
     {
       "applicability": "uncertain-attribution",
-      "basis": "Ticket 11415 and the cited IAMF fix for ticket 11416 disagree. No distinct libavutil fix or exclusion established. No decision for these bytes.",
+      "basis": "The owner authorized uncertain attribution only for this exact AMD64 manifest. Ticket 11415 conflicts with the IAMF correction for 11416. Keep input isolation, access restrictions, monitoring and reopening conditions. No distinct libavutil correction established.",
       "evidence": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2025/25xxx/CVE-2025-25468.json",
       "evidence_file": "review.md",
       "id": "CVE-2025-25468",
-      "status": "separate-owner-decision"
+      "status": "separate-owner-decision",
+      "decision_sha256": "sha256:e6084fb6ce195567d99379e4a60e02f2618a9f7b67f2feb13aee33525a88b559"
     },
     {
       "applicability": "confirmed-applicable",
@@ -747,6 +754,14 @@
       "evidence_file": "candidate-versions.txt",
       "id": "GO-2026-6278",
       "status": "fixed"
+    },
+    {
+      "id": "CVE-2026-152923",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "basis": "FTS5 is compiled in, but supported application inputs cannot supply SQL or construct the affected FTS5 queries. Reassess on SQL, import or FTS changes. Library correction unconfirmed.",
+      "evidence_file": "technical-delta.md",
+      "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-152923"
     }
   ]
 }
