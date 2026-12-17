@@ -59,6 +59,12 @@ with tarfile.open(sys.argv[1], "r:") as archive:
     print(f"Image config {config_digest}")
 PY
 
+tree_manifest='import hashlib,pathlib; roots=(pathlib.Path("app"),pathlib.Path("static")); files=sorted(p for root in roots for p in root.rglob("*") if p.is_file()); [print(hashlib.sha256(p.read_bytes()).hexdigest(), p.as_posix()) for p in files]'
+python3 -c "$tree_manifest" > "$scratch/source-tree.sha256"
+docker run --rm --entrypoint python "$image" -c "$tree_manifest" > "$scratch/image-tree.sha256"
+cmp "$scratch/source-tree.sha256" "$scratch/image-tree.sha256"
+echo 'Image UI and backend bytes match the exact source tree.'
+
 GOBIN="$scratch" GOTOOLCHAIN=go1.27.5 go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
 scan_status=0
 for binary in go2rtc plainnvr-tapoctl; do
@@ -94,6 +100,7 @@ docker run --rm --entrypoint sh "$image" -ec '
   ffmpeg -version
   ffprobe -version
 '
+docker run --rm --entrypoint sha256sum "$image" /usr/local/bin/ffmpeg /usr/local/bin/ffprobe
 docker run --rm --entrypoint /bin/cat "$image" /usr/share/plainnvr/ffmpeg-config-components.h > "$scratch/ffmpeg-config-components.h"
 sh build/ffmpeg/check-advisory-filters.sh "$scratch/ffmpeg-config-components.h"
 docker run --rm --read-only --tmpfs /tmp:rw,nosuid,nodev --network none --cap-drop ALL --security-opt no-new-privileges \

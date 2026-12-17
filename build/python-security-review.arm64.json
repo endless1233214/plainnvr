@@ -1,0 +1,48 @@
+{
+  "base": {
+    "cpython_sha256": "70ed737a83e413709bfacf699d718aeeb0d39f43ec124bee600f92ca44bba97d",
+    "expat": "2.11.0",
+    "expat_build": {
+      "xml_char_bytes": 1,
+      "xml_ge": true,
+      "xml_unicode": false
+    },
+    "http_client_sha256": "922e97c46c5aa11c8e740b04fa6067a70387e990515f2eede82f9ba4463b8efd",
+    "loaded_libexpat": null,
+    "loaded_libexpat_sha256": null,
+    "loaded_libpython_sha256": "78330b9ae77690f3b2fab49155961907faedb13f0170541647238dfce2543496",
+    "pyexpat_sha256": "13b9d41cc1abd6e6d92ee62e973ded9848affe8507a9019960e36eca620aaea6"
+  },
+  "base_image": "docker.io/library/python:3.14.11-alpine3.24@sha256:04388b6b9782c0022525dceb40c24f8bb629ed4440902e9de9bfd8d2cc8183eb",
+  "candidate": {
+    "cpython_sha256": "70ed737a83e413709bfacf699d718aeeb0d39f43ec124bee600f92ca44bba97d",
+    "expat": "2.11.0",
+    "expat_build": {
+      "xml_char_bytes": 1,
+      "xml_ge": true,
+      "xml_unicode": false
+    },
+    "http_client_sha256": "3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a",
+    "loaded_libexpat": "/usr/local/lib/plainnvr-expat/libexpat.so.1.14.0",
+    "loaded_libexpat_sha256": "d6b776fd59c9bee57a488cab83ccffd86e65b023062f1695f902be2bfbd1dcbc",
+    "loaded_libpython_sha256": "78330b9ae77690f3b2fab49155961907faedb13f0170541647238dfce2543496",
+    "pyexpat_sha256": "93722e3a9c327af216428ca9d829bbb5c6b879888fbc269f2a58ba2ad894a32e"
+  },
+  "expat_provider": "patched-system",
+  "fix_evidence": {
+    "CVE-2026-147483": "https://github.com/python/cpython/pull/163469",
+    "CVE-2026-103995": "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
+    "CVE-2026-113351": "https://github.com/libexpat/libexpat/releases/tag/R_2_10_0",
+    "CVE-2026-114583": "https://www.python.org/downloads/release/python-31411/",
+    "CVE-2026-115506": "https://github.com/libexpat/libexpat/releases/tag/R_2_10_0",
+    "CVE-2026-115557": "https://www.python.org/downloads/release/python-31411/",
+    "CVE-2026-116566": "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+    "CVE-2026-117610": "https://github.com/libexpat/libexpat/releases/tag/R_2_10_0",
+    "CVE-2026-118370": "https://github.com/libexpat/libexpat/releases/tag/R_2_10_0",
+    "CVE-2026-137951": "https://security-tracker.debian.org/tracker/CVE-2026-137951",
+    "CVE-2026-137992": "https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61",
+    "CVE-2026-139881": "https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4",
+    "CVE-2026-141595": "https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+    "CVE-2026-141596": "https://github.com/libexpat/libexpat/commit/c878885fe8fbee8b63ab2d7068be70c83cd7f1b4"
+  }
+}
