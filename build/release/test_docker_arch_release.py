@@ -163,6 +163,11 @@ class ArchitectureRegistryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(after, before)
 
+    def test_missing_latest_fails_before_a_registry_write(self):
+        result, after = self.run_registry({})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(after, {})
+
 
 if __name__ == "__main__":
     unittest.main()

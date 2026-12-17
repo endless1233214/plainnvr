@@ -24,6 +24,7 @@ case "$OPERATION" in
         # must leave them byte-identical even when they already exist.
         before_version=$(optional_digest "$VERSION")
         before_latest=$(optional_digest latest)
+        test "$before_latest" != absent
         if inspect "$tag" > remote-manifest.json 2> registry-error.txt; then
             test "$(sha256sum remote-manifest.json | awk '{print "sha256:" $1}')" = "$MANIFEST_DIGEST"
             echo 'The architecture-specific tag already matches the approved manifest.'
