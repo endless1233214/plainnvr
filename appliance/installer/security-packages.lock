@@ -24,3 +24,7 @@ python3.13 3.13.5-2+deb13u5+plainnvr1 deb b33c281ea89c88453a0d7c966e2d0049061c8b
 python3.13-minimal 3.13.5-2+deb13u5+plainnvr1 deb 0bd010a9f714af4daa1ebd6ed178916976b1cd2dc3721a84bef4e85200e0d97f
 libpython3.13-minimal 3.13.5-2+deb13u5+plainnvr1 deb cc48ec2635f29af7df964b578028d892e1426e386b0d6235fe2a681107ec64d8
 libpython3.13-stdlib 3.13.5-2+deb13u5+plainnvr1 deb 6e4d4c55c63b932ea342fc5d6bceb3eb25d09839e2b310febce2de7d9373b0c2
+dbus-udeb 1.16.6-0+deb13u1 udeb f6a05a346c8f214a0ca550edc4ca9186b44681c55f34cc53001cd5fc070fa65c
+libc6-udeb 2.41-12+deb13u6 udeb fed1d251f6d087e9bf82ec8cbd389775e71688bfd3fb823163707d54428c03db
+libdbus-1-3-udeb 1.16.6-0+deb13u1 udeb 24db4d4d54eec5647ebbcd7cbd80fc3799124f3cb59059a03cb97999b75bd407
+libzstd1-udeb 1.5.7+dfsg-1+deb13u1 udeb 0de9c03a7fb57db88c55586d97e527c41b36e5165868e5356f2e49c7a6ba0dcd
