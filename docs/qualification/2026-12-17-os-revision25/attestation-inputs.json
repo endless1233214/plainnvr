@@ -1,0 +1,77 @@
+{
+  "state": "Preparation only. No signature, approval, trusted-host result or Actions archive asserted.",
+  "stage": "sign",
+  "import_inputs": {
+    "import_os_candidate": true,
+    "version": "0.2.4",
+    "source_commit": "5d219788ee555af9f5694eb816487beae3011892",
+    "installer_sha256": "476d273026edc2bb90cf8c5f460c88387c447739ac28164c09a7b5047cee0873",
+    "bundle_sha256": "ec3c18974d867e30b081fe267783c7c9a5e572dd050d530af9838e32a9c34223",
+    "test_cert_sha256": "e99d68aa1dc729d6ce5ac661b5b5f1a399284fdf6b9e8d6a0576adab2b0dd384"
+  },
+  "revision": "25",
+  "artifact_id": null,
+  "archive_sha256": null,
+  "matrix_sha256": null,
+  "local_evidence_index": "sha256:0b69b8708178bb428daf16fd531790e57d1e3b6b70348f1bfb61e369426d60ff",
+  "local_case_references": {
+    "signature-payload": {
+      "security/rauc-extract.log": "4961fb6f68eb9ed4d2b88f32ccae408191439327203ee0a10e083f173177d306",
+      "vm-logs/test-signature-and-payload.log": "27085932b73af5834bec32593a0fbfb22e02ee19963224c73775b2e4d908afa9"
+    },
+    "clean-uefi": {
+      "finish-check.png": "3f97fb7d666ff2fc7d4ae9184f18fce648d597cb9ec24c040097b6d5a9007f92",
+      "vm-logs/clean-runtime.log": "2af42fc28b023cbfd147982663f3246c799c2d393c8acb392046411d222d2409",
+      "vm-logs/clean-pair.log": "221b70effec1b14305491819a329fc1d3cbe55b49599999d2aec9785f293d43f"
+    },
+    "offline-packages": {
+      "iso-build.log": "57f9a8f01e8f3de58e4660eb3f81eab3c3e6998fff07938030c0e6741efa83c7",
+      "security/clean-installed.tsv": "176bee931813a7e9e11b5f4df66e642ddbee58b8793336beaa9e18247f260ac1"
+    },
+    "graphics": {
+      "review.png": "bc87b4f8aa51803ac246296c69c1f3b8d83bdba3d90f97f52068d701ba785987",
+      "installed-display.png": "a5c6a1073b8fd9aad6913298abc9c7dcef1ad81a0c3aec54de09adcff2c5d253",
+      "vm-logs/clean-seek.log": "f0a9b8a9e87bb87ddcc6b45c23bf53967324b904d0bdfef7397846bb4a88bc41"
+    },
+    "ssh": {
+      "vm-logs/clean-runtime.log": "2af42fc28b023cbfd147982663f3246c799c2d393c8acb392046411d222d2409",
+      "vm-logs/sftp.log": "37e1d7b2f26255eb7934843ce919a1ca6c62151f99db5d74ac717168f03d3a8f",
+      "vm-logs/network-console.log": "0828fc233e79ed84104263b580f5117d715ef594fb91a5079927a5b2206bbd42"
+    },
+    "onvif": {
+      "vm-logs/clean-onvif.log": "41a9bd4874d3482be0b8a177aea8913912c342e9f8a8bba1a1710722e85d3e2e"
+    },
+    "media": {
+      "vm-logs/clean-media.log": "2924f05931c2c9e065c9919e17a7e57d8a3ddae428aab7abbbe10ea2cfcb275c",
+      "vm-logs/clean-seek.log": "f0a9b8a9e87bb87ddcc6b45c23bf53967324b904d0bdfef7397846bb4a88bc41",
+      "vm-logs/clean-playback.log": "b5393a91c83c6be1e0c030ff949398379ee2b396b838008ad5521dff280e0d85",
+      "vm-logs/stream-recovery.log": "a2d709bd9df98d93833ddf8f0b7b0714e26540b452870742c11aa1e5a1f14087"
+    },
+    "healthy-upgrade": {
+      "vm-logs/baseline.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5",
+      "vm-logs/trial-health.log": "7f59f3b419b757803c4804b753eddc7c98fb88a21ee3db60cbb16d9f0399579b"
+    },
+    "manual-rollback": {
+      "vm-logs/manual-rollback.log": "edcd4fb0d0ae8277b389fdf8691bf9d0d97c19040823c12b911c415e4581befd"
+    },
+    "failed-trial-fallback": {
+      "vm-logs/automatic-fallback.log": "2c2c9e579d21a0678b959508b3f44a15238c49e493974ba5ba3c012050276361",
+      "vm-logs/failed-trial.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5"
+    },
+    "interrupted-update": {
+      "vm-logs/before-reboot.log": "672a3db31fd82c22ebf1cd9cb2b2c1713f64bb12994fb68fc801064d36ae0b66",
+      "vm-logs/interruption-during-write.log": "fe593593fdf4f5c19e1e6d0e298160193b16e3dec0bd619fc3596566352bca2e",
+      "vm-logs/interrupted-update.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5"
+    },
+    "preservation": {
+      "vm-logs/baseline-hashes.txt": "afedeea641ae4c9c15b27206e99852dd93b64e42b3d9640f5fd593c0be077740",
+      "vm-logs/trial-preservation.log": "c228a3f51aa8a538ef8b336676098852e48c1c976937769dd98e3b73a3ea0a86",
+      "vm-logs/manual-rollback.log": "edcd4fb0d0ae8277b389fdf8691bf9d0d97c19040823c12b911c415e4581befd"
+    },
+    "security-inventory": {
+      "security/final/stats.txt": "9c36d12a40a52fe0896e4211ccc62f0a5befbec0ff978c2eddcb8f42307e754e",
+      "security/rauc-runtime.log": "f64236bd9932a916683d7ae59c357db3d620dd826e8df1423902b31fd60432dd",
+      "security/live-runtime.log": "5e4629c4eae491f016451a16dfb62f7105a352a0ba63b7e6eba7ab191006946f"
+    }
+  }
+}

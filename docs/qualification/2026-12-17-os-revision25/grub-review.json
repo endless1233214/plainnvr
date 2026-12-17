@@ -1,0 +1,198 @@
+{
+  "product": "os",
+  "version": "0.2.4",
+  "source_commit": "5d219788ee555af9f5694eb816487beae3011892",
+  "artifacts": {
+    "installer": "sha256:476d273026edc2bb90cf8c5f460c88387c447739ac28164c09a7b5047cee0873",
+    "bundle": "sha256:ec3c18974d867e30b081fe267783c7c9a5e572dd050d530af9838e32a9c34223"
+  },
+  "state": "UNAPPROVED DRAFT. Shared controls apply to every advisory. No decisions recorded.",
+  "draft_path": "docs/qualification/2026-12-17-os-revision25/GRUB-OWNER-DECISION-DRAFT.md",
+  "draft_sha256": "sha256:ef243262590f3acc11ae09b5d43915c5bed6015a71993a582b2315588223e68e",
+  "controlled_media": "**Installer** — Verify the ISO against an independently authenticated digest before writing it. Read back the media, maintain physical custody, remove other untrusted media, avoid network boot and retire the USB after use. A valid signed loader alone does not authenticate every support file, filesystem or firmware input. If integrity or custody fails, stop.",
+  "installed_boot_scope": "**Installed boot** — The fresh installation runs grub-install for PC and EFI, including removable fallback. A rootfs update refreshes slot kernels, initrds and control files and retains the installed EFI executables and module set. Compare the actual ESP before any deployment. A/B rollback cannot repair shared ESP compromise. The disposable guest is not evidence of the physical appliance's bytes.",
+  "secure_boot_limit": "**Secure Boot** — Keep the existing firmware configuration. No new enablement requirement. The installer signature check does not qualify installed Secure Boot. With enforcement off, a physical or ESP writer can already replace early boot code. Even under enforcement, mutable support data can reach signed code. Preserve existing RAUC trust and recovery media.",
+  "monitoring": "**Monitoring** — Recheck Debian grub2, grub-efi-amd64-signed, shim, upstream GRUB and firmware revocations before signing and publication and weekly while affected. Reopen immediately on a new fix, reachable path, exploitation report, boot changes or lost media custody. Stop distribution on a failed control. Requalify corrected signed media, installed boot and rollback separately.",
+  "advisories": [
+    {
+      "advisory": "CVE-2026-136524",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Mutable command lists can corrupt dynamic command removal and compromise early boot.",
+      "installed_boot_exposure": "Support files on the ESP remain mutable. Treat as affected and unpatched on both paths. Conditional review required.",
+      "remaining_risk": "Mutable command lists can corrupt dynamic command removal and compromise early boot. Support files on the ESP remain mutable. Treat as affected and unpatched on both paths. Conditional review required.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-136524"
+    },
+    {
+      "advisory": "CVE-2026-138643",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded btrfs can traverse hostile trees, exhausting resources or corrupting heap memory.",
+      "installed_boot_exposure": "No configured Btrfs boot. Alternate media discovery remains possible. Conditional review for exposed readers.",
+      "remaining_risk": "Embedded btrfs can traverse hostile trees, exhausting resources or corrupting heap memory. No configured Btrfs boot. Alternate media discovery remains possible. Conditional review for exposed readers.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-138643"
+    },
+    {
+      "advisory": "CVE-2026-138623",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded zfs can misread ZAP lengths and overwrite heap memory.",
+      "installed_boot_exposure": "ZFS data storage is distinct from boot. Conditional review for foreign pool discovery.",
+      "remaining_risk": "Embedded zfs can misread ZAP lengths and overwrite heap memory. ZFS data storage is distinct from boot. Conditional review for foreign pool discovery.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-138623"
+    },
+    {
+      "advisory": "CVE-2026-138620",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded gfxmenu can process negative dimensions in an altered theme and corrupt memory.",
+      "installed_boot_exposure": "Console menu has no viewport theme. Conditional review if mutable themes or alternate graphics paths remain loadable.",
+      "remaining_risk": "Embedded gfxmenu can process negative dimensions in an altered theme and corrupt memory. Console menu has no viewport theme. Conditional review if mutable themes or alternate graphics paths remain loadable.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-138620"
+    },
+    {
+      "advisory": "CVE-2026-136678",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded xfs can trust invalid directory offsets on hostile media.",
+      "installed_boot_exposure": "Local boot does not require XFS. Conditional review for probing other disks.",
+      "remaining_risk": "Embedded xfs can trust invalid directory offsets on hostile media. Local boot does not require XFS. Conditional review for probing other disks.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-136678"
+    },
+    {
+      "advisory": "CVE-2026-128422",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded xzio can process malformed XZ streams with stale decoder state and corrupt heap memory.",
+      "installed_boot_exposure": "Local file selection reduces exposure but does not authenticate compressed support data. Conditional review.",
+      "remaining_risk": "Embedded xzio can process malformed XZ streams with stale decoder state and corrupt heap memory. Local file selection reduces exposure but does not authenticate compressed support data. Conditional review.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-128422"
+    },
+    {
+      "advisory": "CVE-2026-128421",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded zfs can overflow a gang block destination through excessive child sizes.",
+      "installed_boot_exposure": "No ZFS boot. Conditional review for alternate pool access.",
+      "remaining_risk": "Embedded zfs can overflow a gang block destination through excessive child sizes. No ZFS boot. Conditional review for alternate pool access.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-128421"
+    },
+    {
+      "advisory": "CVE-2026-128419",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded zfs can copy a physical block larger than the logical allocation.",
+      "installed_boot_exposure": "No ZFS boot. Conditional review for alternate pool access.",
+      "remaining_risk": "Embedded zfs can copy a physical block larger than the logical allocation. No ZFS boot. Conditional review for alternate pool access.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-128419"
+    },
+    {
+      "advisory": "CVE-2026-128418",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded btrfs can read beyond malformed inline extents.",
+      "installed_boot_exposure": "No Btrfs boot. Conditional review for removable media or additional disks.",
+      "remaining_risk": "Embedded btrfs can read beyond malformed inline extents. No Btrfs boot. Conditional review for removable media or additional disks.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-128418"
+    },
+    {
+      "advisory": "CVE-2026-115872",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "Crafted LUKS1 key material can corrupt memory during unlock. No embedded luks module.",
+      "installed_boot_exposure": "No GRUB unlock. Propose path exclusion only while cryptomount remains unused.",
+      "remaining_risk": "Crafted LUKS1 key material can corrupt memory during unlock. No embedded luks module. No GRUB unlock. Propose path exclusion only while cryptomount remains unused.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-115872"
+    },
+    {
+      "advisory": "CVE-2026-113747",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "Embedded net can mishandle IPv4 fragment lifetimes.",
+      "installed_boot_exposure": "No network boot. Exclude configured local path only. Reopen if firmware or menu initializes networking.",
+      "remaining_risk": "Embedded net can mishandle IPv4 fragment lifetimes. No network boot. Exclude configured local path only. Reopen if firmware or menu initializes networking.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-113747"
+    },
+    {
+      "advisory": "CVE-2026-112817",
+      "proposal": "conditional review required",
+      "exposure_conditions": "Embedded hfsplus can overrun a buffer reading compressed resources.",
+      "installed_boot_exposure": "No HFS+ boot. Conditional review for alternate volume access.",
+      "remaining_risk": "Embedded hfsplus can overrun a buffer reading compressed resources. No HFS+ boot. Conditional review for alternate volume access.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-112817"
+    },
+    {
+      "advisory": "CVE-2026-112713",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "ARM64 Xen image arithmetic. AMD64 EFI and PC targets cannot execute that loader.",
+      "installed_boot_exposure": "Architecture exclusion on both paths.",
+      "remaining_risk": "ARM64 Xen image arithmetic. AMD64 EFI and PC targets cannot execute that loader. Architecture exclusion on both paths.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-112713"
+    },
+    {
+      "advisory": "CVE-2026-103945",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "Embedded net can queue out-of-window TCP data, exhausting memory.",
+      "installed_boot_exposure": "No boot TCP session. Propose path exclusion while boot remains offline.",
+      "remaining_risk": "Embedded net can queue out-of-window TCP data, exhausting memory. No boot TCP session. Propose path exclusion while boot remains offline.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-103945"
+    },
+    {
+      "advisory": "CVE-2026-92728",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "Embedded net can overrun the address array parsing DNS replies.",
+      "installed_boot_exposure": "No boot DNS lookup. Propose exclusion while no names are resolved by GRUB.",
+      "remaining_risk": "Embedded net can overrun the address array parsing DNS replies. No boot DNS lookup. Propose exclusion while no names are resolved by GRUB.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-92728"
+    },
+    {
+      "advisory": "CVE-2026-13017",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "Crafted LUKS2 key sizes can corrupt memory during unlock. No embedded luks2 module.",
+      "installed_boot_exposure": "No encrypted boot unlock. Propose path exclusion. Reopen for cryptomount.",
+      "remaining_risk": "Crafted LUKS2 key sizes can corrupt memory during unlock. No embedded luks2 module. No encrypted boot unlock. Propose path exclusion. Reopen for cryptomount.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2026-13017"
+    },
+    {
+      "advisory": "CVE-2025-4382",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "TPM-assisted LUKS unlock can expose key material. Presence of tpm alone does not set up automatic decryption.",
+      "installed_boot_exposure": "No TPM-bound boot volume unlock. Propose configuration exclusion.",
+      "remaining_risk": "TPM-assisted LUKS unlock can expose key material. Presence of tpm alone does not set up automatic decryption. No TPM-bound boot volume unlock. Propose configuration exclusion.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2025-4382"
+    },
+    {
+      "advisory": "CVE-2024-56738",
+      "proposal": "scoped exclusion for review",
+      "exposure_conditions": "Nonconstant cryptographic comparison can expose timing information. Embedded crypto code warrants checking secret-dependent comparisons.",
+      "installed_boot_exposure": "No GRUB password or disk unlock in the menu. Propose exclusion for the reviewed menus only. Reopen for passwords, legacy authentication, secret digests or encrypted ZFS boot.",
+      "remaining_risk": "Nonconstant cryptographic comparison can expose timing information. Embedded crypto code warrants checking secret-dependent comparisons. No GRUB password or disk unlock in the menu. Propose exclusion for the reviewed menus only. Reopen for passwords, legacy authentication, secret digests or encrypted ZFS boot.",
+      "owner_decision": null,
+      "independent_review": null,
+      "evidence_ref": "https://security-tracker.debian.org/tracker/CVE-2024-56738"
+    }
+  ]
+}

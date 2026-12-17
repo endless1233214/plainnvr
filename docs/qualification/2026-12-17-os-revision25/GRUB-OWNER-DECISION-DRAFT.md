@@ -5,8 +5,8 @@
 | Identity | Git commit or SHA-256 |
 |---|---|
 | Source | `5d219788ee555af9f5694eb816487beae3011892` |
-| Installer | `476d273026edc2bb90cf8c5f460c88387c447739ac28164c09a7b5047cee0873` |
-| Disposable CI verity bundle | `ec3c18974d867e30b081fe267783c7c9a5e572dd050d530af9838e32a9c34223` |
+| Installer | `sha256:476d273026edc2bb90cf8c5f460c88387c447739ac28164c09a7b5047cee0873` |
+| Disposable CI verity bundle | `sha256:ec3c18974d867e30b081fe267783c7c9a5e572dd050d530af9838e32a9c34223` |
 | Root filesystem archive | `c1e54c6e109e238cab707e6992d8e98f09c02e644ddcb33da5183f3b966c6546` |
 | Installer bootx64.efi | `e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b` |
 | Installer grubx64.efi | `2e779e683969feb7bc2c37ac1f6b0dd3472bad0106798f291383b59ffd5a6f63` |
@@ -24,6 +24,12 @@ The installer also carries 251 separate EFI modules, including luks.mod and luks
 * **Installed boot** — The fresh installation runs grub-install for PC and EFI, including removable fallback. A rootfs update refreshes slot kernels, initrds and control files and retains the installed EFI executables and module set. Compare the actual ESP before any deployment. A/B rollback cannot repair shared ESP compromise. The disposable guest is not evidence of the physical appliance's bytes.
 * **Secure Boot** — Keep the existing firmware configuration. No new enablement requirement. The installer signature check does not qualify installed Secure Boot. With enforcement off, a physical or ESP writer can already replace early boot code. Even under enforcement, mutable support data can reach signed code. Preserve existing RAUC trust and recovery media.
 * **Monitoring** — Recheck Debian grub2, grub-efi-amd64-signed, shim, upstream GRUB and firmware revocations before signing and publication and weekly while affected. Reopen immediately on a new fix, reachable path, exploitation report, boot changes or lost media custody. Stop distribution on a failed control. Requalify corrected signed media, installed boot and rollback separately.
+
+## Review routing
+
+Ten individual decisions would be needed if proceeding with these conditional exposures. They cover CVE-2026-136524, CVE-2026-138643, CVE-2026-138623, CVE-2026-138620, CVE-2026-136678, CVE-2026-128422, CVE-2026-128421, CVE-2026-128419, CVE-2026-128418 and CVE-2026-112817. Media controls reduce exposure without fixing the parser or enforcing integrity of mutable inputs. This conservative recommendation includes optional themes and volume discovery. No demonstrated exploitation is claimed. The other eight rows propose seven configuration exclusions and one architecture exclusion. Reclassify any failed exclusion before requesting an owner decision. The machine-readable records in grub-review.json are unsigned proposals outside the protected decisions tree.
+
+For [CVE-2024-56738](https://security-tracker.debian.org/tracker/CVE-2024-56738), authenticated trixie Sources.xz identified grub2 2.12-9+deb13u4. Verified SHA-256 of the dsc, upstream tar and Debian patch tar against the signed index chain, then applied the series without fuzz. The dsc hash is `157c784912981f24499c917b2a25b6aecb9487065156efbcae97f58798e97f36`. The comparison in grub-core/lib/crypto.c counts differing bytes. Calls are in commands/password_pbkdf2.c, password.c, legacycfg.c, hashsum.c and fs/zfs/zfscrypt.c. Neither inspected installed ESP menu nor the seven installer GRUB configs select these secret-bearing operations. The Debian Installer theme=dark kernel option does not activate a GRUB viewport theme. There is no claim that compiled comparisons are constant time.
 
 ## Individual technical recommendations
 
@@ -48,6 +54,6 @@ The installer column uses parsed EFI embedded modules. Optional installed module
 | CVE-2026-92728 | Embedded net can overrun the address array parsing DNS replies. | No boot DNS lookup. Propose exclusion while no names are resolved by GRUB. |
 | CVE-2026-13017 | Crafted LUKS2 key sizes can corrupt memory during unlock. No embedded luks2 module. | No encrypted boot unlock. Propose path exclusion. Reopen for cryptomount. |
 | CVE-2025-4382 | TPM-assisted LUKS unlock can expose key material. Presence of tpm alone does not set up automatic decryption. | No TPM-bound boot volume unlock. Propose configuration exclusion. |
-| CVE-2024-56738 | Nonconstant cryptographic comparison can expose timing information. Embedded crypto code warrants checking secret-dependent comparisons. | No GRUB password or disk unlock in the menu. Hold attribution until secret comparison callers and observable timing are bounded. |
+| CVE-2024-56738 | Nonconstant cryptographic comparison can expose timing information. Embedded crypto code warrants checking secret-dependent comparisons. | No GRUB password or disk unlock in the menu. Propose exclusion for the reviewed menus only. Reopen for passwords, legacy authentication, secret digests or encrypted ZFS boot. |
 
 Advisory references are the [Debian tracker](https://security-tracker.debian.org/tracker/source-package/grub2) and the archived CVE records or corresponding Red Hat Bugzilla summaries in the evidence directory. This is a reachability assessment without exploit testing. A separate GitHub reviewer must approve the exact draft on the reviewed PR head before conditional owner decisions. Preserve a separate decision and evidence digest for each applicable advisory under the existing verifier.

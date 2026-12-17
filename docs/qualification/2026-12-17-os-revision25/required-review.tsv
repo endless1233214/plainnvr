@@ -4,20 +4,20 @@ CODEQL-11	shared technical evidence / fixed	TLS 1.2 minimum on the shared camera
 CODEQL-12	shared technical evidence / not-applicable	MD5 is a required legacy protocol transform inside pinned TLS. No local password verifier uses it. Treat as a credential.
 CODEQL-13	shared technical evidence / not-applicable	SHA-256 participates in camera challenge and key derivation inside pinned TLS. No password database uses this primitive.
 CODEQL-14	scoped exclusion	No shell interpolation. Device identities selected from local inventory. Import uses numeric pool ID and dataset names are validated.
-CODEQL-15	remediated in source	5d21978 anchors traversal to directory descriptors, rejects symlinks and uses descriptor ownership and permissions. Confirm via branch analysis.
-CODEQL-16	remediated in source	5d21978 anchors traversal to directory descriptors, rejects symlinks and uses descriptor ownership and permissions. Confirm via branch analysis.
-CODEQL-17	remediated in source	5d21978 anchors traversal to directory descriptors, rejects symlinks and uses descriptor ownership and permissions. Confirm via branch analysis.
-CODEQL-18	remediated in source	5d21978 anchors traversal to directory descriptors, rejects symlinks and uses descriptor ownership and permissions. Confirm via branch analysis.
-CODEQL-19	remediated in source	5d21978 anchors traversal to directory descriptors, rejects symlinks and uses descriptor ownership and permissions. Confirm via branch analysis.
-CODEQL-20	remediated in source	5d21978 anchors traversal to directory descriptors, rejects symlinks and uses descriptor ownership and permissions. Confirm via branch analysis.
+CODEQL-15	source hardening / review open	Descriptor-based validation and permission changes in 5d21978. PR 83 still reports CODEQL-24 through CODEQL-28. See SECURITY.md for operation-level review and scoped tests.
+CODEQL-16	source hardening / review open	Descriptor-based validation and permission changes in 5d21978. PR 83 still reports CODEQL-24 through CODEQL-28. See SECURITY.md for operation-level review and scoped tests.
+CODEQL-17	source hardening / review open	Descriptor-based validation and permission changes in 5d21978. PR 83 still reports CODEQL-24 through CODEQL-28. See SECURITY.md for operation-level review and scoped tests.
+CODEQL-18	source hardening / review open	Descriptor-based validation and permission changes in 5d21978. PR 83 still reports CODEQL-24 through CODEQL-28. See SECURITY.md for operation-level review and scoped tests.
+CODEQL-19	source hardening / review open	Descriptor-based validation and permission changes in 5d21978. PR 83 still reports CODEQL-24 through CODEQL-28. See SECURITY.md for operation-level review and scoped tests.
+CODEQL-20	source hardening / review open	Descriptor-based validation and permission changes in 5d21978. PR 83 still reports CODEQL-24 through CODEQL-28. See SECURITY.md for operation-level review and scoped tests.
 CODEQL-21	fixture only	appliance/tests/make_vm_fixtures.py excluded from installed setup.
 CODEQL-22	remediated in source	Exclusive credential file creation with restricted permissions before write.
 CODEQL-23	shared technical evidence / not-applicable	The flagged Go default verifier is disabled, but the reported absence of peer authentication does not apply to this pinned client. Mandatory raw leaf SHA-256 comparison in VerifyConnection fails closed before either POST, including resumption. Proxy disabled, TLS >=1.2 and redirects rejected. Requires independently authenticated, device-specific enrollment. No CA, hostname, expiry or revocation guarantee. Reopen on any unpinned path, enrollment compromise or shared device keys. GitHub alert remains open.
-CVE-2024-56738	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2025-25468	owner decision outstanding	Attribution uncertain. Docker decision does not cover OS. No fix claimed.
-CVE-2025-25469	shared technical evidence / fixed	The cited IAMF failure-path correction is in the signed FFmpeg 9.0.3 source ancestry; the exact binary and configure profile were measured.
-CVE-2025-4382	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-103945	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2024-56738	scoped exclusion for review	Nonconstant cryptographic comparison can expose timing information. Embedded crypto code warrants checking secret-dependent comparisons. No GRUB password or disk unlock in the menu. Propose exclusion for the reviewed menus only. Reopen for passwords, legacy authentication, secret digests or encrypted ZFS boot.
+CVE-2025-25468	owner decision outstanding	Ticket 11415 attribution remains uncertain. The IAMF fix tracks 11416. Retain constrained media inputs and monitor CNA, FFmpeg and Debian changes. Reopen on attribution correction, reproducer, changed codecs or new reachability. Docker approval excluded.
+CVE-2025-25469	shared technical evidence / fixed	The cited IAMF failure-path correction is in the signed FFmpeg 9.0.3 source ancestry. the exact binary and configure profile were measured.
+CVE-2025-4382	scoped exclusion for review	TPM-assisted LUKS unlock can expose key material. Presence of tpm alone does not set up automatic decryption. No TPM-bound boot volume unlock. Propose configuration exclusion.
+CVE-2026-103945	scoped exclusion for review	Embedded net can queue out-of-window TCP data, exhausting memory. No boot TCP session. Propose path exclusion while boot remains offline.
 CVE-2026-109088	backport and scoped exclusion	Optional offline udeb 2:1.2.5-1 remains unpatched. RECORD path excluded for reviewed installer clients only, see xtst.txt and record-paths.txt / libxtst 2:1.2.6-1~bpo13+plainnvr1 vs Debian fixed source 2:1.2.6-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-109089	backported upstream version	libxi 2:1.8.4-1~bpo13+plainnvr1 vs Debian fixed source 2:1.8.4-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-109090	backported upstream version	libxi 2:1.8.4-1~bpo13+plainnvr1 vs Debian fixed source 2:1.8.4-1 (see appliance/debian/security-backports/README.md and package locks)
@@ -32,34 +32,34 @@ CVE-2026-109904	backported upstream version	xorg-server 2:21.1.26-1~bpo13+plainn
 CVE-2026-109908	backported upstream version	libfontenc 1:1.1.10-1~bpo13+plainnvr1 vs Debian fixed source 1:1.1.10-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-109909	backported upstream version	libxfont 1:2.0.10-1~bpo13+plainnvr1 vs Debian fixed source 1:2.0.10-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-109920	backported upstream version	libxfont 1:2.0.10-1~bpo13+plainnvr1 vs Debian fixed source 1:2.0.10-1 (see appliance/debian/security-backports/README.md and package locks)
-CVE-2026-112713	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-112817	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2026-112713	scoped exclusion for review	ARM64 Xen image arithmetic. AMD64 EFI and PC targets cannot execute that loader. Architecture exclusion on both paths.
+CVE-2026-112817	conditional review required	Embedded hfsplus can overrun a buffer reading compressed resources. No HFS+ boot. Conditional review for alternate volume access.
 CVE-2026-113351	shared technical evidence / fixed	The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.
-CVE-2026-113747	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2026-113747	scoped exclusion for review	Embedded net can mishandle IPv4 fragment lifetimes. No network boot. Exclude configured local path only. Reopen if firmware or menu initializes networking.
 CVE-2026-115506	shared technical evidence / fixed	The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.
-CVE-2026-115872	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2026-115872	scoped exclusion for review	Crafted LUKS1 key material can corrupt memory during unlock. No embedded luks module. No GRUB unlock. Propose path exclusion only while cryptomount remains unused.
 CVE-2026-117610	shared technical evidence / fixed	The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.
 CVE-2026-118370	shared technical evidence / fixed	The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.
-CVE-2026-128418	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-128419	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-128421	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-128422	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-13017	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-136524	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-136678	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2026-128418	conditional review required	Embedded btrfs can read beyond malformed inline extents. No Btrfs boot. Conditional review for removable media or additional disks.
+CVE-2026-128419	conditional review required	Embedded zfs can copy a physical block larger than the logical allocation. No ZFS boot. Conditional review for alternate pool access.
+CVE-2026-128421	conditional review required	Embedded zfs can overflow a gang block destination through excessive child sizes. No ZFS boot. Conditional review for alternate pool access.
+CVE-2026-128422	conditional review required	Embedded xzio can process malformed XZ streams with stale decoder state and corrupt heap memory. Local file selection reduces exposure but does not authenticate compressed support data. Conditional review.
+CVE-2026-13017	scoped exclusion for review	Crafted LUKS2 key sizes can corrupt memory during unlock. No embedded luks2 module. No encrypted boot unlock. Propose path exclusion. Reopen for cryptomount.
+CVE-2026-136524	conditional review required	Mutable command lists can corrupt dynamic command removal and compromise early boot. Support files on the ESP remain mutable. Treat as affected and unpatched on both paths. Conditional review required.
+CVE-2026-136678	conditional review required	Embedded xfs can trust invalid directory offsets on hostile media. Local boot does not require XFS. Conditional review for probing other disks.
 CVE-2026-137951	shared technical evidence / not-applicable	The actual Expat XML build flags exclude the vulnerable configuration.
 CVE-2026-137992	shared technical evidence / fixed	The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.
-CVE-2026-138620	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-138623	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
-CVE-2026-138643	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2026-138620	conditional review required	Embedded gfxmenu can process negative dimensions in an altered theme and corrupt memory. Console menu has no viewport theme. Conditional review if mutable themes or alternate graphics paths remain loadable.
+CVE-2026-138623	conditional review required	Embedded zfs can misread ZAP lengths and overwrite heap memory. ZFS data storage is distinct from boot. Conditional review for foreign pool discovery.
+CVE-2026-138643	conditional review required	Embedded btrfs can traverse hostile trees, exhausting resources or corrupting heap memory. No configured Btrfs boot. Alternate media discovery remains possible. Conditional review for exposed readers.
 CVE-2026-139281	version correction	Linux 6.12.122-1 meets Debian 6.12.121-1
 CVE-2026-139881	shared technical evidence / fixed	The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.
 CVE-2026-141595	shared technical evidence / fixed	The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.
 CVE-2026-141596	shared technical evidence / fixed	The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.
-CVE-2026-143060	path control	Require module_blacklist=ksmbd on each boot path. This is not a kernel fix.
+CVE-2026-143060	scoped exclusion	ksmbd blacklisted in installer menus and both observed VM boot paths. Reopen on any alternate boot configuration or module enablement. No kernel fix claimed.
 CVE-2026-143150	version correction	Linux 6.12.122-1 meets Debian 6.12.121-1
 CVE-2026-144456	shared technical evidence / not-applicable	The published DASH demuxer path is excluded from the measured FFmpeg build profile.
-CVE-2026-145314	shared technical evidence / not-applicable	The published affected FFmpeg range excludes the shipped 9.0.3; the MPEG-1/2 decoder is also disabled in this build.
+CVE-2026-145314	shared technical evidence / not-applicable	The published affected FFmpeg range excludes the shipped 9.0.3. the MPEG-1/2 decoder is also disabled in this build.
 CVE-2026-150003	shared technical evidence / fixed	Both primaries descriptors checked before conversion. LUT call paths reviewed and invalid-primaries regression passed.
 CVE-2026-150646	shared technical evidence / not-applicable	Supported command paths expose neither arbitrary bicubic parameters nor RGB4/BGR4 conversion. Generic scaler remains unpatched.
 CVE-2026-151018	shared technical evidence / not-applicable	Shipped component header disables CONFIG_TREMOLO_FILTER.
@@ -99,7 +99,7 @@ CVE-2026-78807	version correction	WPA installer correction. Check all offline co
 CVE-2026-88806	backported upstream version	libx11 2:1.8.14-1~bpo13+plainnvr1 vs Debian fixed source 2:1.8.14-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-88807	backported upstream version	libxrender 1:0.9.13-1~bpo13+plainnvr1 vs Debian fixed source 1:0.9.13-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-88812	backported upstream version	xorg-server 2:21.1.26-1~bpo13+plainnvr1 vs Debian fixed source 2:21.1.25-1 / xwayland 2:24.1.15-0~plainnvr13.1 vs Debian fixed source 2:24.1.14-1 (see appliance/debian/security-backports/README.md and package locks)
-CVE-2026-92728	GRUB review	See the separate advisory row in GRUB-OWNER-DECISION-DRAFT.md
+CVE-2026-92728	scoped exclusion for review	Embedded net can overrun the address array parsing DNS replies. No boot DNS lookup. Propose exclusion while no names are resolved by GRUB.
 CVE-2026-93515	backported upstream version	xorg-server 2:21.1.26-1~bpo13+plainnvr1 vs Debian fixed source 2:21.1.25-1 / xwayland 2:24.1.15-0~plainnvr13.1 vs Debian fixed source 2:24.1.14-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-93516	backported upstream version	xorg-server 2:21.1.26-1~bpo13+plainnvr1 vs Debian fixed source 2:21.1.25-1 / xwayland 2:24.1.15-0~plainnvr13.1 vs Debian fixed source 2:24.1.14-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-93517	backported upstream version	xorg-server 2:21.1.26-1~bpo13+plainnvr1 vs Debian fixed source 2:21.1.25-1 / xwayland 2:24.1.15-0~plainnvr13.1 vs Debian fixed source 2:24.1.14-1 (see appliance/debian/security-backports/README.md and package locks)
@@ -123,18 +123,18 @@ CVE-2026-94284	backported upstream version	libx11 2:1.8.14-1~bpo13+plainnvr1 vs 
 CVE-2026-94285	backported upstream version	libx11 2:1.8.14-1~bpo13+plainnvr1 vs Debian fixed source 2:1.8.14-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-94286	backport and scoped exclusion	Optional offline udeb 2:1.2.5-1 remains unpatched. RECORD path excluded for reviewed installer clients only, see xtst.txt and record-paths.txt / libxtst 2:1.2.6-1~bpo13+plainnvr1 vs Debian fixed source 2:1.2.6-1 (see appliance/debian/security-backports/README.md and package locks)
 CVE-2026-94287	backported upstream version	libxpm 1:3.5.20-1~bpo13+plainnvr1 vs Debian fixed source 1:3.5.20-1 (see appliance/debian/security-backports/README.md and package locks)
-CVE-2026-97044	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.
-CVE-2026-97047	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.
-CVE-2026-97048	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.
-CVE-2026-97049	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.
-CVE-2026-97050	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.
-CVE-2026-97053	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.
+CVE-2026-97044	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction. binary-mode govulncheck found no vulnerability.
+CVE-2026-97047	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction. binary-mode govulncheck found no vulnerability.
+CVE-2026-97048	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction. binary-mode govulncheck found no vulnerability.
+CVE-2026-97049	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction. binary-mode govulncheck found no vulnerability.
+CVE-2026-97050	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction. binary-mode govulncheck found no vulnerability.
+CVE-2026-97053	shared technical evidence / fixed	Both shipped Go binaries report Go 1.27.5, the security release containing this correction. binary-mode govulncheck found no vulnerability.
 CVE-2026-99272	version correction	Linux 6.12.122-1 meets Debian 6.12.118-1
 CVE-2026-99275	version correction	Linux 6.12.122-1 meets Debian 6.12.118-1
 CVE-2026-99379	version correction	Linux 6.12.122-1 meets Debian 6.12.118-1
 CVE-2026-99384	version correction	Linux 6.12.122-1 meets Debian 6.12.118-1
 CVE-2026-99387	version correction	Linux 6.12.122-1 meets Debian 6.12.118-1
 CVE-2026-99426	version correction	Linux 6.12.122-1 meets Debian 6.12.118-1
-GHSA-4xp7-86rr-9758	shared technical evidence / fixed	The shipped go2rtc 1.9.14 binary records the measured shared RTSP parser correction; focused regression coverage was preserved.
+GHSA-4xp7-86rr-9758	shared technical evidence / fixed	The shipped go2rtc 1.9.14 binary records the measured shared RTSP parser correction. focused regression coverage was preserved.
 GO-2026-5932	shared technical evidence / not-applicable	x/crypto v0.60.0 is present but the compiled package inventory excludes the affected openpgp package. Tapo uses only the standard library.
 GO-2026-6278	shared technical evidence / fixed	The resolved Gorilla WebSocket correction is present in the shipped go2rtc build information and binary-mode scan found no vulnerability.

@@ -2,9 +2,11 @@
 
 **Functional tests passed on disposable guests. Security and protected release gates remain open.** No production interaction, official signing, GRUB decision or OS publication. Revisions 23 and 24 remain frozen.
 
+See [security reconciliation](SECURITY.md), [unsigned advisory proposals](grub-review.json) and [protected release prerequisites](RELEASE-GATES.md) for the current review.
+
 ## Candidate
 
-Private evidence directory `D:\PlainNVR-r25`. The 196-file evidence-sha256.json index hashes to `0b69b8708178bb428daf16fd531790e57d1e3b6b70348f1bfb61e369426d60ff`. The unmounted work.ext4 retains the disposable disks and build tree. Treat it as sensitive lab material. Use the artifacts subdirectory for the frozen import inputs.
+Private evidence remains outside the repository. The 196-file evidence-sha256.json index hashes to `0b69b8708178bb428daf16fd531790e57d1e3b6b70348f1bfb61e369426d60ff`. The unmounted work.ext4 retains the disposable disks and build tree. Treat it as sensitive lab material. Use the artifacts subdirectory for the frozen import inputs.
 
 | Item | Identity |
 |---|---|
@@ -45,7 +47,7 @@ Counts are overlapping source matches. Each installer has a generated debian-ins
 * [SQLite CVE-2026-152923](https://security-tracker.debian.org/tracker/CVE-2026-152923) remains unpatched with FTS5 enabled. Of 50 Python SQL call sites, 49 use literals and one iterates fixed migrations. No attacker SQL or ranked FTS5 callback was identified. Other dynamic consumers include NSS softokn, lastlog2 and wtmpdb. No matching SQL pattern surfaced in those binaries. Confirm supported scope independently, including database trust and any embedded copies. Reopen for untrusted database import, plugins or arbitrary SQL.
 * The optional offline libxtst6-udeb 2:1.2.5-1 remains affected in code by [94286](https://security-tracker.debian.org/tracker/CVE-2026-94286) and [109088](https://security-tracker.debian.org/tracker/CVE-2026-109088). Both require RECORD client replies. Neither initrd includes it. All 284 udebs were checked. Direct clients at-spi2-registryd and libfakekey import XTEST only. Other XRecord strings were X11 diagnostic data or incidental. Confirm this exclusion again for new consumers. Runtime uses 1.2.6. The graphics comparison uses upstream versions against fixed source baselines and the tracked backport recipes, not a claim that stock trixie is fixed.
 * CVE-2026-143060 remains a path exclusion with ksmbd blacklisted. Confirmed on the VM command lines and installer menus. CVE-2025-25468 attribution remains uncertain. Ticket 11415 differs from IAMF ticket 11416. Preserve the shared ledger's monitoring, restricted input profile and reopening conditions. Any OS decision requires its own artifact binding.
-* Main CodeQL alerts 12–21 and 23 remain open. Re-run analysis for the local descriptor-based setup corrections and review the scoped findings. No open Dependabot or secret alerts returned. The FFmpeg build uses the same measured component header as Docker and distinct native binaries. The Tapo and go2rtc hashes match the protected Docker evidence. See [shared ledger](../2026-12-16-shared-media-ledger.md).
+* Main CodeQL alerts 12–21 and 23 remain open. PR 83 analysis reports five new high path findings, CODEQL-24 through CODEQL-28. See SECURITY.md for the reviewed operations and remaining hold. No open Dependabot or secret alerts returned. The FFmpeg build uses the same measured component header as Docker and distinct native binaries. The Tapo and go2rtc hashes match the protected Docker evidence. See [shared ledger](../2026-12-16-shared-media-ledger.md).
 
 ## Release sequence
 
