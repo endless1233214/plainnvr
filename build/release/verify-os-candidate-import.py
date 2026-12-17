@@ -21,9 +21,16 @@ def digest(stream):
 
 
 def git_archive_digest(source):
-    # The preserved source tar was made by Windows Git with autocrlf enabled.
-    # Pin that export conversion so Linux CI reproduces the exact tar bytes.
-    process = subprocess.Popen(["git", "-c", "core.autocrlf=true", "archive", "--format=tar", source], stdout=subprocess.PIPE)
+    # The source revision selects one export format. Never retry a failed
+    # digest with another conversion or infer it from a supplied filename.
+    revision = subprocess.check_output(
+        ["git", "show", f"{source}:appliance/installer/REVISION"]
+    ).strip()
+    require(re.fullmatch(rb"[1-9][0-9]*", revision), "Invalid source installer revision")
+    config = ["-c", "core.autocrlf=true"]  # frozen Windows exports through revision 24
+    if int(revision) >= 25:
+        config = ["-c", "core.autocrlf=false", "-c", "core.eol=lf"]
+    process = subprocess.Popen(["git", *config, "archive", "--format=tar", source], stdout=subprocess.PIPE)
     try:
         result = digest(process.stdout)
     finally:
