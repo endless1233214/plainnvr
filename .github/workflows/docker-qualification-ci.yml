@@ -134,8 +134,9 @@ jobs:
         id: runtime
         run: |
           test "$(uname -m)" = aarch64
-          python_image="$(bash build/smoke/check-python-base.sh)"
-          docker build --pull --build-arg "PYTHON_IMAGE=$python_image" --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t plainnvr-ci-arm64 .
+          python_image="$(cat build/python-base-arm64.txt)"
+          go_image="$(cat build/go-base-arm64.txt)"
+          docker build --pull --build-arg "PYTHON_IMAGE=$python_image" --build-arg "GO_IMAGE=$go_image" --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t plainnvr-ci-arm64 .
           test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' plainnvr-ci-arm64)" = linux/arm64
           docker run --rm -v "$PWD/tests:/tests:ro" -e PYTHONPATH=/app plainnvr-ci-arm64 python -m unittest discover -s /tests -v
           docker run -d --name plainnvr-arm64-smoke -p 127.0.0.1::8787 plainnvr-ci-arm64
@@ -158,8 +159,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends skopeo
           skopeo copy --format oci docker-daemon:plainnvr-ci-arm64:latest oci-archive:plainnvr-arm64-image.tar:qualified
-      - name: Verify ARM64 artifact identity and components
-        run: bash build/smoke/inspect-image.sh plainnvr-ci-arm64 plainnvr-arm64-image.tar arm64 | tee candidate-arm64-versions.txt
+      - name: Measure ARM64 Python identities
+        if: "!cancelled() && steps.runtime.outcome == 'success'"
+        run: |
+          python_image="$(cat build/python-base-arm64.txt)"
+          for mode in base candidate; do
+            image="$python_image"
+            if [ "$mode" = candidate ]; then image=plainnvr-ci-arm64; fi
+            docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+              --mount "type=bind,source=$PWD/build/smoke/verify-python-security.py,target=/verify-python-security.py,readonly" \
+              --entrypoint /usr/local/bin/python "$image" -I -B -c \
+              "import json,runpy; module=runpy.run_path('/verify-python-security.py'); print(json.dumps(module['runtime_identity']('$mode', 'patched-system'),sort_keys=True))" \
+              > "arm64-$mode-identity.json"
       - name: Scan ARM64 image
         if: "!cancelled() && steps.runtime.outcome == 'success'"
         run: |
@@ -171,8 +182,12 @@ jobs:
       - name: Smoke-test ARM64 media and recovery
         if: "!cancelled() && steps.runtime.outcome == 'success'"
         run: bash build/smoke/media.sh plainnvr-ci-arm64 | tee media-arm64-smoke.txt
+      - name: Verify reviewed ARM64 Python base
+        run: bash build/smoke/check-python-base.sh arm64
+      - name: Verify ARM64 artifact identity and components
+        run: bash build/smoke/inspect-image.sh plainnvr-ci-arm64 plainnvr-arm64-image.tar arm64 | tee candidate-arm64-versions.txt
       - name: Save native ARM64 candidate evidence
-        if: "!cancelled() && steps.runtime.outcome == 'success'"
+        if: "always() && steps.runtime.outcome == 'success'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: candidate-linux-arm64-${{ github.event.pull_request.head.sha }}
@@ -181,5 +196,7 @@ jobs:
             candidate-arm64-versions.txt
             trivy-arm64-scan.txt
             media-arm64-smoke.txt
+            arm64-base-identity.json
+            arm64-candidate-identity.json
           compression-level: 1
           retention-days: 7

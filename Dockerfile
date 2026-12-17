@@ -84,7 +84,7 @@ COPY --from=python-expat-build /runtime/ /
 COPY --from=python-http-build /runtime/ /
 
 FROM python-runtime
-RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' ca-certificates tzdata \
+RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' 'sqlite-libs>=3.54.1-r1' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc
 COPY --from=go2rtc-build /go2rtc-build.txt /usr/share/plainnvr/go2rtc-build.txt

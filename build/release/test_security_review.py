@@ -94,7 +94,7 @@ class SecurityReviewTests(unittest.TestCase):
 
     def test_docker_requires_current_ffmpeg_go_and_tapo_dispositions(self):
         self.write_decision()
-        for advisory in ("CVE-2026-150003", "CVE-2026-151033", "GO-2026-5932", "CODEQL-23"):
+        for advisory in ("CVE-2026-119586", "CVE-2026-150003", "CVE-2026-151033", "GO-2026-5932", "CODEQL-23"):
             self.assertIn(advisory, verify.REQUIRED["docker"])
             original = self.record["findings"]
             self.record["findings"] = [item for item in original if item["id"] != advisory]

@@ -5,6 +5,10 @@ image=${1:?Pass the image to inspect}
 archive=${2:?Pass the saved image archive}
 architecture=${3:-amd64}
 case "$architecture" in amd64|arm64) ;; *) echo "Unsupported architecture: $architecture" >&2; exit 2 ;; esac
+case "$architecture" in
+  amd64) python_lock=build/python-base.txt; python_review=build/python-security-review.json ;;
+  arm64) python_lock=build/python-base-arm64.txt; python_review=build/python-security-review.arm64.json ;;
+esac
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 
@@ -81,7 +85,7 @@ docker run --rm --entrypoint sh "$image" -ec '
   test "$(wc -l </etc/apk/repositories)" -eq 2
   grep -Ex ".*/v3\.24/main" /etc/apk/repositories
   grep -Ex ".*/v3\.24/community" /etc/apk/repositories
-  for entry in busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 libssl3=3.5.10-r0 libcrypto3=3.5.10-r0 zlib=1.4-r0; do
+  for entry in busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 libssl3=3.5.10-r0 libcrypto3=3.5.10-r0 zlib=1.4-r0 sqlite-libs=3.54.1-r1; do
     name=${entry%=*}
     minimum=${entry#*=}
     installed=$(apk info -v --exists "$name>=$minimum")
@@ -98,8 +102,8 @@ docker run --rm --read-only --tmpfs /tmp:rw,nosuid,nodev --network none --cap-dr
   'sh /build/ffmpeg/test-color-map-primaries.sh /usr/local/bin/ffmpeg'
 
 docker run --rm -i --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
-  --mount "type=bind,source=$PWD/build/python-security-review.json,target=/python-security-review.json,readonly" \
-  --entrypoint /usr/local/bin/python "$image" -I -B - candidate "$(cat build/python-base.txt)" \
+  --mount "type=bind,source=$PWD/$python_review,target=/python-security-review.json,readonly" \
+  --entrypoint /usr/local/bin/python "$image" -I -B - candidate "$(cat "$python_lock")" \
   < build/smoke/verify-python-security.py
 docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
   --entrypoint /bin/cat "$image" /usr/share/plainnvr/go2rtc-build.txt | tee "$scratch/go2rtc-build.txt"
