@@ -4,7 +4,6 @@ import http.cookies
 import ipaddress
 import json
 import os
-import pwd
 import secrets
 import subprocess
 import sys
@@ -83,13 +82,9 @@ def finish(selection):
         storage.empty_directory(recording_mount, plan['recording_directory'], network=plan['mode'] == 'smb')
         journal['directories'] = True
         storage.save_json(journal_file, journal)
-    for path in (data, recordings):
-        if path.resolve() != path or not path.is_dir():
-            raise ValueError('A storage directory changed during setup.')
-        user = pwd.getpwnam('plainnvr')
-        if path != recordings or plan['mode'] != 'smb':
-            os.chown(path, user.pw_uid, user.pw_gid)
-            path.chmod(0o700)
+    else:
+        storage.storage_directory(storage.DATA_MOUNT, plan['data_directory'])
+        storage.storage_directory(recording_mount, plan['recording_directory'], network=plan['mode'] == 'smb')
     storage.run('runuser', '-u', 'plainnvr', '--', '/usr/bin/python3', '-c',
                 'import os,sys,tempfile; f=tempfile.NamedTemporaryFile(dir=sys.argv[1]); f.write(b"PlainNVR storage check"); f.flush(); os.fsync(f.fileno()); f.close()',
                 str(recordings), timeout=30)

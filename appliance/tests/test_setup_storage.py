@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -67,6 +68,42 @@ class StorageSafety(unittest.TestCase):
             with self.subTest(unsafe=unsafe), self.assertRaises(ValueError):
                 inventory.return_value['pools'][0]['name'] = unsafe
                 storage.validate(dict(request, confirmation=f'IMPORT {unsafe}'))
+
+    def test_directory_handles_recheck_journal_without_requiring_empty_data(self):
+        user = SimpleNamespace(pw_uid=os.geteuid(), pw_gid=os.getegid())
+        with tempfile.TemporaryDirectory() as directory, patch.object(storage.pwd, 'getpwnam', return_value=user):
+            root = Path(directory)
+            leaf = storage.empty_directory(root, 'nested/recordings')
+            self.assertEqual(leaf.stat().st_mode & 0o777, 0o700)
+            (leaf / 'keep').write_text('fixture')
+            self.assertEqual(storage.storage_directory(root, 'nested/recordings'), leaf)
+            with self.assertRaises(ValueError):
+                storage.empty_directory(root, 'nested/recordings')
+            self.assertEqual((leaf / 'keep').read_text(), 'fixture')
+            for name in ('../escape', '/absolute', 'missing', 'nested//child'):
+                with self.assertRaises(ValueError):
+                    storage.storage_directory(root, name)
+
+    def test_storage_mode_changes_use_the_open_directory(self):
+        user = SimpleNamespace(pw_uid=os.geteuid(), pw_gid=os.getegid())
+        with tempfile.TemporaryDirectory() as directory, patch.object(storage.pwd, 'getpwnam', return_value=user):
+            root = Path(directory)
+            selected, other = root / 'selected', root / 'other'
+            selected.mkdir()
+            other.mkdir()
+            other.chmod(0o750)
+            original = os.fchmod
+
+            def replace_before_mode_change(fd, mode):
+                selected.rename(root / 'moved')
+                selected.symlink_to(other)
+                original(fd, mode)
+
+            with patch.object(storage.os, 'fchmod', side_effect=replace_before_mode_change), self.assertRaises(ValueError):
+                storage.storage_directory(root, 'selected')
+            self.assertEqual(other.stat().st_mode & 0o777, 0o750)
+            with self.assertRaises(ValueError):
+                storage.storage_directory(root, 'selected')
 
     def test_symlink_cannot_escape_selected_volume(self):
         with tempfile.TemporaryDirectory() as temporary:
