@@ -88,10 +88,19 @@ class StorageSafety(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in ('new/..', 'new/.', 'new//leaf', 'new/leaf/', 'new/leaf\n',
-                         'new/..\\outside', 'new/%2f', 'new/leaf\x00', 'new/∕', '/absolute'):
+                         'new/..\\outside', 'new/%2f', 'new/leaf\x00', 'new/âˆ•', '/absolute'):
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     storage.empty_directory(root, name)
             self.assertEqual(list(root.iterdir()), [])
+
+    def test_mount_boundary_survives_a_form_validation_regression(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'mount'
+            root.mkdir()
+            for escaped in ('../mount-other/data', str(root.parent / 'absolute')):
+                with patch.object(storage, 'subdirectory', return_value=escaped), self.assertRaises(ValueError):
+                    storage.empty_directory(root, escaped)
+            self.assertEqual(list(root.parent.iterdir()), [root])
 
     def test_storage_mode_changes_use_the_open_directory(self):
         user = SimpleNamespace(pw_uid=os.geteuid(), pw_gid=os.getegid())

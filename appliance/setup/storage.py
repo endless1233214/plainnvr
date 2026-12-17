@@ -51,7 +51,7 @@ def save_json(path, value):
     save_private_text(path, json.dumps(value))
 
 
-def storage_parts(value):
+def subdirectory(value):
     if not isinstance(value, str) or not value or len(value) > 160:
         raise ValueError('Enter a relative directory name.')
     # Parse every leaf before the first write. The descriptor walk and handoff
@@ -62,11 +62,7 @@ def storage_parts(value):
         if not match or raw in ('.', '..'):
             raise ValueError('Invalid storage path component.')
         parts.append(match.group(0))
-    return parts
-
-
-def subdirectory(value):
-    return '/'.join(storage_parts(value))
+    return '/'.join(parts)
 
 
 def named(value):
@@ -221,7 +217,14 @@ def assert_mount(path):
 
 def storage_directory(base, relative, *, network=False, create=False):
     """Walk from the trusted mount without following links or reopening paths as root."""
-    parts = storage_parts(relative)
+    # Check lexical containment independently of the form grammar. A trailing
+    # separator excludes sibling prefixes. Never open this absolute path for
+    # writing: the descriptor walk below also prevents symlink substitution.
+    prefix = os.path.join(os.path.abspath(base), '')
+    normalized = os.path.abspath(os.path.join(prefix, subdirectory(relative)))
+    if not normalized.startswith(prefix):
+        raise ValueError('Storage path leaves the selected mount.')
+    parts = normalized[len(prefix):].split('/')
     user = pwd.getpwnam('plainnvr')
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     fd = os.open(base, flags)
