@@ -61,6 +61,51 @@ class ArchitectureReleaseTests(unittest.TestCase):
     def test_legacy_latest_remains_available(self):
         self.assertEqual(self.verify("promote-latest", "0.1.10"), 0)
 
+    def test_failed_combined_run_is_usable_only_for_qualified_amd64(self):
+        source = "a" * 40
+        archive = "sha256:" + "b" * 64
+        run = {
+            "path": qualification.QUALIFIER, "workflow_id": 123, "id": 456,
+            "event": "pull_request", "head_sha": source,
+            "head_repository": {"full_name": "fixture/plainnvr"},
+            "status": "completed", "conclusion": "failure", "run_attempt": 1,
+        }
+        test_job = {
+            "name": "test", "conclusion": "success",
+            "started_at": "2026-12-16T00:00:00Z", "completed_at": "2026-12-16T00:10:00Z",
+            "steps": [{"name": name, "conclusion": "success"}
+                      for name in qualification.REQUIRED_STEPS],
+        }
+        arm_job = {"name": "arm64", "conclusion": "failure"}
+        artifact = {
+            "id": 789, "workflow_run": {"id": 456, "head_sha": source},
+            "expired": False, "name": f"candidate-linux-amd64-{source}",
+            "created_at": "2026-12-16T00:09:00Z", "digest": archive,
+        }
+
+        def verify(jobs, allowed):
+            def get(path):
+                if path.endswith("/runs/456"):
+                    return run
+                if path.endswith("/workflows/123"):
+                    return {"path": qualification.QUALIFIER, "id": 123}
+                if "/jobs?" in path:
+                    return {"jobs": jobs}
+                if path.endswith("/artifacts/789"):
+                    return artifact
+                raise AssertionError(path)
+
+            qualification.verify_run("fixture/plainnvr", source, "456", "789",
+                                     archive, get, allow_amd64_only=allowed)
+
+        verify([test_job, arm_job], True)
+        with self.assertRaisesRegex(ValueError, "completed native PR qualification"):
+            verify([test_job, arm_job], False)
+        with self.assertRaisesRegex(ValueError, "beyond the pending ARM64"):
+            verify([test_job, {"name": "arm64", "conclusion": "success"}], True)
+        with self.assertRaisesRegex(ValueError, "beyond the pending ARM64"):
+            verify([test_job, arm_job, {"name": "other", "conclusion": "failure"}], True)
+
 
 @unittest.skipIf(os.name == "nt", "Registry fixture requires a POSIX shell")
 class ArchitectureRegistryTests(unittest.TestCase):
