@@ -8,7 +8,9 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -70,5 +72,41 @@ func TestTLS10IsRejected(t *testing.T) {
 	}
 	if _, err = client.post("/", map[string]any{"fixture": true}, nil); err == nil {
 		t.Fatal("TLS 1.0 peer was accepted")
+	}
+}
+
+func TestCameraRejectsRedirects(t *testing.T) {
+	for _, code := range []int{301, 302, 303, 307, 308} {
+		for _, location := range []string{"/next", "http://127.0.0.1/next", "https://other.invalid/next"} {
+			t.Run(strconv.Itoa(code)+location, func(t *testing.T) {
+				var connections atomic.Int32
+				server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					if r.URL.Path == "/" {
+						w.Header().Set("Location", location)
+						w.WriteHeader(code)
+					}
+				}))
+				defer server.Close()
+				sum := sha256.Sum256(server.Certificate().Raw)
+				client, err := newCameraClient("127.0.0.1", "user", "password", hex.EncodeToString(sum[:]), 3*time.Second)
+				if err != nil {
+					t.Fatal(err)
+				}
+				client.http.Transport.(*http.Transport).DialContext = func(ctx context.Context, network, _ string) (net.Conn, error) {
+					connections.Add(1)
+					return (&net.Dialer{}).DialContext(ctx, network, server.Listener.Addr().String())
+				}
+				_, jsonErr := client.post("/", map[string]any{"fixture": true}, nil)
+				_, rawErr := client.postRaw("/", "application/octet-stream", []byte("fixture"))
+				for _, err := range []error{jsonErr, rawErr} {
+					if err == nil || err.Error() != "camera returned HTTP "+strconv.Itoa(code) {
+						t.Fatalf("expected original redirect rejection, got %v", err)
+					}
+				}
+				if connections.Load() != 2 {
+					t.Fatal("unexpected additional connection")
+				}
+			})
+		}
 	}
 }

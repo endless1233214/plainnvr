@@ -111,7 +111,15 @@ func newCameraClient(host, username, password, certificateSHA256 string, timeout
 	}
 	return &cameraClient{
 		host: host, username: username, password: password,
-		http: &http.Client{Timeout: timeout, Transport: transport},
+		http: &http.Client{
+			Timeout:   timeout,
+			Transport: transport,
+			// Keep every request on the pinned TLS channel. Both POST paths
+			// reject the original 3xx status without forwarding its Location.
+			CheckRedirect: func(*http.Request, []*http.Request) error {
+				return http.ErrUseLastResponse
+			},
+		},
 	}, nil
 }
 
