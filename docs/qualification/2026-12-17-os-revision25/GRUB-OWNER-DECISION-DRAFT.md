@@ -1,0 +1,53 @@
+# PlainNVR OS 0.2.4 revision 25 GRUB review draft
+
+**Held for independent review. No risk accepted.** This technical assessment covers the listed candidate only. It does not authorize official signing. Replace the test-envelope identity and repeat the exact binding check before any official release decision.
+
+| Identity | Git commit or SHA-256 |
+|---|---|
+| Source | `5d219788ee555af9f5694eb816487beae3011892` |
+| Installer | `476d273026edc2bb90cf8c5f460c88387c447739ac28164c09a7b5047cee0873` |
+| Disposable CI verity bundle | `ec3c18974d867e30b081fe267783c7c9a5e572dd050d530af9838e32a9c34223` |
+| Root filesystem archive | `c1e54c6e109e238cab707e6992d8e98f09c02e644ddcb33da5183f3b966c6546` |
+| Installer bootx64.efi | `e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b` |
+| Installer grubx64.efi | `2e779e683969feb7bc2c37ac1f6b0dd3472bad0106798f291383b59ffd5a6f63` |
+| 0.2.3 VM both EFI paths before upgrade and after recovery | `00ad5d3a9419b573f06ead75a110c46d42bb658ea6ce3c5bd5fd1a1c9b14ed75` |
+
+The clean VM primary and fallback EFI files both hash to `08fc8325103c77a58999b5778105d669428a66163814d235927338a6aea86b05`. sbverify found no signature table. The VM does not qualify enforced Secure Boot. SPL loaded with a key verification warning. The root has no DKMS private key. The upgraded VM retained both EFI hashes in trial B and after recovery. Its menu differed from baseline only in the B root UUID after recovery. No production bytes were inspected.
+
+The installer also carries 251 separate EFI modules, including luks.mod and luks2.mod. The theme file sets console colors only. Each installed VM image embeds fat, fshelp and part_gpt, loads external modules and uses a console menu. Embedded module absence alone cannot establish exclusion.
+
+[Debian trixie GRUB](https://security-tracker.debian.org/tracker/source-package/grub2) remains at 2.12-9+deb13u4. No supported signed replacement was found in the authenticated security indexes. Do not interchange a locally patched EFI executable with the Debian-signed one. Neither the signature nor the RAUC envelope corrects these loader defects.
+
+## Scope and controls for each row
+
+* **Installer** — Verify the ISO against an independently authenticated digest before writing it. Read back the media, maintain physical custody, remove other untrusted media, avoid network boot and retire the USB after use. A valid signed loader alone does not authenticate every support file, filesystem or firmware input. If integrity or custody fails, stop.
+* **Installed boot** — The fresh installation runs grub-install for PC and EFI, including removable fallback. A rootfs update refreshes slot kernels, initrds and control files and retains the installed EFI executables and module set. Compare the actual ESP before any deployment. A/B rollback cannot repair shared ESP compromise. The disposable guest is not evidence of the physical appliance's bytes.
+* **Secure Boot** — Keep the existing firmware configuration. No new enablement requirement. The installer signature check does not qualify installed Secure Boot. With enforcement off, a physical or ESP writer can already replace early boot code. Even under enforcement, mutable support data can reach signed code. Preserve existing RAUC trust and recovery media.
+* **Monitoring** — Recheck Debian grub2, grub-efi-amd64-signed, shim, upstream GRUB and firmware revocations before signing and publication and weekly while affected. Reopen immediately on a new fix, reachable path, exploitation report, boot changes or lost media custody. Stop distribution on a failed control. Requalify corrected signed media, installed boot and rollback separately.
+
+## Individual technical recommendations
+
+The installer column uses parsed EFI embedded modules. Optional installed modules can be loaded from disk even if not embedded. The installed column assumes the generated local FAT/GPT, console, two-slot Linux boot path. Alternate paths need a new assessment. Each conditional row needs an individual decision if confirmed applicable. Exclusions require independent validation. No group waiver.
+
+| Advisory | Installer input and residual impact | Installed exposure and proposed disposition |
+|---|---|---|
+| CVE-2026-136524 | Mutable command lists can corrupt dynamic command removal and compromise early boot. | Support files on the ESP remain mutable. Treat as affected and unpatched on both paths. Conditional review required. |
+| CVE-2026-138643 | Embedded btrfs can traverse hostile trees, exhausting resources or corrupting heap memory. | No configured Btrfs boot. Alternate media discovery remains possible. Conditional review for exposed readers. |
+| CVE-2026-138623 | Embedded zfs can misread ZAP lengths and overwrite heap memory. | ZFS data storage is distinct from boot. Conditional review for foreign pool discovery. |
+| CVE-2026-138620 | Embedded gfxmenu can process negative dimensions in an altered theme and corrupt memory. | Console menu has no viewport theme. Conditional review if mutable themes or alternate graphics paths remain loadable. |
+| CVE-2026-136678 | Embedded xfs can trust invalid directory offsets on hostile media. | Local boot does not require XFS. Conditional review for probing other disks. |
+| CVE-2026-128422 | Embedded xzio can process malformed XZ streams with stale decoder state and corrupt heap memory. | Local file selection reduces exposure but does not authenticate compressed support data. Conditional review. |
+| CVE-2026-128421 | Embedded zfs can overflow a gang block destination through excessive child sizes. | No ZFS boot. Conditional review for alternate pool access. |
+| CVE-2026-128419 | Embedded zfs can copy a physical block larger than the logical allocation. | No ZFS boot. Conditional review for alternate pool access. |
+| CVE-2026-128418 | Embedded btrfs can read beyond malformed inline extents. | No Btrfs boot. Conditional review for removable media or additional disks. |
+| CVE-2026-115872 | Crafted LUKS1 key material can corrupt memory during unlock. No embedded luks module. | No GRUB unlock. Propose path exclusion only while cryptomount remains unused. |
+| CVE-2026-113747 | Embedded net can mishandle IPv4 fragment lifetimes. | No network boot. Exclude configured local path only. Reopen if firmware or menu initializes networking. |
+| CVE-2026-112817 | Embedded hfsplus can overrun a buffer reading compressed resources. | No HFS+ boot. Conditional review for alternate volume access. |
+| CVE-2026-112713 | ARM64 Xen image arithmetic. AMD64 EFI and PC targets cannot execute that loader. | Architecture exclusion on both paths. |
+| CVE-2026-103945 | Embedded net can queue out-of-window TCP data, exhausting memory. | No boot TCP session. Propose path exclusion while boot remains offline. |
+| CVE-2026-92728 | Embedded net can overrun the address array parsing DNS replies. | No boot DNS lookup. Propose exclusion while no names are resolved by GRUB. |
+| CVE-2026-13017 | Crafted LUKS2 key sizes can corrupt memory during unlock. No embedded luks2 module. | No encrypted boot unlock. Propose path exclusion. Reopen for cryptomount. |
+| CVE-2025-4382 | TPM-assisted LUKS unlock can expose key material. Presence of tpm alone does not set up automatic decryption. | No TPM-bound boot volume unlock. Propose configuration exclusion. |
+| CVE-2024-56738 | Nonconstant cryptographic comparison can expose timing information. Embedded crypto code warrants checking secret-dependent comparisons. | No GRUB password or disk unlock in the menu. Hold attribution until secret comparison callers and observable timing are bounded. |
+
+Advisory references are the [Debian tracker](https://security-tracker.debian.org/tracker/source-package/grub2) and the archived CVE records or corresponding Red Hat Bugzilla summaries in the evidence directory. This is a reachability assessment without exploit testing. A separate GitHub reviewer must approve the exact draft on the reviewed PR head before conditional owner decisions. Preserve a separate decision and evidence digest for each applicable advisory under the existing verifier.
