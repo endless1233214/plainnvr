@@ -1,0 +1,405 @@
+Advisory	Source screen	Debian paths and simple Kbuild rules	CNA 6.12 range hints
+CVE-2004-0230	no file map	-	-
+CVE-2005-3660	no file map	-	-
+CVE-2007-3719	no file map	-	-
+CVE-2008-2544	no file map	-	-
+CVE-2008-4609	no file map	-	-
+CVE-2010-4563	no file map	-	-
+CVE-2010-5321	no file map	-	-
+CVE-2011-4915	no file map	-	-
+CVE-2011-4916	no file map	-	-
+CVE-2011-4917	no file map	-	-
+CVE-2012-4542	no file map	-	-
+CVE-2013-7445	no file map	-	-
+CVE-2014-9892	no file map	-	-
+CVE-2014-9900	no file map	-	-
+CVE-2015-2877	no file map	-	-
+CVE-2016-10723	no file map	-	-
+CVE-2016-8660	no file map	-	-
+CVE-2017-0630	no file map	-	-
+CVE-2017-13693	no file map	-	-
+CVE-2017-13694	no file map	-	-
+CVE-2018-1121	no file map	-	-
+CVE-2018-12928	no file map	-	-
+CVE-2018-17977	no file map	-	-
+CVE-2019-11191	no file map	-	-
+CVE-2019-12378	no file map	-	-
+CVE-2019-12379	no file map	-	-
+CVE-2019-12380	no file map	-	-
+CVE-2019-12381	no file map	-	-
+CVE-2019-12382	no file map	-	-
+CVE-2019-12455	no file map	-	-
+CVE-2019-12456	no file map	-	-
+CVE-2019-15213	no file map	-	-
+CVE-2019-16089	no file map	-	-
+CVE-2019-16229	no file map	-	-
+CVE-2019-16230	no file map	-	-
+CVE-2019-16231	no file map	-	-
+CVE-2019-16232	no file map	-	-
+CVE-2019-16233	no file map	-	-
+CVE-2019-16234	no file map	-	-
+CVE-2019-19070	no file map	-	-
+CVE-2019-19378	no file map	-	-
+CVE-2019-19449	no file map	-	-
+CVE-2019-19814	no file map	-	-
+CVE-2019-20794	no file map	-	-
+CVE-2020-0347	no file map	-	-
+CVE-2020-11725	no file map	-	-
+CVE-2020-14304	no file map	-	-
+CVE-2020-35501	no file map	-	-
+CVE-2020-36694	no file map	-	-
+CVE-2021-26934	no file map	-	-
+CVE-2021-3714	no file map	-	-
+CVE-2021-3847	no file map	-	-
+CVE-2021-3864	no file map	-	-
+CVE-2022-0400	no file map	-	-
+CVE-2022-1247	no file map	-	-
+CVE-2022-25265	no file map	-	-
+CVE-2022-2961	no file map	-	-
+CVE-2022-3238	no file map	-	-
+CVE-2022-41848	no file map	-	-
+CVE-2022-44032	no file map	-	-
+CVE-2022-44033	no file map	-	-
+CVE-2022-4543	no file map	-	-
+CVE-2022-45884	no file map	-	-
+CVE-2022-45885	no file map	-	-
+CVE-2023-23039	no file map	-	-
+CVE-2023-26242	no file map	-	-
+CVE-2023-31081	no file map	-	-
+CVE-2023-31082	no file map	-	-
+CVE-2023-31085	no file map	-	-
+CVE-2023-3397	no file map	-	-
+CVE-2023-3640	no file map	-	-
+CVE-2023-37454	no file map	-	-
+CVE-2023-6238	no file map	-	-
+CVE-2023-6240	no file map	-	-
+CVE-2024-0564	no file map	-	-
+CVE-2024-21803	no file map	-	-
+CVE-2024-2193	no file map	-	-
+CVE-2024-21963	no file map	-	-
+CVE-2024-24864	no file map	-	-
+CVE-2024-25740	no file map	-	-
+CVE-2024-58015	review code	drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c CONFIG_ATH12K=m,CONFIG_WLAN_VENDOR_ATH=y,CONFIG_WLAN=y	-
+CVE-2025-21752	review code	fs/btrfs/raid-stripe-tree.c CONFIG_BTRFS_FS=m	-
+CVE-2025-21949	review code	arch/loongarch/mm/mmap.c no simple rule	-
+CVE-2025-37880	review code	arch/um/include/linux/time-internal.h no simple rule | arch/um/kernel/skas/syscall.c no simple rule	-
+CVE-2025-38036	review code	drivers/gpu/drm/xe/xe_pci.c CONFIG_DRM_XE=m	-
+CVE-2025-38311	review code	drivers/net/ethernet/intel/iavf/iavf.h CONFIG_IAVF=m,CONFIG_IAVF=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y | drivers/net/ethernet/intel/iavf/iavf_ethtool.c CONFIG_IAVF=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y | drivers/net/ethernet/intel/iavf/iavf_main.c CONFIG_IAVF=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y	-
+CVE-2025-39762	review code	drivers/gpu/drm/amd/display/dc/core/dc.c no simple rule	-
+CVE-2025-39822	review code	io_uring/kbuf.c CONFIG_IO_URING=y	-
+CVE-2025-40025	review code	fs/f2fs/f2fs.h CONFIG_F2FS_FS=m,CONFIG_F2FS_FS=m | fs/f2fs/gc.c CONFIG_F2FS_FS=m | fs/f2fs/node.c CONFIG_F2FS_FS=m | fs/f2fs/node.h CONFIG_F2FS_FS=m | fs/f2fs/recovery.c CONFIG_F2FS_FS=m	-
+CVE-2025-40146	review code	block/blk-mq.c no simple rule | block/blk-mq.h no simple rule | block/blk-sysfs.c no simple rule	-
+CVE-2025-40217	review code	fs/pidfs.c no simple rule | include/linux/fs.h no simple rule	-
+CVE-2025-40247	review code	drivers/gpu/drm/msm/msm_iommu.c CONFIG_DRM_MSM=?	-
+CVE-2025-68304	review code	include/net/bluetooth/hci_core.h no simple rule | net/bluetooth/hci_core.c CONFIG_BT=m | net/bluetooth/iso.c CONFIG_BT=m | net/bluetooth/l2cap_core.c CONFIG_BT=m | net/bluetooth/sco.c CONFIG_BT=m	-
+CVE-2025-68751	review code	arch/s390/include/asm/fpu-insn.h no simple rule	-
+CVE-2025-71188	review code	drivers/dma/lpc18xx-dmamux.c CONFIG_LPC18XX_DMAMUX=?,CONFIG_DMADEVICES=y	6.12.67..6.12.* unaffected
+CVE-2025-71202	review code	arch/x86/Kconfig no simple rule | drivers/iommu/iommu-sva.c CONFIG_IOMMU_SVA=y | include/linux/iommu.h no simple rule | mm/pgtable-generic.c no simple rule	-
+CVE-2025-71302	review code	drivers/gpu/drm/panthor/panthor_sched.c CONFIG_DRM_PANTHOR=?	-
+CVE-2025-71315	verify disabled rule	drivers/gpu/drm/vkms/vkms_crtc.c CONFIG_DRM_VKMS=n | drivers/gpu/drm/vkms/vkms_drv.h CONFIG_DRM_VKMS=n	-
+CVE-2026-0004	no file map	-	-
+CVE-2026-100007	check renamed code	fs/ntfs/super.c absent	-
+CVE-2026-100053	review code	Documentation/block/ublk.rst no simple rule | drivers/block/ublk_drv.c CONFIG_BLK_DEV_UBLK=m	-
+CVE-2026-100085	review code	drivers/tty/serial/8250/8250_omap.c CONFIG_SERIAL_8250_OMAP=?	-
+CVE-2026-138833	review code	fs/proc/task_mmu.c CONFIG_PROC_FS=y	-
+CVE-2026-138922	review code	drivers/crypto/sa2ul.c CONFIG_CRYPTO_DEV_SA2UL=?,CONFIG_CRYPTO=y	-
+CVE-2026-138944	review code	drivers/media/platform/qcom/venus/core.c no simple rule | drivers/media/platform/qcom/venus/core.h no simple rule	-
+CVE-2026-139055	review code	arch/arm/include/asm/linkage.h no simple rule | arch/arm/mach-imx/pm-imx6.c CONFIG_SOC_IMX6=? | arch/arm/mach-imx/suspend-imx6.S CONFIG_SOC_IMX6=?	-
+CVE-2026-139079	review code	drivers/media/pci/saa7134/saa7134-input.c CONFIG_VIDEO_SAA7134=m	-
+CVE-2026-139080	review code	fs/ocfs2/xattr.c CONFIG_OCFS2_FS=m	-
+CVE-2026-139082	review code	net/bluetooth/l2cap_sock.c CONFIG_BT=m	6.12.20..6.13 affected
+CVE-2026-139085	review code	net/bluetooth/l2cap_sock.c CONFIG_BT=m	6.12.20..6.13 affected
+CVE-2026-139104	review code	drivers/net/ethernet/broadcom/bnxt/bnxt.c CONFIG_BNXT=m,CONFIG_NET_VENDOR_BROADCOM=y,CONFIG_ETHERNET=y	-
+CVE-2026-139120	review code	block/blk-mq.c no simple rule	-
+CVE-2026-139138	review code	drivers/net/ethernet/intel/ice/ice_adapter.c CONFIG_ICE=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y | drivers/net/ethernet/intel/ice/ice_adapter.h CONFIG_ICE=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y | drivers/net/ethernet/intel/ice/ice_ptp.c CONFIG_ICE=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y | drivers/net/ethernet/intel/ice/ice_ptp.h CONFIG_ICE=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y	6.12.11..6.13 affected
+CVE-2026-139165	review code	fs/smb/server/mgmt/user_session.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smb2pdu.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/transport_ipc.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/transport_ipc.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-139188	review code	net/core/dev.c no simple rule	-
+CVE-2026-139192	review code	kernel/cgroup/cpuset.c CONFIG_CPUSETS=y,CONFIG_CGROUPS=y | tools/testing/selftests/cgroup/test_cpuset_prs.sh no simple rule	-
+CVE-2026-139193	review code	kernel/cgroup/cpuset.c CONFIG_CPUSETS=y,CONFIG_CGROUPS=y | tools/testing/selftests/cgroup/test_cpuset_prs.sh no simple rule	-
+CVE-2026-139204	review code	Documentation/bpf/bpf_iterators.rst no simple rule | include/linux/btf.h no simple rule | kernel/bpf/btf.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139226	review code	Documentation/virt/hyperv/overview.rst no simple rule | arch/x86/kernel/cpu/mshyperv.c CONFIG_HYPERVISOR_GUEST=y | drivers/hv/hv_common.c no simple rule | drivers/hv/vmbus_drv.c no simple rule | include/asm-generic/mshyperv.h no simple rule	-
+CVE-2026-139235	review code	drivers/net/ethernet/ibm/ibmveth.c CONFIG_IBMVETH=?,CONFIG_NET_VENDOR_IBM=?,CONFIG_ETHERNET=y	-
+CVE-2026-139237	review code	drivers/net/ethernet/ibm/ibmveth.c CONFIG_IBMVETH=?,CONFIG_NET_VENDOR_IBM=?,CONFIG_ETHERNET=y | drivers/net/ethernet/ibm/ibmveth.h CONFIG_IBMVETH=?,CONFIG_NET_VENDOR_IBM=?,CONFIG_ETHERNET=y	-
+CVE-2026-139239	review code	drivers/net/ethernet/ibm/ibmveth.c CONFIG_IBMVETH=?,CONFIG_NET_VENDOR_IBM=?,CONFIG_ETHERNET=y | drivers/net/ethernet/ibm/ibmveth.h CONFIG_IBMVETH=?,CONFIG_NET_VENDOR_IBM=?,CONFIG_ETHERNET=y	-
+CVE-2026-139270	review code	kernel/cgroup/cpuset.c CONFIG_CPUSETS=y,CONFIG_CGROUPS=y	-
+CVE-2026-139296	review code	include/linux/bpf.h no simple rule | kernel/bpf/bpf_local_storage.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/map_in_map.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139299	review code	kernel/bpf/bpf_local_storage.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139304	review code	include/linux/bpf.h no simple rule | include/linux/bpf_verifier.h no simple rule | kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139310	review code	net/core/bpf_sk_storage.c CONFIG_BPF_SYSCALL=y	-
+CVE-2026-139311	review code	kernel/bpf/bpf_local_storage.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139321	review code	kernel/bpf/task_iter.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139325	review code	include/linux/bpf_verifier.h no simple rule | kernel/bpf/states.c absent | kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-139402	review code	drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c CONFIG_HISI_ACC_VFIO_PCI=?,CONFIG_VFIO_PCI_CORE=m,CONFIG_VFIO=m	-
+CVE-2026-139403	review code	drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c CONFIG_HISI_ACC_VFIO_PCI=?,CONFIG_VFIO_PCI_CORE=m,CONFIG_VFIO=m	-
+CVE-2026-139452	check renamed code	sound/hda/common/bind.c absent | sound/hda/common/codec.c absent	-
+CVE-2026-139453	review code	include/sound/hdaudio.h no simple rule | sound/hda/common/bind.c absent | sound/hda/core/bus.c absent	-
+CVE-2026-139454	review code	drivers/cxl/core/port.c no simple rule	-
+CVE-2026-139455	review code	drivers/cxl/core/core.h no simple rule | drivers/cxl/core/pci.c no simple rule | drivers/cxl/core/port.c no simple rule | drivers/cxl/core/ras_rch.c no simple rule | drivers/cxl/cxl.h no simple rule | drivers/cxl/mem.c no simple rule | drivers/cxl/pci.c no simple rule	-
+CVE-2026-139550	verify disabled rule	drivers/net/ethernet/meta/fbnic/fbnic.h CONFIG_FBNIC=n,CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y | drivers/net/ethernet/meta/fbnic/fbnic_fw.c CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y | drivers/net/ethernet/meta/fbnic/fbnic_fw.h CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y | drivers/net/ethernet/meta/fbnic/fbnic_rpc.c CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y	-
+CVE-2026-139555	review code	drivers/soundwire/debugfs.c CONFIG_SOUNDWIRE=m	-
+CVE-2026-139565	review code	drivers/net/ethernet/intel/ice/ice_lib.c CONFIG_ICE=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y	-
+CVE-2026-139566	review code	drivers/net/ethernet/intel/ice/ice_lib.c CONFIG_ICE=m,CONFIG_NET_VENDOR_INTEL=y,CONFIG_ETHERNET=y	-
+CVE-2026-139606	review code	include/linux/bpf_verifier.h no simple rule | kernel/bpf/cfg.c absent | kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	6.12.101..6.13 affected
+CVE-2026-139615	review code	drivers/vfio/device_cdev.c CONFIG_VFIO=m | drivers/vfio/vfio_main.c CONFIG_VFIO=m	-
+CVE-2026-139636	check renamed code	drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c absent | drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-dev.h absent | drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-hid.c absent | drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-hid.h absent	6.12.114..6.13 affected
+CVE-2026-139706	check renamed code	crypto/rsassa-pkcs1.c absent	-
+CVE-2026-139738	check renamed code	drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c absent	6.12.37..6.13 affected
+CVE-2026-139795	review code	drivers/net/ethernet/microsoft/mana/gdma_main.c CONFIG_MICROSOFT_MANA=m,CONFIG_NET_VENDOR_MICROSOFT=y,CONFIG_ETHERNET=y | drivers/net/ethernet/microsoft/mana/hw_channel.c CONFIG_MICROSOFT_MANA=m,CONFIG_NET_VENDOR_MICROSOFT=y,CONFIG_ETHERNET=y | drivers/net/ethernet/microsoft/mana/mana_en.c CONFIG_MICROSOFT_MANA=m,CONFIG_NET_VENDOR_MICROSOFT=y,CONFIG_ETHERNET=y | drivers/net/ethernet/microsoft/mana/mana_ethtool.c CONFIG_MICROSOFT_MANA=m,CONFIG_NET_VENDOR_MICROSOFT=y,CONFIG_ETHERNET=y | include/net/mana/gdma.h no simple rule | include/net/mana/mana.h no simple rule	-
+CVE-2026-142814	review code	fs/smb/server/ksmbd_work.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/ksmbd_work.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/oplock.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/oplock.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/vfs_cache.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-142815	review code	fs/smb/server/connection.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/connection.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/transport_tcp.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-142898	review code	drivers/net/ethernet/ibm/ibmveth.c CONFIG_IBMVETH=?,CONFIG_NET_VENDOR_IBM=?,CONFIG_ETHERNET=y	-
+CVE-2026-142928	check renamed code	crypto/rsassa-pkcs1.c absent	-
+CVE-2026-142930	check renamed code	drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c absent	-
+CVE-2026-142947	review code	drivers/cxl/core/port.c no simple rule	-
+CVE-2026-143038	review code	fs/smb/client/file.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/smb2pdu.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-143060	review code	fs/smb/server/mgmt/user_config.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smb2pdu.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smbacl.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smbacl.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/tests/smbacl_kunit.c absent	-
+CVE-2026-143085	check renamed code	kernel/sched/ext/ext.c absent | kernel/sched/ext/inlines.h absent	-
+CVE-2026-143109	review code	fs/dcache.c no simple rule | include/linux/fs/super_types.h absent	-
+CVE-2026-143220	review code	drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c CONFIG_NET_VENDOR_MELLANOX=y,CONFIG_ETHERNET=y | drivers/net/ethernet/mellanox/mlx5/core/lib/clock.h CONFIG_NET_VENDOR_MELLANOX=y,CONFIG_ETHERNET=y	-
+CVE-2026-143233	review code	include/net/xdp_sock_drv.h no simple rule	-
+CVE-2026-143261	review code	fs/libfs.c no simple rule	6.12.12..6.13 affected, 6.12.21..6.13 affected
+CVE-2026-143279	review code	drivers/cpufreq/cpufreq.c CONFIG_CPU_FREQ=y,CONFIG_CPU_FREQ=y	-
+CVE-2026-143299	review code	drivers/virtio/virtio_ring.c CONFIG_VIRTIO=y	-
+CVE-2026-143400	review code	drivers/net/virtio_net.c CONFIG_VIRTIO_NET=m	-
+CVE-2026-143574	review code	include/net/ip_vs.h no simple rule | net/netfilter/ipvs/ip_vs_ctl.c CONFIG_IP_VS=m,CONFIG_NETFILTER=y	-
+CVE-2026-143655	review code	drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c no simple rule | drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c no simple rule | drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h no simple rule | drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c no simple rule	-
+CVE-2026-145909	review code	fs/smb/client/cifsglob.h CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/file.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/smb2file.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/smb2pdu.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-145929	review code	arch/arm64/kvm/hyp/nvhe/ffa.c CONFIG_KVM=m,CONFIG_KVM=m,CONFIG_KVM=m | include/linux/arm_ffa.h no simple rule	-
+CVE-2026-145952	review code	fs/nfs/flexfilelayout/flexfilelayout.c CONFIG_PNFS_FLEXFILE_LAYOUT=m,CONFIG_NFS_FS=m | fs/nfs/flexfilelayout/flexfilelayout.h CONFIG_PNFS_FLEXFILE_LAYOUT=m,CONFIG_NFS_FS=m	-
+CVE-2026-145970	review code	arch/x86/Makefile no simple rule | rust/Makefile no simple rule	-
+CVE-2026-145989	review code	fs/smb/client/cifsglob.h CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/cifssmb.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/file.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-146005	review code	drivers/watchdog/watchdog_dev.c CONFIG_WATCHDOG=y	-
+CVE-2026-146009	review code	net/mptcp/mptcp_diag.c CONFIG_INET_MPTCP_DIAG=m,CONFIG_MPTCP=y	-
+CVE-2026-146019	review code	arch/x86/entry/entry_64.S no simple rule | arch/x86/include/asm/nospec-branch.h no simple rule | arch/x86/kernel/cpu/bugs.c no simple rule | arch/x86/lib/retpoline.S no simple rule	6.12.102..6.13 affected
+CVE-2026-146023	review code	include/net/ip6_fib.h no simple rule | net/ipv6/ip6_fib.c no simple rule | net/ipv6/route.c no simple rule	-
+CVE-2026-146025	review code	drivers/target/iscsi/iscsi_target.c CONFIG_ISCSI_TARGET=m,CONFIG_TARGET_CORE=m | drivers/target/iscsi/iscsi_target_erl0.c CONFIG_ISCSI_TARGET=m,CONFIG_TARGET_CORE=m | drivers/target/iscsi/iscsi_target_erl0.h CONFIG_ISCSI_TARGET=m,CONFIG_TARGET_CORE=m | drivers/target/iscsi/iscsi_target_login.c CONFIG_ISCSI_TARGET=m,CONFIG_TARGET_CORE=m | include/target/iscsi/iscsi_target_core.h no simple rule	-
+CVE-2026-146029	review code	include/net/ipv6.h no simple rule | net/ipv6/exthdrs_core.c no simple rule | net/xfrm/xfrm_policy.c CONFIG_XFRM=y,CONFIG_XFRM=y	-
+CVE-2026-146030	review code	net/xfrm/xfrm_ipcomp.c CONFIG_XFRM_IPCOMP=m,CONFIG_XFRM=y	-
+CVE-2026-146036	review code	net/core/skbuff.c no simple rule	-
+CVE-2026-146038	review code	include/linux/skbuff_ref.h no simple rule | net/core/skbuff.c no simple rule	-
+CVE-2026-146041	review code	mm/huge_memory.c CONFIG_TRANSPARENT_HUGEPAGE=y	-
+CVE-2026-146042	review code	drivers/nvme/target/configfs.c no simple rule	-
+CVE-2026-146043	review code	net/ipv4/inet_connection_sock.c CONFIG_INET=y	-
+CVE-2026-146052	review code	mm/filemap.c no simple rule	-
+CVE-2026-146060	check renamed code	fs/ntfs/mft.c absent	-
+CVE-2026-146061	check renamed code	fs/ntfs/mft.c absent	-
+CVE-2026-146063	review code	include/linux/bpf_lsm.h no simple rule | kernel/bpf/bpf_inode_storage.c CONFIG_BPF=y | security/bpf/hooks.c CONFIG_BPF_LSM=y,CONFIG_BPF_LSM=y	-
+CVE-2026-146076	check renamed code	drivers/gpu/drm/mediatek/mtk_hdmi_common.c absent	-
+CVE-2026-146078	review code	drivers/gpu/drm/xe/xe_guc_hwconfig.c CONFIG_DRM_XE=m	-
+CVE-2026-146083	review code	net/core/dev.c no simple rule	-
+CVE-2026-146085	review code	mm/hugetlb.c CONFIG_HUGETLBFS=y	6.12.118..6.13 affected
+CVE-2026-146101	review code	include/net/netfilter/nf_conntrack_helper.h no simple rule | net/netfilter/nf_conntrack_expect.c CONFIG_NETFILTER=y | net/netfilter/nf_conntrack_netlink.c CONFIG_NF_CT_NETLINK=m,CONFIG_NETFILTER=y	-
+CVE-2026-146115	review code	net/xfrm/xfrm_state.c CONFIG_XFRM=y,CONFIG_XFRM=y	-
+CVE-2026-146116	review code	net/xfrm/xfrm_device.c CONFIG_XFRM=y,CONFIG_XFRM=y | net/xfrm/xfrm_state.c CONFIG_XFRM=y,CONFIG_XFRM=y	-
+CVE-2026-146120	review code	net/sctp/chunk.c CONFIG_IP_SCTP=m	-
+CVE-2026-146128	review code	fs/btrfs/volumes.c CONFIG_BTRFS_FS=m | fs/btrfs/zoned.c CONFIG_BTRFS_FS=m | fs/btrfs/zoned.h CONFIG_BTRFS_FS=m	-
+CVE-2026-146136	review code	net/bluetooth/hci_conn.c CONFIG_BT=m	6.12.101..6.13 affected
+CVE-2026-146144	review code	drivers/gpu/drm/mediatek/mtk_crtc.c CONFIG_DRM_MEDIATEK=?	-
+CVE-2026-146151	review code	net/xfrm/xfrm_policy.c CONFIG_XFRM=y,CONFIG_XFRM=y | net/xfrm/xfrm_state.c CONFIG_XFRM=y,CONFIG_XFRM=y	-
+CVE-2026-146155	check renamed code	fs/ntfs/bitmap.c absent | fs/ntfs/bitmap.h absent | fs/ntfs/super.c absent | fs/ntfs/volume.h absent	-
+CVE-2026-146163	review code	net/mptcp/protocol.c CONFIG_MPTCP=y | net/mptcp/protocol.h CONFIG_MPTCP=y | net/mptcp/subflow.c CONFIG_MPTCP=y	-
+CVE-2026-146167	review code	net/ipv4/inet_timewait_sock.c CONFIG_INET=y	-
+CVE-2026-146168	review code	fs/namei.c no simple rule | fs/nfs/super.c CONFIG_NFS_FS=m | include/linux/fs/super_types.h absent	-
+CVE-2026-146173	review code	fs/fhandle.c CONFIG_FHANDLE=y	-
+CVE-2026-146178	review code	net/core/skbuff.c no simple rule	-
+CVE-2026-146180	review code	include/linux/migrate.h no simple rule | mm/migrate_device.c CONFIG_DEVICE_MIGRATION=y	-
+CVE-2026-146181	review code	mm/migrate_device.c CONFIG_DEVICE_MIGRATION=y	-
+CVE-2026-146189	review code	mm/vmscan.c no simple rule	-
+CVE-2026-146191	review code	mm/migrate.c CONFIG_MIGRATION=y	-
+CVE-2026-146192	review code	mm/memory.c no simple rule	-
+CVE-2026-146193	review code	mm/huge_memory.c CONFIG_TRANSPARENT_HUGEPAGE=y | mm/internal.h no simple rule | mm/madvise.c no simple rule	-
+CVE-2026-146208	review code	net/core/sock.c no simple rule	-
+CVE-2026-146212	review code	drivers/nvme/target/zns.c no simple rule	-
+CVE-2026-146214	review code	drivers/nvme/target/fc.c no simple rule	-
+CVE-2026-146219	review code	Documentation/networking/ip-sysctl.rst no simple rule | include/net/tcp.h no simple rule | net/ipv4/inet_connection_sock.c CONFIG_INET=y | net/ipv4/tcp.c CONFIG_INET=y | net/ipv4/tcp_timer.c CONFIG_INET=y	-
+CVE-2026-23102	review code	arch/arm64/kernel/signal.c no simple rule	-
+CVE-2026-23152	review code	net/mac80211/mlme.c CONFIG_MAC80211=m	-
+CVE-2026-23265	review code	fs/f2fs/data.c CONFIG_F2FS_FS=m | fs/f2fs/f2fs.h CONFIG_F2FS_FS=m,CONFIG_F2FS_FS=m | fs/f2fs/node.c CONFIG_F2FS_FS=m | fs/f2fs/node.h CONFIG_F2FS_FS=m	-
+CVE-2026-23348	review code	drivers/cxl/core/pmem.c no simple rule | drivers/cxl/cxl.h no simple rule | drivers/cxl/pmem.c no simple rule	-
+CVE-2026-31435	review code	fs/netfs/read_retry.c CONFIG_NETFS_SUPPORT=m	-
+CVE-2026-31536	review code	fs/smb/server/transport_rdma.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-31537	review code	fs/smb/server/transport_rdma.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-31568	review code	arch/s390/mm/fault.c no simple rule	-
+CVE-2026-31591	review code	arch/x86/kvm/svm/sev.c CONFIG_KVM=m	-
+CVE-2026-31692	review code	net/core/rtnetlink.c no simple rule	-
+CVE-2026-31777	review code	sound/pci/ctxfi/ctdaio.c CONFIG_SND=m,CONFIG_SND=m	-
+CVE-2026-43029	review code	net/mptcp/protocol.c CONFIG_MPTCP=y	6.12.59..6.13 affected
+CVE-2026-43115	review code	include/linux/srcutiny.h no simple rule | kernel/rcu/srcutiny.c CONFIG_TINY_SRCU=?	-
+CVE-2026-43301	review code	drivers/media/platform/chips-media/wave5/wave5-vpu.c no simple rule	-
+CVE-2026-43326	review code	kernel/sched/ext.c no simple rule | kernel/sched/sched.h no simple rule	-
+CVE-2026-43416	review code	arch/powerpc/perf/callchain.c CONFIG_PERF_EVENTS=y | arch/powerpc/perf/callchain_32.c CONFIG_COMPAT=y,CONFIG_PERF_EVENTS=y | arch/powerpc/perf/callchain_64.c CONFIG_PERF_EVENTS=y	-
+CVE-2026-46017	review code	mm/huge_memory.c CONFIG_TRANSPARENT_HUGEPAGE=y | mm/migrate.c CONFIG_MIGRATION=y	-
+CVE-2026-46096	review code	drivers/char/tpm/tpm2-sessions.c CONFIG_TCG_TPM=y	6.12.64..6.13 affected
+CVE-2026-46147	review code	arch/arm64/kvm/hyp/nvhe/pkvm.c CONFIG_KVM=m,CONFIG_KVM=m,CONFIG_KVM=m	-
+CVE-2026-46153	review code	net/8021q/vlan_dev.c no simple rule | net/8021q/vlan_netlink.c no simple rule	-
+CVE-2026-46279	review code	include/linux/alloc_tag.h no simple rule | include/linux/pgalloc_tag.h no simple rule | lib/alloc_tag.c CONFIG_MEM_ALLOC_PROFILING=n | mm/page_alloc.c no simple rule	-
+CVE-2026-46314	review code	drivers/gpu/drm/v3d/v3d_submit.c CONFIG_DRM_V3D=?	-
+CVE-2026-46317	review code	arch/arm64/kvm/nested.c CONFIG_KVM=m	-
+CVE-2026-52953	review code	drivers/iommu/intel/iommu.c CONFIG_INTEL_IOMMU=y	-
+CVE-2026-52994	review code	net/vmw_vsock/virtio_transport_common.c CONFIG_VSOCKETS=m	-
+CVE-2026-53106	review code	kernel/bpf/bpf_local_storage.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-53107	review code	drivers/net/wireless/marvell/libertas/if_usb.c CONFIG_LIBERTAS=m,CONFIG_WLAN_VENDOR_MARVELL=y,CONFIG_WLAN=y	6.12.75..6.13 affected
+CVE-2026-63819	review code	fs/f2fs/f2fs.h CONFIG_F2FS_FS=m,CONFIG_F2FS_FS=m | fs/f2fs/node.c CONFIG_F2FS_FS=m	-
+CVE-2026-63858	review code	include/net/netfilter/nf_tables.h no simple rule | net/netfilter/nf_tables_api.c CONFIG_NETFILTER=y	-
+CVE-2026-63941	review code	arch/arm64/include/asm/kvm_host.h no simple rule | arch/arm64/kvm/hyp/include/hyp/switch.h CONFIG_KVM=m,CONFIG_KVM=m | arch/arm64/kvm/nested.c CONFIG_KVM=m | arch/arm64/kvm/sys_regs.c CONFIG_KVM=m	-
+CVE-2026-64066	review code	fs/netfs/buffered_read.c CONFIG_NETFS_SUPPORT=m	-
+CVE-2026-64067	review code	fs/netfs/buffered_read.c CONFIG_NETFS_SUPPORT=m | fs/netfs/misc.c CONFIG_NETFS_SUPPORT=m | fs/netfs/read_collect.c CONFIG_NETFS_SUPPORT=m | fs/netfs/write_collect.c CONFIG_NETFS_SUPPORT=m | fs/netfs/write_issue.c CONFIG_NETFS_SUPPORT=m | include/linux/list.h no simple rule	-
+CVE-2026-64078	review code	include/linux/netfilter/x_tables.h no simple rule | net/ipv4/netfilter/arp_tables.c CONFIG_IP_NF_ARPTABLES=m,CONFIG_NETFILTER=y,CONFIG_INET=y | net/ipv4/netfilter/ip_tables.c CONFIG_IP_NF_IPTABLES_LEGACY=m,CONFIG_NETFILTER=y,CONFIG_INET=y | net/ipv4/netfilter/iptable_nat.c CONFIG_IP_NF_NAT=m,CONFIG_NETFILTER=y,CONFIG_INET=y | net/ipv6/netfilter/ip6_tables.c CONFIG_IP6_NF_IPTABLES_LEGACY=m,CONFIG_NETFILTER=y | net/ipv6/netfilter/ip6table_nat.c CONFIG_IP6_NF_NAT=m,CONFIG_NETFILTER=y | net/netfilter/x_tables.c CONFIG_NETFILTER_XTABLES=m,CONFIG_NETFILTER=y	-
+CVE-2026-64160	review code	fs/9p/v9fs_vfs.h CONFIG_9P_FS=m | fs/9p/vfs_inode.c CONFIG_9P_FS=m | fs/9p/vfs_inode_dotl.c CONFIG_9P_FS=m | fs/afs/file.c CONFIG_AFS_FS=m | fs/afs/inode.c CONFIG_AFS_FS=m | fs/afs/internal.h CONFIG_AFS_FS=m | fs/afs/write.c CONFIG_AFS_FS=m | fs/netfs/buffered_read.c CONFIG_NETFS_SUPPORT=m | fs/netfs/buffered_write.c CONFIG_NETFS_SUPPORT=m | fs/netfs/direct_write.c CONFIG_NETFS_SUPPORT=m | fs/netfs/misc.c CONFIG_NETFS_SUPPORT=m | fs/netfs/write_collect.c CONFIG_NETFS_SUPPORT=m | fs/smb/client/cifsfs.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/cifssmb.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/file.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/inode.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/readdir.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/smb2ops.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/smb2pdu.c CONFIG_CIFS=m,CONFIG_SMBFS=m | include/linux/netfs.h no simple rule	-
+CVE-2026-64212	check renamed code	drivers/net/wireless/intel/iwlwifi/mld/link.c absent	-
+CVE-2026-64255	check renamed code	drivers/net/wireless/intel/iwlwifi/mld/agg.c absent	-
+CVE-2026-64520	review code	drivers/firmware/arm_ffa/driver.c no simple rule	-
+CVE-2026-68086	review code	mm/khugepaged.c CONFIG_TRANSPARENT_HUGEPAGE=y	-
+CVE-2026-68382	review code	drivers/gpu/drm/xe/xe_device.c CONFIG_DRM_XE=m | drivers/gpu/drm/xe/xe_device_types.h CONFIG_DRM_XE=m | drivers/gpu/drm/xe/xe_guc_submit.c CONFIG_DRM_XE=m | drivers/gpu/drm/xe/xe_guc_types.h CONFIG_DRM_XE=m | drivers/gpu/drm/xe/xe_module.c CONFIG_DRM_XE=m | drivers/gpu/drm/xe/xe_module.h CONFIG_DRM_XE=m | drivers/gpu/drm/xe/xe_pci.c CONFIG_DRM_XE=m	-
+CVE-2026-72042	review code	drivers/char/ipmi/ipmi_msghandler.c CONFIG_IPMI_HANDLER=m	6.12.54..6.13 affected
+CVE-2026-72355	review code	fs/netfs/read_retry.c CONFIG_NETFS_SUPPORT=m | fs/netfs/write_retry.c absent	-
+CVE-2026-72365	review code	fs/netfs/write_issue.c CONFIG_NETFS_SUPPORT=m	-
+CVE-2026-72454	verify disabled rule	drivers/i3c/master/mipi-i3c-hci/core.c CONFIG_MIPI_I3C_HCI=?,CONFIG_I3C=n | drivers/i3c/master/mipi-i3c-hci/dma.c CONFIG_MIPI_I3C_HCI=?,CONFIG_I3C=n | drivers/i3c/master/mipi-i3c-hci/hci.h CONFIG_MIPI_I3C_HCI=?,CONFIG_I3C=n | drivers/i3c/master/mipi-i3c-hci/ibi.h CONFIG_MIPI_I3C_HCI=?,CONFIG_I3C=n | drivers/i3c/master/mipi-i3c-hci/pio.c CONFIG_MIPI_I3C_HCI=?,CONFIG_I3C=n	-
+CVE-2026-74314	review code	include/linux/bpf.h no simple rule | kernel/bpf/arraymap.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/hashtab.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/syscall.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | tools/testing/selftests/bpf/prog_tests/htab_update.c no simple rule | tools/testing/selftests/bpf/prog_tests/linked_list.c no simple rule | tools/testing/selftests/bpf/prog_tests/map_kptr.c no simple rule | tools/testing/selftests/bpf/prog_tests/refcounted_kptr.c no simple rule | tools/testing/selftests/bpf/progs/htab_update.c no simple rule | tools/testing/selftests/bpf/progs/linked_list.c no simple rule | tools/testing/selftests/bpf/progs/refcounted_kptr.c no simple rule	-
+CVE-2026-74324	check renamed code	drivers/net/wireless/mediatek/mt76/mt7925/testmode.c absent	-
+CVE-2026-74337	review code	kernel/bpf/bpf_lru_list.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/bpf_lru_list.h CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-74342	review code	fs/kernfs/dir.c CONFIG_KERNFS=y	-
+CVE-2026-74354	review code	kernel/bpf/arena.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-74560	review code	net/xdp/xsk.c CONFIG_XDP_SOCKETS=y,CONFIG_XDP_SOCKETS=y	-
+CVE-2026-74638	review code	drivers/gpu/drm/v3d/v3d_drv.h CONFIG_DRM_V3D=? | drivers/gpu/drm/v3d/v3d_sched.c CONFIG_DRM_V3D=?	6.12.29..6.13 affected
+CVE-2026-80579	review code	drivers/video/fbdev/core/fbmem.c no simple rule	-
+CVE-2026-80580	review code	drivers/video/fbdev/core/fbsysfs.c no simple rule	-
+CVE-2026-80670	review code	tools/perf/util/event.c no simple rule	-
+CVE-2026-80721	review code	net/bluetooth/iso.c CONFIG_BT=m	6.12.2..6.13 affected
+CVE-2026-80785	review code	drivers/video/fbdev/core/fbsysfs.c no simple rule	-
+CVE-2026-80872	check renamed code	sound/hda/codecs/side-codecs/tas2781_hda_i2c.c absent | sound/hda/codecs/side-codecs/tas2781_hda_spi.c absent	-
+CVE-2026-80899	review code	Documentation/filesystems/erofs.rst no simple rule | fs/erofs/Kconfig CONFIG_EROFS_FS=m | fs/erofs/Makefile CONFIG_EROFS_FS=m | fs/erofs/data.c CONFIG_EROFS_FS=m | fs/erofs/fscache.c CONFIG_EROFS_FS=m | fs/erofs/inode.c CONFIG_EROFS_FS=m | fs/erofs/internal.h CONFIG_EROFS_FS=m | fs/erofs/ishare.c absent | fs/erofs/super.c CONFIG_EROFS_FS=m | fs/erofs/zdata.c CONFIG_EROFS_FS=m	-
+CVE-2026-89610	check renamed code	fs/ntfs/runlist.c absent	-
+CVE-2026-89611	check renamed code	fs/ntfs/attrib.c absent	-
+CVE-2026-89632	review code	fs/smb/client/smb2inode.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-89637	check renamed code	fs/smb/client/smb1transport.c absent	-
+CVE-2026-89639	review code	fs/smb/client/file.c CONFIG_CIFS=m,CONFIG_SMBFS=m	6.12.105..6.13 affected
+CVE-2026-89675	review code	fs/nfsd/nfs4proc.c CONFIG_NFSD=m	-
+CVE-2026-89722	review code	arch/powerpc/kernel/pci-common.c CONFIG_PCI=y | drivers/pci/pci-sysfs.c CONFIG_SYSFS=y	-
+CVE-2026-89826	review code	drivers/gpu/drm/panthor/panthor_fw.c CONFIG_DRM_PANTHOR=?	-
+CVE-2026-89862	review code	drivers/scsi/qla2xxx/qla_bsg.c CONFIG_SCSI_QLA_FC=m	6.12.74..6.13 affected
+CVE-2026-90040	review code	arch/x86/include/asm/kvm-x86-ops.h no simple rule | arch/x86/include/asm/kvm_host.h no simple rule | arch/x86/kvm/mmu/mmu.c CONFIG_KVM=m | arch/x86/kvm/svm/sev.c CONFIG_KVM=m | arch/x86/kvm/svm/svm.c CONFIG_KVM=m | arch/x86/kvm/svm/svm.h CONFIG_KVM=m | arch/x86/kvm/x86.c CONFIG_KVM=m | include/linux/kvm_host.h no simple rule | virt/kvm/guest_memfd.c no simple rule	-
+CVE-2026-90098	review code	drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c CONFIG_SPARX5_SWITCH=?,CONFIG_NET_VENDOR_MICROCHIP=y,CONFIG_ETHERNET=y	-
+CVE-2026-90211	review code	arch/s390/net/bpf_jit_comp.c CONFIG_BPF_JIT=y	-
+CVE-2026-90261	review code	fs/btrfs/extent_io.c CONFIG_BTRFS_FS=m	-
+CVE-2026-90306	review code	arch/arm/kernel/hw_breakpoint.c CONFIG_HAVE_HW_BREAKPOINT=y	-
+CVE-2026-90315	review code	drivers/pci/pci-sysfs.c CONFIG_SYSFS=y	-
+CVE-2026-90317	review code	kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-90379	review code	drivers/net/wireless/mediatek/mt76/dma.c CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y | drivers/net/wireless/mediatek/mt76/mcu.c CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y | drivers/net/wireless/mediatek/mt76/mt76_connac.h CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y | drivers/net/wireless/mediatek/mt76/mt7921/mac.c CONFIG_MT7921_COMMON=m,CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y | drivers/net/wireless/mediatek/mt76/mt7921/pci.c CONFIG_MT7921_COMMON=m,CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y	-
+CVE-2026-90401	review code	drivers/md/md-bitmap.c CONFIG_MD=y | drivers/md/md-bitmap.h CONFIG_MD=y | drivers/md/md-linear.c CONFIG_MD=y | drivers/md/md-llbitmap.c absent | drivers/md/md.c CONFIG_MD=y | drivers/md/raid0.c CONFIG_MD_RAID0=m,CONFIG_MD=y | drivers/md/raid1-10.c CONFIG_MD=y | drivers/md/raid1.c CONFIG_MD_RAID1=m,CONFIG_MD=y | drivers/md/raid10.c CONFIG_MD_RAID10=m,CONFIG_MD=y | drivers/md/raid5.c CONFIG_MD=y	-
+CVE-2026-92493	verify disabled rule	drivers/cpufreq/amd-pstate-ut.c CONFIG_X86_AMD_PSTATE_UT=n,CONFIG_CPU_FREQ=y	-
+CVE-2026-92500	review code	fs/ext4/ext4.h CONFIG_EXT4_FS=m,CONFIG_EXT4_FS=m | fs/ext4/inline.c CONFIG_EXT4_FS=m | fs/ext4/inode.c CONFIG_EXT4_FS=m	-
+CVE-2026-92518	review code	arch/riscv/net/bpf_jit_comp64.c no simple rule	-
+CVE-2026-93047	review code	drivers/gpu/drm/v3d/v3d_drv.h CONFIG_DRM_V3D=? | drivers/gpu/drm/v3d/v3d_submit.c CONFIG_DRM_V3D=?	-
+CVE-2026-93099	check renamed code	fs/resctrl/monitor.c absent | fs/resctrl/rdtgroup.c absent	-
+CVE-2026-93154	review code	drivers/infiniband/hw/irdma/utils.c CONFIG_INFINIBAND_IRDMA=m,CONFIG_INFINIBAND=m,CONFIG_INFINIBAND=m | drivers/infiniband/hw/irdma/verbs.c CONFIG_INFINIBAND_IRDMA=m,CONFIG_INFINIBAND=m,CONFIG_INFINIBAND=m	-
+CVE-2026-93237	review code	arch/loongarch/include/asm/pgtable.h no simple rule	-
+CVE-2026-93276	review code	drivers/phy/renesas/phy-rcar-gen3-usb2.c CONFIG_PHY_RCAR_GEN3_USB2=?,CONFIG_GENERIC_PHY=y	-
+CVE-2026-97499	review code	drivers/hwtracing/coresight/coresight-core.c no simple rule | drivers/hwtracing/coresight/coresight-etm-perf.c no simple rule | drivers/hwtracing/coresight/coresight-priv.h no simple rule	-
+CVE-2026-97526	review code	arch/s390/include/asm/pai.h no simple rule | arch/s390/kernel/perf_pai.c absent	-
+CVE-2026-97563	review code	fs/smb/client/cifssmb.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/trace.h CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-97565	review code	fs/smb/client/cifssmb.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-98087	review code	kernel/sched/deadline.c no simple rule | kernel/sched/rt.c no simple rule	-
+CVE-2026-98115	review code	fs/smb/server/connection.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smb2pdu.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/vfs_cache.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/vfs_cache.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-98118	review code	fs/netfs/buffered_read.c CONFIG_NETFS_SUPPORT=m | fs/netfs/internal.h CONFIG_NETFS_SUPPORT=m | fs/netfs/misc.c CONFIG_NETFS_SUPPORT=m | fs/netfs/read_collect.c CONFIG_NETFS_SUPPORT=m | fs/netfs/read_retry.c CONFIG_NETFS_SUPPORT=m | fs/netfs/rolling_buffer.c CONFIG_NETFS_SUPPORT=m | include/linux/netfs.h no simple rule | include/linux/rolling_buffer.h no simple rule | include/trace/events/netfs.h no simple rule	-
+CVE-2026-98119	review code	fs/netfs/direct_write.c CONFIG_NETFS_SUPPORT=m | fs/netfs/write_issue.c CONFIG_NETFS_SUPPORT=m	-
+CVE-2026-98125	review code	fs/smb/client/smb2ops.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-98162	review code	fs/smb/server/smb2pdu.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-98273	review code	arch/x86/include/asm/text-patching.h no simple rule | arch/x86/kernel/alternative.c no simple rule | arch/x86/kernel/kprobes/core.c CONFIG_KPROBES=y	-
+CVE-2026-98277	verify disabled rule	drivers/net/ethernet/meta/fbnic/fbnic_txrx.c CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y | drivers/net/ethernet/meta/fbnic/fbnic_txrx.h CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y	-
+CVE-2026-98279	review code	fs/btrfs/inode.c CONFIG_BTRFS_FS=m | fs/btrfs/verity.c CONFIG_BTRFS_FS=m	-
+CVE-2026-98284	review code	net/netlink/af_netlink.c no simple rule | net/netlink/diag.c no simple rule	-
+CVE-2026-98285	review code	net/bridge/br_vlan.c CONFIG_BRIDGE=m	-
+CVE-2026-98286	review code	net/core/drop_monitor.c CONFIG_NET_DROP_MONITOR=m	-
+CVE-2026-98288	review code	drivers/net/ethernet/stmicro/stmmac/stmmac_main.c CONFIG_STMMAC_ETH=m,CONFIG_NET_VENDOR_STMICRO=y,CONFIG_ETHERNET=y	-
+CVE-2026-98289	review code	net/unix/garbage.c CONFIG_UNIX=y	-
+CVE-2026-98292	review code	drivers/bluetooth/btmtksdio.c CONFIG_BT_MTKSDIO=n,CONFIG_BT=m | drivers/bluetooth/btmtkuart.c CONFIG_BT_MTKUART=m,CONFIG_BT=m	-
+CVE-2026-98294	review code	drivers/bluetooth/hci_qca.c CONFIG_BT=m	-
+CVE-2026-98296	review code	drivers/bluetooth/btintel_pcie.c CONFIG_BT_INTEL_PCIE=m,CONFIG_BT=m	-
+CVE-2026-98304	verify disabled rule	drivers/net/ethernet/broadcom/genet/bcmgenet.c CONFIG_BCMGENET=n,CONFIG_NET_VENDOR_BROADCOM=y,CONFIG_ETHERNET=y	-
+CVE-2026-98313	review code	drivers/gpu/drm/msm/dp/dp_display.c CONFIG_DRM_MSM=?	-
+CVE-2026-98317	review code	Documentation/netlink/specs/rt-neigh.yaml absent | Documentation/networking/ip-sysctl.rst no simple rule | net/core/neighbour.c no simple rule	-
+CVE-2026-98321	review code	net/netfilter/nf_nat_core.c CONFIG_NETFILTER=y	-
+CVE-2026-98330	review code	net/wireless/core.c CONFIG_WIRELESS=y	-
+CVE-2026-98332	review code	net/mac80211/tdls.c CONFIG_MAC80211=m	-
+CVE-2026-98333	review code	net/mac80211/iface.c CONFIG_MAC80211=m	-
+CVE-2026-98338	review code	net/wireless/core.h CONFIG_WIRELESS=y | net/wireless/ibss.c CONFIG_WIRELESS=y | net/wireless/util.c CONFIG_WIRELESS=y	-
+CVE-2026-98341	review code	net/wireless/core.c CONFIG_WIRELESS=y | net/wireless/core.h CONFIG_WIRELESS=y | net/wireless/rdev-ops.h CONFIG_WIRELESS=y | net/wireless/scan.c CONFIG_WIRELESS=y	-
+CVE-2026-98355	review code	drivers/infiniband/ulp/rtrs/rtrs-clt-trace.h CONFIG_INFINIBAND_RTRS=?,CONFIG_INFINIBAND=m,CONFIG_INFINIBAND=m | drivers/infiniband/ulp/rtrs/rtrs-srv-trace.h CONFIG_INFINIBAND_RTRS=?,CONFIG_INFINIBAND=m,CONFIG_INFINIBAND=m	-
+CVE-2026-98376	review code	kernel/bpf/arraymap.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c absent	-
+CVE-2026-98389	review code	drivers/gpu/drm/amd/pm/amdgpu_dpm.c no simple rule	-
+CVE-2026-98393	review code	net/ipv4/ip_output.c CONFIG_INET=y	-
+CVE-2026-98420	review code	fs/smb/server/connection.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/connection.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/user_session.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/proc.c absent | fs/smb/server/server.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smb2pdu.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smb2pdu.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/stats.h absent	-
+CVE-2026-98424	review code	net/wireless/core.c CONFIG_WIRELESS=y	-
+CVE-2026-98431	review code	drivers/infiniband/core/rdma_core.c CONFIG_INFINIBAND=m,CONFIG_INFINIBAND=m | drivers/infiniband/core/uverbs_main.c CONFIG_INFINIBAND=m,CONFIG_INFINIBAND=m | include/rdma/uverbs_types.h no simple rule	6.12.2..6.13 affected
+CVE-2026-98436	check renamed code	drivers/accel/amdxdna/amdxdna_gem.c absent	-
+CVE-2026-98444	review code	fs/xfs/xfs_qm.c CONFIG_XFS_FS=m	6.12.14..6.13 affected
+CVE-2026-98471	review code	arch/x86/kvm/svm/sev.c CONFIG_KVM=m	-
+CVE-2026-98551	review code	arch/x86/events/amd/brs.c CONFIG_PERF_EVENTS_AMD_BRS=n,CONFIG_PERF_EVENTS=y | arch/x86/events/amd/lbr.c CONFIG_CPU_SUP_AMD=y,CONFIG_PERF_EVENTS=y | arch/x86/events/intel/lbr.c CONFIG_CPU_SUP_INTEL=y,CONFIG_CPU_SUP_INTEL=y,CONFIG_PERF_EVENTS=y | drivers/perf/arm_brbe.c absent | include/linux/perf_event.h no simple rule	-
+CVE-2026-98556	review code	drivers/net/ethernet/google/gve/gve_desc_dqo.h CONFIG_GVE=m,CONFIG_NET_VENDOR_GOOGLE=y,CONFIG_ETHERNET=y | drivers/net/ethernet/google/gve/gve_tx_dqo.c CONFIG_GVE=m,CONFIG_NET_VENDOR_GOOGLE=y,CONFIG_ETHERNET=y	-
+CVE-2026-98558	review code	net/core/dev.c no simple rule | net/core/dev.h no simple rule | net/core/skbuff.c no simple rule	-
+CVE-2026-98589	review code	kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-98599	review code	kernel/bpf/verifier.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-98616	verify disabled rule	drivers/net/ethernet/meta/fbnic/fbnic_pci.c CONFIG_FBNIC=n,CONFIG_NET_VENDOR_META=y,CONFIG_ETHERNET=y	-
+CVE-2026-98628	review code	kernel/bpf/core.c CONFIG_BPF=y | kernel/bpf/fixups.c absent	-
+CVE-2026-98652	check renamed code	arch/s390/kvm/s390/interrupt.c absent	-
+CVE-2026-98740	review code	drivers/edac/altera_edac.c CONFIG_EDAC_ALTERA=?,CONFIG_EDAC=y	-
+CVE-2026-98747	review code	drivers/tty/serial/serial_core.c no simple rule	-
+CVE-2026-98789	review code	kernel/bpf/memalloc.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	-
+CVE-2026-98795	review code	drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c CONFIG_SPARX5_SWITCH=?,CONFIG_NET_VENDOR_MICROCHIP=y,CONFIG_ETHERNET=y	-
+CVE-2026-98799	review code	arch/arm64/net/bpf_jit_comp.c CONFIG_BPF_JIT=y | arch/loongarch/net/bpf_jit.c CONFIG_BPF_JIT=y | arch/powerpc/net/bpf_jit_comp.c CONFIG_BPF_JIT=y | arch/riscv/net/bpf_jit_comp64.c no simple rule | arch/s390/net/bpf_jit_comp.c CONFIG_BPF_JIT=y | arch/x86/net/bpf_jit_comp.c no simple rule | include/linux/bpf.h no simple rule | kernel/bpf/trampoline.c CONFIG_BPF_JIT=y,CONFIG_BPF=y	-
+CVE-2026-98800	review code	include/linux/bpf.h no simple rule | kernel/bpf/syscall.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y | kernel/bpf/trampoline.c CONFIG_BPF_JIT=y,CONFIG_BPF=y	-
+CVE-2026-98802	review code	net/ipv6/seg6_local.c no simple rule	-
+CVE-2026-98803	review code	drivers/net/ethernet/stmicro/stmmac/stmmac_main.c CONFIG_STMMAC_ETH=m,CONFIG_NET_VENDOR_STMICRO=y,CONFIG_ETHERNET=y	-
+CVE-2026-98810	review code	net/mac80211/iface.c CONFIG_MAC80211=m | net/mac80211/tx.c CONFIG_MAC80211=m	-
+CVE-2026-98813	review code	kernel/bpf/hashtab.c CONFIG_BPF_SYSCALL=y,CONFIG_BPF=y	6.12.112..6.13 affected
+CVE-2026-98814	review code	drivers/nvme/host/core.c no simple rule | drivers/nvme/host/nvme.h CONFIG_BLK_DEV_NVME=m	-
+CVE-2026-98815	review code	drivers/nvme/host/core.c no simple rule | drivers/nvme/host/multipath.c no simple rule	-
+CVE-2026-98816	review code	kernel/bpf/core.c CONFIG_BPF=y	-
+CVE-2026-98820	review code	block/blk-mq.c no simple rule | block/mq-deadline.c CONFIG_MQ_IOSCHED_DEADLINE=y	-
+CVE-2026-98824	review code	net/mac80211/rc80211_minstrel_ht.c CONFIG_MAC80211=m | net/mac80211/status.c CONFIG_MAC80211=m	-
+CVE-2026-98829	review code	net/mac80211/drop.h CONFIG_MAC80211=m | net/mac80211/rx.c CONFIG_MAC80211=m	-
+CVE-2026-98839	review code	drivers/tty/vt/selection.c CONFIG_VT=y	-
+CVE-2026-98843	review code	fs/netfs/buffered_read.c CONFIG_NETFS_SUPPORT=m	-
+CVE-2026-98874	check renamed code	drivers/net/wireless/intel/iwlwifi/mld/d3.c absent	-
+CVE-2026-98875	review code	drivers/gpu/drm/nouveau/nvkm/engine/device/base.c CONFIG_DRM_NOUVEAU=m	-
+CVE-2026-98878	check renamed code	drivers/irqchip/irq-gic-v5.c absent	-
+CVE-2026-98883	review code	drivers/tty/serial/8250/8250_port.c no simple rule	-
+CVE-2026-98894	check renamed code	drivers/gpu/drm/amd/amdgpu/amdgpu_cper.c absent	-
+CVE-2026-98897	review code	fs/smb/server/oplock.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-98914	review code	drivers/gpu/drm/amd/amdgpu/atom.c no simple rule | drivers/gpu/drm/amd/amdgpu/atom.h no simple rule	-
+CVE-2026-98917	review code	arch/parisc/include/asm/thread_info.h no simple rule	-
+CVE-2026-98924	review code	fs/inode.c no simple rule	-
+CVE-2026-98926	review code	drivers/gpu/drm/amd/display/dc/link/link_dpms.c no simple rule	-
+CVE-2026-98929	review code	drivers/net/macsec.c CONFIG_MACSEC=m	-
+CVE-2026-98932	review code	drivers/edac/altera_edac.c CONFIG_EDAC_ALTERA=?,CONFIG_EDAC=y	-
+CVE-2026-98942	check renamed code	kernel/sched/ext/cid.c absent | kernel/sched/ext/cid.h absent | kernel/sched/ext/ext.c absent | kernel/sched/ext/internal.h absent | kernel/sched/ext/sub.c absent	-
+CVE-2026-98946	review code	drivers/gpu/drm/vc4/vc4_irq.c CONFIG_DRM_VC4=? | drivers/gpu/drm/vc4/vc4_v3d.c CONFIG_DRM_VC4=?	-
+CVE-2026-98951	review code	arch/riscv/kernel/ptrace.c no simple rule	-
+CVE-2026-98954	review code	arch/um/drivers/vector_transports.c no simple rule | drivers/net/tun.c CONFIG_TUN=m | drivers/net/virtio_net.c CONFIG_VIRTIO_NET=m | include/linux/virtio_net.h no simple rule	-
+CVE-2026-98958	review code	drivers/net/wireless/mediatek/mt76/mt76.h CONFIG_MT76_CORE=m,CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y | drivers/net/wireless/mediatek/mt76/tx.c CONFIG_MT76_CORE=m,CONFIG_WLAN_VENDOR_MEDIATEK=y,CONFIG_WLAN=y	-
+CVE-2026-98966	review code	drivers/net/bonding/bond_main.c CONFIG_BONDING=m	-
+CVE-2026-98972	review code	kernel/cgroup/cpuset.c CONFIG_CPUSETS=y,CONFIG_CGROUPS=y	-
+CVE-2026-98983	review code	include/linux/nsproxy.h no simple rule | kernel/fork.c no simple rule | kernel/nsproxy.c no simple rule	6.12.91..6.13 affected
+CVE-2026-98999	review code	drivers/gpu/drm/xe/xe_bo.c CONFIG_DRM_XE=m	-
+CVE-2026-99125	check renamed code	arch/s390/kernel/perf_pai.c absent	-
+CVE-2026-99189	review code	drivers/gpio/gpio-mxc.c CONFIG_GPIO_MXC=?,CONFIG_GPIOLIB=y	-
+CVE-2026-99208	review code	drivers/gpu/drm/xe/xe_oa.c CONFIG_DRM_XE=m	-
+CVE-2026-99209	review code	drivers/gpu/drm/xe/xe_bo.c CONFIG_DRM_XE=m	-
+CVE-2026-99215	review code	drivers/power/supply/power_supply_core.c CONFIG_POWER_SUPPLY=y | include/linux/power_supply.h no simple rule	-
+CVE-2026-99369	review code	fs/nfsd/nfs4state.c CONFIG_NFSD=m | fs/nfsd/state.h CONFIG_NFSD=m	-
+CVE-2026-99380	review code	fs/smb/client/cifssmb.c CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-99381	review code	fs/smb/client/cifssmb.c CONFIG_CIFS=m,CONFIG_SMBFS=m | fs/smb/client/trace.h CONFIG_CIFS=m,CONFIG_SMBFS=m	-
+CVE-2026-99447	verify disabled rule	drivers/spi/spi-pci1xxxx.c CONFIG_SPI_PCI1XXXX=n,CONFIG_SPI=y	-
+CVE-2026-99472	review code	include/linux/kvm_host.h no simple rule | virt/kvm/kvm_main.c no simple rule | virt/kvm/pfncache.c no simple rule	-
+CVE-2026-99493	review code	drivers/s390/crypto/zcrypt_api.c CONFIG_S390=?	6.12.114..6.13 affected
+CVE-2026-99586	review code	Documentation/arch/arm64/silicon-errata.rst no simple rule | drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c no simple rule | drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c no simple rule | drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h no simple rule	-
+CVE-2026-99652	review code	include/linux/userfaultfd_k.h no simple rule | mm/huge_memory.c CONFIG_TRANSPARENT_HUGEPAGE=y | mm/hugetlb.c CONFIG_HUGETLBFS=y | mm/internal.h no simple rule | mm/mremap.c no simple rule | mm/userfaultfd.c CONFIG_USERFAULTFD=y	-
+CVE-2026-99664	review code	mm/gup.c no simple rule	-
+CVE-2026-99792	review code	fs/smb/server/mgmt/tree_connect.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/mgmt/tree_connect.h CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/smb2pdu.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m | fs/smb/server/vfs_cache.c CONFIG_SMB_SERVER=m,CONFIG_SMBFS=m	-
+CVE-2026-99860	review code	include/net/inet_frag.h no simple rule | include/net/xfrm.h no simple rule | net/ipv4/inet_fragment.c CONFIG_INET=y | net/ipv4/ip_fragment.c CONFIG_INET=y | net/ipv6/reassembly.c no simple rule	-
+CVE-2026-99873	review code	drivers/gpu/drm/amd/amdgpu/amdgpu_device.c no simple rule | drivers/gpu/drm/amd/amdkfd/kfd_device.c no simple rule	6.12.67..6.13 affected
+CVE-2026-99906	review code	arch/arm64/include/asm/kvm_host.h no simple rule | arch/arm64/kvm/config.c absent | arch/arm64/kvm/sys_regs.c CONFIG_KVM=m	-
+CVE-2026-99934	review code	drivers/scsi/sd.c no simple rule	-
+CVE-2026-99975	review code	drivers/video/fbdev/core/fbcon.h no simple rule | drivers/video/fbdev/core/fbcon_rotate.c no simple rule	-
+TEMP-0000000-F7A20F	no file map	-	-

@@ -1,6 +1,6 @@
 # Preparing independent review as a sole maintainer
 
-No owner decision or independent approval has been recorded. [The worksheet](decision-workbook.json) carries exposure hypotheses from [revision 25](../2026-12-17-os-revision25/GRUB-OWNER-DECISION-DRAFT.md). All replacement identities, confirmations and decisions are intentionally unset. Keep it outside the protected decisions directory.
+No owner decision or independent approval has been recorded. [The worksheet](decision-workbook.json) carries exposure hypotheses from [revision 25](../2026-12-17-os-revision25/GRUB-OWNER-DECISION-DRAFT.md). The original template is unbound. The [candidate worksheet](candidate-workbook.json) identifies the test artifact set and draft digest. Confirmations and decisions remain unset. Keep it outside the protected decisions directory.
 
 ## Independent routes
 
@@ -23,3 +23,9 @@ Follow [the verifier](../../../build/release/verify-security-review.py). Freeze 
 The reviewer login must differ from the owner, including case-insensitive comparison. Capture the PR URL, reviewed head, exact submitted timestamp, draft path and digest. Re-review after any head change. The live verifier requires a merged PR targeting protected main. Obtain separate merge authorization first. Place subsequent decisions on protected history separately to avoid changing the reviewed head. Revalidate current review state, including withdrawals and superseding reviews.
 
 The independent review must precede or coincide with individual owner decisions and the complete OS security review. The verifier applies a seven-day freshness window. Bind each decision to exact evidence files and digests. Require a separate FFmpeg decision if still uncertain. Repeat the binding and review for the official envelope when its digest changes. Neither independent review nor owner risk decisions authorize signing, publication or deployment.
+
+## Sustainable review cycle
+
+Separate standing technical preparation from the short decision window. Maintain a public reproducibility packet per source and artifact set. Have a second person independently retrieve the exact bytes, verify digests and source ancestry, compare package and loader inventories, challenge exclusions and reproduce the highest-risk checks using disposable fixtures. Record divergent results. Do not start the decision window while the candidate is changing. Reserve a named backup reviewer before freezing. If a signer changes the envelope, bind the next review to the resulting bytes.
+
+The distinct GitHub approval in this verifier is triggered by conditional GRUB treatment. The ordinary protected owner record still applies without conditional entries. A supported corrected loader and independently verified exclusions could eliminate the need for conditional treatment. A root-only delivery by itself cannot. For a future policy change only, an external assessor could sign a detached statement over the repository, reviewed commit, full artifact list, decision document digest, each advisory, expiry and nonce. That proposal would require independently enrolled reviewer keys, owner separation, revocation and replay checks, public audit history, negative CI tests and explicit approval before changing the verifier. It cannot satisfy today's GitHub approval requirement.

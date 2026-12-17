@@ -1,8 +1,19 @@
-# PlainNVR OS 0.2.4 revision 26 preparation
+# PlainNVR OS 0.2.4 revision 26
 
-**Release held.** The storage, kiosk and library changes on this branch require a replacement. No revision 26 artifact or trusted attestation exists. Keep [revision 25](../2026-12-17-os-revision25/README.md), its draft and all its private evidence intact.
+**Release held.** This is a disposable qualification build. The remaining Chromium, component, boot and independent review holds prevent clearance. [Revision 25](../2026-12-17-os-revision25/README.md) and earlier work remain frozen. No owner risk decision, trusted VM attestation or official signing is recorded.
 
-## Package and advisory review
+| Input or output | Git commit or SHA-256 |
+|---|---|
+| Source | `bef1166b971c6efe884436effaed06125235b0eb` |
+| LF Git archive | `263f6ce124c57ed2339818472ccc06109c92d1d9467f111826c9720fe8bc6243` |
+| Installer 26 amd64 hybrid ISO | `eb64f7226241eedf0bac6669f6a13c12b414922c5a7086f9040227ce05b83465` |
+| Disposable CI verity bundle | `28065f47c1d14c3d332fc0bc33c3fbbc85509fba8791f12c9784bd3658d27d55` |
+| Root archive | `81b858404c82fce1951cae3590ed62d170039eb02cbfd9544552338f4bd2472a` |
+| CI public certificate | `e99d68aa1dc729d6ce5ac661b5b5f1a399284fdf6b9e8d6a0576adab2b0dd384` |
+
+Read the [candidate tests](RESULTS.md), [Debian review](DEBIAN.md), [Chromium alternatives](BROWSER.md), [upgrade boundary](ROOT-ONLY.md), [GRUB proposals](GRUB-OWNER-DECISION-DRAFT.md) and [independent review procedure](REVIEW.md). No production hardware or official keys were used. The first builder setup lacked the file utility and stopped before bootstrap. One completed ISO and one CI envelope were produced. The normal kiosk stays enabled. No source-only browser changes have been included.
+
+## Pre-build package and advisory comparison
 
 On 17 December 2026 the trixie, trixie-security, trixie-updates and trixie-backports InRelease signatures verified using Debian archive keyrings. Each main, contrib, non-free and non-free-firmware amd64 Packages.xz was fetched by its signed SHA-256 and verified. The 12:38:26 UTC security index was `70f45af4610a07b7bfa268dfcaf8fea85248a30e9ac9fb57201e5c9a4a6b9fad`. Comparison of the live root, installed and offline binary names to stable, security and updates found two newer packages. No Chromium replacement in updates or backports. Recheck before freezing.
 
@@ -53,4 +64,4 @@ All 18 sqlite3 IDs still match the [OS-specific input assessment](../2026-12-17-
 
 ## Release sequence
 
-Resolve browser and outstanding component reachability before spending the single replacement build. Recheck current signed indexes and build cleanly in a new destination. Record source, ISO, root payload and disposable bundle hashes. Reuse unchanged upstream and source reviews only. Repeat the protected artifact checks, graphical setup, camera and SMB tests, clean install, 0.2.3 upgrade, preservation, interruption and rollback on those bytes. Follow [review preparation](REVIEW.md) and the [protected gate sequence](../2026-12-17-os-revision25/RELEASE-GATES.md) using new identities. Do not import revision 25 as revision 26.
+Resolve the remaining supported-path findings and recheck the signed upstream package indexes. A runtime correction requires a new artifact identity. Preserve this set and transfer only unaffected evidence. Follow [review preparation](REVIEW.md) and [the protected gate sequence](../2026-12-17-os-revision25/RELEASE-GATES.md) with the final source and hashes. The [local evidence map](attestation-inputs.json) cannot stand in for an authorized VM attestation.

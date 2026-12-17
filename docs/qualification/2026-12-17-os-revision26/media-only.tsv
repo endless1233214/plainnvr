@@ -1,0 +1,44 @@
+Source	Advisory	Scope	Media assessment	Review
+apt-setup	CVE-2005-2214	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+cracklib2	CVE-2026-43954	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+cryptsetup	CVE-2026-154191	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154192	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154193	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154194	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154195	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154196	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154197	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+cryptsetup	CVE-2026-154198	offline	media hold	Offline pool only. Check optional encrypted media and LUKS metadata before claiming installation exclusion. No runtime package on reference.
+gnupg2	CVE-2022-3219	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+gnupg2	CVE-2025-68972	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+gnupg2	CVE-2026-105712	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+gnupg2	CVE-2026-24882	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+gnupg2	CVE-2026-57062	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+multipath-tools	CVE-2026-114038	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+multipath-tools	CVE-2026-89329	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+ntfs-3g	CVE-2026-138546	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-115484	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-115485	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-115486	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-18724	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-18725	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-18726	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-18727	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-18728	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-44943	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+open-iscsi	CVE-2026-44944	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+os-prober	CVE-2008-5135	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+ppp	CVE-2008-5366	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+ppp	CVE-2008-5367	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+ppp	CVE-2026-75883	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+ppp	CVE-2026-85495	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+screen	CVE-2026-71409	offline,text	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+screen	CVE-2026-71410	offline,text	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+screen	CVE-2026-71411	offline,text	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+vte	CVE-2005-0023	gtk	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+vte	CVE-2024-37535	gtk	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+wide-dhcpv6	CVE-2026-154831	offline	excluded path	relay absent, client only
+wpa	CVE-2017-13084	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+wpa	CVE-2019-5062	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+wpa	CVE-2026-137307	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
+xfsprogs	CVE-2026-108472	offline	media hold	Absent from installed and root source join. Check installer selection, hotplug and recovery modes.
