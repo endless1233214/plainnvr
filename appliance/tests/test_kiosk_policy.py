@@ -4,9 +4,9 @@ import hashlib
 import io
 import json
 from http.client import parse_headers
+from html.parser import HTMLParser
 import os
 from pathlib import Path
-import re
 import unittest
 from unittest.mock import patch
 
@@ -26,6 +26,26 @@ def headers(peer, host, enabled='1'):
         handler.end_headers()
     handler.wfile.seek(0)
     return parse_headers(handler.wfile)
+
+
+class InlineScripts(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.body = None
+        self.scripts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'script' and 'src' not in dict(attrs):
+            self.body = []
+
+    def handle_data(self, data):
+        if self.body is not None:
+            self.body.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.body is not None:
+            self.scripts.append(''.join(self.body))
+            self.body = None
 
 
 class KioskPolicy(unittest.TestCase):
@@ -51,7 +71,11 @@ class KioskPolicy(unittest.TestCase):
         self.assertEqual(directives['img-src'], "'self' data: blob:")
         allowed = {"'self'"}
         for page in (ROOT / 'static').glob('*.html'):
-            for script in re.findall('<script>(.*?)</script>', page.read_text(encoding='utf8'), re.S):
+            parser = InlineScripts()
+            parser.feed(page.read_text(encoding='utf8'))
+            parser.close()
+            self.assertIsNone(parser.body, page)
+            for script in parser.scripts:
                 digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
                 allowed.add("'sha256-" + digest + "'")
         self.assertSetEqual(set(directives['script-src'].split()), allowed)
