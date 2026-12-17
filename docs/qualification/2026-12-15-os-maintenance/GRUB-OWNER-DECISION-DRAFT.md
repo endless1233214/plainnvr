@@ -23,7 +23,7 @@ These fields identify the built revision 24 candidate. Any changed byte invalida
 
 | Advisory | Exact-artifact path to review | Disposition |
 | --- | --- | --- |
-| CVE-2026-136524 | Signed GRUB with alterable unsigned support files; installer and installed loader separately | Pending |
+| CVE-2026-136524 | Signed GRUB with alterable unsigned support files; installer and installed loader separately | **Installer affected and unpatched** on the exact signed GRUB hash above; no acceptance. Installed loader applicability remains unverified until its bytes are inspected. Independent review pending. |
 | CVE-2026-138643 | Crafted Btrfs tree traversal; `btrfs` is embedded in the signed installer GRUB even though FAT/ext4 is the configured boot path. Review alternate media. | Pending |
 | CVE-2026-138623 | Crafted ZFS fat-ZAP metadata; the installer has no separate `zfs.mod` and does not boot ZFS. Confirm no ZFS reader is embedded or reached through installed media. | Pending |
 | CVE-2026-138620 | Graphics/theme viewport parser, shipped theme, console menu and embedded `gfxmenu` | Pending |
@@ -35,7 +35,7 @@ These fields identify the built revision 24 candidate. Any changed byte invalida
 | CVE-2026-115872 | LUKS1 key recovery and configured boot path | Pending |
 | CVE-2026-113747 | IPv4 fragment reassembly and any network boot path | Pending |
 | CVE-2026-112817 | Crafted HFS+ compressed resource chunk; inspect HFS+ module and any supported alternate-media path. | Pending |
-| CVE-2026-112713 | ARM64 Xen loader size arithmetic; exact installer and appliance are AMD64, so architecture exclusion is expected but still requires review of the compiled image. | Pending |
+| CVE-2026-112713 | ARM64 Xen loader size arithmetic; exact installer and appliance are AMD64. | Preliminary architecture exclusion for the AMD64 installer and appliance; independent compiled-image review pending. |
 | CVE-2026-103945 | TCP receive queue and any network boot path | Pending |
 | CVE-2026-92728 | DNS parser and any network boot path | Pending |
 | CVE-2026-13017 | LUKS2 keyslot parser and configured boot path | Pending |

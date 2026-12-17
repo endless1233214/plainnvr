@@ -197,7 +197,14 @@ def verify_inputs(env):
     require(re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version), "Invalid version")
     require(re.fullmatch(r"[a-f0-9]{40}", source), "Invalid source commit")
     require(re.fullmatch(HEX_DIGEST, manifest), "Invalid OCI manifest digest")
-    require(env["OPERATION"] in ("publish-version", "promote-latest"), "Invalid operation")
+    require(env["OPERATION"] in ("publish-version", "publish-amd64", "promote-latest"), "Invalid operation")
+    parts = tuple(int(part) for part in version.split("."))
+    if parts >= (0, 1, 11):
+        require(env["OPERATION"] == "publish-amd64",
+                "Docker 0.1.11 and later require architecture-specific publication controls")
+    else:
+        require(env["OPERATION"] != "publish-amd64",
+                "Architecture-specific publication starts with Docker 0.1.11")
     verify_release_history(env)
     release = api(f"repos/{repo}/contents/VERSION?ref={source}")
     require(base64.b64decode(release["content"]).decode().strip() == version, "Source VERSION does not match")
