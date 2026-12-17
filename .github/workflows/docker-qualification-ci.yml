@@ -120,3 +120,66 @@ jobs:
             media-smoke.txt
           compression-level: 1
           retention-days: 7
+
+  arm64:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out exact candidate source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Build and test native ARM64 runtime
+        id: runtime
+        run: |
+          test "$(uname -m)" = aarch64
+          python_image="$(bash build/smoke/check-python-base.sh)"
+          docker build --pull --build-arg "PYTHON_IMAGE=$python_image" --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t plainnvr-ci-arm64 .
+          test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' plainnvr-ci-arm64)" = linux/arm64
+          docker run --rm -v "$PWD/tests:/tests:ro" -e PYTHONPATH=/app plainnvr-ci-arm64 python -m unittest discover -s /tests -v
+          docker run -d --name plainnvr-arm64-smoke -p 127.0.0.1::8787 plainnvr-ci-arm64
+          trap 'docker logs plainnvr-arm64-smoke || true; docker rm -f plainnvr-arm64-smoke >/dev/null 2>&1 || true' EXIT
+          port="$(docker port plainnvr-arm64-smoke 8787/tcp | awk -F: 'NR == 1 { print $NF}')"
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error "http://127.0.0.1:$port/api/health" | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"] is True'; then
+              ready=1
+              break
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' plainnvr-arm64-smoke)" != true ]; then
+              exit 1
+            fi
+            sleep 1
+          done
+          test "$ready" = 1
+          docker rm -f plainnvr-arm64-smoke
+          trap - EXIT
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends skopeo
+          skopeo copy --format oci docker-daemon:plainnvr-ci-arm64:latest oci-archive:plainnvr-arm64-image.tar:qualified
+      - name: Verify ARM64 artifact identity and components
+        run: bash build/smoke/inspect-image.sh plainnvr-ci-arm64 plainnvr-arm64-image.tar arm64 | tee candidate-arm64-versions.txt
+      - name: Scan ARM64 image
+        if: "!cancelled() && steps.runtime.outcome == 'success'"
+        run: |
+          mkdir scan-arm64-oci
+          tar -xf plainnvr-arm64-image.tar -C scan-arm64-oci
+          docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969 \
+            image --input /scan/scan-arm64-oci --scanners vuln --exit-code 1 \
+            --vex /scan/build/security/go2rtc.openvex.json | tee trivy-arm64-scan.txt
+      - name: Smoke-test ARM64 media and recovery
+        if: "!cancelled() && steps.runtime.outcome == 'success'"
+        run: bash build/smoke/media.sh plainnvr-ci-arm64 | tee media-arm64-smoke.txt
+      - name: Save native ARM64 candidate evidence
+        if: "!cancelled() && steps.runtime.outcome == 'success'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-linux-arm64-${{ github.event.pull_request.head.sha }}
+          path: |
+            plainnvr-arm64-image.tar
+            candidate-arm64-versions.txt
+            trivy-arm64-scan.txt
+            media-arm64-smoke.txt
+          compression-level: 1
+          retention-days: 7

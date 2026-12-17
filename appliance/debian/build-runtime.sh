@@ -72,7 +72,7 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
             END { exit !found }
         ' "$release/share/plainnvr/go2rtc-dependencies.txt"
     done
-    sh "$repo_dir/build/go2rtc/write-provenance.sh" "$release/bin/go2rtc" "$repo_dir/build/go2rtc/rtsp-message-bounds.patch" "$repo_dir/build/go2rtc/mjpeg-fragment-bounds.patch" \
+    sh "$repo_dir/build/go2rtc/write-provenance.sh" "$release/bin/go2rtc" "$repo_dir/build/go2rtc/rtsp-message-bounds.patch" "$repo_dir/build/go2rtc/mjpeg-fragment-bounds.patch" "$repo_dir/build/go2rtc/rtsp-regressions.patch" \
         > "$release/share/plainnvr/go2rtc-build.txt"
     cp LICENSE "$release/licenses/go2rtc/LICENSE"
     cp "$(go env GOROOT)/LICENSE" "$release/licenses/go2rtc/GO-LICENSE"

@@ -92,6 +92,16 @@ class SecurityReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact artifact bytes"):
             self.read("os")
 
+    def test_docker_requires_current_ffmpeg_go_and_tapo_dispositions(self):
+        self.write_decision()
+        for advisory in ("CVE-2026-150003", "CVE-2026-151033", "GO-2026-5932", "CODEQL-23"):
+            self.assertIn(advisory, verify.REQUIRED["docker"])
+            original = self.record["findings"]
+            self.record["findings"] = [item for item in original if item["id"] != advisory]
+            with self.assertRaisesRegex(ValueError, "Missing required advisory dispositions"):
+                self.read()
+            self.record["findings"] = original
+
     def test_rejects_stale_reviews_and_duplicate_aliases(self):
         self.write_decision()
         self.record["reviewed_at"] = (self.now - timedelta(days=8)).isoformat()
