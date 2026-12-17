@@ -76,22 +76,35 @@ class CandidateImportTests(unittest.TestCase):
             self.verify()
 
     def test_windows_exported_source_tar_matches_on_linux(self):
+        self.check_export("24", True)
+
+    def test_revision_25_requires_lf_archive(self):
+        self.check_export("25", False)
+
+    def check_export(self, revision, windows):
         repo = self.root / "repo"
         repo.mkdir()
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
         subprocess.run(["git", "-C", str(repo), "config", "user.name", "Fixture"], check=True)
         subprocess.run(["git", "-C", str(repo), "config", "user.email", "fixture@example.invalid"], check=True)
         (repo / "README.md").write_bytes(b"first line\nsecond line\n")
-        subprocess.run(["git", "-C", str(repo), "add", "README.md"], check=True)
+        path = repo / "appliance/installer/REVISION"
+        path.parent.mkdir(parents=True)
+        path.write_bytes(revision.encode() + b"\n")
+        subprocess.run(["git", "-C", str(repo), "add", "README.md", "appliance/installer/REVISION"], check=True)
         subprocess.run(["git", "-C", str(repo), "commit", "-qm", "Fixture"], check=True)
         source = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
         exported = subprocess.check_output(
             ["git", "-C", str(repo), "-c", "core.autocrlf=true", "archive", "--format=tar", source]
         )
+        lf = subprocess.check_output(
+            ["git", "-C", str(repo), "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", source]
+        )
+        self.assertNotEqual(digest(lf), digest(exported))
         previous = Path.cwd()
         try:
             os.chdir(repo)
-            self.assertEqual(IMPORT.git_archive_digest(source), digest(exported))
+            self.assertEqual(IMPORT.git_archive_digest(source), digest(exported if windows else lf))
         finally:
             os.chdir(previous)
 

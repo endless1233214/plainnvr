@@ -60,7 +60,15 @@ def main():
     if gzip.decompress(index.with_suffix(".gz").read_bytes()) != index_bytes:
         raise SystemExit("Offline installer package indices differ")
     records = list(paragraphs(index_bytes.decode()))
-    for name, (version, digest) in packages.items():
+    # Require the exact offline copies even for packages absent from an initrd.
+    extra = {"libc6-udeb", "libdbus-1-3-udeb", "dbus-udeb", "libzstd1-udeb"}
+    security = lock.with_name("security-packages.lock")
+    pins = {name: (version, digest)
+            for name, version, kind, digest in (line.split() for line in security.read_text().splitlines())
+            if name in extra and kind == "udeb"}
+    if pins.keys() != extra:
+        raise SystemExit("Missing installer security pins")
+    for name, (version, digest) in {**packages, **pins}.items():
         matches = [record for record in records if record.get("Package") == name]
         copies = list(media.rglob(f"{name}_*.udeb"))
         if len(matches) != 1 or len(copies) != 1:
@@ -82,10 +90,10 @@ def main():
     for profile in ("text", "gtk"):
         check_initrd(profile, inventory / f"{profile}-installer.status", packages)
 
-    version_floor(paragraphs((inventory / "status").read_text()), "wpasupplicant", "2:2.10-24+deb13u1", "live root")
+    version_floor(paragraphs((inventory / "status").read_text()), "wpasupplicant", packages["wpasupplicant-udeb"][0], "live root")
     for package in media.rglob("wpasupplicant_*.deb"):
         version = subprocess.check_output(["dpkg-deb", "-f", package, "Version"], text=True).strip()
-        version_floor([{"Package": "wpasupplicant", "Version": version}], "wpasupplicant", "2:2.10-24+deb13u1", "offline runtime pool")
+        version_floor([{"Package": "wpasupplicant", "Version": version}], "wpasupplicant", packages["wpasupplicant-udeb"][0], "offline runtime pool")
 
 
 if __name__ == "__main__":

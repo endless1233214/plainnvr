@@ -1,0 +1,1285 @@
+source	advisory	observed scopes	tracker	technical route only
+acl	CVE-2026-54369	gtk,installed,offline,root,text	open	component review open
+acl	CVE-2026-54370	gtk,installed,offline,root,text	open	component review open
+alsa-lib	CVE-2026-56109	gtk,installed,offline,root,text	open	component review open
+alsa-lib	CVE-2026-90781	gtk,installed,offline,root,text	open	component review open
+alsa-lib	CVE-2026-96674	gtk,installed,offline,root,text	open	component review open
+alsa-lib	CVE-2026-96675	gtk,installed,offline,root,text	open	component review open
+amd64-microcode	CVE-2024-21953	installed,offline,root	open	component review open
+amd64-microcode	CVE-2024-36348	installed,offline,root	open	component review open
+amd64-microcode	CVE-2024-36349	installed,offline,root	open	component review open
+amd64-microcode	CVE-2024-36350	installed,offline,root	open	component review open
+amd64-microcode	CVE-2024-36357	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-0012	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-0029	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-0031	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-0033	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-29934	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-29939	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-29943	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-29946	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-29948	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-29952	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-48509	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-48514	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-48517	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-52534	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-52536	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-54514	installed,offline,root	open	component review open
+amd64-microcode	CVE-2025-62626	installed,offline,root	open	component review open
+apt	CVE-2011-3374	installed,root	open	component review open
+apt-setup	CVE-2005-2214	offline	open	component review open
+attr	CVE-2026-54371	installed,offline,root	open	component review open
+avahi	CVE-2024-52615	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2024-52616	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2025-59529	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2025-68276	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2025-68468	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2025-68471	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2026-145353	installed,root	open	review local D-Bus clients, libavahi-client3 present
+avahi	CVE-2026-145354	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2026-152646	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2026-24401	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2026-34933	installed,root	open	daemon or core server absent, client libraries only
+avahi	CVE-2026-59987	installed,root	open	daemon or core server absent, client libraries only
+bash	TEMP-0841856-B18BAF	installed,root	open	component review open
+binutils	CVE-2017-13716	installed,root	open	component review open
+binutils	CVE-2018-20673	installed,root	open	component review open
+binutils	CVE-2018-20712	installed,root	open	component review open
+binutils	CVE-2018-9996	installed,root	open	component review open
+binutils	CVE-2021-32256	installed,root	open	component review open
+binutils	CVE-2025-11081	installed,root	open	component review open
+binutils	CVE-2025-11082	installed,root	open	component review open
+binutils	CVE-2025-11083	installed,root	open	component review open
+binutils	CVE-2025-11412	installed,root	open	component review open
+binutils	CVE-2025-11413	installed,root	open	component review open
+binutils	CVE-2025-11414	installed,root	open	component review open
+binutils	CVE-2025-1147	installed,root	open	component review open
+binutils	CVE-2025-1148	installed,root	open	component review open
+binutils	CVE-2025-1149	installed,root	open	component review open
+binutils	CVE-2025-11494	installed,root	open	component review open
+binutils	CVE-2025-11495	installed,root	open	component review open
+binutils	CVE-2025-1150	installed,root	open	component review open
+binutils	CVE-2025-1151	installed,root	open	component review open
+binutils	CVE-2025-1152	installed,root	open	component review open
+binutils	CVE-2025-1153	installed,root	open	component review open
+binutils	CVE-2025-1176	installed,root	open	component review open
+binutils	CVE-2025-1178	installed,root	open	component review open
+binutils	CVE-2025-1180	installed,root	open	component review open
+binutils	CVE-2025-1181	installed,root	open	component review open
+binutils	CVE-2025-1182	installed,root	open	component review open
+binutils	CVE-2025-11839	installed,root	open	component review open
+binutils	CVE-2025-11840	installed,root	open	component review open
+binutils	CVE-2025-3198	installed,root	open	component review open
+binutils	CVE-2025-5244	installed,root	open	component review open
+binutils	CVE-2025-5245	installed,root	open	component review open
+binutils	CVE-2025-66861	installed,root	open	component review open
+binutils	CVE-2025-66862	installed,root	open	component review open
+binutils	CVE-2025-66863	installed,root	open	component review open
+binutils	CVE-2025-66864	installed,root	open	component review open
+binutils	CVE-2025-66865	installed,root	open	component review open
+binutils	CVE-2025-66866	installed,root	open	component review open
+binutils	CVE-2025-69644	installed,root	open	component review open
+binutils	CVE-2025-69645	installed,root	open	component review open
+binutils	CVE-2025-69646	installed,root	open	component review open
+binutils	CVE-2025-69647	installed,root	open	component review open
+binutils	CVE-2025-69648	installed,root	open	component review open
+binutils	CVE-2025-69649	installed,root	open	component review open
+binutils	CVE-2025-69650	installed,root	open	component review open
+binutils	CVE-2025-69651	installed,root	open	component review open
+binutils	CVE-2025-69652	installed,root	open	component review open
+binutils	CVE-2025-7545	installed,root	open	component review open
+binutils	CVE-2025-7546	installed,root	open	component review open
+binutils	CVE-2025-8225	installed,root	open	component review open
+binutils	CVE-2026-140038	installed,root	open	component review open
+binutils	CVE-2026-15003	installed,root	open	component review open
+binutils	CVE-2026-18220	installed,root	open	component review open
+binutils	CVE-2026-19548	installed,root	open	component review open
+binutils	CVE-2026-3441	installed,root	open	component review open
+binutils	CVE-2026-3442	installed,root	open	component review open
+binutils	CVE-2026-4647	installed,root	open	component review open
+binutils	CVE-2026-6844	installed,root	open	component review open
+binutils	CVE-2026-6845	installed,root	open	component review open
+binutils	CVE-2026-6846	installed,root	open	component review open
+binutils	CVE-2026-90801	installed,root	open	component review open
+binutils	CVE-2026-90802	installed,root	open	component review open
+binutils	CVE-2026-90803	installed,root	open	component review open
+binutils	CVE-2026-90804	installed,root	open	component review open
+binutils	CVE-2026-90828	installed,root	open	component review open
+binutils	CVE-2026-90829	installed,root	open	component review open
+binutils	CVE-2026-90830	installed,root	open	component review open
+binutils	CVE-2026-90831	installed,root	open	component review open
+binutils	CVE-2026-91779	installed,root	open	component review open
+binutils	CVE-2026-91780	installed,root	open	component review open
+binutils	CVE-2026-91781	installed,root	open	component review open
+binutils	CVE-2026-91782	installed,root	open	component review open
+busybox	CVE-2018-1000500	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2023-39810	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2023-42366	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2024-58251	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2025-46394	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2025-60876	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-108119	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124737	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124738	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124739	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124740	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124741	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124742	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124743	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124744	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124745	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124746	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-124747	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-136411	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-136442	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-26157	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-26158	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-29004	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-38752	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-38753	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-38754	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-38755	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-76014	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88829	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88830	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88831	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88832	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88833	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88834	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88835	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88837	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88838	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88839	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88841	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-88842	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-90954	gtk,installed,offline,root,text	open	component review open
+busybox	CVE-2026-92205	gtk,installed,offline,root,text	open	component review open
+bzip2	CVE-2026-42250	installed,offline,root	open	component review open
+cairo	CVE-2017-7475	gtk,installed,offline,root	open	component review open
+cairo	CVE-2018-18064	gtk,installed,offline,root	open	component review open
+cairo	CVE-2025-50422	gtk,installed,offline,root	open	component review open
+cfitsio	CVE-2026-111124	installed,offline,root	undetermined	supported input exclusion, no RTMP or FITS consumer path identified
+cfitsio	CVE-2026-111125	installed,offline,root	undetermined	supported input exclusion, no RTMP or FITS consumer path identified
+cfitsio	CVE-2026-115504	installed,offline,root	open	component review open
+chromium	CVE-2026-147884	installed,offline,root	open	Windows exclusion
+chromium	CVE-2026-147895	installed,offline,root	open	hold, kiosk exposure
+chromium	CVE-2026-147986	installed,offline,root	open	hold, kiosk exposure
+chromium	CVE-2026-148009	installed,offline,root	open	hold, kiosk exposure
+chromium	CVE-2026-148081	installed,offline,root	open	hold, kiosk exposure
+cifs-utils	CVE-2014-2830	installed,root	open	component review open
+coreutils	CVE-2017-18018	installed,root	open	component review open
+coreutils	CVE-2025-5278	installed,root	open	component review open
+coreutils	CVE-2026-56391	installed,root	open	component review open
+coreutils	CVE-2026-56392	installed,root	open	component review open
+cpio	CVE-2026-126820	installed,root	open	component review open
+cpio	CVE-2026-126831	installed,root	open	component review open
+cpio	CVE-2026-66484	installed,root	open	component review open
+cpio	CVE-2026-66485	installed,root	open	component review open
+cpio	CVE-2026-66486	installed,root	open	component review open
+cracklib2	CVE-2026-43954	offline	open	component review open
+cryptsetup	CVE-2026-154191	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154192	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154193	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154194	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154195	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154196	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154197	offline	open	offline only, encrypted media review open
+cryptsetup	CVE-2026-154198	offline	open	offline only, encrypted media review open
+cups	CVE-2014-8166	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2025-58436	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2025-61915	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-105326	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-107655	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-107885	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-107886	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-107888	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-107890	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-118978	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-27447	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-34978	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-34979	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-34980	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-34990	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-39314	installed,root	open	component review open
+cups	CVE-2026-39316	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-41079	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-55453	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-55467	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-55480	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-61702	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	CVE-2026-87875	installed,root	open	component review open
+cups	CVE-2026-87876	installed,root	open	scheduler, backend or notifier absent, libcups only
+cups	TEMP-0000000-3F659E	installed,root	open	component review open
+cups	TEMP-0000000-51E1F8	installed,root	open	component review open
+cups	TEMP-0000000-71B844	installed,root	open	component review open
+cups	TEMP-0000000-EC06A3	installed,root	open	component review open
+curl	CVE-2025-10966	installed,root	open	component review open
+curl	CVE-2025-14017	installed,root	open	component review open
+curl	CVE-2025-15079	installed,root	open	component review open
+curl	CVE-2025-15224	installed,root	open	component review open
+curl	CVE-2026-10536	installed,root	open	component review open
+curl	CVE-2026-107928	installed,root	open	component review open
+curl	CVE-2026-107929	installed,root	open	component review open
+curl	CVE-2026-111480	installed,root	open	component review open
+curl	CVE-2026-111481	installed,root	open	component review open
+curl	CVE-2026-111482	installed,root	open	component review open
+curl	CVE-2026-111878	installed,root	open	component review open
+curl	CVE-2026-111950	installed,root	open	component review open
+curl	CVE-2026-111951	installed,root	open	component review open
+curl	CVE-2026-111952	installed,root	open	component review open
+curl	CVE-2026-111954	installed,root	open	component review open
+curl	CVE-2026-115528	installed,root	open	component review open
+curl	CVE-2026-11856	installed,root	open	component review open
+curl	CVE-2026-12064	installed,root	open	component review open
+curl	CVE-2026-124333	installed,root	open	component review open
+curl	CVE-2026-124334	installed,root	open	component review open
+curl	CVE-2026-124335	installed,root	open	component review open
+curl	CVE-2026-125700	installed,root	open	component review open
+curl	CVE-2026-13608	installed,root	open	component review open
+curl	CVE-2026-18924	installed,root	open	component review open
+curl	CVE-2026-19931	installed,root	open	component review open
+curl	CVE-2026-80229	installed,root	open	component review open
+curl	CVE-2026-80230	installed,root	open	component review open
+curl	CVE-2026-80255	installed,root	open	component review open
+curl	CVE-2026-82208	installed,root	open	component review open
+curl	CVE-2026-82209	installed,root	open	component review open
+curl	CVE-2026-8458	installed,root	open	component review open
+curl	CVE-2026-86409	installed,root	open	component review open
+curl	CVE-2026-86410	installed,root	open	curl executable absent, libcurl only
+curl	CVE-2026-86414	installed,root	open	component review open
+curl	CVE-2026-87862	installed,root	open	component review open
+curl	CVE-2026-87863	installed,root	open	component review open
+curl	CVE-2026-87864	installed,root	open	component review open
+curl	CVE-2026-87865	installed,root	open	component review open
+curl	CVE-2026-87866	installed,root	open	component review open
+curl	CVE-2026-8926	installed,root	open	component review open
+curl	CVE-2026-8932	installed,root	open	component review open
+curl	CVE-2026-9079	installed,root	open	component review open
+curl	CVE-2026-9080	installed,root	open	component review open
+curl	CVE-2026-92386	installed,root	open	component review open
+curl	CVE-2026-92387	installed,root	open	component review open
+curl	CVE-2026-92388	installed,root	open	component review open
+curl	CVE-2026-92389	installed,root	open	component review open
+curl	CVE-2026-92390	installed,root	open	component review open
+curl	CVE-2026-92391	installed,root	open	component review open
+curl	CVE-2026-94266	installed,root	open	component review open
+curl	CVE-2026-9545	installed,root	open	component review open
+curl	CVE-2026-9547	installed,root	open	component review open
+cyrus-sasl2	CVE-2026-107161	installed,root	open	component review open
+cyrus-sasl2	CVE-2026-129483	installed,root	open	component review open
+dash	CVE-2026-102473	installed,root	open	component review open
+dash	CVE-2026-102474	installed,root	open	component review open
+dbus	TEMP-1153844-83400A	gtk,installed,offline,root	open	component review open
+diffutils	CVE-2026-53910	installed,root	open	component review open
+dpkg	CVE-2026-91094	installed,root	open	component review open
+dracut	CVE-2026-15816	installed,offline,root	open	component review open
+dracut	CVE-2026-16445	installed,offline,root	open	component review open
+dracut	CVE-2026-6893	installed,offline,root	open	component review open
+duktape	CVE-2026-12216	installed,root	open	component review open
+efivar	CVE-2026-6862	installed,offline,root	open	component review open
+elfutils	CVE-2024-25260	installed,root	open	component review open
+elfutils	CVE-2025-1352	installed,root	open	component review open
+elfutils	CVE-2025-1365	installed,root	open	component review open
+elfutils	CVE-2025-1371	installed,root	open	component review open
+elfutils	CVE-2025-1372	installed,root	open	component review open
+elfutils	CVE-2025-1376	installed,root	open	component review open
+elfutils	CVE-2025-1377	installed,root	open	component review open
+expat	CVE-2025-66382	gtk,installed,offline,root,text	open	component review open
+expat	CVE-2026-113351	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-115506	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-117610	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-118370	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-124317	gtk,installed,offline,root,text	open	upstream version covered, check backport against 2.11.0-1
+expat	CVE-2026-128241	gtk,installed,offline,root,text	open	upstream version covered, check backport against 2.11.0-1
+expat	CVE-2026-134703	gtk,installed,offline,root,text	open	upstream version covered, check backport against 2.11.0-1
+expat	CVE-2026-137951	gtk,installed,offline,root,text	open	wide character prerequisite absent in both deb and udeb
+expat	CVE-2026-137992	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-139881	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-141595	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+expat	CVE-2026-141596	gtk,installed,offline,root,text	open	see r25 ledger, shared technical evidence / fixed
+firmware-nonfree	CVE-2025-32735	installed,offline,root	open	component review open
+firmware-nonfree	CVE-2026-20731	installed,offline,root	open	component review open
+firmware-nonfree	CVE-2026-20769	installed,offline,root	open	component review open
+firmware-nonfree	CVE-2026-20783	installed,offline,root	open	component review open
+firmware-nonfree	CVE-2026-20786	installed,offline,root	open	component review open
+firmware-nonfree	CVE-2026-40426	installed,offline,root	open	component review open
+flac	CVE-2026-132199	installed,root	open	component review open
+flac	CVE-2026-132857	installed,root	open	component review open
+flac	CVE-2026-137081	installed,root	open	component review open
+gcc-14	CVE-2026-102010	installed,offline,root	open	component review open
+gcc-14	CVE-2026-114690	installed,offline,root	open	component review open
+gcc-14	CVE-2026-114691	installed,offline,root	open	component review open
+gcc-14	CVE-2026-115455	installed,offline,root	open	component review open
+gcc-14	CVE-2026-115456	installed,offline,root	open	component review open
+gcc-14	CVE-2026-125709	installed,offline,root	open	component review open
+gcc-14	CVE-2026-95619	installed,offline,root	open	component review open
+gdk-pixbuf	CVE-2026-16768	gtk,installed,offline,root	open	component review open
+gdk-pixbuf	CVE-2026-18090	gtk,installed,offline,root	open	component review open
+gdk-pixbuf	CVE-2026-81893	gtk,installed,offline,root	open	component review open
+ghostscript	CVE-2025-59800	installed,root	open	component review open
+ghostscript	CVE-2025-59801	installed,root	open	component review open
+ghostscript	CVE-2026-110133	installed,root	open	component review open
+ghostscript	CVE-2026-112922	installed,root	open	component review open
+giflib	CVE-2023-39742	installed,root	open	component review open
+giflib	CVE-2024-45993	installed,root	open	component review open
+giflib	CVE-2025-31344	installed,root	open	component review open
+glib2.0	CVE-2012-0039	gtk,installed,root	open	component review open
+glib2.0	CVE-2026-139844	gtk,installed,root	open	component review open
+glib2.0	CVE-2026-140063	gtk,installed,root	open	component review open
+glib2.0	CVE-2026-140124	gtk,installed,root	open	component review open
+glib2.0	CVE-2026-86469	gtk,installed,root	open	component review open
+glibc	CVE-2010-4756	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2018-20796	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2019-1010022	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2019-1010023	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2019-1010024	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2019-1010025	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2019-9192	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2026-145112	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2026-146837	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2026-146838	gtk,installed,offline,root,text	open	component review open
+glibc	CVE-2026-148716	gtk,installed,offline,root,text	open	component review open
+gnupg2	CVE-2022-3219	offline	open	component review open
+gnupg2	CVE-2025-68972	offline	open	component review open
+gnupg2	CVE-2026-105712	offline	open	component review open
+gnupg2	CVE-2026-24882	offline	open	component review open
+gnupg2	CVE-2026-57062	offline	open	component review open
+gnutls28	CVE-2011-3389	installed,root	open	component review open
+gnutls28	CVE-2026-127039	installed,root	open	component review open
+gnutls28	CVE-2026-127040	installed,root	open	component review open
+gnutls28	CVE-2026-127231	installed,root	open	component review open
+gnutls28	CVE-2026-67693	installed,root	open	component review open
+gnutls28	CVE-2026-88647	installed,root	open	component review open
+gnutls28	CVE-2026-88648	installed,root	open	component review open
+gnutls28	CVE-2026-95184	installed,root	open	component review open
+gnutls28	CVE-2026-95210	installed,root	open	component review open
+grub2	CVE-2024-56738	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2025-4382	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2026-103945	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2026-112713	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2026-112817	installed,offline,root	open	conditional review required
+grub2	CVE-2026-113747	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2026-115872	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2026-128418	installed,offline,root	open	conditional review required
+grub2	CVE-2026-128419	installed,offline,root	open	conditional review required
+grub2	CVE-2026-128421	installed,offline,root	open	conditional review required
+grub2	CVE-2026-128422	installed,offline,root	open	conditional review required
+grub2	CVE-2026-13017	installed,offline,root	open	scoped exclusion for review
+grub2	CVE-2026-136524	installed,offline,root	open	conditional review required
+grub2	CVE-2026-136678	installed,offline,root	open	conditional review required
+grub2	CVE-2026-138620	installed,offline,root	open	conditional review required
+grub2	CVE-2026-138623	installed,offline,root	open	conditional review required
+grub2	CVE-2026-138643	installed,offline,root	open	conditional review required
+grub2	CVE-2026-92728	installed,offline,root	open	scoped exclusion for review
+initramfs-tools	CVE-2008-4996	installed,offline,root	open	component review open
+iptables	CVE-2012-2663	installed,root	open	component review open
+iputils	CVE-2025-47268	installed,root	open	component review open
+isc-dhcp	CVE-2026-18103	installed,offline,root	open	component review open
+jbig2dec	CVE-2023-46361	installed,root	open	component review open
+jbigkit	CVE-2017-9937	installed,root	open	component review open
+jpeg-xl	CVE-2021-36691	installed,root	open	component review open
+jpeg-xl	CVE-2026-82522	installed,root	open	component review open
+json-glib	CVE-2026-120194	installed,root	open	component review open
+json-glib	TEMP-0772585-D41D8C	installed,root	open	component review open
+kbd	CVE-2026-72693	gtk,installed,offline,root,text	open	component review open
+krb5	CVE-2018-5709	installed,root	open	component review open
+krb5	CVE-2024-26458	installed,root	open	component review open
+krb5	CVE-2024-26461	installed,root	open	component review open
+krb5	CVE-2026-107708	installed,root	open	component review open
+krb5	CVE-2026-107778	installed,root	open	component review open
+krb5	CVE-2026-131917	installed,root	open	component review open
+krb5	CVE-2026-131918	installed,root	open	component review open
+krb5	CVE-2026-137717	installed,root	open	component review open
+krb5	CVE-2026-138338	installed,root	open	component review open
+krb5	CVE-2026-144713	installed,root	open	component review open
+krb5	CVE-2026-144714	installed,root	open	component review open
+krb5	CVE-2026-144716	installed,root	open	component review open
+lcms2	CVE-2025-29070	installed,root	open	component review open
+less	CVE-2026-145754	installed,root	open	component review open
+libfontenc	CVE-2026-109908	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libgcrypt20	CVE-2018-6829	installed,offline,root	open	component review open
+libgcrypt20	CVE-2024-2236	installed,offline,root	open	component review open
+libglvnd	CVE-2023-45924	installed,root	open	component review open
+libheif	TEMP-0000000-153207	installed,root	open	component review open
+libidn	CVE-2026-57053	installed,root	open	component review open
+libpng1.6	CVE-2021-4214	gtk,installed,offline,root	open	component review open
+libpng1.6	CVE-2026-3713	gtk,installed,offline,root	open	component review open
+libseccomp	TEMP-0000000-402D17	installed,root	open	component review open
+libseccomp	TEMP-0000000-414660	installed,root	open	component review open
+libseccomp	TEMP-0000000-43231F	installed,root	open	component review open
+libseccomp	TEMP-0000000-AE2C66	installed,root	open	component review open
+libseccomp	TEMP-0000000-ED49F3	installed,root	open	component review open
+libseccomp	TEMP-0000000-F88C7E	installed,root	open	component review open
+libseccomp	TEMP-0000000-FCA4C0	installed,root	open	component review open
+libsndfile	CVE-2024-50613	installed,root	open	component review open
+libsndfile	CVE-2026-109828	installed,root	open	component review open
+libsndfile	CVE-2026-37555	installed,root	open	component review open
+libsndfile	CVE-2026-88372	installed,root	open	component review open
+libsndfile	CVE-2026-88386	installed,root	open	component review open
+libtheora	CVE-2026-5673	installed,offline,root	open	component review open
+libtirpc	CVE-2026-104357	installed,offline,root	open	component review open
+libtirpc	CVE-2026-141999	installed,offline,root	open	component review open
+libtirpc	CVE-2026-85231	installed,offline,root	open	component review open
+libtirpc	CVE-2026-85977	installed,offline,root	open	component review open
+libusb-1.0	CVE-2026-23679	installed,offline,root	open	component review open
+libusb-1.0	CVE-2026-47104	installed,offline,root	open	component review open
+libvorbis	CVE-2026-137078	installed,root	open	component review open
+libvorbis	CVE-2026-137079	installed,root	open	component review open
+libx11	CVE-2026-88806	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libx11	CVE-2026-94283	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libx11	CVE-2026-94284	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libx11	CVE-2026-94285	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxfont	CVE-2026-109909	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxfont	CVE-2026-109920	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxfont	CVE-2026-44950	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxfont	CVE-2026-59679	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-109089	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-109090	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-93541	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-93542	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-93543	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-93544	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-93545	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-94281	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxi	CVE-2026-94282	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxml2	CVE-2026-11979	installed,root	open	component review open
+libxml2	CVE-2026-137067	installed,root	open	component review open
+libxml2	CVE-2026-137068	installed,root	open	component review open
+libxml2	CVE-2026-137069	installed,root	open	component review open
+libxml2	CVE-2026-137072	installed,root	open	component review open
+libxml2	CVE-2026-137073	installed,root	open	component review open
+libxml2	CVE-2026-137074	installed,root	open	component review open
+libxml2	CVE-2026-137075	installed,root	open	component review open
+libxml2	CVE-2026-137082	installed,root	open	component review open
+libxml2	CVE-2026-6653	installed,root	open	component review open
+libxml2	CVE-2026-74860	installed,root	open	component review open
+libxml2	CVE-2026-76781	installed,root	open	component review open
+libxml2	CVE-2026-86138	installed,root	open	component review open
+libxml2	CVE-2026-86140	installed,root	open	component review open
+libxml2	CVE-2026-86141	installed,root	open	component review open
+libxml2	CVE-2026-86142	installed,root	open	component review open
+libxml2	CVE-2026-86143	installed,root	open	component review open
+libxml2	CVE-2026-86144	installed,root	open	component review open
+libxpm	CVE-2026-94287	installed,offline,root	open	see r25 ledger, backported upstream version
+libxrender	CVE-2026-88807	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+libxtst	CVE-2026-109088	installed,offline,root	open	see r25 ledger, backport and scoped exclusion
+libxtst	CVE-2026-94286	installed,offline,root	open	see r25 ledger, backport and scoped exclusion
+linux	CVE-2004-0230	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2005-3660	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2007-3719	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2008-2544	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2008-4609	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2010-4563	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2010-5321	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2011-4915	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2011-4916	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2011-4917	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2012-4542	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2013-7445	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2014-9892	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2014-9900	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2015-2877	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2016-10723	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2016-8660	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2017-0630	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2017-13693	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2017-13694	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2018-1121	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2018-12928	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2018-17977	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-11191	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12378	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12379	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12380	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12381	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12382	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12455	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-12456	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-15213	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16089	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16229	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16230	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16231	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16232	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16233	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-16234	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-19070	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-19378	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-19449	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-19814	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2019-20794	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2020-0347	installed,root	undetermined	Android 11 report, Debian applicability undetermined
+linux	CVE-2020-11725	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2020-14304	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2020-35501	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2020-36694	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2021-26934	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2021-3714	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2021-3847	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2021-3864	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-0400	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-1247	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-25265	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-2961	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-3238	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-41848	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-44032	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-44033	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-4543	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-45884	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2022-45885	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-23039	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-26242	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-31081	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-31082	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-31085	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-3397	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-3640	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-37454	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-6238	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2023-6240	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-0564	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-21803	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-2193	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-21963	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-24864	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-25740	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2024-58015	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-21752	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-21949	installed,root	open	architecture exclusion on amd64, LoongArch
+linux	CVE-2025-37880	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-38036	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-38311	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-39762	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-39822	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-40025	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-40146	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-40217	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-40247	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-68304	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-68751	installed,root	open	architecture exclusion on amd64, s390/fpu
+linux	CVE-2025-71188	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-71202	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-71302	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2025-71315	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-0004	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-100007	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-100053	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-100085	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-138833	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-138922	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-138944	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139055	installed,root	open	architecture exclusion on amd64, ARM
+linux	CVE-2026-139079	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139080	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139082	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139085	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139104	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139120	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139138	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139165	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-139188	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139192	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139193	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139204	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139226	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139235	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139237	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139239	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139270	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139296	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139299	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139304	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139310	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139311	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139321	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139325	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139402	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139403	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139452	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139453	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139454	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139455	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139550	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139555	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139565	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139566	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139606	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139615	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139636	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139706	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139738	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-139795	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-142814	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-142815	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-142898	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-142928	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-142930	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-142947	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143038	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143060	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-143085	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143109	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143220	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143233	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143261	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143279	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143299	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143400	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143574	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-143655	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-145909	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-145929	installed,root	open	architecture exclusion on amd64, KVM
+linux	CVE-2026-145952	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-145970	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-145989	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146005	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146009	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146019	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146023	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146025	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146029	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146030	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146036	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146038	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146041	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146042	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146043	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146052	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146060	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146061	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146063	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146076	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146078	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146083	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146085	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146101	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146115	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146116	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146120	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146128	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146136	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146144	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146151	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146155	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146163	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146167	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146168	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146173	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146178	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146180	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146181	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146189	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146191	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146192	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146193	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146208	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146212	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146214	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-146219	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-23102	installed,root	open	architecture exclusion on amd64, arm64/fpsimd
+linux	CVE-2026-23152	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-23265	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-23348	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-31435	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-31536	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-31537	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-31568	installed,root	open	architecture exclusion on amd64, s390/mm
+linux	CVE-2026-31591	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-31692	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-31777	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-43029	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-43115	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-43301	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-43326	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-43416	installed,root	open	architecture exclusion on amd64, powerpc, perf
+linux	CVE-2026-46017	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-46096	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-46147	installed,root	open	architecture exclusion on amd64, KVM
+linux	CVE-2026-46153	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-46279	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-46314	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-46317	installed,root	open	architecture exclusion on amd64, KVM
+linux	CVE-2026-52953	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-52994	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-53106	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-53107	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-63819	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-63858	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-63941	installed,root	open	architecture exclusion on amd64, KVM
+linux	CVE-2026-64066	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-64067	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-64078	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-64160	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-64212	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-64255	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-64520	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-68086	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-68382	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-72042	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-72355	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-72365	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-72454	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74314	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74324	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74337	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74342	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74354	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74560	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-74638	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80579	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80580	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80670	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80721	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80785	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80872	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-80899	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89610	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89611	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89632	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89637	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89639	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89675	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89722	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89826	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-89862	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90040	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90098	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90211	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90261	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90306	installed,root	open	architecture exclusion on amd64, ARM
+linux	CVE-2026-90315	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90317	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90379	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-90401	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-92493	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-92500	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-92518	installed,root	open	architecture exclusion on amd64, riscv, bpf
+linux	CVE-2026-93047	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-93099	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-93154	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-93237	installed,root	open	architecture exclusion on amd64, LoongArch
+linux	CVE-2026-93276	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-97499	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-97526	installed,root	open	architecture exclusion on amd64, s390/pai
+linux	CVE-2026-97563	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-97565	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98087	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98115	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-98118	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98119	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98125	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98162	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-98273	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98277	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98279	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98284	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98285	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98286	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98288	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98289	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98292	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98294	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98296	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98304	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98313	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98317	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98321	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98330	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98332	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98333	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98338	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98341	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98355	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98376	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98389	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98393	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98420	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-98424	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98431	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98436	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98444	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98471	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98551	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98556	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98558	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98589	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98599	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98616	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98628	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98652	installed,root	open	architecture exclusion on amd64, KVM
+linux	CVE-2026-98740	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98747	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98789	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98795	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98799	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98800	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98802	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98803	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98810	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98813	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98814	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98815	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98816	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98820	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98824	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98829	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98839	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98843	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98874	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98875	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98878	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98883	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98894	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98897	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-98914	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98917	installed,root	open	architecture exclusion on amd64, parisc
+linux	CVE-2026-98924	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98926	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98929	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98932	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98942	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98946	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98951	installed,root	open	architecture exclusion on amd64, riscv
+linux	CVE-2026-98954	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98958	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98966	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98972	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98983	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-98999	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99125	installed,root	open	architecture exclusion on amd64, s390/pai
+linux	CVE-2026-99189	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99208	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99209	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99215	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99369	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99380	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99381	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99447	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99472	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99493	installed,root	open	architecture exclusion on amd64, s390/zcrypt
+linux	CVE-2026-99586	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99652	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99664	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99792	installed,root	open	ksmbd server disabled, recheck signed installer and boot paths
+linux	CVE-2026-99860	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99873	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99906	installed,root	open	architecture exclusion on amd64, KVM
+linux	CVE-2026-99934	installed,root	open	kernel review open, include signed installer kernels
+linux	CVE-2026-99975	installed,root	open	kernel review open, include signed installer kernels
+linux	TEMP-0000000-F7A20F	installed,root	open	kernel review open, include signed installer kernels
+live-boot	CVE-2026-89169	root	open	component review open
+llvm-toolchain-19	CVE-2024-7883	installed,root	open	component review open
+llvm-toolchain-19	CVE-2026-13573	installed,root	open	component review open
+llvm-toolchain-19	CVE-2026-13574	installed,root	open	component review open
+lvm2	CVE-2026-19617	installed,offline,root	open	component review open
+mesa	CVE-2023-45913	installed,root	open	component review open
+mesa	CVE-2023-45919	installed,root	open	component review open
+mesa	CVE-2023-45922	installed,root	open	component review open
+mesa	CVE-2023-45931	installed,root	open	component review open
+multipath-tools	CVE-2026-114038	offline	open	component review open
+multipath-tools	CVE-2026-89329	offline	open	component review open
+nano	CVE-2026-6390	gtk,installed,root,text	open	component review open
+ncurses	CVE-2025-6141	gtk,installed,offline,root,text	open	component review open
+ncurses	CVE-2025-69720	gtk,installed,offline,root,text	open	component review open
+nss	CVE-2017-11695	installed,root	open	component review open
+nss	CVE-2017-11696	installed,root	open	component review open
+nss	CVE-2017-11697	installed,root	open	component review open
+nss	CVE-2017-11698	installed,root	open	component review open
+ntfs-3g	CVE-2026-138546	offline	open	component review open
+nvidia-graphics-drivers-tesla-535	CVE-2025-23286	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2025-33219	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47489	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47491	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47492	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47494	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47496	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47500	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47501	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47503	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47504	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47506	installed,offline,root	open	Windows driver absent
+nvidia-graphics-drivers-tesla-535	CVE-2026-47507	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47508	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47509	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47510	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47511	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47512	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47513	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47514	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47515	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47516	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47517	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47518	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47522	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47523	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47524	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47525	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47526	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47527	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47528	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47529	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47530	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47531	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47532	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47533	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47534	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47537	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47538	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47540	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47542	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47543	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47545	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47546	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47547	installed,offline,root	open	firmware scope open, verify GSP coverage
+nvidia-graphics-drivers-tesla-535	CVE-2026-47548	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47549	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47551	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47552	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47553	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47554	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47555	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47556	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47557	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47558	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47559	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47560	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47561	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47562	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47563	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47565	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47566	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47567	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47568	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47569	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47586	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47587	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47588	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47589	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47590	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47591	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47592	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47594	installed,offline,root	open	GSP firmware only, hardware and firmware review open
+nvidia-graphics-drivers-tesla-535	CVE-2026-47595	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47596	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47597	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47598	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47599	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47600	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47601	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47602	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47603	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+nvidia-graphics-drivers-tesla-535	CVE-2026-47604	installed,offline,root	open	driver or vGPU component absent, only GSP package from this source
+open-iscsi	CVE-2026-115484	offline	open	component review open
+open-iscsi	CVE-2026-115485	offline	open	component review open
+open-iscsi	CVE-2026-115486	offline	open	component review open
+open-iscsi	CVE-2026-18724	offline	open	component review open
+open-iscsi	CVE-2026-18725	offline	open	component review open
+open-iscsi	CVE-2026-18726	offline	open	component review open
+open-iscsi	CVE-2026-18727	offline	open	component review open
+open-iscsi	CVE-2026-18728	offline	open	component review open
+open-iscsi	CVE-2026-44943	offline	open	component review open
+open-iscsi	CVE-2026-44944	offline	open	component review open
+openjpeg2	CVE-2016-10505	installed,root	open	component review open
+openjpeg2	CVE-2016-9113	installed,root	open	component review open
+openjpeg2	CVE-2016-9114	installed,root	open	component review open
+openjpeg2	CVE-2016-9115	installed,root	open	component review open
+openjpeg2	CVE-2016-9116	installed,root	open	component review open
+openjpeg2	CVE-2016-9117	installed,root	open	component review open
+openjpeg2	CVE-2016-9580	installed,root	open	component review open
+openjpeg2	CVE-2016-9581	installed,root	open	component review open
+openjpeg2	CVE-2018-16376	installed,root	open	component review open
+openjpeg2	CVE-2019-6988	installed,root	open	component review open
+openjpeg2	CVE-2023-39327	installed,root	open	component review open
+openjpeg2	CVE-2023-39328	installed,root	open	component review open
+openjpeg2	CVE-2023-39329	installed,root	open	component review open
+openjpeg2	CVE-2026-107080	installed,root	open	component review open
+openjpeg2	CVE-2026-147812	installed,root	undetermined	OpenJPIP server absent
+openjpeg2	TEMP-1153269-522F63	installed,root	open	component review open
+openldap	CVE-2015-3276	installed,root	open	component review open
+openldap	CVE-2017-14159	installed,root	open	slapd absent
+openldap	CVE-2017-17740	installed,root	open	slapd absent
+openldap	CVE-2020-15719	installed,root	open	component review open
+openldap	CVE-2026-22185	installed,root	open	component review open
+openssh	CVE-2007-2243	installed,offline,root	open	component review open
+openssh	CVE-2007-2768	installed,offline,root	open	component review open
+openssh	CVE-2008-3234	installed,offline,root	open	component review open
+openssh	CVE-2016-20012	installed,offline,root	open	component review open
+openssh	CVE-2018-15919	installed,offline,root	open	component review open
+openssh	CVE-2019-6110	installed,offline,root	open	component review open
+openssh	CVE-2020-14145	installed,offline,root	open	component review open
+openssh	CVE-2020-15778	installed,offline,root	open	component review open
+openssh	CVE-2026-106552	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106553	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106555	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106582	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106583	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106584	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106585	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106586	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-106587	installed,offline,root	open	upstream version covered, check backport against 1:10.6p1-1
+openssh	CVE-2026-123158	installed,offline,root	open	upstream version covered, check backport against 1:10.6p2-1
+openssh	CVE-2026-55654	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-5
+openssh	CVE-2026-59995	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-1
+openssh	CVE-2026-59996	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-1
+openssh	CVE-2026-59997	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-1
+openssh	CVE-2026-59998	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-1
+openssh	CVE-2026-59999	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-1
+openssh	CVE-2026-60000	installed,offline,root	open	upstream version covered, check backport against 1:10.4p1-1
+openssh	CVE-2026-60001	installed,offline,root	open	see r25 ledger, version correction
+openssh	CVE-2026-60002	installed,offline,root	open	see r25 ledger, version correction
+openssh	CVE-2026-73281	installed,offline,root	open	upstream version covered, check backport against 1:10.5p1-1
+openssh	CVE-2026-73282	installed,offline,root	open	upstream version covered, check backport against 1:10.5p1-1
+openssh	CVE-2026-73283	installed,offline,root	open	upstream version covered, check backport against 1:10.5p1-1
+openssl	CVE-2026-121481	gtk,installed,offline,root,text	open	component review open
+openssl	CVE-2026-95690	gtk,installed,offline,root,text	open	component review open
+os-prober	CVE-2008-5135	offline	open	component review open
+p11-kit	CVE-2026-13757	installed,root	open	component review open
+p11-kit	CVE-2026-18938	installed,root	open	component review open
+pam	CVE-2025-8941	installed,root	undetermined	pam_namespace inactive, recheck installed config
+pam	CVE-2026-137898	installed,root	open	component review open
+pam	CVE-2026-54411	installed,root	open	component review open
+pango1.0	CVE-2026-147322	gtk,installed,root	open	component review open
+pango1.0	CVE-2026-147323	gtk,installed,root	open	component review open
+patch	CVE-2010-4651	installed,root	open	component review open
+patch	CVE-2018-6951	installed,root	open	component review open
+patch	CVE-2018-6952	installed,root	open	component review open
+patch	CVE-2021-45261	installed,root	open	component review open
+patch	CVE-2026-56288	installed,root	open	component review open
+patch	CVE-2026-56289	installed,root	open	component review open
+perl	CVE-2011-4116	installed,root	open	component review open
+perl	CVE-2026-139841	installed,root	open	component review open
+perl	CVE-2026-139842	installed,root	open	component review open
+perl	CVE-2026-139843	installed,root	open	component review open
+perl	CVE-2026-139845	installed,root	open	component review open
+perl	CVE-2026-148636	installed,root	open	component review open
+perl	CVE-2026-151128	installed,root	open	component review open
+perl	CVE-2026-151129	installed,root	open	component review open
+perl	CVE-2026-15534	installed,root	open	component review open
+perl	CVE-2026-40558	installed,root	open	component review open
+perl	CVE-2026-82560	installed,root	open	component review open
+perl	CVE-2026-9538	installed,root	open	component review open
+pixman	CVE-2023-37769	gtk,installed,offline,root	open	component review open
+policykit-1	CVE-2025-7519	installed,root	open	component review open
+policykit-1	CVE-2026-4897	installed,root	open	component review open
+popt	CVE-2026-18739	installed,offline,root	open	component review open
+popt	CVE-2026-18743	installed,offline,root	open	component review open
+popt	CVE-2026-18839	installed,offline,root	open	component review open
+ppp	CVE-2008-5366	offline	open	component review open
+ppp	CVE-2008-5367	offline	open	component review open
+ppp	CVE-2026-75883	offline	open	component review open
+ppp	CVE-2026-85495	offline	open	component review open
+python3.13	CVE-2025-12781	installed,offline,root	open	component review open
+python3.13	CVE-2025-15366	installed,offline,root	open	component review open
+python3.13	CVE-2025-15367	installed,offline,root	open	component review open
+python3.13	CVE-2026-103995	installed,offline,root	open	component review open
+python3.13	CVE-2026-114583	installed,offline,root	open	component review open
+python3.13	CVE-2026-115557	installed,offline,root	open	component review open
+python3.13	CVE-2026-115559	installed,offline,root	open	component review open
+python3.13	CVE-2026-115791	installed,offline,root	open	component review open
+python3.13	CVE-2026-116566	installed,offline,root	open	component review open
+python3.13	CVE-2026-12003	installed,offline,root	open	component review open
+python3.13	CVE-2026-12345	installed,offline,root	open	component review open
+python3.13	CVE-2026-124249	installed,offline,root	open	component review open
+python3.13	CVE-2026-147483	installed,offline,root	open	component review open
+python3.13	CVE-2026-15308	installed,offline,root	open	component review open
+python3.13	CVE-2026-15310	installed,offline,root	open	component review open
+python3.13	CVE-2026-15806	installed,offline,root	open	component review open
+python3.13	CVE-2026-16052	installed,offline,root	open	component review open
+python3.13	CVE-2026-17084	installed,offline,root	open	component review open
+python3.13	CVE-2026-18503	installed,offline,root	open	component review open
+python3.13	CVE-2026-19445	installed,offline,root	open	component review open
+python3.13	CVE-2026-19552	installed,offline,root	open	component review open
+python3.13	CVE-2026-19553	installed,offline,root	open	component review open
+python3.13	CVE-2026-19672	installed,offline,root	open	component review open
+python3.13	CVE-2026-3479	installed,offline,root	open	component review open
+python3.13	CVE-2026-7210	installed,offline,root	open	component review open
+python3.13	CVE-2026-82049	installed,offline,root	open	component review open
+python3.13	CVE-2026-87910	installed,offline,root	open	component review open
+rtmpdump	CVE-2026-112060	installed,root	undetermined	supported input exclusion, no RTMP or FITS consumer path identified
+rtmpdump	CVE-2026-112061	installed,root	undetermined	supported input exclusion, no RTMP or FITS consumer path identified
+samba	CVE-2026-120375	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-120376	installed,root	open	server role absent, nmbd
+samba	CVE-2026-125627	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-125628	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-125632	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-125633	installed,root	open	server role absent, DNS RPC server
+samba	CVE-2026-125634	installed,root	open	server role absent, AD directory
+samba	CVE-2026-125635	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-125636	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-135107	installed,root	open	server role absent, smbd
+samba	CVE-2026-135109	installed,root	open	server role absent, SAMR password server
+samba	CVE-2026-135112	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-135113	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-135115	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-142144	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-142145	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-142146	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-142147	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-142149	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-151236	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-154252	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-154253	installed,root	below-fix	update pinned, verify replacement
+samba	CVE-2026-154254	installed,root	below-fix	update pinned, verify replacement
+screen	CVE-2026-71409	offline,text	open	component review open
+screen	CVE-2026-71410	offline,text	open	component review open
+screen	CVE-2026-71411	offline,text	open	component review open
+shadow	CVE-2007-5686	installed,root	open	component review open
+shadow	CVE-2024-56433	installed,root	open	component review open
+shadow	TEMP-0628843-DBAD28	installed,root	open	component review open
+shim	CVE-2026-19411	installed,offline	open	component review open
+slang2	CVE-2023-45927	gtk,installed,root,text	open	component review open
+slang2	CVE-2023-45929	gtk,installed,root,text	open	component review open
+sqlite3	CVE-2021-45346	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2025-70873	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119371	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119372	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119373	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119374	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119375	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119376	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119377	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119378	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119379	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119586	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-119591	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-145576	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-145577	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-152923	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-50812	installed,root	open	supported input exclusion, SQLite table
+sqlite3	CVE-2026-50813	installed,root	open	supported input exclusion, SQLite table
+sudo	CVE-2005-1119	installed,root	open	component review open
+sudo	CVE-2026-149763	installed,root	open	component review open
+sudo	CVE-2026-150135	installed,root	open	component review open
+sudo	CVE-2026-82474	installed,root	open	component review open
+systemd	CVE-2013-4392	installed,root	open	component review open
+systemd	CVE-2023-31437	installed,root	open	component review open
+systemd	CVE-2023-31438	installed,root	open	component review open
+systemd	CVE-2023-31439	installed,root	open	component review open
+systemd	CVE-2026-15059	installed,root	open	component review open
+systemd	CVE-2026-16742	installed,root	open	component review open
+sysvinit	TEMP-0517018-A83CE6	installed,root	open	component review open
+tar	CVE-2005-2541	installed,root	open	component review open
+tar	CVE-2026-18477	installed,root	open	component review open
+tar	CVE-2026-18508	installed,root	open	component review open
+tar	CVE-2026-5704	installed,root	open	component review open
+tar	TEMP-0290435-0B57B5	installed,root	open	component review open
+tiff	CVE-2017-16232	installed,root	open	component review open
+tiff	CVE-2018-10126	installed,root	open	component review open
+tiff	CVE-2022-1210	installed,root	open	component review open
+tiff	CVE-2025-61143	installed,root	open	component review open
+tiff	CVE-2025-61144	installed,root	open	component review open
+tiff	CVE-2025-61145	installed,root	open	component review open
+tiff	CVE-2025-8176	installed,root	open	component review open
+tiff	CVE-2025-8177	installed,root	open	component review open
+tiff	CVE-2025-8534	installed,root	open	component review open
+tiff	CVE-2026-18495	installed,root	open	component review open
+tiff	CVE-2026-36849	installed,root	open	component review open
+tiff	CVE-2026-52490	installed,root	open	component review open
+tiff	CVE-2026-52491	installed,root	open	component review open
+tiff	CVE-2026-52492	installed,root	open	component review open
+util-linux	CVE-2022-0563	gtk,installed,offline,root,text	open	component review open
+util-linux	CVE-2026-3184	gtk,installed,offline,root,text	open	component review open
+util-linux	CVE-2026-76642	gtk,installed,offline,root,text	open	component review open
+util-linux	CVE-2026-78408	gtk,installed,offline,root,text	open	component review open
+util-linux	CVE-2026-78409	gtk,installed,offline,root,text	open	component review open
+util-linux	CVE-2026-78410	gtk,installed,offline,root,text	open	component review open
+vim	CVE-2008-4677	installed,root	open	component review open
+vim	CVE-2017-1000382	installed,root	open	component review open
+vim	CVE-2026-134832	installed,root	open	component review open
+vim	CVE-2026-151185	installed,root	open	component review open
+vim	CVE-2026-73070	installed,root	open	component review open
+vim	CVE-2026-73074	installed,root	open	component review open
+vte	CVE-2005-0023	gtk	open	component review open
+vte	CVE-2024-37535	gtk	open	component review open
+wget	CVE-2021-31879	gtk,installed,offline,root,text	open	component review open
+wget	CVE-2026-15146	gtk,installed,offline,root,text	open	component review open
+wget	CVE-2026-16599	gtk,installed,offline,root,text	open	component review open
+wget	CVE-2026-58469	gtk,installed,offline,root,text	open	component review open
+wget	CVE-2026-58470	gtk,installed,offline,root,text	open	component review open
+wget	CVE-2026-58471	gtk,installed,offline,root,text	open	component review open
+wget	CVE-2026-58472	gtk,installed,offline,root,text	open	component review open
+wide-dhcpv6	CVE-2026-154831	offline	open	relay absent, client only
+wlroots	CVE-2026-121604	installed,root	open	component review open
+wpa	CVE-2017-13084	offline	open	component review open
+wpa	CVE-2019-5062	offline	open	component review open
+wpa	CVE-2026-137307	offline	open	component review open
+x11-xkb-utils	CVE-2018-15853	gtk,installed,root	open	component review open
+x11-xkb-utils	CVE-2018-15859	gtk,installed,root	open	component review open
+x11-xkb-utils	CVE-2018-15861	gtk,installed,root	open	component review open
+x11-xkb-utils	CVE-2018-15863	gtk,installed,root	open	component review open
+xdg-utils	CVE-2020-27748	installed,root	open	component review open
+xdg-utils	CVE-2022-4055	installed,root	open	component review open
+xdg-utils	CVE-2025-52968	installed,root	open	component review open
+xfsprogs	CVE-2026-108472	offline	open	component review open
+xorg-server	CVE-2023-5574	gtk,installed,offline,root	open	component review open
+xorg-server	CVE-2026-109091	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109092	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109093	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109094	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109095	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109096	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109903	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-109904	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-88812	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93515	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93516	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93517	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93518	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93519	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93520	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93521	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93523	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93524	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xorg-server	CVE-2026-93536	gtk,installed,offline,root	open	see r25 ledger, backported upstream version
+xserver-xorg-video-nouveau	CVE-2018-3979	installed,root	open	component review open
+xterm	CVE-2006-4447	installed,root	open	component review open
+xwayland	CVE-2025-49175	installed,offline,root	open	upstream version covered, check backport against 2:24.1.8-1
+xwayland	CVE-2025-49176	installed,offline,root	open	upstream version covered, check backport against 2:24.1.8-1
+xwayland	CVE-2025-49177	installed,offline,root	open	upstream version covered, check backport against 2:24.1.8-1
+xwayland	CVE-2025-49178	installed,offline,root	open	upstream version covered, check backport against 2:24.1.8-1
+xwayland	CVE-2025-49179	installed,offline,root	open	upstream version covered, check backport against 2:24.1.8-1
+xwayland	CVE-2025-49180	installed,offline,root	open	upstream version covered, check backport against 2:24.1.8-1
+xwayland	CVE-2025-62229	installed,offline,root	open	upstream version covered, check backport against 2:24.1.9-1
+xwayland	CVE-2025-62230	installed,offline,root	open	upstream version covered, check backport against 2:24.1.9-1
+xwayland	CVE-2025-62231	installed,offline,root	open	upstream version covered, check backport against 2:24.1.9-1
+xwayland	CVE-2026-109091	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109092	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109093	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109094	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109095	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109096	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109903	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-109904	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-33999	installed,offline,root	open	upstream version covered, check backport against 2:24.1.10-1
+xwayland	CVE-2026-34000	installed,offline,root	open	upstream version covered, check backport against 2:24.1.10-1
+xwayland	CVE-2026-34001	installed,offline,root	open	upstream version covered, check backport against 2:24.1.10-1
+xwayland	CVE-2026-34002	installed,offline,root	open	upstream version covered, check backport against 2:24.1.10-1
+xwayland	CVE-2026-34003	installed,offline,root	open	upstream version covered, check backport against 2:24.1.10-1
+xwayland	CVE-2026-50256	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50257	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50258	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50259	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50260	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50261	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50262	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50263	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-50264	installed,offline,root	open	upstream version covered, check backport against 2:24.1.12-1
+xwayland	CVE-2026-55999	installed,offline,root	open	upstream version covered, check backport against 2:24.1.13-1
+xwayland	CVE-2026-56000	installed,offline,root	open	upstream version covered, check backport against 2:24.1.13-1
+xwayland	CVE-2026-88812	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93515	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93516	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93517	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93518	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93519	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93520	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93521	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93522	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93523	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93524	installed,offline,root	open	see r25 ledger, backported upstream version
+xwayland	CVE-2026-93536	installed,offline,root	open	see r25 ledger, backported upstream version
+xz-utils	TEMP-0000000-071C74	gtk,installed,offline,root,text	open	component review open
+xz-utils	TEMP-0000000-6EAC3E	gtk,installed,offline,root,text	open	component review open
+xz-utils	TEMP-0000000-BA0480	gtk,installed,offline,root,text	open	component review open
