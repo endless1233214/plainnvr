@@ -144,6 +144,7 @@ jobs:
               --entrypoint /usr/local/bin/python "$image" -I -B -c \
               "import json,runpy; module=runpy.run_path('/verify-python-security.py'); print(json.dumps(module['runtime_identity']('$mode', 'patched-system'),sort_keys=True))" \
               > "arm64-$mode-identity.json"
+          done
       - name: Build and test native ARM64 runtime
         id: runtime
         run: |
