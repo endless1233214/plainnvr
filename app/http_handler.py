@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler
@@ -8,6 +9,18 @@ try:
     from app import http_api
 except ModuleNotFoundError:
     import http_api
+
+
+# Only the OS service opts in. Pin the bundled theme and login scripts.
+_KIOSK_CSP = (
+    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; "
+    "form-action 'self'; script-src 'self' "
+    "'sha256-DM0joW/+jP1YMaCHqw/C1X3yh5NM7fOf4ZivKsxPC0M=' "
+    "'sha256-zIyBb2GhCQcNK/G1RRnmIiidkJGmbjf2v53XI9OibG4=' "
+    "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+    "media-src 'self' blob:; font-src 'self'; worker-src 'self' blob:; "
+    "connect-src 'self' ws://127.0.0.1:8787"
+)
 
 
 class NvrHandler(SimpleHTTPRequestHandler):
@@ -51,13 +64,16 @@ class NvrHandler(SimpleHTTPRequestHandler):
             "X-Frame-Options",
             "DENY",
         )
-        self.send_header(
-            "Content-Security-Policy",
-            (
-                "frame-ancestors 'none'; "
-                "base-uri 'self'"
-            ),
-        )
+        policy = "frame-ancestors 'none'; base-uri 'self'"
+        if (
+            os.environ.get("NVR_KIOSK_CSP") == "1"
+            and self.client_address[0] == "127.0.0.1"
+            and getattr(self, "headers", None) is not None
+            and self.headers.get("Host") == "127.0.0.1:8787"
+        ):
+            policy = _KIOSK_CSP
+            self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", policy)
         self.send_header(
             "Referrer-Policy",
             "same-origin",

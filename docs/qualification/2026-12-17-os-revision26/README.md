@@ -1,6 +1,6 @@
 # PlainNVR OS 0.2.4 revision 26 preparation
 
-**Release held.** Runtime source b5ad04606fb1f2150f97da8c01f2ac344ab16c0f requires a replacement. No revision 26 artifact or trusted attestation exists. Keep [revision 25](../2026-12-17-os-revision25/README.md), its draft and all its private evidence intact.
+**Release held.** The storage, kiosk and library changes on this branch require a replacement. No revision 26 artifact or trusted attestation exists. Keep [revision 25](../2026-12-17-os-revision25/README.md), its draft and all its private evidence intact.
 
 ## Package and advisory review
 
@@ -36,6 +36,16 @@ Tested policy SHA-256 `5736a7bf7691c0c9b334d85675d62d4723ed57c21c30713508fb4a1de
 | Evidence | Wayland log SHA-256 `19bd8dbd641dfd25c741be7484c04073decf6a2c2cb6f8b2c38848a1b8129a23`. Headless log `d48159f6e3f612437f2ab4ce29141d10e069e09c3e1096f01779d4ee3af59a47`. |
 
 Earlier fixture attempts lacked a multicast-capable interface or attempted publication before the relay listened. The final tests used an isolated virtual pair and waited for the RTSP listener. Remote debugging existed only in that namespace. No physical GPU, real account provisioning, complete authenticated backend or external ICE service was exercised here. The browser policy does not control all subresource, same-origin HTML or media paths. Do not use it to clear affected code. Verify popup, blob/download, external resource and same-origin controls before relying on any exclusion. Do not impose a blanket network block that breaks ICE. Prefer a supported authenticated correction.
+
+### Additional kiosk boundary test
+
+With URL filtering alone, a popup attempt made no off-port request, but an image load and fetch both reached a second synthetic HTTP listener. The baseline log SHA-256 is `48bb3f2cb4c1c1771c73c413f7f92adec85cbc80fcb55d6314e10e0642877fac`.
+
+The native service now opts in to a separate content security policy for requests from loopback to the exact dashboard host. It defaults to denying resources, pins the two bundled inline script bodies by hash, allows local scripts, styles, images, media, the local WebSocket and required blob uses, and disables MIME sniffing. Network clients and default container configuration retain their previous response headers. Kiosk navigation and setup keep their separate policies.
+
+The virtual Wayland fixture served the exact additional header values from the code on the test dashboard and login responses. The second listener recorded zero requests for the iframe, popup, image and fetch checks. Login script and theme initialization, local setup and recovery, synthetic log and blob downloads, 320-pixel MSE playback and advancing 300-pixel WebRTC video all passed. The final log SHA-256 is `ce110284cf31688523da09545f955ad9696852e5cf720180437659c0a6951e9c`. Three unit tests cover the actual header selection, hashes and navigation settings. Nineteen existing security tests passed. Confirm the systemd service, authenticated routes and live response headers on final media. The fixture did not capture every browser request or qualify resistance to a compromised allowed origin. Keep the four affected Chromium rows open.
+
+### SQLite and storage
 
 All 18 sqlite3 IDs still match the [OS-specific input assessment](../2026-12-17-os-revision25/SECURITY.md#sqlite-across-the-os). The two Samba library updates leave the reviewed application SQL unchanged. The browser probe returned undefined for window.openDatabase. This only checks the web binding. Embedded browser code remains outside the system library version claim. Treat these as supported-input exclusions with vulnerable features present. Preserve the trusted-backup boundary. Recheck final consumers, extensions and profile handling.
 
