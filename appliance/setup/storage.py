@@ -54,14 +54,14 @@ def save_json(path, value):
 def storage_parts(value):
     if not isinstance(value, str) or not value or len(value) > 160:
         raise ValueError('Enter a relative directory name.')
-    # Construct both the descriptor walk and the final path from checked leaves.
-    # Reject any normalization instead of silently redirecting a setup request.
+    # Parse every leaf before the first write. The descriptor walk and handoff
+    # must consume exactly the same sequence, with no path normalization.
     parts = []
     for raw in value.split('/'):
-        leaf = os.path.basename(raw)
-        if leaf != raw or leaf in ('', '.', '..') or not re.fullmatch(r'[A-Za-z0-9_.-]+', leaf):
+        match = re.fullmatch(r'[A-Za-z0-9_.-]+', raw)
+        if not match or raw in ('.', '..'):
             raise ValueError('Invalid storage path component.')
-        parts.append(leaf)
+        parts.append(match.group(0))
     return parts
 
 
