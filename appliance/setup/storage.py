@@ -51,13 +51,22 @@ def save_json(path, value):
     save_private_text(path, json.dumps(value))
 
 
-def subdirectory(value):
+def storage_parts(value):
     if not isinstance(value, str) or not value or len(value) > 160:
         raise ValueError('Enter a relative directory name.')
-    parts = value.split('/')
-    if any(p in ('', '.', '..') or not re.fullmatch(r'[A-Za-z0-9_.-]+', p) for p in parts):
-        raise ValueError('Use directory names with letters, numbers, dots, dashes or underscores.')
-    return value
+    # Construct both the descriptor walk and the final path from checked leaves.
+    # Reject any normalization instead of silently redirecting a setup request.
+    parts = []
+    for raw in value.split('/'):
+        leaf = os.path.basename(raw)
+        if leaf != raw or leaf in ('', '.', '..') or not re.fullmatch(r'[A-Za-z0-9_.-]+', leaf):
+            raise ValueError('Invalid storage path component.')
+        parts.append(leaf)
+    return parts
+
+
+def subdirectory(value):
+    return '/'.join(storage_parts(value))
 
 
 def named(value):
@@ -212,7 +221,7 @@ def assert_mount(path):
 
 def storage_directory(base, relative, *, network=False, create=False):
     """Walk from the trusted mount without following links or reopening paths as root."""
-    parts = subdirectory(relative).split('/')
+    parts = storage_parts(relative)
     user = pwd.getpwnam('plainnvr')
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     fd = os.open(base, flags)
@@ -251,7 +260,7 @@ def storage_directory(base, relative, *, network=False, create=False):
         if not network:
             os.fchmod(fd, 0o700)
         # Recheck identity before handing the path to the unprivileged service.
-        target = base / relative
+        target = base.joinpath(*parts)
         if not os.path.samestat(os.fstat(fd), target.lstat()) or target.resolve() != target:
             raise ValueError('A storage directory changed during setup.')
         return target

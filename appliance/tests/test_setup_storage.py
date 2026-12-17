@@ -84,6 +84,15 @@ class StorageSafety(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     storage.storage_directory(root, name)
 
+    def test_invalid_leaf_never_creates_a_partial_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ('new/..', 'new/.', 'new//leaf', 'new/leaf/', 'new/leaf\n',
+                         'new/..\\outside', 'new/%2f', 'new/leaf\x00', 'new/∕', '/absolute'):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    storage.empty_directory(root, name)
+            self.assertEqual(list(root.iterdir()), [])
+
     def test_storage_mode_changes_use_the_open_directory(self):
         user = SimpleNamespace(pw_uid=os.geteuid(), pw_gid=os.getegid())
         with tempfile.TemporaryDirectory() as directory, patch.object(storage.pwd, 'getpwnam', return_value=user):

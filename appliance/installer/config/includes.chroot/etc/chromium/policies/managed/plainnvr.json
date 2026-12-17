@@ -1,4 +1,11 @@
 {
   "PasswordManagerEnabled": false,
-  "BrowserSignin": 0
+  "BrowserSignin": 0,
+  "URLBlocklist": ["*"],
+  "URLAllowlist": [
+    "http://127.0.0.1:8787/",
+    "http://127.0.0.1:8790/",
+    "file:///opt/plainnvr/current/kiosk/recovery.html",
+    "file:///run/plainnvr-support/index.html"
+  ]
 }
