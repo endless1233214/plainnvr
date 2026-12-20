@@ -1,0 +1,49 @@
+{
+  "scope": "frozen revision 26 root payload; static startup scan, not live appliance state",
+  "files": {
+    "etc/sudoers": {
+      "sha256": "76d0f5775326cea72600a8d590342ca1173403e5bee040fbfc9bded896492c98",
+      "size": 1714
+    },
+    "etc/sudoers.d/zfs": {
+      "sha256": "ee024ad9f76901bd6557dc66e93881ff5e2da5a62449fe4cfe6b02d657e23a62",
+      "size": 666
+    },
+    "etc/sudoers.d/plainnvr-admin": {
+      "sha256": "71e6b57b0fb6be3821da8ee78fa204b431ba7b08d1c33b9337f9008475f08ac8",
+      "size": 43
+    },
+    "etc/sudo_logsrvd.conf": {
+      "sha256": "4826edf5a95781d40cdaccb5ef88340896a6911cd121cced4003abec7fabb09c",
+      "size": 9804
+    },
+    "usr/sbin/sudo_logsrvd": {
+      "sha256": "9c5fdf09d0eff734d4f316bffe0966e1fae4b3080a033bd1671ddfc8f41be6d9",
+      "size": 320680
+    }
+  },
+  "startup_references": [],
+  "startup_links": [
+    {
+      "path": "etc/rc3.d/S01sudo",
+      "target": "../init.d/sudo"
+    },
+    {
+      "path": "etc/rc2.d/S01sudo",
+      "target": "../init.d/sudo"
+    },
+    {
+      "path": "etc/rc4.d/S01sudo",
+      "target": "../init.d/sudo"
+    },
+    {
+      "path": "etc/rc5.d/S01sudo",
+      "target": "../init.d/sudo"
+    },
+    {
+      "path": "usr/lib/systemd/system/sudo.service",
+      "target": "/dev/null"
+    }
+  ],
+  "startup_files_scanned": 464
+}
