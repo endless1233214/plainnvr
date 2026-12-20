@@ -1129,6 +1129,7 @@ def run_ptz_command(
                 credentials=credentials,
                 timeout=4,
                 allowed_hosts=allowed_hosts,
+                **({"before_send": before_move} if action in move_vectors and before_move else {}),
             )
             stop_warning = None
 

@@ -82,3 +82,65 @@ test("response latency does not add another full renewal delay", async () => {
   assert.equal(delay, 0);
   control.cancel();
 });
+
+test("failed Stop remains bound after selection changes and only explicit retry clears it", async () => {
+  const calls = [], errors = [];
+  let failStop = true;
+  const selected = { ...camera, name: "Original camera" };
+  const control = new PtzHold(async (id, body) => {
+    calls.push({ id, ...body });
+    if (body.action === "lease") return { lease: "bound" };
+    if (body.action === "stop" && failStop) throw new Error("offline");
+    return { ok: true };
+  }, (message) => errors.push(message), () => 1, () => {});
+  await control.start(selected, "left");
+  control.cancel();
+  await Promise.resolve();
+  selected.id = "two";
+  const before = calls.length;
+  await control.start(camera, "right");
+  assert.equal(calls.length, before, "Failed target must not issue a new lease");
+  await control.retryStop("one");
+  assert.ok(control.failedStops.has("one"), "Failed retry must retain the target");
+  failStop = false;
+  await control.retryStop("one");
+  assert.deepEqual(calls.at(-1), { id: "one", action: "stop" });
+  assert.equal(control.failedStops.size, 0);
+  assert.ok(errors.some((message) => message.includes("Original camera")));
+});
+
+test("retry in flight blocks new movement and duplicate Stop retry", async () => {
+  const reply = deferred(), calls = [];
+  const control = new PtzHold(async (id, body) => {
+    calls.push({ id, ...body });
+    return reply.promise;
+  }, () => {});
+  control.failedStops.set("one", { camera: { ...camera }, retrying: false });
+  const retry = control.retryStop("one");
+  await control.retryStop("one");
+  await control.start(camera, "left");
+  assert.deepEqual(calls, [{ id: "one", action: "stop" }]);
+  reply.resolve({ ok: true });
+  await retry;
+  assert.equal(control.failedStops.size, 0);
+});
+
+test("late Stop failure cancels a newer local hold on the same camera", async () => {
+  let rejectStop, token = 0;
+  const calls = [];
+  const control = new PtzHold(async (id, body) => {
+    calls.push({ id, ...body });
+    if (body.action === "lease") return { lease: `lease-${++token}` };
+    if (body.action === "stop" && body.lease === "lease-1") {
+      return new Promise((_resolve, reject) => { rejectStop = reject; });
+    }
+    return { ok: true };
+  }, () => {}, () => 1, () => {});
+  await control.start(camera, "left");
+  await control.start(camera, "right");
+  rejectStop(new Error("late failure"));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(control.active, null);
+  assert.ok(control.failedStops.has("one"));
+  assert.deepEqual(calls.at(-1), { id: "one", action: "stop", lease: "lease-2" });
+});

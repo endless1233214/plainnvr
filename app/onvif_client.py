@@ -294,9 +294,51 @@ def envelope(body, credentials=None, password_mode="digest"):
 </s:Envelope>"""
 
 
-def _http_open(request, url, credentials, timeout):
+class _RejectRedirects(urllib_request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if fp is not None:
+            fp.close()
+        raise OnvifError("ONVIF redirects are not permitted; configure the camera endpoint directly.")
+
+
+class _GuardTransport:
+    def __init__(self, before_send):
+        super().__init__()
+        self.before_send = before_send
+
+    def do_open(self, connection_class, req, **kwargs):
+        if self.before_send:
+            self.before_send()
+        guard = self.before_send
+
+        class GuardedConnection(connection_class):
+            def send(self, data):
+                # DNS, TCP establishment and TLS can outlast a movement lease.
+                # Establish the connection first, then recheck before each
+                # header/body write. Keep urllib's ordinary TLS/auth handling.
+                if self.sock is None and self.auto_open:
+                    self.connect()
+                if guard:
+                    guard()
+                return super().send(data)
+
+        return super().do_open(GuardedConnection, req, **kwargs)
+
+
+class _GuardHTTP(_GuardTransport, urllib_request.HTTPHandler):
+    pass
+
+class _GuardHTTPS(_GuardTransport, urllib_request.HTTPSHandler):
+    pass
+
+
+def _http_open(request, url, credentials, timeout, before_send=None):
+    def opener(*auth):
+        return urllib_request.build_opener(
+            _RejectRedirects(), _GuardHTTP(before_send), _GuardHTTPS(before_send), *auth
+        )
     try:
-        return urllib_request.urlopen(request, timeout=timeout)
+        return opener().open(request, timeout=timeout)
     except urllib_error.HTTPError as exc:
         if exc.code != 401 or not credentials:
             raise
@@ -306,8 +348,7 @@ def _http_open(request, url, credentials, timeout):
         # Let the digest handler replace the initial Basic challenge response.
         request.remove_header("Authorization")
         exc.close()
-        opener = urllib_request.build_opener(urllib_request.HTTPDigestAuthHandler(manager))
-        return opener.open(request, timeout=timeout)
+        return opener(urllib_request.HTTPDigestAuthHandler(manager)).open(request, timeout=timeout)
 
 
 def validated_onvif_request(safe_url, payload):
@@ -326,7 +367,7 @@ def validated_onvif_request(safe_url, payload):
     )
 
 
-def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None):
+def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None, before_send=None):
     first_fault = None
     for password_mode in ("digest", "text"):
         safe_url = validated_onvif_url(url, allowed_hosts=allowed_hosts)
@@ -341,7 +382,7 @@ def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None):
             )
             request.add_header("Authorization", f"Basic {token}")
         try:
-            with _http_open(request, safe_url, credentials, timeout) as response:
+            with _http_open(request, safe_url, credentials, timeout, before_send=before_send) as response:
                 data = response.read(MAX_XML_BYTES + 1)
                 if len(data) > MAX_XML_BYTES:
                     raise OnvifError("ONVIF XML exceeds the response size limit.")

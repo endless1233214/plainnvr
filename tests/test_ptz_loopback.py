@@ -95,6 +95,50 @@ class PtzLoopbackTests(unittest.TestCase):
         server.run_ptz_command(self.camera, {"action": "stop"})
         self.assertIn("<tptz:Stop>", self.requests[-1][1])
 
+    def test_configuration_disable_does_not_prevent_captured_stop(self):
+        server.run_ptz_command(self.camera, {"action": "left", "continuous": True})
+        changed = {**self.camera, "ptz_enabled": False,
+                   "onvif": {"success": True, "ptz_supported": False}}
+        server.run_ptz_command(changed, {"action": "stop"})
+        self.assertTrue(self.stop.is_set())
+        self.assertIn("<tptz:Stop>", self.requests[-1][1])
+
+    def test_driver_change_does_not_retarget_active_stop(self):
+        server.run_ptz_command(self.camera, {"action": "left", "continuous": True})
+        changed = {**self.camera, "ptz_type": "victure_direct"}
+        with mock.patch.object(server, "run_victure_direct_ptz_command") as other_driver:
+            server.run_ptz_command(changed, {"action": "stop"})
+            other_driver.assert_not_called()
+        self.assertTrue(self.stop.is_set())
+        self.assertIn("<tptz:Stop>", self.requests[-1][1])
+
+    def test_changed_driver_cannot_move_until_captured_stop_completes(self):
+        server.run_ptz_command(self.camera, {"action": "lease"})
+        changed = {**self.camera, "ptz_type": "victure_direct"}
+        with mock.patch.object(server, "run_victure_direct_ptz_command") as other_driver:
+            for action in ("left", "home", "preset"):
+                with self.subTest(action=action), self.assertRaisesRegex(ValueError, "Previous PTZ driver"):
+                    server.run_ptz_command(changed, {"action": action})
+            other_driver.assert_not_called()
+            server.run_ptz_command(changed, {"action": "stop"})
+            self.assertTrue(self.stop.is_set())
+            server.run_ptz_command(changed, {"action": "left"})
+            other_driver.assert_called_once()
+
+    def test_changed_driver_cannot_bypass_failed_stop_hold(self):
+        server.run_ptz_command(self.camera, {"action": "lease"})
+        changed = {**self.camera, "ptz_type": "victure_direct"}
+        with mock.patch.object(server, "onvif_soap_post", side_effect=server.OnvifError("fixture offline")):
+            with self.assertRaises(RuntimeError):
+                server.run_ptz_command(changed, {"action": "stop"})
+        with mock.patch.object(server, "run_victure_direct_ptz_command") as other_driver:
+            with self.assertRaisesRegex(ValueError, "Previous PTZ driver"):
+                server.run_ptz_command(changed, {"action": "left"})
+            other_driver.assert_not_called()
+            server.run_ptz_command(changed, {"action": "stop"})
+            server.run_ptz_command(changed, {"action": "left"})
+            other_driver.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

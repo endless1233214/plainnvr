@@ -1,0 +1,60 @@
+{
+  "browser": "156.0.8078.159",
+  "partial": false,
+  "checks": [
+    {
+      "name": "MSE live decoding and clock progression",
+      "pass": true
+    },
+    {
+      "name": "CSP blocks injected inline script",
+      "pass": true
+    },
+    {
+      "name": "WebRTC decoded-frame progression",
+      "pass": true,
+      "initial": [
+        {
+          "bytesReceived": 49301,
+          "packetsReceived": 48,
+          "framesDecoded": 0
+        }
+      ],
+      "final": [
+        {
+          "bytesReceived": 84278,
+          "packetsReceived": 83,
+          "framesDecoded": 8
+        }
+      ]
+    },
+    {
+      "name": "Authenticated recording playback and seeking",
+      "pass": true,
+      "width": 320,
+      "duration": 11.0613,
+      "seek": 2.001023
+    },
+    {
+      "name": "Managed navigation denied https://example.invalid/",
+      "pass": true
+    },
+    {
+      "name": "Managed navigation denied file:///etc/passwd",
+      "pass": true
+    }
+  ],
+  "cleanup": {
+    "closeResults": [
+      {
+        "success": true
+      },
+      {
+        "success": true
+      }
+    ],
+    "activation": {},
+    "remainingAuxiliary": 1,
+    "note": "Playwright auxiliary page.close hung; test process stopped after all six checks passed. Bounded CDP cleanup attempted."
+  }
+}

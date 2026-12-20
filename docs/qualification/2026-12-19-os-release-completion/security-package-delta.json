@@ -1,0 +1,87 @@
+{
+  "scope": "Authenticated trixie-security binary package availability delta only; not an applicability disposition or installed change. Index signature chain independently verified in browser intake.",
+  "packages_sha256": "ec8cd1a37c92c98d6958da07efbcf487437a70a73aea19ca34f24af5d9485d18",
+  "changes": [
+    {
+      "scope": "installed",
+      "package": "chromium",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "b212668f037ca9f5ae8474bfc30c330cd39d81392bcaa5398de36010800eea40",
+      "filename": "pool/updates/main/c/chromium/chromium_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "installed",
+      "package": "chromium-common",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "7264f9917907ecb3494f75d4a1b854afe53e5c2727c39dcab7aefa1c8ab6e780",
+      "filename": "pool/updates/main/c/chromium/chromium-common_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "installed",
+      "package": "chromium-sandbox",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "eef7f98e2bb23d8615b922309e4fd508bdc048562ed03c596e70f9e8bf757612",
+      "filename": "pool/updates/main/c/chromium/chromium-sandbox_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "offline",
+      "package": "chromium",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "b212668f037ca9f5ae8474bfc30c330cd39d81392bcaa5398de36010800eea40",
+      "filename": "pool/updates/main/c/chromium/chromium_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "offline",
+      "package": "chromium-common",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "7264f9917907ecb3494f75d4a1b854afe53e5c2727c39dcab7aefa1c8ab6e780",
+      "filename": "pool/updates/main/c/chromium/chromium-common_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "offline",
+      "package": "chromium-sandbox",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "eef7f98e2bb23d8615b922309e4fd508bdc048562ed03c596e70f9e8bf757612",
+      "filename": "pool/updates/main/c/chromium/chromium-sandbox_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "root",
+      "package": "chromium",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "b212668f037ca9f5ae8474bfc30c330cd39d81392bcaa5398de36010800eea40",
+      "filename": "pool/updates/main/c/chromium/chromium_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "root",
+      "package": "chromium-common",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "7264f9917907ecb3494f75d4a1b854afe53e5c2727c39dcab7aefa1c8ab6e780",
+      "filename": "pool/updates/main/c/chromium/chromium-common_156.0.8078.159-1~deb13u1_amd64.deb"
+    },
+    {
+      "scope": "root",
+      "package": "chromium-sandbox",
+      "candidate_version": "156.0.8078.149-1~deb13u1",
+      "available_version": "156.0.8078.159-1~deb13u1",
+      "available_source": "chromium",
+      "sha256": "eef7f98e2bb23d8615b922309e4fd508bdc048562ed03c596e70f9e8bf757612",
+      "filename": "pool/updates/main/c/chromium/chromium-sandbox_156.0.8078.159-1~deb13u1_amd64.deb"
+    }
+  ]
+}

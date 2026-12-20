@@ -18,6 +18,24 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { viewModel.cancelPTZ() }
         }
+        .safeAreaInset(edge: .bottom) {
+            if !viewModel.failedPTZStops.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("PTZ Stop needs attention").font(.headline)
+                    Text("Retry stops movement on the named camera, including movement from another client.")
+                        .font(.caption)
+                    ForEach(viewModel.failedPTZStops) { failure in
+                        Button("Retry Stop: \(failure.cameraName) · \(failure.serverLabel)") {
+                            Task { await viewModel.retryFailedPTZStop(id: failure.id) }
+                        }
+                        .disabled(viewModel.retryingPTZStops.contains(failure.id))
+                    }
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.regularMaterial)
+            }
+        }
         .alert(
             "PlainNVR",
             isPresented: Binding(
@@ -491,6 +509,7 @@ struct PTZPressButton: View {
     var overlayStyle = false
 
     @State private var isPressed = false
+    @GestureState private var contactActive = false
 
     var body: some View {
         Image(systemName: systemName)
@@ -509,6 +528,7 @@ struct PTZPressButton: View {
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($contactActive) { _, active, _ in active = true }
                     .onChanged { _ in
                         guard !isPressed else { return }
                         isPressed = true
@@ -525,6 +545,13 @@ struct PTZPressButton: View {
                         }
                     }
             )
+            .onChange(of: contactActive) { _, active in
+                // GestureState resets even when SwiftUI cancels without onEnded.
+                if !active {
+                    isPressed = false
+                    if continuous { viewModel.cancelPTZ() }
+                }
+            }
             .onDisappear {
                 isPressed = false
                 viewModel.cancelPTZ()

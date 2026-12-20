@@ -8,6 +8,8 @@ class PtzHold {
     this.unschedule = unschedule;
     this.clock = clock;
     this.active = null;
+    this.failedStops = new Map();
+    this.onFailuresChanged = () => {};
   }
 
   async stopGesture(gesture) {
@@ -16,7 +18,33 @@ class PtzHold {
     try {
       await this.send(gesture.camera.id, { action: "stop", lease: gesture.lease });
     } catch (error) {
-      this.report(`Stop failed: ${error.message}. Movement expiry remains active; retry Stop.`);
+      if (!this.failedStops.has(gesture.camera.id)) {
+        this.failedStops.set(gesture.camera.id, { camera: { ...gesture.camera }, retrying: false });
+      }
+      if (this.active?.camera.id === gesture.camera.id) this.cancel();
+      this.onFailuresChanged();
+      this.report(`Stop failed for ${gesture.camera.name || gesture.camera.id}: ${error.message}. Movement expiry remains active; retry the named Stop.`);
+    }
+  }
+
+  async retryStop(cameraId) {
+    const failure = this.failedStops.get(cameraId);
+    if (!failure || failure.retrying) return;
+    if (this.active?.camera.id === cameraId) {
+      this.report("Release the current gesture before retrying Stop.");
+      return;
+    }
+    failure.retrying = true;
+    this.onFailuresChanged();
+    try {
+      // Deliberate recovery of the captured camera, not the current selection.
+      await this.send(failure.camera.id, { action: "stop" });
+      if (this.failedStops.get(cameraId) === failure) this.failedStops.delete(cameraId);
+    } catch (error) {
+      this.report(`Stop retry failed for ${failure.camera.name || cameraId}: ${error.message}`);
+    } finally {
+      failure.retrying = false;
+      this.onFailuresChanged();
     }
   }
 
@@ -32,6 +60,10 @@ class PtzHold {
 
   async start(camera, action, hold = true) {
     this.cancel();
+    if (this.failedStops.has(camera.id)) {
+      this.report("Retry the pending Stop for this camera before moving.");
+      return;
+    }
     const gesture = { camera: { ...camera }, action, hold, sequence: 0, cancelled: false };
     this.active = gesture;
     try {

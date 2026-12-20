@@ -1,0 +1,52 @@
+[
+  {
+    "number": 24,
+    "instances": {
+      "ref": "refs/pull/83/head",
+      "state": "fixed",
+      "commit_sha": "79763904cfe8b65f2085a7fad2a2cfe6fef2f6fb",
+      "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+      "environment": "{\"build-mode\":\"none\",\"category\":\"/language:python\",\"language\":\"python\",\"runner\":\"[\\\"ubuntu-latest\\\"]\"}"
+    }
+  },
+  {
+    "number": 25,
+    "instances": {
+      "ref": "refs/pull/83/head",
+      "state": "fixed",
+      "commit_sha": "0f7d669d4db65e3967efdf2746d153546781f8a6",
+      "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+      "environment": "{\"build-mode\":\"none\",\"category\":\"/language:python\",\"language\":\"python\",\"runner\":\"[\\\"ubuntu-latest\\\"]\"}"
+    }
+  },
+  {
+    "number": 26,
+    "instances": {
+      "ref": "refs/pull/83/head",
+      "state": "fixed",
+      "commit_sha": "0f7d669d4db65e3967efdf2746d153546781f8a6",
+      "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+      "environment": "{\"build-mode\":\"none\",\"category\":\"/language:python\",\"language\":\"python\",\"runner\":\"[\\\"ubuntu-latest\\\"]\"}"
+    }
+  },
+  {
+    "number": 27,
+    "instances": {
+      "ref": "refs/pull/83/head",
+      "state": "fixed",
+      "commit_sha": "79763904cfe8b65f2085a7fad2a2cfe6fef2f6fb",
+      "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+      "environment": "{\"build-mode\":\"none\",\"category\":\"/language:python\",\"language\":\"python\",\"runner\":\"[\\\"ubuntu-latest\\\"]\"}"
+    }
+  },
+  {
+    "number": 28,
+    "instances": {
+      "ref": "refs/pull/83/head",
+      "state": "fixed",
+      "commit_sha": "79763904cfe8b65f2085a7fad2a2cfe6fef2f6fb",
+      "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+      "environment": "{\"build-mode\":\"none\",\"category\":\"/language:python\",\"language\":\"python\",\"runner\":\"[\\\"ubuntu-latest\\\"]\"}"
+    }
+  }
+]

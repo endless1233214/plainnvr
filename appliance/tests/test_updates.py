@@ -171,6 +171,87 @@ class InstallerBootPartition(unittest.TestCase):
             initialize.grub_fallback_bootstrap(['1073-D84E; reboot'])
 
 
+class VendorSignedEFI(unittest.TestCase):
+    def inputs(self, root):
+        payloads = {'shim': b'vendor-shim-fixture', 'grub': b'vendor-grub-fixture',
+                    'manager': b'vendor-manager-fixture'}
+        for relative, name in [('usr/lib/shim/shimx64.efi.signed', 'shim'),
+                ('usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed', 'grub'),
+                ('usr/lib/shim/mmx64.efi.signed', 'manager')]:
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(payloads[name])
+        return payloads
+
+    def installer(self, destination, payloads, corrupt=None):
+        def command(*args, **kwargs):
+            self.assertEqual(args[:2], ('grub-install', '--target=x86_64-efi'))
+            self.assertIn('--uefi-secure-boot', args)
+            self.assertNotIn('--force', args)
+            removable = '--removable' in args
+            folder = destination / 'EFI' / ('BOOT' if removable else 'PlainNVR')
+            folder.mkdir(parents=True, exist_ok=True)
+            for filename, name in [('BOOTX64.EFI' if removable else 'shimx64.efi', 'shim'),
+                    ('grubx64.efi', 'grub'), ('mmx64.efi', 'manager')]:
+                (folder / filename).write_bytes(b'wrong-image' if name == corrupt else payloads[name])
+            return ''
+        return command
+
+    def test_missing_vendor_input_fails_before_disk_changes(self):
+        with patch.object(Path, 'exists', return_value=False), \
+             patch.object(initialize, 'vendor_efi_images', side_effect=RuntimeError('Missing signed input')), \
+             patch.object(initialize, 'run') as command:
+            with self.assertRaisesRegex(RuntimeError, 'Missing signed input'):
+                initialize.initialize()
+            command.assert_not_called()
+
+    def test_all_vendor_components_are_mandatory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.inputs(root)
+            for relative in ('usr/lib/shim/shimx64.efi.signed',
+                    'usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed',
+                    'usr/lib/shim/mmx64.efi.signed'):
+                path = root / relative
+                content = path.read_bytes()
+                path.unlink()
+                with self.assertRaisesRegex(RuntimeError, 'Missing required'):
+                    initialize.vendor_efi_images(root)
+                path.write_bytes(content)
+
+    def test_fallback_and_primary_copy_vendor_chain_without_force(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payloads = self.inputs(root)
+            destination = root / 'esp'
+            with patch.object(initialize, 'run', side_effect=self.installer(destination, payloads)) as command:
+                initialize.install_vendor_efi(destination, initialize.vendor_efi_images(root), register=True)
+            self.assertEqual(command.call_count, 2)
+            self.assertIn('--no-nvram', command.call_args_list[0].args)
+            self.assertIn('--bootloader-id=PlainNVR', command.call_args_list[1].args)
+
+    def test_fallback_only_never_requests_nvram_registration(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payloads = self.inputs(root)
+            destination = root / 'esp'
+            with patch.object(initialize, 'run', side_effect=self.installer(destination, payloads)) as command:
+                initialize.install_vendor_efi(destination, initialize.vendor_efi_images(root))
+            self.assertEqual(command.call_count, 1)
+            self.assertIn('--no-nvram', command.call_args.args)
+
+    def test_wrong_output_image_fails_before_primary_registration(self):
+        for component in ('shim', 'grub', 'manager'):
+            with self.subTest(component=component), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                payloads = self.inputs(root)
+                destination = root / 'esp'
+                with patch.object(initialize, 'run', side_effect=self.installer(destination, payloads, component)) as command:
+                    with self.assertRaisesRegex(RuntimeError, 'does not match'):
+                        initialize.install_vendor_efi(destination, initialize.vendor_efi_images(root), register=True)
+                self.assertEqual(command.call_count, 1)
+
+
 class UpdateReleaseMetadata(unittest.TestCase):
     def asset(self, version='0.2.1'):
         name = f'plainnvr-os-{version}-amd64.raucb'

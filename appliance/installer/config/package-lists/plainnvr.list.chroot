@@ -20,6 +20,8 @@ locales
 console-setup
 grub-pc-bin
 grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
 efibootmgr
 grub2-common
 dosfstools

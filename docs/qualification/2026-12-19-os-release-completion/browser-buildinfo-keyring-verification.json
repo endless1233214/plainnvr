@@ -1,0 +1,20 @@
+{
+  "package_url": "https://deb.debian.org/debian/pool/main/d/debian-keyring/debian-keyring_2025.07.26_all.deb",
+  "package_sha256": "b201fc5165cb91c0a8712c9a0fa8dded15729cb25cbe9d5e743986ec9b1256fb",
+  "index_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+  "index_bytes": 56634892,
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "archive_verification": "gpgv: Signature made Sat Nov 21 04:16:20 2026 EST\ngpgv:                using RSA key 4CB50190207B4758A3F73A796ED0E7B82643E131\ngpgv: Good signature from \"Debian Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Sat Nov 21 04:16:21 2026 EST\ngpgv:                using RSA key B8E5F13176D2A7A75220028078DBA3BC47EF2265\ngpgv: Good signature from \"Debian Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"\ngpgv: Signature made Sat Nov 21 04:18:10 2026 EST\ngpgv:                using EDDSA key 41587F7DB8C774BCCF131416762F67A0B2C39DE4\ngpgv: Good signature from \"Debian Stable Release Key (13/trixie) <debian-release@lists.debian.org>\"\n",
+  "keyrings": [
+    "usr/share/keyrings/debian-keyring.gpg",
+    "usr/share/keyrings/debian-keyring.pgp",
+    "usr/share/keyrings/debian-maintainers.gpg",
+    "usr/share/keyrings/debian-maintainers.pgp",
+    "usr/share/keyrings/debian-nonupload.gpg",
+    "usr/share/keyrings/debian-nonupload.pgp",
+    "usr/share/keyrings/debian-role-keys.gpg",
+    "usr/share/keyrings/debian-role-keys.pgp"
+  ],
+  "buildinfo_signature_exit_code": 2,
+  "buildinfo_signature_result": "gpgv: Signature made Sun Dec 20 03:27:48 2026 EST\ngpgv:                using RSA key 9ADAF829431AB28D8443A36B4F0B7FEB938DEB37\ngpgv: Can't check signature: No public key\n"
+}

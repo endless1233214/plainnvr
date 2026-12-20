@@ -60,6 +60,15 @@ final class PlainNVRViewModel: ObservableObject {
     @Published var livePlaybackEnabled = true
     @Published var liveStatusMessage: String?
     @Published private(set) var liveReloadID = 0
+    struct PTZStopFailure: Identifiable {
+        let id = UUID()
+        let cameraName: String
+        let serverLabel: String
+        fileprivate let cameraID: String
+        fileprivate let client: PlainNVRClient
+    }
+    @Published private(set) var failedPTZStops: [PTZStopFailure] = []
+    @Published private(set) var retryingPTZStops: Set<UUID> = []
 
     private let defaults: UserDefaults
     private var client: PlainNVRClient?
@@ -333,6 +342,9 @@ final class PlainNVRViewModel: ObservableObject {
             guard camera.supportsPTZ else {
                 throw PlainNVRClientError.server("PTZ is not enabled for this camera.")
             }
+            if action != "stop", hasFailedPTZStop(client: client, cameraID: camera.id) {
+                throw PlainNVRClientError.server("Retry the pending Stop for this camera before moving.")
+            }
             let durationMs = ["stop", "home"].contains(action) ? 0 : 300
             try await client.sendPTZ(
                 cameraID: camera.id,
@@ -357,6 +369,10 @@ final class PlainNVRViewModel: ObservableObject {
     func beginPTZ(action: String) {
         cancelPTZ()
         guard let client, let camera = selectedCamera, camera.supportsPTZ else { return }
+        guard !hasFailedPTZStop(client: client, cameraID: camera.id) else {
+            errorMessage = "Retry the pending Stop for this camera before moving."
+            return
+        }
         let gesture = PTZGesture(client: client, camera: camera)
         ptzGesture = gesture
         Task {
@@ -400,7 +416,45 @@ final class PlainNVRViewModel: ObservableObject {
             try await gesture.client.sendPTZ(cameraID: gesture.camera.id, action: "stop",
                                              speed: 0, durationMs: 0, lease: lease)
         } catch {
+            if !hasFailedPTZStop(client: gesture.client, cameraID: gesture.camera.id) {
+                let url = URL(string: gesture.client.serverAddress)
+                let host = url?.host ?? "original server"
+                let port = url?.port.map { ":\($0)" } ?? ""
+                failedPTZStops.append(PTZStopFailure(cameraName: gesture.camera.name,
+                    serverLabel: host + port, cameraID: gesture.camera.id, client: gesture.client))
+            }
+            if let active = ptzGesture, active.camera.id == gesture.camera.id,
+               active.client.serverAddress == gesture.client.serverAddress {
+                // A delayed failure from an older Stop also ends a newer local
+                // hold on this target, using that newer gesture's scoped Stop.
+                cancelPTZ()
+            }
             errorMessage = "Stop failed. Movement expiry remains active. Retry Stop. \(userFacingError(error))"
+        }
+    }
+
+    private func hasFailedPTZStop(client: PlainNVRClient, cameraID: String) -> Bool {
+        failedPTZStops.contains { $0.cameraID == cameraID && $0.client.serverAddress == client.serverAddress }
+    }
+
+    func retryFailedPTZStop(id: UUID) async {
+        guard let failure = failedPTZStops.first(where: { $0.id == id }),
+              !retryingPTZStops.contains(id) else { return }
+        if let gesture = ptzGesture, gesture.camera.id == failure.cameraID,
+           gesture.client.serverAddress == failure.client.serverAddress {
+            errorMessage = "Release the current PTZ gesture before retrying Stop."
+            return
+        }
+        retryingPTZStops.insert(id)
+        defer { retryingPTZStops.remove(id) }
+        do {
+            // Deliberate user recovery targets the captured server and camera.
+            // An expired lease cannot clear the backend's failed-Stop hold.
+            try await failure.client.sendPTZ(cameraID: failure.cameraID, action: "stop",
+                                             speed: 0, durationMs: 0)
+            failedPTZStops.removeAll { $0.id == id }
+        } catch {
+            errorMessage = "Stop retry failed for \(failure.cameraName). \(userFacingError(error))"
         }
     }
 

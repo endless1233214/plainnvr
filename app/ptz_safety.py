@@ -34,6 +34,11 @@ class PtzSafety:
         self._cameras = {}
         self._closed = False
 
+    def has_pending_control(self, camera_id):
+        with self._lock:
+            state = self._cameras.get(camera_id)
+            return bool(state and (state.token or state.timer or state.blocked or state.pending_stop))
+
     def shutdown(self, dispatch, move_actions, timeout=1.5):
         with self._lock:
             self._closed = True
@@ -79,16 +84,20 @@ class PtzSafety:
                 if state.generation != generation:
                     return
                 self._invalidate(state)
+                state.pending_stop += 1
             try:
                 self._stop(state, camera, dispatch)
             except Exception:
                 # Fail closed for subsequent movement. The camera timeout is the
                 # independent protection when all network Stop attempts fail.
                 pass
+            finally:
+                with self._lock:
+                    state.pending_stop -= 1
 
     def run(self, camera, payload, dispatch, move_actions):
         action = str(payload.get("action", "")).strip().lower().replace("-", "_")
-        if not camera.get("ptz_enabled"):
+        if not camera.get("ptz_enabled") and action != "stop":
             raise ValueError("PTZ is disabled for this camera.")
         if action not in move_actions and action not in {"lease", "stop", "home", "preset"}:
             raise ValueError("Unsupported PTZ action.")
@@ -131,6 +140,8 @@ class PtzSafety:
                     raise RuntimeError("PTZ is stopping for server shutdown.")
                 elif state.blocked or state.pending_stop:
                     raise RuntimeError("PTZ is held after a failed Stop. Retry Stop before moving.")
+                elif state.timer and action in {"lease", "home", "preset"}:
+                    raise ValueError("Previous PTZ pulse is still stopping.")
                 elif action == "lease":
                     if state.token and self._clock() < state.expires:
                         raise ValueError("Another PTZ gesture is active.")
@@ -194,8 +205,12 @@ class PtzSafety:
             except Exception:
                 with self._lock:
                     self._invalidate(state)
+                    state.pending_stop += 1
                 try:
                     self._stop(state, camera, dispatch)
                 except Exception:
                     pass
+                finally:
+                    with self._lock:
+                        state.pending_stop -= 1
                 raise

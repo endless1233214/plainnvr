@@ -15,6 +15,7 @@ from app.onvif_client import OnvifError, soap_post
 CORRECTED_CLIENT_HASHES = {
     "3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a",  # Docker 3.14.11
     "79217d4f16fef33de42d4dfa8131ab0f8c171e83acebbd08b80da7a6e7061b19",  # Debian 3.13.5
+    "a6ff99419192585edd6456089fe1719d53600d24350f50981bdb15fd389b503f",  # Debian composed framing fix
 }
 
 

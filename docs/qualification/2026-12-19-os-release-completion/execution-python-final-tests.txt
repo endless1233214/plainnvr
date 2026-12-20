@@ -1,0 +1,11 @@
+.................................................WARNING:root:PTZ Stop failed for camera synthetic-loopback-only; further movement is held
+..........................WARNING:root:PTZ Stop failed for camera one; further movement is held
+......................................s.............
+----------------------------------------------------------------------
+Ran 127 tests in 11.352s
+
+OK (skipped=1)
+go2rtc is ready; low-latency restreaming enabled.
+go2rtc is ready; low-latency restreaming enabled.
+127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+Created PlainNVR admin user from NVR_AUTH_USERNAME/NVR_AUTH_PASSWORD: bootstrap-admin

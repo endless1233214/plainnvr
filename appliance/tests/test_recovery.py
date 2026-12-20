@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'support'))
@@ -12,6 +12,94 @@ import recovery
 
 
 class RecoverySafety(unittest.TestCase):
+    def test_boot_repair_missing_vendor_chain_prevents_writes(self):
+        with patch.object(recovery.os, 'geteuid', return_value=0), \
+             patch.object(recovery.Path, 'read_text', return_value='boot=live'), \
+             patch.object(recovery, 'boot_plan', return_value={}), \
+             patch.object(recovery, 'vendor_efi_images', side_effect=RuntimeError('Missing signed image')), \
+             patch.object(recovery, 'run') as command, \
+             patch.object(recovery, 'mounted') as mount:
+            with self.assertRaisesRegex(ValueError, 'Missing signed image'):
+                recovery.repair_bootloader({})
+            command.assert_not_called()
+            mount.assert_not_called()
+
+    def boot_repair_fixture(self, fail=False):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            plan = {'slots': {'A': 'a', 'B': 'b'}, 'esp': '/dev/fixture2',
+                    'disk': '/dev/fixture', 'esp_uuid': 'AAAA-BBBB',
+                    'esp_uuids': ['AAAA-BBBB'], 'grub_cfg': b'existing A/B menu'}
+            calls = []
+            def command(*args, **kwargs):
+                calls.append(args)
+                if args[0] == 'mount':
+                    esp = Path(args[-1])
+                    (esp / 'grub').mkdir()
+                    (esp / 'grub/grub.cfg').write_bytes(plan['grub_cfg'])
+                if args[0] == 'blkid': return plan['esp_uuid']
+                return ''
+            def install(esp, images, register=False, *, run):
+                self.assertEqual(images, {'vendor': 'verified'})
+                self.assertEqual((Path(esp) / 'grub/grub.cfg').read_bytes(), plan['grub_cfg'])
+                if fail: raise fail if isinstance(fail, Exception) else RuntimeError('image mismatch')
+            with patch.object(recovery.os, 'geteuid', return_value=0), \
+                 patch.object(recovery.Path, 'read_text', return_value='boot=live'), \
+                 patch.object(recovery, 'boot_plan', return_value=plan), \
+                 patch.object(recovery, 'vendor_efi_images', return_value={'vendor': 'verified'}), \
+                 patch.object(recovery, 'mounted', side_effect=lambda *a, **kw: contextlib.nullcontext(root)), \
+                 patch.object(recovery, 'device', side_effect=lambda ref: ref), \
+                 patch.object(recovery, 'verify_root'), patch.object(recovery, 'directory'), \
+                 patch.object(recovery, 'run', side_effect=command), \
+                 patch.object(recovery._vendor_efi, 'install_vendor_efi', side_effect=install) as installer, \
+                 patch.object(recovery, 'write_support') as write, patch.object(recovery.os, 'sync'):
+                if fail:
+                    with self.assertRaisesRegex(ValueError, 'Do not reboot'):
+                        recovery.repair_bootloader({})
+                    write.assert_not_called()
+                else:
+                    recovery.repair_bootloader({})
+                    self.assertEqual(write.call_count, 2)
+                installer.assert_called_once()
+                self.assertEqual(calls[-1][0], 'umount')
+                self.assertFalse(any('--force' in args for args in calls))
+
+    def test_boot_repair_reuses_vendor_verification_and_preserves_menu(self):
+        self.boot_repair_fixture()
+
+    def test_boot_repair_verification_failure_unmounts_without_root_changes(self):
+        self.boot_repair_fixture(fail=True)
+
+    def test_boot_repair_command_failure_requires_recovery_and_unmounts(self):
+        for error in (ValueError('copy failed'), OSError('ESP read failed'),
+                      recovery.subprocess.TimeoutExpired('grub-install', 180)):
+            with self.subTest(error=type(error).__name__):
+                self.boot_repair_fixture(fail=error)
+
+    def test_failed_repair_disables_reboot_after_prior_success(self):
+        for failed_action in (2, 4):
+            with self.subTest(failed_action=failed_action):
+                gtk = MagicMock()
+                gtk.ResponseType.OK = 1
+                dialog = gtk.Dialog.return_value
+                dialog.run.side_effect = [2, failed_action, -1]
+                gtk.ComboBoxText.return_value.get_active.return_value = 0
+                gtk.MessageDialog.return_value.run.return_value = 1
+                gi = MagicMock()
+                repository = MagicMock(Gtk=gtk)
+                repair_results = ['startup repaired', ValueError('synthetic failure')] if failed_action == 2 else ['startup repaired']
+                with patch.dict(sys.modules, {'gi': gi, 'gi.repository': repository}), \
+                     patch.object(recovery, 'inventory', return_value=[{'device': '/dev/fixture', 'size': 1000}]), \
+                     patch.object(recovery, 'inspect', return_value='synthetic inspection'), \
+                     patch.object(recovery, 'boot_plan', return_value={'disk': '/dev/fixture', 'esp': '/dev/fixture2'}), \
+                     patch.object(recovery, 'repair', side_effect=repair_results), \
+                     patch.object(recovery, 'repair_bootloader', side_effect=ValueError('Do not reboot')), \
+                     patch.object(recovery.subprocess, 'Popen') as reboot:
+                    recovery.show(None)
+                reboot.assert_not_called()
+                states = [call.args[1] for call in dialog.set_response_sensitive.call_args_list if call.args[0] == 3]
+                self.assertEqual(states, [False, False, True, False])
+
     def test_reports_remove_credentials_and_camera_urls(self):
         report = diagnostics.redact('camera rtsp://operator:secret@192.168.1.2/live?token=abc\nPassword=secret\n'
                                     'Authorization: Bearer abc\nsetup code: 12345\nservice failed with exit 1')

@@ -1,0 +1,46 @@
+name: iPhone simulator qualification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-simulator-qualification.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-simulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      IOS_EVIDENCE: ${{ runner.temp }}/plainnvr-ios-evidence
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile and launch unsigned simulator app
+        run: bash ios/ci/qualify-simulator.sh
+
+      - name: Run host Swift zoom and synthetic PTZ regressions
+        if: ${{ !cancelled() }}
+        run: bash ios/ci/qualify-host-swift.sh
+
+      - name: Preserve CI test evidence only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iphone-simulator-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.IOS_EVIDENCE }}/*.log
+            ${{ env.IOS_EVIDENCE }}/*.json
+            ${{ env.IOS_EVIDENCE }}/*.png
+          if-no-files-found: error
+          retention-days: 7

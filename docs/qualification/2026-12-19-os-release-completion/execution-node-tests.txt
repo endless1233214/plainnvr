@@ -1,0 +1,25 @@
+✔ release sends Stop immediately while movement response is pending (4.8903ms)
+✔ release before lease response never sends movement (0.6792ms)
+✔ selection mutation cannot redirect movement or Stop (1.6916ms)
+✔ failed renewal cancels and reports without automatic movement retry (0.3553ms)
+✔ response latency does not add another full renewal delay (0.2405ms)
+✔ failed Stop remains bound after selection changes and only explicit retry clears it (0.5102ms)
+✔ retry in flight blocks new movement and duplicate Stop retry (0.2549ms)
+✔ late Stop failure cancels a newer local hold on the same camera (5.2154ms)
+✔ redesigned shell has distinct primary views (1.8105ms)
+✔ index keeps every DOM id used by the existing app controller (1.2287ms)
+✔ index does not contain duplicate ids (0.2321ms)
+✔ camera stream credentials are masked by default (0.2011ms)
+✔ multi-camera live wall and camera picker are present (0.2707ms)
+✔ refresh reloads status without disconnecting unchanged live players (1.4351ms)
+✔ idle but available relays are not mislabeled as recovering (0.314ms)
+✔ frontend scripts parse as JavaScript (2.1415ms)
+✔ ui controller is loaded after the existing app controller (0.4351ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.074

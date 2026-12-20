@@ -1,0 +1,25 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 320,
+            "height": 180
+        },
+        {
+            "codec_name": "aac"
+        }
+    ],
+    "format": {
+        "duration": "10.477156",
+        "size": "827212"
+    }
+}
+decoded_video_frames=16
+b148707f3a377a7861e7ffecccacec746e23d7e03d49e59140747ded6fa740f5  /var/lib/plainnvr/qualification-recordings/disposable-qualification-fixture/20261220T051207.mp4
+POST_INTERRUPTION_RECORDING_DECODE_PASS

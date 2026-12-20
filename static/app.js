@@ -1230,6 +1230,24 @@ const ptzHold = new PtzHold(
   }),
   (message) => { $("ptzState").textContent = message; },
 );
+function renderPtzStopFailures() {
+  const panel = $("ptzStopFailures");
+  panel.replaceChildren();
+  panel.hidden = ptzHold.failedStops.size === 0;
+  if (panel.hidden) return;
+  const notice = document.createElement("p");
+  notice.textContent = "Stop needs attention. Retry stops the named camera, including movement from another client.";
+  panel.append(notice);
+  for (const [id, failure] of ptzHold.failedStops) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `Retry Stop: ${failure.camera.name || id}`;
+    button.disabled = failure.retrying;
+    button.addEventListener("click", () => void ptzHold.retryStop(id));
+    panel.append(button);
+  }
+}
+ptzHold.onFailuresChanged = renderPtzStopFailures;
 window.addEventListener("blur", () => ptzHold.cancel());
 window.addEventListener("pagehide", () => ptzHold.cancel());
 document.addEventListener("visibilitychange", () => {
@@ -1240,6 +1258,11 @@ async function sendPtzCommand(action, options = {}) {
   if (action === "stop") ptzHold.cancel();
   const camera = options.camera || selectedLiveCamera();
   if (!camera?.ptz_enabled) return;
+  if (ptzHold.failedStops.has(camera.id)) {
+    if (action === "stop") await ptzHold.retryStop(camera.id);
+    else $("ptzState").textContent = "Retry the pending Stop for this camera before moving.";
+    return;
+  }
   if (zoomActions.has(action) && usesDigitalZoom(camera)) {
     adjustDigitalZoom(action);
     $("ptzState").textContent =

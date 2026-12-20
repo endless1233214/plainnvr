@@ -10,6 +10,7 @@ async function main() {
     executablePath: process.env.BROWSER_PATH || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe" });
   const calls = [], errors = [];
   let releaseMove = null, delayMove = false, token = 0;
+  let failNextStop = false;
   try {
     const page = await browser.newPage({ viewport: { width: 1600, height: 1100 } });
     page.on("pageerror", (error) => errors.push(error.message));
@@ -19,6 +20,10 @@ async function main() {
       if (match) {
         const body = route.request().postDataJSON();
         calls.push({ camera: match[1], ...body });
+        if (body.action === "stop" && failNextStop) {
+          failNextStop = false;
+          return route.fulfill({ status: 503, json: { error: "Synthetic Stop failure" } });
+        }
         if (body.action === "left" && delayMove) {
           delayMove = false;
           await new Promise((resolve) => { releaseMove = resolve; });
@@ -127,8 +132,26 @@ async function main() {
     await page.locator('[data-ptz="stop"]').click();
     await waitCall("stop", from);
     assert.equal(calls.slice(from).find((x) => x.action === "stop").camera, "two");
+    // Failed Stop recovery keeps the original target after changing selection.
+    from = calls.length;
+    await down();
+    await waitCall("left", from);
+    failNextStop = true;
+    await page.evaluate(() => {
+      const select = document.getElementById("liveCamera");
+      select.value = "one";
+      select.dispatchEvent(new Event("change"));
+    });
+    await page.mouse.up();
+    const retry = page.getByRole("button", { name: "Retry Stop: two", exact: true });
+    await retry.waitFor({ state: "visible" });
+    from = calls.length;
+    await retry.click();
+    await waitCall("stop", from);
+    assert.deepEqual(calls.slice(from).find((x) => x.action === "stop"), { camera: "two", action: "stop" });
+    await page.waitForFunction(() => document.getElementById("ptzStopFailures").hidden);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ result: "PASS", browser: browser.version(), cases: 11,
+    console.log(JSON.stringify({ result: "PASS", browser: browser.version(), cases: 12,
       movementCommands: calls.filter((x) => x.action === "left").length,
       stopCommands: calls.filter((x) => x.action === "stop").length }));
   } finally {

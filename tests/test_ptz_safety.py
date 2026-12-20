@@ -116,6 +116,25 @@ class PtzSafetyTests(unittest.TestCase):
             self.command({"action": "left"}, dispatch=uncertain)
         self.assertEqual([p["action"] for _, p in self.calls], ["left", "stop"])
 
+    def test_pending_control_remains_visible_during_automatic_stop(self):
+        def checking(camera, payload, before_move=None):
+            if payload["action"] == "stop":
+                self.assertTrue(self.safety.has_pending_control(camera["id"]))
+            return self.dispatch(camera, payload)
+        self.command({"action": "left"}, dispatch=checking)
+        self.timers[-1].fire()
+        self.assertFalse(self.safety.has_pending_control(self.camera["id"]))
+
+    def test_pending_control_remains_visible_during_uncertain_delivery_stop(self):
+        def uncertain(camera, payload, before_move=None):
+            if payload["action"] != "stop":
+                raise RuntimeError("response lost")
+            self.assertTrue(self.safety.has_pending_control(camera["id"]))
+            return self.dispatch(camera, payload)
+        with self.assertRaisesRegex(RuntimeError, "response lost"):
+            self.command({"action": "left"}, dispatch=uncertain)
+        self.assertFalse(self.safety.has_pending_control(self.camera["id"]))
+
     def test_stop_invalidates_queued_work_while_move_response_is_delayed(self):
         entered, release, stopped = threading.Event(), threading.Event(), threading.Event()
         token = self.lease()
@@ -158,6 +177,28 @@ class PtzSafetyTests(unittest.TestCase):
             self.command({"action": "left", "duration_ms": "invalid"})
         self.assertFalse(timer.cancelled)
         timer.fire()
+        self.assertEqual(self.calls[-1][1]["action"], "stop")
+
+    def test_new_lease_or_destination_cannot_cancel_legacy_expiry(self):
+        for action in ("lease", "home", "preset"):
+            with self.subTest(action=action):
+                self.command({"action": "left", "continuous": True})
+                timer = self.timers[-1]
+                with self.assertRaisesRegex(ValueError, "still stopping"):
+                    self.command({"action": action})
+                self.assertFalse(timer.cancelled)
+                timer.fire()
+                self.assertEqual(self.calls[-1][1]["action"], "stop")
+        self.assertEqual([p["action"] for _, p in self.calls], ["left", "stop"] * 3)
+
+    def test_disabled_camera_still_stops_previously_captured_motion(self):
+        self.command({"action": "left"})
+        captured = []
+        def stop(camera, payload, before_move=None):
+            captured.append(camera)
+            return self.dispatch(camera, payload)
+        self.command({"action": "stop"}, {**self.camera, "ptz_enabled": False}, stop)
+        self.assertTrue(captured[0]["ptz_enabled"])
         self.assertEqual(self.calls[-1][1]["action"], "stop")
 
     def test_legacy_iphone_continuous_is_capped_without_creating_a_lease(self):

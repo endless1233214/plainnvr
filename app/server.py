@@ -1062,11 +1062,19 @@ ptz_safety = PtzSafety()
 
 
 def run_ptz_command(camera, payload):
+    if (str(payload.get("action", "")).strip().lower() == "stop"
+            and ptz_safety.has_pending_control(camera.get("id"))):
+        # Configuration may have changed drivers since this gesture started.
+        # Stop belongs to the captured camera/driver, not the current settings.
+        return ptz_safety.run(camera, payload, _dispatch_ptz_command, PTZ_MOVE_VECTORS)
     if camera.get("ptz_type") == "onvif":
         discovery = camera.get("onvif") or {}
-        if discovery.get("success") and discovery.get("ptz_supported") is False:
+        if (str(payload.get("action", "")).strip().lower() != "stop"
+                and discovery.get("success") and discovery.get("ptz_supported") is False):
             raise ValueError("This ONVIF camera does not advertise PTZ support.")
         return ptz_safety.run(camera, payload, _dispatch_ptz_command, PTZ_MOVE_VECTORS)
+    if ptz_safety.has_pending_control(camera.get("id")):
+        raise ValueError("Previous PTZ driver is still active or stopping. Retry Stop before moving.")
     return _dispatch_ptz_command(camera, payload)
 
 

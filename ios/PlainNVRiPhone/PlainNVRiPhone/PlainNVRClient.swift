@@ -271,7 +271,7 @@ final class PlainNVRClient {
                 presetToken: presetToken,
                 lease: lease,
                 sequence: sequence
-            )
+            ), retryTransientErrors: false
         )
     }
 
@@ -279,7 +279,8 @@ final class PlainNVRClient {
         let response: PTZLeaseResponse = try await post(
             "/api/cameras/\(cameraID)/ptz",
             body: PTZCommandRequest(action: "lease", speed: 0, durationMs: 0,
-                                    continuous: nil, presetToken: nil, lease: nil, sequence: nil)
+                                    continuous: nil, presetToken: nil, lease: nil, sequence: nil),
+            retryTransientErrors: false
         )
         return response.lease
     }
@@ -331,13 +332,15 @@ final class PlainNVRClient {
     }
 
     private func post<T: Decodable, Body: Encodable>(
-        _ path: String, body: Body, timeout: TimeInterval? = nil
+        _ path: String, body: Body, timeout: TimeInterval? = nil, retryTransientErrors: Bool = true
     ) async throws -> T {
-        try await request(path, method: "POST", bodyData: encoder.encode(body), timeout: timeout)
+        try await request(path, method: "POST", bodyData: encoder.encode(body), timeout: timeout,
+                          retryTransientErrors: retryTransientErrors)
     }
 
     private func request<T: Decodable>(
-        _ path: String, method: String, bodyData: Data?, timeout: TimeInterval? = nil
+        _ path: String, method: String, bodyData: Data?, timeout: TimeInterval? = nil,
+        retryTransientErrors: Bool = true
     ) async throws -> T {
         guard let url = absoluteURL(for: path) else {
             throw PlainNVRClientError.invalidServerURL
@@ -358,7 +361,7 @@ final class PlainNVRClient {
 
         let data: Data
         let response: URLResponse
-        (data, response) = try await responseData(for: request)
+        (data, response) = try await responseData(for: request, retryTransientErrors: retryTransientErrors)
         guard let httpResponse = response as? HTTPURLResponse else {
             throw PlainNVRClientError.invalidResponse
         }
@@ -377,7 +380,7 @@ final class PlainNVRClient {
         return try decoder.decode(T.self, from: data)
     }
 
-    private func responseData(for request: URLRequest) async throws -> (Data, URLResponse) {
+    private func responseData(for request: URLRequest, retryTransientErrors: Bool) async throws -> (Data, URLResponse) {
         for attempt in 0..<2 {
             do {
                 return try await session.data(for: request)
@@ -385,7 +388,9 @@ final class PlainNVRClient {
                 if Task.isCancelled || error.code == .cancelled {
                     throw CancellationError()
                 }
-                if traffic == .regular && attempt == 0 && Self.shouldRetry(error) {
+                // PTZ delivery can be uncertain after a transport error. Only
+                // deliberate gesture/coordinator/user actions may issue it again.
+                if retryTransientErrors && traffic == .regular && attempt == 0 && Self.shouldRetry(error) {
                     try await Task.sleep(nanoseconds: 350_000_000)
                     continue
                 }
