@@ -1,0 +1,36 @@
+{
+  "component": {
+    "only_libxml_changed": true,
+    "ordinary_api_pass": true,
+    "native_ui_pass": true,
+    "recorder_pid_unchanged": true,
+    "sandboxed_renderers": 3,
+    "current_libxml_processes": 2,
+    "scope": "Disposable component integration; exact successor and custom old-header allocations remain unqualified."
+  },
+  "native_ui": {
+    "valid_direct_librsvg_render": true,
+    "pixel_dimensions_and_color": true,
+    "ordinary_mime_database": true,
+    "actual_libxml_loaded": true,
+    "libxml_sha256": "3ffa1ff75cb823b8a965d7b10a16917787953e994fbd3c81b0d686094ec1a603",
+    "scope": "Actual shipped librsvg API and update-mime-database; frozen GdkPixbuf SVG loader absent. Small valid local data; custom old-header allocations remain unqualified."
+  },
+  "openbox": {
+    "ordinary_openbox_config_parse_save": true,
+    "actual_corrected_libxml_loaded": true,
+    "scope": "Temporary valid configuration only; no active window-manager configuration modified."
+  },
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "old_completed_recordings": 676,
+  "after_completed_recordings": 685,
+  "recent_segments": 13,
+  "privacy": "Private configuration/table fingerprints remain local; no production data or physical camera used."
+}

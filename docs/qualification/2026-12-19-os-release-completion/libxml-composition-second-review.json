@@ -1,0 +1,84 @@
+{
+  "review": "independent parent-delegated agent source composition review; not protected human approval",
+  "status": "suitable for isolated compilation and ordinary qualification in reviewed shipped consumer scope; unrestricted old-header/custom consumer ABI compatibility not established",
+  "patches": [
+    {
+      "advisory": "CVE-2026-6653",
+      "production_patch_sha256": "c3776aabd29c637a6765710791a384d48f7cfb886ad15e7d1d03c4d18c4786ab"
+    },
+    {
+      "advisory": "CVE-2026-76781",
+      "production_patch_sha256": "4025b740fbc979e1437e2812c395b2fe6f0ec4845e58d16575b9c562c8dfb4f6"
+    },
+    {
+      "advisory": "CVE-2026-86138",
+      "production_patch_sha256": "ca5c428e492caa3a926b65a9db542262e53d333089fdfd51faf0b406f553f863"
+    },
+    {
+      "advisory": "CVE-2026-86140",
+      "production_patch_sha256": "482e22abaf6ed454608e69f16e82553f0b2c12074e4d054f460974da00b01266"
+    },
+    {
+      "advisory": "CVE-2026-86142",
+      "production_patch_sha256": "6e5bdf3f99d02f91fcbeee5502d57da0e226c7c6c1c095a3c04195998b4060eb"
+    },
+    {
+      "advisory": "CVE-2026-86143",
+      "production_patch_sha256": "4bf59c1271e13706dc20d0e967dc88db6921776d15c3c0e60e8be09159986e3c"
+    },
+    {
+      "advisory": "CVE-2026-86144",
+      "production_patch_sha256": "2016c4678f14cb0ff4c3aebc208c53fffc30e8f80c76c24b5bc6d7846fa7ab4d"
+    }
+  ],
+  "files": [
+    {
+      "path": "libxml2/vendor-corrected-v2/entities.c",
+      "sha256": "b42d3fc12e02bc753af00df564d0cda0a963e22ca09749f4137d5a1e8a569b92"
+    },
+    {
+      "path": "libxml2/vendor-corrected-v2/parserInternals.c",
+      "sha256": "cbd5ef34fc1ca5ac4d0de10cf5a91b1d88a1a7bd3322bfb68daf1b8791555049"
+    },
+    {
+      "path": "libxml2/vendor-corrected-v2/parser.c",
+      "sha256": "de7eeb2158753852101aa48fdd181c18dd1402751b262311fbac6cb050f05ea6"
+    },
+    {
+      "path": "libxml2/vendor-corrected-v2/include/libxml/entities.h",
+      "sha256": "334d50e6be9ed5119619e80bd90a795ef39bd57d17607981a0a4ab82e95b4516"
+    },
+    {
+      "path": "libxml2/vendor-corrected-v2/include/libxml/parser.h",
+      "sha256": "dbae0216fb12bf23e9755bbe2f2794905832df52484f430b053751b07ed82878"
+    },
+    {
+      "path": "librsvg/exact/rsvg/src/xml/mod.rs",
+      "sha256": "7f3b17eddb9c0425e0192b4268b08fd7f4c26a232439e970e5f74e8e0f61af4a"
+    },
+    {
+      "path": "librsvg/exact/rsvg/src/xml/xml2.rs",
+      "sha256": "49514a447fef6828423cb7119f6ede2f53137872f5035de63902c4fddd76a2c1"
+    }
+  ],
+  "native_consumer_inventory_sha256": "25169de6da65eaf2377ff304cd900c56a64eb666f25cdf66ccfe66d49e078369",
+  "abi": "6653 appends to public xmlEntity and xmlParserInput: prefix offsets preserved, aggregate size changed. Library allocated objects remain appropriate; old-header consumer-owned/embedded allocations cannot be presumed compatible.",
+  "consumer_evidence": [
+    "librsvg xml2.rs line20 uses opaque gpointer; mod.rs line383 calls xmlNewEntity",
+    "openbox, shared-mime reviewed sources contain no direct allocation of either changed struct",
+    "xmlCreateEntity, xmlCopyEntity, xmlNewInputStream allocate and zero using new sizeof",
+    "LLVM direct import inventory exposes document/tree APIs; no entity/input constructor or explicit allocation inference beyond that inventory"
+  ],
+  "qualification_requirements": [
+    "ordinary internal entities/substitution and entity-table copy",
+    "custom input loader using library constructors only",
+    "ordinary SVG/MIME/Openbox consumers and isolated compositor rendering",
+    "existing parser flags, catalog and output APIs"
+  ],
+  "limits": [
+    "No malformed/security reproduction fixtures",
+    "No assertion that all libxml advisories are corrected",
+    "Additional/dlopen/custom consumers remain separately scoped",
+    "No official signing, risk acceptance or release approval"
+  ]
+}

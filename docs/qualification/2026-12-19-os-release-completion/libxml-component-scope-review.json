@@ -1,0 +1,46 @@
+{
+  "scope": "frozen revision26 root/installed libxml2 component; no source joins in offline/GTK/text inventories",
+  "library_sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+  "dpkg_manifest_sha256": "bbfc7ec0983f1f58e9dec29da4999d32df2443b530be1bd75e9fbffda2b76431",
+  "root_filelist_sha256": "f6e4629ff88622d44366d289162b53412baf70b9dab99e6012d29d2247d6b84e",
+  "absent_affected_artifacts": [
+    "xmlcatalog utility",
+    "Python libxml2.py/libxml2mod binding"
+  ],
+  "present_distinct_helper": {
+    "path": "usr/sbin/update-xmlcatalog",
+    "language": "Perl",
+    "sha256": "66a7ee901314863c9f2f3e6bd891af9bf73a216ad97ce9bf998311284102ea1f"
+  },
+  "present_distinct_introspection": "libxml2-2.0.typelib is present; this is not the CPython libxml2mod SAX binding containing python/libxml.c callback",
+  "references": [
+    {
+      "url": "https://raw.githubusercontent.com/GNOME/libxml2/f41e1865781f74d1cadfe2fbdfeefed946026f12/python/libxml.c",
+      "file": "python-libxml.c",
+      "sha256": "c3e9fd94702702f1aacbc8474b233a14e8257748ea3dce03b15d39d3145d0de6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GNOME/libxml2/c2e233fc1b341685fc99621b2768b503f777a72e/xmlcatalog.c",
+      "file": "xmlcatalog.c",
+      "sha256": "30bf8d910caf31f7ee153b992f7a847d4634cfdaf5d4183525b115bc7842883b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GNOME/libxml2/v2.9.14/Makefile.am",
+      "file": "Makefile.am",
+      "sha256": "1b2b0d5da79cbf00702764672f3c02bc65db7c41446e4063f3c2b100d62d2faf"
+    }
+  ],
+  "findings": [
+    {
+      "advisory": "CVE-2026-11979",
+      "disposition": "excluded affected utility",
+      "reason": "Upstream correction and build target bind usershell to xmlcatalog.c utility; exact root file list and package scope lack xmlcatalog. update-xmlcatalog is a distinct Perl script."
+    },
+    {
+      "advisory": "CVE-2026-74860",
+      "disposition": "excluded affected Python binding",
+      "reason": "Upstream correction is confined to python/libxml.c Python SAX callback. Neither Python libxml2 wrapper nor libxml2mod extension is shipped. Native library and GI typelib remain reviewed separately."
+    }
+  ],
+  "limits": "These component exclusions do not classify the libxml2 library as fixed or clear the other16 libxml2 advisories. Reopen for utility/Python binding additions or different installer/source inventories."
+}

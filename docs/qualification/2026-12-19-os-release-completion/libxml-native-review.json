@@ -1,0 +1,240 @@
+{
+  "source_authentication": {
+    "inrelease_sha256": "40ae4eece3e016a0b62b21c180af9aacd378cc8498a3bf807ab8f7346bb8f864",
+    "sources_sha256": "926b16d88818e3a8fb1899b7ba8bad93c6de732d6a829bc859adbb6ee05511fb",
+    "trixie_inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "trixie_sources_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+    "sources": [
+      {
+        "source": "openbox",
+        "version": "3.6.1-12",
+        "status": "authenticated index and exact source files; extracted Debian patchset",
+        "files": [
+          {
+            "file": "openbox_3.6.1-12.dsc",
+            "sha256": "1c5ab30037a750464d08c2a78b1cd93fcaeb5947e99d4838535a63e52fcdf3f2",
+            "size": 2301
+          },
+          {
+            "file": "openbox_3.6.1.orig.tar.gz",
+            "sha256": "8b4ac0760018c77c0044fab06a4f0c510ba87eae934d9983b10878483bde7ef7",
+            "size": 962665
+          },
+          {
+            "file": "openbox_3.6.1-12.debian.tar.xz",
+            "sha256": "cf7c2fe6e9f31a46c2955d78ea8b301072742e954e16bc4d7f86b6b5cf312775",
+            "size": 60248
+          }
+        ],
+        "source_tree": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/parent-libxml-source/openbox/exact"
+      },
+      {
+        "source": "librsvg",
+        "version": "2.60.0+dfsg-1+deb13u1",
+        "status": "authenticated index and exact source files; extracted Debian patchset",
+        "files": [
+          {
+            "file": "librsvg_2.60.0+dfsg-1+deb13u1.dsc",
+            "sha256": "1653a531d1e0374318197cc008c3b9a4286d5e178d34c52a38f2b867d4f56fc2",
+            "size": 3089
+          },
+          {
+            "file": "librsvg_2.60.0+dfsg.orig.tar.xz",
+            "sha256": "1b9f126ad3115e4126c682f3011023a05dcf19a69e5e878fbffb420ade671b81",
+            "size": 6735208
+          },
+          {
+            "file": "librsvg_2.60.0+dfsg-1+deb13u1.debian.tar.xz",
+            "sha256": "8ba361c954a3337a0257ce46960bfc874c99912381b9342a475db6c6422203bf",
+            "size": 10833628
+          }
+        ],
+        "source_tree": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/parent-libxml-source/librsvg/exact"
+      },
+      {
+        "source": "libxml2",
+        "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+        "status": "authenticated index and exact source files; extracted Debian patchset",
+        "files": [
+          {
+            "file": "libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3.dsc",
+            "sha256": "04b1da890535b11e3db231f39114ee09e643badceff79441d749d0ca78efaaa5",
+            "size": 3085
+          },
+          {
+            "file": "libxml2_2.12.7+dfsg+really2.9.14.orig.tar.xz",
+            "sha256": "4fe913dec8b1ab89d13b489b419a8203176ea39e931eaa0d25b17eafb9c279e9",
+            "size": 2351200
+          },
+          {
+            "file": "libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3.debian.tar.xz",
+            "sha256": "3b6d265f482d6a8fbe3c056d2006fb3b563b4a838f7258b388ac5f0b29206921",
+            "size": 58040
+          }
+        ],
+        "source_tree": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/parent-libxml-source/libxml2/exact"
+      },
+      {
+        "source": "shared-mime-info",
+        "version": "2.4-5",
+        "status": "authenticated index and exact source files; extracted Debian patchset",
+        "files": [
+          {
+            "file": "shared-mime-info_2.4-5.dsc",
+            "sha256": "daadcf9aadf96cb45875856d8046f692d1e563bda5687150d993f9deba274a39",
+            "size": 2237
+          },
+          {
+            "file": "shared-mime-info_2.4.orig.tar.bz2",
+            "sha256": "32dc32ae39ff1c1bf8434dd3b36770b48538a1772bc0298509d034f057005992",
+            "size": 7096347
+          },
+          {
+            "file": "shared-mime-info_2.4-5.debian.tar.xz",
+            "sha256": "10eceaa29c5927dcc9cc9ba419f7bbdee68542cc5cfb3be15dde3e36735a3206",
+            "size": 10812
+          }
+        ],
+        "source_tree": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/parent-libxml-source/shared-mime-info/exact"
+      }
+    ]
+  },
+  "native_consumers": {
+    "scope": "exact frozen ELF direct dependencies; does not enumerate all dynamic loading/GI bindings or classify input reachability",
+    "scanned_elf_files": 2349,
+    "consumers": [
+      {
+        "path": "usr/bin/update-mime-database",
+        "sha256": "33f5ce2d4f529ea3d433dce6f5378eb7620a6c029367dc5e76b3e3ca541c7923",
+        "imports": [
+          "xmlAddChild",
+          "xmlCheckVersion",
+          "xmlDocCopyNode",
+          "xmlDocGetRootElement",
+          "xmlDocSetRootElement",
+          "xmlFreeDoc",
+          "xmlFreeNode",
+          "xmlGetNsProp",
+          "xmlNewDoc",
+          "xmlNewDocComment",
+          "xmlNewDocNode",
+          "xmlNewNs",
+          "xmlParseFile",
+          "xmlSaveFormatFileEnc",
+          "xmlSetNs",
+          "xmlSetNsProp",
+          "xmlStrcmp",
+          "xmlUnlinkNode"
+        ]
+      },
+      {
+        "path": "usr/lib/x86_64-linux-gnu/librsvg-2.so.2.60.0",
+        "sha256": "d0e99749c78a33cd7f1bd76b1cb5b1953112fc4dc67ccb755e5fbab76658bc94",
+        "imports": [
+          "xmlCreateIOParserCtxt",
+          "xmlCtxtGetLastError",
+          "xmlCtxtUseOptions",
+          "xmlFreeDoc",
+          "xmlFreeNode",
+          "xmlFreeParserCtxt",
+          "xmlInitParser",
+          "xmlNewEntity",
+          "xmlParseDocument",
+          "xmlStopParser"
+        ]
+      },
+      {
+        "path": "usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+        "sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+        "imports": [
+          "xmlAddChild",
+          "xmlCopyNamespace",
+          "xmlDocDumpFormatMemoryEnc",
+          "xmlDocGetRootElement",
+          "xmlDocSetRootElement",
+          "xmlFree",
+          "xmlFreeDoc",
+          "xmlFreeNode",
+          "xmlFreeNs",
+          "xmlNewDoc",
+          "xmlNewNs",
+          "xmlNewProp",
+          "xmlReadMemory",
+          "xmlSetGenericErrorFunc",
+          "xmlStrdup",
+          "xmlUnlinkNode"
+        ]
+      },
+      {
+        "path": "usr/lib/x86_64-linux-gnu/libobt.so.2.0.2",
+        "sha256": "f1071227509c9d5565db0384c05d06198dc99fb3598798271447546b50c10384",
+        "imports": [
+          "xmlDocGetRootElement",
+          "xmlFree",
+          "xmlFreeDoc",
+          "xmlGetLastError",
+          "xmlGetProp",
+          "xmlNodeGetContent",
+          "xmlParseMemory",
+          "xmlReadFile",
+          "xmlResetError",
+          "xmlResetLastError",
+          "xmlSaveFormatFile",
+          "xmlStrcasecmp",
+          "xmlStrcmp",
+          "xmlXIncludeProcessFlags"
+        ]
+      }
+    ]
+  },
+  "independent_source_binary_review": {
+    "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "frozen_library_sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+    "functions": [
+      {
+        "function": "xmlBufferAddHead",
+        "source_file": "tree.c",
+        "source_sha256": "1f7144064291f25fb86be7d8762a38502427bcd4c27501b22ae00bd0cef399b4",
+        "disassembly_sha256": "685c503a72fc8227c3e582bb76990d99cc85b67410922adfb727a73f10cd44f9"
+      },
+      {
+        "function": "xmlTextReaderConstEncoding",
+        "source_file": "xmlreader.c",
+        "source_sha256": "f91a67ee9478f10e8549a5aa708dad3e88e1d5062f6f022d7f2ec51462bbf847",
+        "disassembly_sha256": "f601ca2fdc970ac0c62c7b8a429f54ddee9ff38ae43806857bcad10539b2334e"
+      }
+    ],
+    "scope": "Read-only exact source and actual frozen ELF; no reproduction or runtime execution"
+  },
+  "dispositions": [
+    {
+      "advisory": "CVE-2026-137075",
+      "disposition": "excluded different implementation in exact shipped branch",
+      "reason": "Actual2.9.14 tree.c implementation explicitly terminates resized/copied buffer; newer2.14 storage-less buf.c path is absent. Existing IO-prefix path retains its end terminator."
+    },
+    {
+      "advisory": "CVE-2026-137074",
+      "disposition": "excluded different implementation in exact shipped branch",
+      "reason": "Actual reader encoding accessor checks reader/document/encoding and uses doc->encoding; newer xmlGetActualEncoding input-flags path is absent."
+    },
+    {
+      "advisory": "CVE-2026-86141",
+      "disposition": "excluded specified mechanism in exact shipped branch",
+      "reason": "Independently reviewed source and frozen ELF lack the newer length-field/strlen mechanism. This is not a general allocation-failure safety claim or vendor-fixed status."
+    }
+  ],
+  "limits": "Individual branch/mechanism exclusions only; vendor tracker remains open, unrelated native-library findings remain separate, and exact successor bytes must be rebound.",
+  "independent_regexp_review": {
+    "advisory": "CVE-2026-86141",
+    "package": "libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "frozen_library_sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+    "source_file": "xmlregexp.c",
+    "source_sha256": "9797ed1759f1a0d03c9e67cdb017095c60159ed7566995621b65ec37bcf9ac16",
+    "source_lines": "717-731",
+    "disassembly_file": "xmlRegexpCompile-frozen-disassembly.txt",
+    "disassembly_sha256": "0cc94ddfe838ee8bf6de4af5042f3659d4d1f7c611424f8110b0b9f5c0d1bbd7",
+    "assessment": "Specified strlen(ret->string) / length-field mechanism absent from exact source and actual inlined parser initialization in frozen ELF; source-scope exclusion supported, not vendor-fixed status.",
+    "limits": "No conclusion about unrelated OOM behavior; no allocation-failure test performed; other advisory rows and vendor-open status remain.",
+    "scope": "Read-only source and actual ELF binding; no runtime security reproduction"
+  }
+}

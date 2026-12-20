@@ -1,0 +1,16 @@
+{
+  "source": "https://security.ubuntu.com/ubuntu/dists/noble-security/",
+  "InRelease_sha256": "2c3ed39ade6742a68a7c7d470bf100fe073a58d27fdaee0decd5d9b978a42701",
+  "Sources_xz_sha256": "6755957b05c70d9e89bd990767ef3744aaab3a42d6d7422a3634f1a5e893e07c",
+  "version": "2.9.14+dfsg-1.3ubuntu3.10",
+  "files": [
+    {
+      "name": "libxml2_2.9.14+dfsg-1.3ubuntu3.10.debian.tar.xz",
+      "sha256": "d2d821830eb60edbcfcbe30e2827420e9e439e98c85c812352969cdda764d60b"
+    },
+    {
+      "name": "libxml2_2.9.14+dfsg-1.3ubuntu3.10.dsc",
+      "sha256": "1e2a56b4ae292abd2715b1f411cfa30f1b31ef9013c60d2f906d4a68b165cd4c"
+    }
+  ]
+}
