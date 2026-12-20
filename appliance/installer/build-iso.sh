@@ -151,11 +151,10 @@ for artifact in config/packages.chroot/*.deb; do
     test -n "$package"
     cmp "$artifact" "$package"
 done
-while read -r name version format hash; do
-    set -- $(find binary/pool -type f -name "${name}_*.deb")
-    test "$#" -eq 1
-    cmp "config/packages.chroot/$(basename "$1")" "$1"
-done < "$repo_dir/appliance/installer/chromium-security.lock"
+sh "$security_script" "$security_lock" offline binary > security-inventory/offline-security-packages.txt
+sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" offline binary \
+    > security-inventory/offline-chromium-packages.txt
+cat security-inventory/offline-security-packages.txt security-inventory/offline-chromium-packages.txt
 live_kernel=$(find binary/live -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sed -n 's/^vmlinuz-//p')
 installer_kernel=$(gzip -dc binary/install/initrd.gz | cpio -t 2>/dev/null |
     sed -n 's#^usr/lib/modules/\([^/]*\).*#\1#p' | sort -u)

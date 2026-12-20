@@ -1,0 +1,6 @@
+{
+  "python": "3.13.5",
+  "installed_http_client_sha256": "a6ff99419192585edd6456089fe1719d53600d24350f50981bdb15fd389b503f",
+  "ordinary_protocol_checks": 8,
+  "pass": true
+}

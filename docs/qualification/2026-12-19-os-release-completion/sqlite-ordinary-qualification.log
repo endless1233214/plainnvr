@@ -1,0 +1,61 @@
+lemon-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+lemon_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-0-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-0_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-dev_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-ext-csv-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-ext-csv_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-ext-icu-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-ext-icu_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-tcl-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+libsqlite3-tcl_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+sqlite3-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+sqlite3-doc_3.46.1-7+deb13u2+plainnvr1_all.deb: OK
+sqlite3-tools-dbgsym_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+sqlite3-tools_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+sqlite3_3.46.1-7+deb13u2+plainnvr1_amd64.buildinfo: OK
+sqlite3_3.46.1-7+deb13u2+plainnvr1_amd64.changes: OK
+sqlite3_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+Package: libsqlite3-0
+Version: 3.46.1-7+deb13u2+plainnvr1
+Architecture: amd64
+(Reading database ... 17247 files and directories currently installed.)
+Preparing to unpack libsqlite3-0_3.46.1-7+deb13u2+plainnvr1_amd64.deb ...
+Unpacking libsqlite3-0:amd64 (3.46.1-7+deb13u2+plainnvr1) over (3.46.1-7+deb13u2) ...
+Selecting previously unselected package libsqlite3-dev:amd64.
+Preparing to unpack libsqlite3-dev_3.46.1-7+deb13u2+plainnvr1_amd64.deb ...
+Unpacking libsqlite3-dev:amd64 (3.46.1-7+deb13u2+plainnvr1) ...
+Selecting previously unselected package sqlite3.
+Preparing to unpack sqlite3_3.46.1-7+deb13u2+plainnvr1_amd64.deb ...
+Unpacking sqlite3 (3.46.1-7+deb13u2+plainnvr1) ...
+Setting up libsqlite3-0:amd64 (3.46.1-7+deb13u2+plainnvr1) ...
+Setting up libsqlite3-dev:amd64 (3.46.1-7+deb13u2+plainnvr1) ...
+Setting up sqlite3 (3.46.1-7+deb13u2+plainnvr1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for man-db (2.13.1-1) ...
+/source/sqlite-patches/ordinary-fts.c: In function 'main':
+/source/sqlite-patches/ordinary-fts.c:31:2: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   31 |  if(sqlite3_step(s)!=SQLITE_ROW)fail(db,"api retrieval");sqlite3_finalize(s);
+      |  ^~
+/source/sqlite-patches/ordinary-fts.c:31:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   31 |  if(sqlite3_step(s)!=SQLITE_ROW)fail(db,"api retrieval");sqlite3_finalize(s);
+      |                                                          ^~~~~~~~~~~~~~~~
+PASS MATCH
+PASS NEAR
+PASS prefix
+PASS rank rows and scores
+PASS highlight
+PASS snippet
+PASS typed cursor SQL NULL behavior
+PASS custom auxiliary
+PASS vocabulary internal id
+PASS ordinary transactional update/delete
+PASS backup and restore row preservation
+PASS restored FTS index
+PASS ordinary integrity check
+ORDINARY_FTS_COMPATIBILITY_PASS
+COMPILE_OPTIONS_IDENTICAL
+libsqlite3-0:amd64	3.46.1-7+deb13u2+plainnvr1
+3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)
+1bd2a31c942df2b7a8f3fb497311b9f46e33a7937a848ebac243e5be7ca8e47c  /usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6
+65257c64250604d083dd0b9a4b72d0bea8223989e125654ef46fd85889e93a1d  /work/ordinary-sqlite/check

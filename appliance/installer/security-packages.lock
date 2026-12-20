@@ -20,10 +20,10 @@ xserver-xorg-core 2:21.1.26-1~bpo13+plainnvr1 deb b32c91005c9db048aafdda3c2ff47a
 xserver-xorg-core-udeb 2:21.1.26-1~bpo13+plainnvr1 udeb a253e8168a836cc7219d0af552b4725500153f12632c1d1c805c5a8fc53f01a0
 rauc 1.13-3+deb13u1+plainnvr1 deb 7547b3ae761e183863867f3ec69fae123720e457126f3fedd1853fff0f6127f6
 rauc-service 1.13-3+deb13u1+plainnvr1 deb 696591ef6dc3baca41aa3f1f3bb4b5291c533c34c4cae0552ac417ef1125da9f
-python3.13 3.13.5-2+deb13u5+plainnvr1 deb b33c281ea89c88453a0d7c966e2d0049061c8be1c027eac2608dfd45c2d0eb0a
-python3.13-minimal 3.13.5-2+deb13u5+plainnvr1 deb 0bd010a9f714af4daa1ebd6ed178916976b1cd2dc3721a84bef4e85200e0d97f
-libpython3.13-minimal 3.13.5-2+deb13u5+plainnvr1 deb cc48ec2635f29af7df964b578028d892e1426e386b0d6235fe2a681107ec64d8
-libpython3.13-stdlib 3.13.5-2+deb13u5+plainnvr1 deb 6e4d4c55c63b932ea342fc5d6bceb3eb25d09839e2b310febce2de7d9373b0c2
+python3.13 3.13.5-2+deb13u5+plainnvr2 deb 78add440ab17e8a422dd105048d34daa9a2b8257d9f4ea9bf749dcab001f23bf
+python3.13-minimal 3.13.5-2+deb13u5+plainnvr2 deb 6605255abe241636cf3a806319c8cbe5195d2aebd635f70ffef242280a1c2c9e
+libpython3.13-minimal 3.13.5-2+deb13u5+plainnvr2 deb 85853fd448fdaeadc4ddcb1a1ca79939c57597e1af5efdeb1bd1f2f67eb55ed0
+libpython3.13-stdlib 3.13.5-2+deb13u5+plainnvr2 deb 051032229efa0747d51f0a6aba1cb6782f2aa0224144a116e2b896a0cb5cf5e6
 dbus-udeb 1.16.6-0+deb13u1 udeb f6a05a346c8f214a0ca550edc4ca9186b44681c55f34cc53001cd5fc070fa65c
 libc6-udeb 2.41-12+deb13u6 udeb fed1d251f6d087e9bf82ec8cbd389775e71688bfd3fb823163707d54428c03db
 libdbus-1-3-udeb 1.16.6-0+deb13u1 udeb 24db4d4d54eec5647ebbcd7cbd80fc3799124f3cb59059a03cb97999b75bd407
@@ -34,3 +34,4 @@ libasound2t64 1.2.14-1+deb13u1+plainnvr1 deb 164cac7cfdff2f1eedf3854fd8e37fede0a
 libasound2-data 1.2.14-1+deb13u1+plainnvr1 deb 9f2c702866bebf746c05d62e2d39229ee660a88d10eb8aecebd75adfb95edad4
 libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 udeb 947601e9ee167b7bda0b5ce03bdeaf4c3a3c0d49dbe58e49cbf3bdf8b46911c5
 firmware-intel-misc 20261019-1~bpo13+1 deb c735c0092eec018efda6d97313715cc24abc4f6c108d2691987356dd8a10ccf5
+libsqlite3-0 3.46.1-7+deb13u2+plainnvr1 deb 84f671feed5abc5e9e6f539e04dd7b1f9a364826a15a32de16b3614fae49a569

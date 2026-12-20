@@ -51,6 +51,10 @@ uninterruptible; the post-connect guard still prevents expired movement bytes
 from being sent. Physical timeout compliance, actual overtravel correction and
 physical Stop behavior remain unqualified pending separately authorized hardware
 testing. The approved unleased ONVIF 80–300 ms compatibility policy is unchanged.
+Devices whose movement responses exceed that budget can now report a failed
+command followed by Stop, even if movement was delivered. Hardware acceptance
+must assess usability for such devices; no automatic timeout relaxation or
+owner acceptance of an unmeasured device-specific regression is implied.
 No Apple source bytes changed and its passed CI was not repeated.
 
 The parent independently reviewed the transport changes and reran 41 focused

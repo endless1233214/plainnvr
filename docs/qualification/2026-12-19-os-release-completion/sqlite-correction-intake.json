@@ -1,0 +1,60 @@
+{
+  "source_files": [
+    {
+      "file": "sqlite3_3.46.1-7+deb13u2.dsc",
+      "sha256": "46e1eec171e11108fc436e45309b635b601029726b6ffd3bf435bb474e511638",
+      "size": 2673
+    },
+    {
+      "file": "sqlite3_3.46.1.orig-www.tar.xz",
+      "sha256": "648df41a8e532882b1905df45919aae4bafaf74c455f66bc86f1f52f45c8b8f0",
+      "size": 5861820
+    },
+    {
+      "file": "sqlite3_3.46.1.orig.tar.xz",
+      "sha256": "d0cdd2ece271b29e7ce18095745d892517ee26d0f270065b3a25c2e9eb11639c",
+      "size": 8456776
+    },
+    {
+      "file": "sqlite3_3.46.1-7+deb13u2.debian.tar.xz",
+      "sha256": "59d33bc436258603702bb051d645743ab03612b82f79e7c7d638c65127c21261",
+      "size": 37084
+    }
+  ],
+  "patches": [
+    {
+      "commit": "2f98790dd224128726c92a5771334d50fbab5f3a",
+      "url": "https://github.com/sqlite/sqlite/commit/2f98790dd224128726c92a5771334d50fbab5f3a.patch",
+      "upstream_response_sha256": "0a0e696633ed80f934a94b218636d4f70d02eb590c64a2601f0621007e4aa126",
+      "production_only_patch_sha256": "122bb9f820caec127777ab3ec3bff47d178b8d3ccccfb3b52243eba78118c3de",
+      "files": [
+        "ext/fts5/fts5Int.h",
+        "ext/fts5/fts5_config.c",
+        "ext/fts5/fts5_expr.c",
+        "ext/fts5/fts5_index.c"
+      ],
+      "test_content": "not retained or executed"
+    },
+    {
+      "commit": "2e21a28e8d6f579abceae3e995797a866e83356e",
+      "url": "https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e.patch",
+      "upstream_response_sha256": "104d79ae121b5c9736413ecf684a8fbcd7ac81f7969617983434aeb9f69cc1c0",
+      "production_only_patch_sha256": "aaffc87e42108b05fae7ef350aff66b65dd1de17e4cc34f1f075acc6127fd5b2",
+      "files": [
+        "ext/fts5/fts5_buffer.c",
+        "ext/fts5/fts5_index.c"
+      ],
+      "test_content": "not retained or executed"
+    },
+    {
+      "commit": "028c36f0c9d947aae67fe00aa37b7464c6596d7a",
+      "url": "https://github.com/sqlite/sqlite/commit/028c36f0c9d947aae67fe00aa37b7464c6596d7a.patch",
+      "upstream_response_sha256": "e3b32a94be1f904b073bf45bd0dbac19dab23658bd010dc464d67e19dced9efb",
+      "production_only_patch_sha256": "21f6c5d26375683a9e016db915c370724997e164eb258b83dcf57d3b464e7a50",
+      "files": [
+        "ext/fts5/fts5_main.c"
+      ],
+      "test_content": "not retained or executed"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "qemu": true,
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "backend_executable": "/usr/bin/python3.13",
+  "backend_executable_sha256": "dbd5162493d812f848feceb02d90817a08ed393cad15beb0b2f6325c2ccfbd76",
+  "backend_http": 200,
+  "renderer_sandbox": [
+    {
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    {
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    {
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    }
+  ],
+  "http_client_sha256": "a6ff99419192585edd6456089fe1719d53600d24350f50981bdb15fd389b503f",
+  "source_archive_sha256": "f84abb85f0786598d2ac2f1f985a3779ff2b17decdfb38fab47c01449e22ef52",
+  "runtime_package_version": "3.13.5-2+deb13u5+plainnvr2"
+}

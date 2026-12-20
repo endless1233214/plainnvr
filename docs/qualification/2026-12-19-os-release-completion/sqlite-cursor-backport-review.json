@@ -1,0 +1,26 @@
+{
+  "status": "locally adapted draft for independent compatibility review; no compilation or tests",
+  "advisories": [
+    "CVE-2026-154741",
+    "CVE-2026-152923"
+  ],
+  "upstream": [
+    "028c36f0c9d947aae67fe00aa37b7464c6596d7a",
+    "3504ed01978e059f6cdc1610d91e6ce77b59cd2b"
+  ],
+  "patch_sha256": "a01469b5c8b9aebc74e542cc9f38a08cecb857491210e50490168225dd3e424b",
+  "before_sha256": "7bb92a3d2aac89a5cc81d0bcb04d9885fa5c7ddd6fa2de6c686d8d33b48f6f34",
+  "after_sha256": "f99b9274e650b4938df7c09d744f8a39846b9dcdf42493ccd5d7fa8cab12cba0",
+  "adaptations": [
+    "Place pointer-type constant before callback because older sorter layout differs.",
+    "Use existing sqlite3_result_error API instead of absent newer helper; do not import unrelated error-storage cleanup.",
+    "Retain runtime EOF rejection from3504 rather than replacing it with later assertion only.",
+    "Keep FTS5_PLAN_SPECIAL *id integer path and sqlite3Fts5TableFromCsrid for fts5vocab."
+  ],
+  "qualification_required": [
+    "normal MATCH/NEAR/prefix/rank/highlight/snippet and vocabulary queries",
+    "custom auxiliary API compatibility and SQL-visible hidden-column change",
+    "exact Debian amalgamation generation and unchanged feature flags"
+  ],
+  "apply_log": "patching file ext/fts5/fts5_main.c\n"
+}

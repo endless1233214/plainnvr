@@ -1,0 +1,35 @@
+{
+  "advisories": [
+    "CVE-2026-154739",
+    "CVE-2026-154740",
+    "CVE-2026-154742"
+  ],
+  "source_version": "3.46.1-7+deb13u2",
+  "status": "prepared for independent review, not compiled or runtime qualified",
+  "patch_sha256": "f5cabe5793fa44e8cb9da7210606ad1e2571170d0b3fab2bcdeb6dcbf8e504c8",
+  "adaptation": "One context line retains older *pbBadkey output-parameter API; corrective logic unchanged from two upstream commits.",
+  "files": {
+    "ext/fts5/fts5Int.h": {
+      "before": "d8b05376cdbacb910b17a265ff06dd85bc6c2f06139ecd08ca981af5260ebccc",
+      "after": "8b9a4cfbbf7e415fe4fe1733ac9a9cc6032df07dadb5b5b31e45c03b34fa5f31"
+    },
+    "ext/fts5/fts5_config.c": {
+      "before": "1b742264340c45f17f8fd34b57a831331e2d3f24e1b2b07b403f590416f34992",
+      "after": "8a67d84cef7b381bcf8d99849e80b90ae8ec6cc5f1b04d174f0d0864928babfb"
+    },
+    "ext/fts5/fts5_expr.c": {
+      "before": "a878bfd5353ea88dd4daaf6cb035d5ee31cbeeee5c8ad8ebadd7c5555608fac0",
+      "after": "b46ce4d15b3a0859bab573844edd806547af9c991bf2d43ee61c24d04579e258"
+    },
+    "ext/fts5/fts5_index.c": {
+      "before": "a8cb1edfb4772d6f6d2c5fa417c9802c905e56e420832e216337dad4579455e9",
+      "after": "5cebbfb83c78e406a325a80bccc6df4660437d3982b4bd24f0c7d1963fe17253"
+    },
+    "ext/fts5/fts5_buffer.c": {
+      "before": "944066c45eb5bce6dbe42d9c8dec101aeb7cbbffdc73e4a28e2a15e3d414886f",
+      "after": "b62892d716752072dd5718b88a3e0f782bc99611603793c7bd440f50aae261fb"
+    }
+  },
+  "validation": "patching file ext/fts5/fts5Int.h\npatching file ext/fts5/fts5_config.c\npatching file ext/fts5/fts5_expr.c\npatching file ext/fts5/fts5_index.c\npatching file ext/fts5/fts5_buffer.c\n",
+  "remaining": "CVE-2026-154741 requires separate older cursor/auxiliary semantics and prerequisite review."
+}

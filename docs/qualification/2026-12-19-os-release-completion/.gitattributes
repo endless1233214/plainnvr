@@ -1,1 +1,4 @@
 * text eol=lf
+offline-package-gate-tests.txt -text
+offline-package-gate-independent-tests.txt -text
+sqlite-vm-qualification.json -text

@@ -1,0 +1,19 @@
+# SQLite runtime qualification in disposable browser VM
+
+Completed 2026-12-20 10:55:36 UTC. The disposable QEMU identity was asserted before staging or installing files. This is the existing R26 browser qualification VM with official Chromium 159, previously qualified ALSA and firmware. It is not a new qualified OS release artifact.
+
+Only `libsqlite3-0` changed, from `3.46.1-7+deb13u2` to `3.46.1-7+deb13u2+plainnvr1`. Before/after package inventories prove no development headers, SQL CLI or other package was added. The runtime package SHA-256 is `84f671feed5abc5e9e6f539e04dd7b1f9a364826a15a32de16b3614fae49a569`; installed `libsqlite3.so.0.8.6` is `1bd2a31c942df2b7a8f3fb497311b9f46e33a7937a848ebac243e5be7ca8e47c`.
+
+The unchanged ordinary-check executable was copied from the stopped isolated builder (SHA-256 `65257c64250604d083dd0b9a4b72d0bea8223989e125654ef46fd85889e93a1d`). All 13 ordinary checks passed against the installed library: MATCH, NEAR, prefix, rank, highlight, snippet, typed cursor SQL NULL behavior, custom auxiliary, vocabulary internal integer id, transaction/update/delete, backup/restore, restored FTS and integrity. Python ordinary transactions and two-step backup/restore also passed, with the mapped library path and bytes asserted. These are valid-data compatibility checks, not vulnerability reproductions.
+
+The VM backend and kiosk were restarted. Both remained active; backend HTTP returned 200 and its process mapped the current SQLite library. Three Chromium renderers retained `NoNewPrivs=1` and `Seccomp=2`. This does not repeat or replace complete Chromium media qualification.
+
+All `/etc/plainnvr` file hashes, canonical camera/settings/user row digests, schema and database integrity were preserved. All 398 completed synthetic recordings selected before installation (older than 30 seconds) retained their bytes. At the final check there were 405 completed recordings and 13 segments modified within two minutes. Recording resumed following the deliberate backend restart; this does not claim zero interruption during restart or requalify playback independently.
+
+`lslogins` completed a read operation and `sshd -t` passed. The VM's wtmp database is absent: `/var/lib/wtmpdb/wtmp.db` is a dangling link to `/var/log/wtmp.db`. The lastlog2 database is also absent. No actual native SQLite database read is claimed for those absent stores. Two preexisting `sshd-session` processes retained mappings of the old deleted library; they were not restarted because the assigned integration scope allowed restarting backend and kiosk only. A subsequent successor boot must load its own exact package bytes throughout.
+
+Two harness failures are retained in the raw evidence: an initial assertion incorrectly assumed the wtmp database existed, and the next attempt reached preservation/sandbox checks before discovering curl was absent. The final attempt used existing Python urllib, with no additional package installation. Package installation and the 13 ordinary checks succeeded on their first run; no runtime rebuild or reinstallation was needed for these harness corrections.
+
+`sqlite-vm-qualification.json` binds all raw receipts by SHA-256; sanitized successful logs accompany it. Raw inventories and failed attempts remain under `D:/PlainNVR-024-release-completion-2026-12-19/sqlite-vm/`. Refer to `SQLITE-PACKAGE-QUALIFICATION.md` for build provenance limitations, including reconstructed rather than retained generated FTS source. This integration does not remove those limitations.
+
+No active OS package lock was changed by this work. Independent package/source review, any lock integration and exact successor qualification remain separate. Frozen revisions remain unchanged; no risk acceptance, official signing, publication, physical-camera use or production changes occurred.

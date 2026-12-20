@@ -1,0 +1,63 @@
+{
+  "scope": "Disposable R26 browser QEMU plus official Chromium 159, qualified ALSA and firmware; no successor artifact built",
+  "completed_utc": "2026-12-20T10:55:36Z",
+  "package": "libsqlite3-0_3.46.1-7+deb13u2+plainnvr1_amd64.deb",
+  "package_sha256": "84f671feed5abc5e9e6f539e04dd7b1f9a364826a15a32de16b3614fae49a569",
+  "installed_library_sha256": "1bd2a31c942df2b7a8f3fb497311b9f46e33a7937a848ebac243e5be7ca8e47c",
+  "ordinary_check_sha256": "65257c64250604d083dd0b9a4b72d0bea8223989e125654ef46fd85889e93a1d",
+  "ordinary_checks_passed": 13,
+  "python_transaction_backup_restore": "passed; mapped DSO path and bytes asserted",
+  "package_changes": "Only libsqlite3-0 version changed; no additional packages",
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "preserved_completed_clip_count": 398,
+  "completed_clip_count_after": 405,
+  "recent_segments_after": 13,
+  "services_restarted": [
+    "plainnvr.service",
+    "plainnvr-kiosk@tty1.service"
+  ],
+  "backend_maps_new_library": true,
+  "backend_http_status": 200,
+  "renderer_sandbox": {
+    "count": 3,
+    "Seccomp": 2,
+    "NoNewPrivs": 1
+  },
+  "native_consumers": {
+    "lslogins": "read command exit 0",
+    "old_library_mappings": "Two preexisting sshd-session processes; intentionally not restarted",
+    "lastlog2": "database absent; no native database-read assertion",
+    "sshd": "configuration check exit 0; not a SQLite database-read assertion",
+    "wtmpdb": "database absent: /var/lib/wtmpdb/wtmp.db symlink targets absent /var/log/wtmp.db"
+  },
+  "harness_failures": [
+    "First post-install attempt assumed wtmp database existed; stopped before call; receipt retained",
+    "Second post-install attempt completed preservation/sandbox checks but curl absent; switched to existing Python urllib without package installation"
+  ],
+  "raw_receipts_sha256": {
+    "install.log": "bf875bcaf4daf508287c466ec0d04673a8e69cd5c9d3a81700812798d460eadc",
+    "post-install-attempt1.log": "e2b77839cbf7fd7fd31827132c1c6f35871450d994c3877e6271d348da8ffb29",
+    "post-install-attempt2.log": "7bc74d2365ab57ffcfb04b836d77d316f65d477e1ab789ef0c198fa58ac8e64d",
+    "post-install.log": "ae04f0fdb3c61104267567bb952c20445212affa2c8a04b3b2501a4eb932a39f",
+    "before.json": "fa0fc266741e5e60f65d03f093c3a0110d145dc938fd537beaf6ca0bdfd523f1",
+    "after.json": "eb3214ae85a4a1d9dcac3c0936bcc8e84c14243923cf9a131b19be586e3fb311",
+    "packages-before.txt": "47ede19e14c936f8205d2b51d69eb869d805760079d08772bf744e6ef3c21f6f",
+    "packages-after.txt": "653e2057553f111cd79874bb390644e5195ea2abbadf7da945a1f568e887ff0d",
+    "preserve.py": "f708fb7a3c81a706f75b7eac26f6417be8c693fb3f2cb5ba396969783f2e83da",
+    "check": "65257c64250604d083dd0b9a4b72d0bea8223989e125654ef46fd85889e93a1d"
+  },
+  "limits": [
+    "No physical cameras or production used",
+    "No malformed databases, exploit fixtures or stress tests",
+    "No claim of complete SQLite advisory clearance",
+    "No active OS package lock update",
+    "No independent reviewer approval, release signing or publication represented"
+  ]
+}

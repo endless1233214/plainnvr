@@ -1,0 +1,27 @@
+2026-12-20T10:55:36Z
+NATIVE_WTMPDB_DATABASE_UNAVAILABLE /var/lib/wtmpdb/wtmp.db symlink True resolved /var/log/wtmp.db
+LASTLOG2_DATABASE_PRESENT False
+{
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "old_completed_count": 398,
+  "after_completed_count": 405,
+  "recent_segments": 13
+}
+active
+active
+BACKEND_MAPS_CURRENT_SQLITE_PASS
+SQLITE_CURRENT_PROCESS_COUNT 3 OLD_DELETED_MAPPING_COUNT 2
+OLD_SQLITE_PROCESS_NAMES ['sshd-session', 'sshd-session']
+CHROMIUM_RENDERER_SANDBOX [{'NoNewPrivs': '1', 'Seccomp': '2'}, {'NoNewPrivs': '1', 'Seccomp': '2'}, {'NoNewPrivs': '1', 'Seccomp': '2'}]
+LOCAL_BACKEND_HTTP 200
+fa0fc266741e5e60f65d03f093c3a0110d145dc938fd537beaf6ca0bdfd523f1  before.json
+eb3214ae85a4a1d9dcac3c0936bcc8e84c14243923cf9a131b19be586e3fb311  after.json
+47ede19e14c936f8205d2b51d69eb869d805760079d08772bf744e6ef3c21f6f  packages-before.txt
+653e2057553f111cd79874bb390644e5195ea2abbadf7da945a1f568e887ff0d  packages-after.txt
