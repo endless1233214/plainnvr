@@ -18,8 +18,6 @@ jobs:
   simulator:
     runs-on: macos-26
     timeout-minutes: 40
-    env:
-      IOS_EVIDENCE: ${{ runner.temp }}/plainnvr-ios-evidence
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,10 +25,14 @@ jobs:
           persist-credentials: false
 
       - name: Compile and launch unsigned simulator app
+        env:
+          IOS_EVIDENCE: ${{ runner.temp }}/plainnvr-ios-evidence
         run: bash ios/ci/qualify-simulator.sh
 
       - name: Run host Swift zoom and synthetic PTZ regressions
         if: ${{ !cancelled() }}
+        env:
+          IOS_EVIDENCE: ${{ runner.temp }}/plainnvr-ios-evidence
         run: bash ios/ci/qualify-host-swift.sh
 
       - name: Preserve CI test evidence only
@@ -39,8 +41,8 @@ jobs:
         with:
           name: iphone-simulator-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ env.IOS_EVIDENCE }}/*.log
-            ${{ env.IOS_EVIDENCE }}/*.json
-            ${{ env.IOS_EVIDENCE }}/*.png
+            ${{ runner.temp }}/plainnvr-ios-evidence/*.log
+            ${{ runner.temp }}/plainnvr-ios-evidence/*.json
+            ${{ runner.temp }}/plainnvr-ios-evidence/*.png
           if-no-files-found: error
           retention-days: 7
