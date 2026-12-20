@@ -1,0 +1,7 @@
+active
+active
+renderer=9941 seccomp=2 no_new_privs=1
+f1095b76c1ccb0e86021b751d456295a130683c273bc48819021c454fc79d55d  /usr/lib/chromium/chromium
+df25de1a557f1d038387c6ac8d1937490074121b59c809af07a50a7ba382e336  /usr/lib/chromium/chrome-sandbox
+5736a7bf7691c0c9b334d85675d62d4723ed57c21c30713508fb4a1dee65a5a8  /etc/chromium/policies/managed/plainnvr.json
+DEFAULT_KIOSK_RESTORED_PASS

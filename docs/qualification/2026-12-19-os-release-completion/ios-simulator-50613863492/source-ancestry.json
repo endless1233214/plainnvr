@@ -1,0 +1,15 @@
+{
+  "pr_head": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+  "actual_test_merge": "b10d9197a555674fb4ae2ce5b5df0cfa9fd88e61",
+  "merge_parents": [
+    "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+    "96d91faa7821c7466281d75e4ddac3417ed159b8"
+  ],
+  "matching_ios_subtrees": {
+    "PlainNVRiPhone": "8c80eac6024c665e250958fc021a135efc3977ce",
+    "ci": "eb8ce3391f80b18e6b7ecd2dbcbf66f933fee28b",
+    "tests": "d4c84995758d7dd963df79a5ca0506df92274b57"
+  },
+  "verification": "GitHub REST commit parents and contents/ios entries compared for both source refs",
+  "run_url": "https://github.com/endless1233214/plainnvr/actions/runs/50613863492"
+}

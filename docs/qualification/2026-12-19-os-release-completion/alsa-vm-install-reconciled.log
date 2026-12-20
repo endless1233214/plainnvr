@@ -1,0 +1,41 @@
+libasound2-data_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+libasound2-dev_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-doc_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+libasound2-plugin-smixer-dbgsym_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-plugin-smixer_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2t64-dbgsym_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libatopology-dev_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libatopology2t64-dbgsym_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libatopology2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-udeb_1.2.14-1+deb13u1+plainnvr1_amd64.udeb: OK
+alsa-lib_1.2.14-1+deb13u1+plainnvr1_amd64.buildinfo: OK
+alsa-lib_1.2.14-1+deb13u1+plainnvr1_amd64.changes: OK
+Package: libasound2t64
+Version: 1.2.14-1+deb13u1+plainnvr1
+Architecture: amd64
+Package: libasound2-data
+Version: 1.2.14-1+deb13u1+plainnvr1
+Architecture: all
+Package: libasound2-udeb
+Version: 1.2.14-1+deb13u1+plainnvr1
+Architecture: amd64
+libasound2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-data_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+(Reading database ... 57723 files and directories currently installed.)
+Preparing to unpack libasound2-data_1.2.14-1+deb13u1+plainnvr1_all.deb ...
+Unpacking libasound2-data (1.2.14-1+deb13u1+plainnvr1) over (1.2.14-1+deb13u1) ...
+Preparing to unpack libasound2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb ...
+Unpacking libasound2t64:amd64 (1.2.14-1+deb13u1+plainnvr1) over (1.2.14-1+deb13u1+plainnvr1) ...
+Setting up libasound2-data (1.2.14-1+deb13u1+plainnvr1) ...
+Setting up libasound2t64:amd64 (1.2.14-1+deb13u1+plainnvr1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+PASS fixture_null
+PASS fixture_route
+PASS fixture_sparse
+PASS three ordinary control identifiers
+libasound2-data	1.2.14-1+deb13u1+plainnvr1
+libasound2t64:amd64	1.2.14-1+deb13u1+plainnvr1
+38b0a87fd926415020c79e01c73af1df0447bef0ea008945c18a598a7fc01b76  /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+active
+active

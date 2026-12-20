@@ -1,0 +1,108 @@
+{
+  "run_id": 50613863492,
+  "artifact_id": 17361431205,
+  "artifact_sha256": "52a141e75a492102788a6e2f302513fcbd35ae62b0c1d0790babe99618f2e342",
+  "zip_bytes": 97742,
+  "files": [
+    {
+      "name": "host-swift-result.json",
+      "sha256": "ff62ed8e764ba1a2a0d0a6d4d3cf86a615ce52bb4e88ae5892486ce0cc053e25",
+      "bytes": 124
+    },
+    {
+      "name": "ptz-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "ptz-fixture.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "fresh-defaults.json",
+      "sha256": "0ede95b4e925fbe82e6c990034add13e9ce6b5936ba9a311e291c7f7b3f8b6d4",
+      "bytes": 74
+    },
+    {
+      "name": "ptz-tests.log",
+      "sha256": "7d558938b6c016c266cca777e469f611fd6004834baf7b1e01b2fb950eaa0704",
+      "bytes": 440
+    },
+    {
+      "name": "simulator-boot-status.log",
+      "sha256": "8de507c109165b73d9ad2c8185079c197a647150d1f0b8738d47989b487bfba3",
+      "bytes": 6739
+    },
+    {
+      "name": "simulator-boot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "simulator-build-identity.json",
+      "sha256": "76194faff6af9d033b666290db84094f0c56bb20892b530881360301f761c2e3",
+      "bytes": 350
+    },
+    {
+      "name": "simulator-build.log",
+      "sha256": "4c394a09c0b6244f61694f7896e208f3996da85af4df1b03c863c5b262d96fcd",
+      "bytes": 80988
+    },
+    {
+      "name": "simulator-install.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "simulator-launch.log",
+      "sha256": "fdc43facdb65f53f2940944ae2c41f444905fb7a5d1684b332555e4471409cb2",
+      "bytes": 37
+    },
+    {
+      "name": "simulator-login.png",
+      "sha256": "91594d1106db28e6526496378dc12afce519b258eb7c8569bc6f3fb8e653aac2",
+      "bytes": 134533
+    },
+    {
+      "name": "simulator-process.log",
+      "sha256": "783a4b85f9a22cb7c65ebab506a57210a20bc60fb167a1b74b27b546b8d9f118",
+      "bytes": 11690
+    },
+    {
+      "name": "simulator-result.json",
+      "sha256": "399523a15b628c7ac8fb0904e217afdd7fef68c2b0aa34abf7cead19de7c28b2",
+      "bytes": 197
+    },
+    {
+      "name": "simulator-screenshot.log",
+      "sha256": "48c5869f9a4f497ec8cbf0a58b3f0dacc7e1516f05df5d679a51956e83980834",
+      "bytes": 240
+    },
+    {
+      "name": "simulator-selection.json",
+      "sha256": "963e828f39169906872a50c661ebe08c888ad11dfd0b95ca402a846a3a532579",
+      "bytes": 164
+    },
+    {
+      "name": "swift-version.log",
+      "sha256": "5fa4b669e41b23b9ad0760253d062493487f93cf5d8ad8c44f0d4fd635137499",
+      "bytes": 128
+    },
+    {
+      "name": "xcode-version.log",
+      "sha256": "18730ed2ae28a2c9cf0c2d5db549033a4f07089331391a7133b7b32187454fa9",
+      "bytes": 32
+    },
+    {
+      "name": "zoom-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "zoom-tests.log",
+      "sha256": "e81f1a161be3c987e98157ea33d14f852837633494dcf7992efdf75ecc54e391",
+      "bytes": 33
+    }
+  ]
+}

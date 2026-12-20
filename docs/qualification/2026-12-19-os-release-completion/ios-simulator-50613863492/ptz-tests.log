@@ -1,0 +1,7 @@
+PASS fresh defaults have no network target
+PASS renewable hold, sequence, bounded duration and scoped release
+PASS release before delayed lease sends no movement
+PASS camera switching stops captured camera before pending response
+PASS failed-Stop hold and captured explicit retry after camera switch
+PASS dropped movement response is not automatically retried
+PASS 6 host Swift PTZ/default-state scenarios; no physical-camera qualification

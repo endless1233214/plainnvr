@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "passed": true,
+  "scope": "macOS-host Swift model/client tests and loopback API; not physical PTZ"
+}

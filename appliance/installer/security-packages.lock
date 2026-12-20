@@ -30,3 +30,6 @@ libdbus-1-3-udeb 1.16.6-0+deb13u1 udeb 24db4d4d54eec5647ebbcd7cbd80fc3799124f3cb
 libzstd1-udeb 1.5.7+dfsg-1+deb13u1 udeb 0de9c03a7fb57db88c55586d97e527c41b36e5165868e5356f2e49c7a6ba0dcd
 libtalloc2 2:2.6.0+samba4.22.11+dfsg-0+deb13u3 deb b9d4d01ff95dedc49c9b41d394da4b81757593044be2d50011ac1f56fde7b390
 libwbclient0 2:4.22.11+dfsg-0+deb13u3 deb 6fbbed9f8fda824b0aa5fe3c6d3ad86c12d3d68c476bb1d828a851fc31251cb1
+libasound2t64 1.2.14-1+deb13u1+plainnvr1 deb 164cac7cfdff2f1eedf3854fd8e37fede0a47473dea931afc2f2837dc5652484
+libasound2-data 1.2.14-1+deb13u1+plainnvr1 deb 9f2c702866bebf746c05d62e2d39229ee660a88d10eb8aecebd75adfb95edad4
+libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 udeb 947601e9ee167b7bda0b5ce03bdeaf4c3a3c0d49dbe58e49cbf3bdf8b46911c5

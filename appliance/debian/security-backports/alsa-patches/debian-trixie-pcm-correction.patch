@@ -1,0 +1,72 @@
+--- a/src/pcm/pcm_route.c
++++ b/src/pcm/pcm_route.c
+@@ -1090,6 +1090,11 @@
+ 		}
+ 		if (cchannel + 1 > csize)
+ 			csize = cchannel + 1;
++		if (csize > 1024) {
++			SNDERR("route: client channel %d exceeds max (1024)",
++			       cchannel);
++			return -EINVAL;
++		}
+ 		if (snd_config_get_type(in) != SND_CONFIG_TYPE_COMPOUND)
+ 			return -EINVAL;
+ 		snd_config_for_each(j, jnext, in) {
+@@ -1105,6 +1110,11 @@
+ 			}
+ 			if (schannel + 1 > ssize)
+ 				ssize = schannel + 1;
++			if (ssize > 1024) {
++				SNDERR("route: slave channel %d exceeds max (1024)",
++				       schannel);
++				return -EINVAL;
++			}
+ 		}
+ 	}
+ 	if (csize == 0 || ssize == 0) {
+--- a/src/pcm/pcm_multi.c
++++ b/src/pcm/pcm_multi.c
+@@ -1084,7 +1084,7 @@
+ 	snd_pcm_multi_t *multi;
+ 	unsigned int i;
+ 	snd_pcm_stream_t stream;
+-	int err;
++	int err = -EINVAL;
+ 
+ 	assert(pcmp);
+ 	assert(slaves_count > 0 && slaves_pcm && schannels_count);
+@@ -1121,18 +1121,28 @@
+ 	}
+ 	for (i = 0; i < channels_count; ++i) {
+ 		snd_pcm_multi_channel_t *bind = &multi->channels[i];
+-		assert(sidxs[i] < (int)slaves_count);
+-		assert(schannels[i] < schannels_count[sidxs[i]]);
++		if (sidxs[i] < 0) {
++			bind->slave_idx = -1;
++			continue;
++		}
++		if (sidxs[i] >= (int)slaves_count) {
++			SNDERR("multi: ch %d invalid slave idx %d",
++			       i, sidxs[i]);
++			goto out;
++		}
++		if (schannels[i] >= schannels_count[sidxs[i]]) {
++			SNDERR("multi: ch %d channel %d out of range",
++			       i, schannels[i]);
++			goto out;
++		}
+ 		bind->slave_idx = sidxs[i];
+ 		bind->slave_channel = schannels[i];
+-		if (sidxs[i] < 0)
+-			continue;
+-	}
+-	multi->channels_count = channels_count;
++	}
+ 
+ 	err = snd_pcm_new(&pcm, SND_PCM_TYPE_MULTI, name, stream,
+ 			  multi->slaves[0].pcm->mode);
+ 	if (err < 0) {
++out:
+ 		free(multi->slaves);
+ 		free(multi->channels);
+ 		free(multi);

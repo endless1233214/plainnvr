@@ -1,0 +1,26 @@
+{
+  "version": "1.2.16.1-3",
+  "source_index_sha256": "edffbaa4c33ec4f8dd861d897a7a1829ee8ded6df248aa536508b3fdcfbd082a",
+  "files": [
+    {
+      "name": "alsa-lib_1.2.16.1-3.dsc",
+      "sha256": "86ca3b68b9606d8317578b10c1e543935d092443ba05498dd27704da7d1679b8",
+      "bytes": 2939
+    },
+    {
+      "name": "alsa-lib_1.2.16.1.orig.tar.bz2",
+      "sha256": "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e",
+      "bytes": 1130309
+    },
+    {
+      "name": "alsa-lib_1.2.16.1.orig.tar.bz2.asc",
+      "sha256": "264de7f0dcfbd920388a3130d603f8984e3a17cb6067e564b0be8e6e41cd9d84",
+      "bytes": 833
+    },
+    {
+      "name": "alsa-lib_1.2.16.1-3.debian.tar.xz",
+      "sha256": "7f3024078cc3d4e97bcdece7d414ac2a8d4f4c5ad5b21a46b7442231988145df",
+      "bytes": 39524
+    }
+  ]
+}

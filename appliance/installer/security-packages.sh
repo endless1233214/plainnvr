@@ -104,7 +104,7 @@ PY
         while read -r name version format hash; do
             [ "$format" = udeb ] || continue
             case "$profile:$name" in
-                *:libc6-udeb|*:libzstd1-udeb|*:libexpat1-udeb) ;;
+                *:libc6-udeb|*:libzstd1-udeb|*:libexpat1-udeb|*:libasound2-udeb) ;;
                 *:dbus-udeb|text:libdbus-1-3-udeb)
                     # Optional components must match the pin whenever present.
                     grep -Fxq "Package: $name" "$status" || continue ;;

@@ -1,0 +1,10 @@
+{
+  "old_sha256": "0faa79c7a37189b9efcd9bff5874cd1af1c05b0cc66831733087d84cbe87e811",
+  "new_sha256": "38b0a87fd926415020c79e01c73af1df0447bef0ea008945c18a598a7fc01b76",
+  "removed_exports": [],
+  "added_exports": [],
+  "old_count": 1835,
+  "new_count": 1835,
+  "pass": true,
+  "scope": "dynamic exported symbol names and versions; ordinary config checks and Debian symbol checks are separate"
+}
