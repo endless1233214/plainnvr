@@ -1,0 +1,16 @@
+[
+  {
+    "args": [
+      "grub-install",
+      "--target=x86_64-efi",
+      "--efi-directory=/efi",
+      "--boot-directory=/efi",
+      "--uefi-secure-boot",
+      "--removable",
+      "--no-nvram"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Installing for x86_64-efi platform.\nInstallation finished. No error reported.\n"
+  }
+]

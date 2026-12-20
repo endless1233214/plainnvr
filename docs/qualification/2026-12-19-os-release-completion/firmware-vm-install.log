@@ -1,0 +1,18 @@
+/mnt/d/PlainNVR-024-release-completion-2026-12-19/firmware-review/firmware-intel-misc_20261019-1~bpo13+1_all.deb: OK
+Package: firmware-intel-misc
+Version: 20261019-1~bpo13+1
+Architecture: all
+firmware-intel-misc_20261019-1~bpo13+1_all.deb: OK
+(Reading database ... 57723 files and directories currently installed.)
+Preparing to unpack firmware-intel-misc_20261019-1~bpo13+1_all.deb ...
+Unpacking firmware-intel-misc (20261019-1~bpo13+1) over (20250410-2) ...
+Setting up firmware-intel-misc (20261019-1~bpo13+1) ...
+firmware-intel-misc	20261019-1~bpo13+1
+{
+  "resolved_package_symlinks": 27,
+  "existing_vpu_firmware_hashes_match": true,
+  "default_ice_loader_present": true,
+  "hardware_execution_tested": false
+}
+active
+active

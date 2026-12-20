@@ -1,0 +1,76 @@
+{
+  "packages": [
+    {
+      "package": "grub-common",
+      "version": "2.12-9+deb13u4",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.chroot/grub-common_2.12-9+deb13u4_amd64.deb",
+      "sha256": "bb246af29765f5e96d27291f473995eb251ff8485320df9ef9fff565a563deec",
+      "bytes": 2900408
+    },
+    {
+      "package": "grub2-common",
+      "version": "2.12-9+deb13u4",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.chroot/grub2-common_2.12-9+deb13u4_amd64.deb",
+      "sha256": "323c8a7a8505d5e26580aadc31cb78eefda6af5591023fa254736c7360867a80",
+      "bytes": 641832
+    },
+    {
+      "package": "grub-efi-amd64-bin",
+      "version": "2.12-9+deb13u4",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.chroot/grub-efi-amd64-bin_2.12-9+deb13u4_amd64.deb",
+      "sha256": "6c8fc627b5f0886fd785d623bb9a3494bfa44365cfc7186e135601634ada39f4",
+      "bytes": 1054300
+    },
+    {
+      "package": "grub-efi-amd64-unsigned",
+      "version": "2.12-9+deb13u4",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.chroot/grub-efi-amd64-unsigned_2.12-9+deb13u4_amd64.deb",
+      "sha256": "191c9f9d3470c01097cdd2ed8e1f46a42bcec6594961c1193299f88631139a80",
+      "bytes": 1361560
+    },
+    {
+      "package": "dosfstools",
+      "version": "4.2-1.2",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.chroot/dosfstools_4.2-1.2_amd64.deb",
+      "sha256": "628551496a02e80eee83054b9c696b06ba8177159bf0afe9a5b4ab2fb94b1b41",
+      "bytes": 133092
+    },
+    {
+      "package": "grub-efi-amd64-signed",
+      "version": "1+2.12+9+deb13u4",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.binary/grub-efi-amd64-signed_1+2.12+9+deb13u4_amd64.deb",
+      "sha256": "9090ac76b1bb4d009298583c6e5af1e7b2cae8bce96a40d42a271eb2f750b536",
+      "bytes": 1363612
+    },
+    {
+      "package": "shim-signed",
+      "version": "1.51~1+deb13u1+16.1-2~deb13u1",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.binary/shim-signed_1.51~1+deb13u1+16.1-2~deb13u1_amd64.deb",
+      "sha256": "3c802fa303c0e6bf126adee74028d1042e3120360d159c2c05181dc9b2f61005",
+      "bytes": 346976
+    },
+    {
+      "package": "shim-helpers-amd64-signed",
+      "version": "1+16.1+2~deb13u1",
+      "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.binary/shim-helpers-amd64-signed_1+16.1+2~deb13u1_amd64.deb",
+      "sha256": "7e950d75d5a40ecc0a99f727452ce35780b47a04d9a2cc3b1ff7c2bb316c033e",
+      "bytes": 301476
+    }
+  ],
+  "indexes": [
+    {
+      "inrelease": "/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/var/lib/apt/lists/deb.debian.org_debian_dists_trixie_InRelease",
+      "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "index_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+      "index_size": 56634892,
+      "verification": "gpgv: Signature made Sat Nov 21 04:16:20 2026 EST\ngpgv:                using RSA key 4CB50190207B4758A3F73A796ED0E7B82643E131\ngpgv: Good signature from \"Debian Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Sat Nov 21 04:16:21 2026 EST\ngpgv:                using RSA key B8E5F13176D2A7A75220028078DBA3BC47EF2265\ngpgv: Good signature from \"Debian Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"\ngpgv: Signature made Sat Nov 21 04:18:10 2026 EST\ngpgv:                using EDDSA key 41587F7DB8C774BCCF131416762F67A0B2C39DE4\ngpgv: Good signature from \"Debian Stable Release Key (13/trixie) <debian-release@lists.debian.org>\"\n"
+    },
+    {
+      "inrelease": "/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/var/lib/apt/lists/security.debian.org_dists_trixie-security_InRelease",
+      "inrelease_sha256": "8e947934ae8a4d9cb3ffebf176a12b95cee0bdea4c47cef4c6ff651f4f8f6806",
+      "index_sha256": "52444d08a2510537030e065811910f7ed44c59e8b89def938c048d13a7c9e253",
+      "index_size": 2370480,
+      "verification": "gpgv: Signature made Thu Dec 17 11:35:55 2026 EST\ngpgv:                using RSA key B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Thu Dec 17 11:35:55 2026 EST\ngpgv:                using RSA key 89C87ACEA5DD6B8E6A7068808E9F831205B4BA95\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"\n"
+    }
+  ]
+}

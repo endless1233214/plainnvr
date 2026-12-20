@@ -1,0 +1,262 @@
+[
+  {
+    "id": 2446578510,
+    "created_at": "2026-12-20T10:48:06Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:swift",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446576779,
+    "created_at": "2026-12-20T10:47:24Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:swift",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446540085,
+    "created_at": "2026-12-20T10:34:20Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:java-kotlin",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446538494,
+    "created_at": "2026-12-20T10:33:49Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:go",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446538310,
+    "created_at": "2026-12-20T10:33:45Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:javascript-typescript",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446537555,
+    "created_at": "2026-12-20T10:33:29Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:python",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446537483,
+    "created_at": "2026-12-20T10:33:28Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:c-cpp",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446537093,
+    "created_at": "2026-12-20T10:33:20Z",
+    "commit_sha": "96d91faa7821c7466281d75e4ddac3417ed159b8",
+    "category": "/language:actions",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446533431,
+    "created_at": "2026-12-20T10:32:04Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:java-kotlin",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446531757,
+    "created_at": "2026-12-20T10:31:28Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:javascript-typescript",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446531455,
+    "created_at": "2026-12-20T10:31:21Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:c-cpp",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446531276,
+    "created_at": "2026-12-20T10:31:17Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:go",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446531245,
+    "created_at": "2026-12-20T10:31:16Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:python",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2446530918,
+    "created_at": "2026-12-20T10:31:08Z",
+    "commit_sha": "2ce843149dbfd22e816c9fd89232651b14b34f54",
+    "category": "/language:actions",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2428042346,
+    "created_at": "2026-12-17T17:21:53Z",
+    "commit_sha": "5d9b2bccde842a03d9831610ff762362c4ac1fc2",
+    "category": "/language:java-kotlin",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2428039376,
+    "created_at": "2026-12-17T17:21:35Z",
+    "commit_sha": "5d9b2bccde842a03d9831610ff762362c4ac1fc2",
+    "category": "/language:go",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2428038247,
+    "created_at": "2026-12-17T17:21:28Z",
+    "commit_sha": "5d9b2bccde842a03d9831610ff762362c4ac1fc2",
+    "category": "/language:actions",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2428038034,
+    "created_at": "2026-12-17T17:21:26Z",
+    "commit_sha": "5d9b2bccde842a03d9831610ff762362c4ac1fc2",
+    "category": "/language:c-cpp",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2428037066,
+    "created_at": "2026-12-17T17:21:21Z",
+    "commit_sha": "5d9b2bccde842a03d9831610ff762362c4ac1fc2",
+    "category": "/language:javascript-typescript",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  },
+  {
+    "id": 2428036985,
+    "created_at": "2026-12-17T17:21:20Z",
+    "commit_sha": "5d9b2bccde842a03d9831610ff762362c4ac1fc2",
+    "category": "/language:python",
+    "error": "",
+    "results_count": 0,
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.7"
+    }
+  }
+]

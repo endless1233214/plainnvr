@@ -197,9 +197,11 @@ class PtzSafety:
                 if action in move_actions:
                     def before_move():
                         with self._lock:
+                            remaining = deadline - self._clock()
                             if (self._closed or state.generation != generation
-                                    or self._clock() >= deadline):
+                                    or remaining <= 0):
                                 raise ValueError("PTZ movement cancelled or expired before dispatch.")
+                            return remaining
                     return dispatch(camera, command, before_move=before_move)
                 return dispatch(camera, command)
             except Exception:

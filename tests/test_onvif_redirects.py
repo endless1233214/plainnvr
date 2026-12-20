@@ -12,6 +12,8 @@ from app.onvif_client import _http_open, _GuardHTTPS, _RejectRedirects, OnvifErr
 class RedirectTests(unittest.TestCase):
     def setUp(self):
         self.paths = []
+        self.stop_waiting = threading.Event()
+        self.release_stop = threading.Event()
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -21,7 +23,11 @@ class RedirectTests(unittest.TestCase):
             def do_POST(self):
                 self.rfile.read(int(self.headers.get("Content-Length", 0)))
                 outer.paths.append(self.path)
-                if self.path.startswith("/digest") and not self.headers.get("Authorization", "").startswith("Digest "):
+                if self.path == "/stop-slow":
+                    outer.stop_waiting.set()
+                    outer.release_stop.wait(2)
+                    self.send_response(200)
+                elif self.path.startswith("/digest") and not self.headers.get("Authorization", "").startswith("Digest "):
                     self.send_response(401)
                     self.send_header("WWW-Authenticate", 'Digest realm="fixture", nonce="fixture-nonce", qop="auth"')
                 elif self.path == "/digest-ok":
@@ -41,6 +47,7 @@ class RedirectTests(unittest.TestCase):
         self.proxy.start()
 
     def tearDown(self):
+        self.release_stop.set()
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(2)
@@ -80,6 +87,57 @@ class RedirectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "movement expired"):
             self.send("/digest-ok", before_send=guard)
         self.assertEqual(len(self.paths), 2)
+
+    def test_movement_deadline_timers_close_on_digest_success_and_redirect(self):
+        real_timer = threading.Timer
+        timers = []
+        def timer(*args, **kwargs):
+            item = real_timer(*args, **kwargs)
+            timers.append(item)
+            return item
+        with mock.patch("app.onvif_client.threading.Timer", side_effect=timer):
+            with self.send("/digest-ok", before_send=lambda: 0.8) as response:
+                self.assertEqual(response.status, 200)
+                response.read()
+            self.assertGreaterEqual(len(timers), 2)
+            self.assertTrue(all(item.finished.is_set() for item in timers))
+            with self.assertRaises(OnvifError):
+                self.send("/digest/302", before_send=lambda: 0.8)
+            self.assertTrue(all(item.finished.is_set() for item in timers))
+
+    def test_late_cancelled_response_timer_cannot_close_subsequent_stop(self):
+        real_timer = threading.Timer
+        timers = []
+        def timer(*args, **kwargs):
+            item = real_timer(*args, **kwargs)
+            timers.append(item)
+            return item
+        with mock.patch("app.onvif_client.threading.Timer", side_effect=timer):
+            with self.send("/digest-ok", before_send=lambda: 0.8) as response:
+                response.read()
+        self.assertTrue(timers)
+        self.assertTrue(all(item.finished.is_set() for item in timers))
+        result = []
+        def stop():
+            try:
+                with self.send("/stop-slow") as response:
+                    result.append(response.status)
+            except Exception as exc:
+                result.append(type(exc).__name__)
+        worker = threading.Thread(target=stop)
+        worker.start()
+        try:
+            self.assertTrue(self.stop_waiting.wait(1))
+            # Model a timer callback already scheduled when cancel() won the
+            # response-close race. It must only reference its old owned socket.
+            for item in timers:
+                item.function(*item.args, **item.kwargs)
+            self.release_stop.set()
+        finally:
+            self.release_stop.set()
+            worker.join(2)
+        self.assertFalse(worker.is_alive())
+        self.assertEqual(result, [200])
 
     def test_cancelled_during_tcp_connect_sends_no_request_bytes(self):
         connected = threading.Event()

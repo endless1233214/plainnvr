@@ -14,6 +14,9 @@ class PtzLoopbackTests(unittest.TestCase):
     def setUp(self):
         self.requests = []
         self.stop = threading.Event()
+        self.move_received = threading.Event()
+        self.release_move_reply = threading.Event()
+        self.delay_move_reply = None
         fixture = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -25,12 +28,30 @@ class PtzLoopbackTests(unittest.TestCase):
                 fixture.requests.append((time.monotonic(), body))
                 if "<tptz:Stop>" in body:
                     fixture.stop.set()
+                moving = "<tptz:ContinuousMove>" in body
+                if moving:
+                    fixture.move_received.set()
+                if moving and fixture.delay_move_reply == "headers":
+                    fixture.release_move_reply.wait(2)
                 reply = b'<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope"><s:Body/></s:Envelope>'
                 self.send_response(200)
                 self.send_header("Content-Type", "application/soap+xml")
                 self.send_header("Content-Length", str(len(reply)))
+                self.send_header("Connection", "close")
                 self.end_headers()
-                self.wfile.write(reply)
+                try:
+                    if moving and fixture.delay_move_reply == "body":
+                        # Progress every 40 ms defeats a merely per-read timeout.
+                        for index, byte in enumerate(reply):
+                            self.wfile.write(bytes([byte]))
+                            self.wfile.flush()
+                            if fixture.release_move_reply.wait(0.04):
+                                self.wfile.write(reply[index + 1:])
+                                break
+                    else:
+                        self.wfile.write(reply)
+                except ConnectionError:
+                    pass  # Expected when the bounded movement response is closed.
 
         self.http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.thread = threading.Thread(target=self.http.serve_forever, daemon=True)
@@ -56,6 +77,7 @@ class PtzLoopbackTests(unittest.TestCase):
         self.patch.start()
 
     def tearDown(self):
+        self.release_move_reply.set()
         with self.safety._lock:
             for state in self.safety._cameras.values():
                 self.safety._invalidate(state)
@@ -138,6 +160,49 @@ class PtzLoopbackTests(unittest.TestCase):
             server.run_ptz_command(changed, {"action": "stop"})
             server.run_ptz_command(changed, {"action": "left"})
             other_driver.assert_called_once()
+
+    def check_delayed_move_reply(self, phase, release=False):
+        self.delay_move_reply = phase
+        errors = []
+        def move():
+            try:
+                server.run_ptz_command(self.camera, {"action": "left", "duration_ms": 300, "continuous": True})
+            except (RuntimeError, ValueError) as exc:
+                errors.append(type(exc).__name__)
+        worker = threading.Thread(target=move)
+        worker.start()
+        stopper = None
+        try:
+            self.assertTrue(self.move_received.wait(1))
+            released_at = time.monotonic()
+            if release:
+                stopper = threading.Thread(target=lambda: server.run_ptz_command(self.camera, {"action": "stop"}))
+                stopper.start()
+            self.assertTrue(self.stop.wait(0.7), "Stop must not wait for delayed movement response")
+            stops = [entry for entry in self.requests if "<tptz:Stop>" in entry[1]]
+            latency = stops[0][0] - self.requests[0][0]
+            print(f"Delayed {phase} response: Stop after {latency * 1000:.1f} ms")
+            if release:
+                print(f"Release-to-Stop during delayed {phase}: {(stops[0][0] - released_at) * 1000:.1f} ms")
+            self.assertLess(latency, 0.7)
+            self.assertEqual(sum("<tptz:ContinuousMove>" in body for _, body in self.requests), 1)
+        finally:
+            self.release_move_reply.set()
+            worker.join(2)
+            if stopper is not None:
+                stopper.join(2)
+                self.assertFalse(stopper.is_alive())
+        self.assertFalse(worker.is_alive())
+        self.assertTrue(errors, "Uncertain/delayed movement response must fail rather than report success")
+
+    def test_delayed_movement_headers_do_not_delay_expiry_stop(self):
+        self.check_delayed_move_reply("headers")
+
+    def test_slow_movement_body_does_not_extend_absolute_expiry(self):
+        self.check_delayed_move_reply("body")
+
+    def test_release_stop_during_delayed_reply_is_bounded_by_movement_deadline(self):
+        self.check_delayed_move_reply("headers", release=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "package": "grub2-common",
+      "path": "./usr/sbin/grub-install",
+      "sha256": "5bfef21231cc5f7afc123babd2c7437aecc66b492b55f4d18d8af6d236589257",
+      "matches_authenticated_package": true
+    },
+    {
+      "package": "dosfstools",
+      "path": "./usr/sbin/mkfs.fat",
+      "sha256": "70319b905ad6e925111f81fc588dd8371775341c7f0aad21724bdd1ce46f63d2",
+      "matches_authenticated_package": true
+    }
+  ],
+  "frozen_mount_options_after": "ro,relatime,norecovery",
+  "test_image_detached": true,
+  "firmware_boot_qualified": false
+}

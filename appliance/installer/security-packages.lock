@@ -33,3 +33,4 @@ libwbclient0 2:4.22.11+dfsg-0+deb13u3 deb 6fbbed9f8fda824b0aa5fe3c6d3ad86c12d3d6
 libasound2t64 1.2.14-1+deb13u1+plainnvr1 deb 164cac7cfdff2f1eedf3854fd8e37fede0a47473dea931afc2f2837dc5652484
 libasound2-data 1.2.14-1+deb13u1+plainnvr1 deb 9f2c702866bebf746c05d62e2d39229ee660a88d10eb8aecebd75adfb95edad4
 libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 udeb 947601e9ee167b7bda0b5ce03bdeaf4c3a3c0d49dbe58e49cbf3bdf8b46911c5
+firmware-intel-misc 20261019-1~bpo13+1 deb c735c0092eec018efda6d97313715cc24abc4f6c108d2691987356dd8a10ccf5

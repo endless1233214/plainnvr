@@ -1,0 +1,340 @@
+{
+  "package": {
+    "Package": "firmware-intel-misc",
+    "Source": "firmware-nonfree",
+    "Version": "20261019-1~bpo13+1",
+    "Installed-Size": "26335",
+    "Maintainer": "Debian Kernel Team <debian-kernel@lists.debian.org>",
+    "Architecture": "all",
+    "Conflicts": "firmware-misc-nonfree (<< 20230625-3~)",
+    "Description": "Binary firmware for miscellaneous Intel devices and chips",
+    "Multi-Arch": "foreign",
+    "Homepage": "https://gitlab.com/kernel-firmware/linux-firmware",
+    "Description-md5": "26d29ec7a22e83e726cd08b5ada5dfb6",
+    "Section": "non-free-firmware/kernel",
+    "Priority": "optional",
+    "Filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-intel-misc_20261019-1~bpo13+1_all.deb",
+    "Size": "3279192",
+    "SHA256": "c735c0092eec018efda6d97313715cc24abc4f6c108d2691987356dd8a10ccf5"
+  },
+  "missing_existing_firmware_paths": [
+    "/usr/lib/firmware/intel/ice/ddp/ice-1.3.41.0.pkg",
+    "/usr/lib/firmware/intel/ice/ddp-comms/ice_comms-1.3.52.0.pkg",
+    "/usr/lib/firmware/intel/ice/ddp-lag/ice_lag-1.3.1.0.pkg",
+    "/usr/lib/firmware/intel/ice/ddp-wireless_edge/ice_wireless_edge-1.3.20.0.pkg"
+  ],
+  "changed_existing_firmware_paths": [
+    {
+      "path": "/usr/lib/firmware/intel/vpu/vpu_37xx_v1.bin",
+      "old": "0c89e3e847be3577438da9a781475ae4a520e2378fb715de9eac43e6bc2753fb",
+      "new": "4078ca4af807e3f28b095df0c7539482ec79afc8c69160ef0480e6d7b67722e6"
+    },
+    {
+      "path": "/usr/lib/firmware/intel/vpu/vpu_40xx_v1.bin",
+      "old": "35162421c2a4a7fec47b7667c6fa1bb9fb9c889465528269db74947da9a11c20",
+      "new": "cdfe2ebd66aaec21d896134c93d82d60de2d8eede75a2c62898aeb9006e5a26f"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_402xx.bin",
+      "old": "b82b6faf0d1da97b78d2ec3b78cbdb3f769cbb1339227b82025d0f2ca4857037",
+      "new": "symlink:intel/qat/qat_402xx.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_402xx_mmp.bin",
+      "old": "e08d6fa7ee7079e6eaa06f1b92dbfcf7cc60f8a6ec6894710ec1001388bd6d57",
+      "new": "symlink:intel/qat/qat_402xx_mmp.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_420xx.bin",
+      "old": "32f0d78fd739a392dc9cd1be0de1ad4f014137ed0cd44bcb1857101f80b681e8",
+      "new": "symlink:intel/qat/qat_420xx.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_420xx_mmp.bin",
+      "old": "db264ee400c2c42fb2b4ce0f7675e142810f3ce4a01da70a8ce91f5a0b838d6b",
+      "new": "symlink:intel/qat/qat_420xx_mmp.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_895xcc.bin",
+      "old": "3bd7958f092eed553f3ae7a4543409d4ac34c0057e8fe609b6dabedd4f5a0077",
+      "new": "symlink:intel/qat/qat_895xcc.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_895xcc_mmp.bin",
+      "old": "4b7bd5930690accaf9dac6301ab7d91ea24bc1398c943ad7aa14c7a8118b63db",
+      "new": "symlink:intel/qat/qat_895xcc_mmp.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_c3xxx.bin",
+      "old": "99a1e70b24facc6e7834d7a72cbc82d113796af0d70af94f66f224fbc27c5340",
+      "new": "symlink:intel/qat/qat_c3xxx.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_c3xxx_mmp.bin",
+      "old": "2869d2306c60dff528bb68c4b55c3c5aab96e43c6fcd858540235eb283118de9",
+      "new": "symlink:intel/qat/qat_c3xxx_mmp.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_c62x.bin",
+      "old": "89bd32da6761afb28f8d801289c6ada2d02d3ddfd0de6626111e710b8276871a",
+      "new": "symlink:intel/qat/qat_c62x.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_c62x_mmp.bin",
+      "old": "52bfda93819413807c7be56baf69f0b5f07a4be067ce9c69e61bf78bb395d1da",
+      "new": "symlink:intel/qat/qat_c62x_mmp.bin"
+    },
+    {
+      "path": "/usr/lib/firmware/intel/ice/ddp/ice.pkg",
+      "old": "symlink:ice-1.3.41.0.pkg",
+      "new": "symlink:ice-1.3.43.0.pkg"
+    },
+    {
+      "path": "/usr/lib/firmware/qat_mmp.bin",
+      "old": "symlink:qat_895xcc_mmp.bin",
+      "new": "symlink:intel/qat/qat_895xcc_mmp.bin"
+    }
+  ],
+  "vpu_files": [
+    {
+      "file": "vpu_37xx_v0.0.bin",
+      "symlink": "vpu_37xx_v1.bin",
+      "sha256": "4078ca4af807e3f28b095df0c7539482ec79afc8c69160ef0480e6d7b67722e6",
+      "bytes": 2436308,
+      "version_strings": [
+        "application/vpuFirmware/vpu_fw/leon/main.c",
+        "Watchdog stop before going to VPU_IDLE failed, status = %d",
+        "application/vpuFirmware/vpu_fw/leon/Init.c",
+        "application/vpuFirmware/vpu_fw/leon/OutOfMemHandler.cpp",
+        "Invalid parameter: host_ssid=0x%08x vpu_ssid=0x%016llx bridge_ap_base=0x%016llx",
+        "Allocation successful: vpu_ssid=%u bridge_ap_base=0x%08x",
+        "VPU_IPC_MSG_ENGINE_RESET",
+        "VPU_IPC_MSG_ENGINE_PREEMPT",
+        "VPU_IPC_MSG_REGISTER_DB",
+        "VPU_IPC_MSG_UNREGISTER_DB",
+        "VPU_IPC_MSG_QUERY_ENGINE_HB",
+        "VPU_IPC_MSG_GET_POWER_LEVEL_COUNT"
+      ]
+    },
+    {
+      "file": "vpu_37xx_v1.bin",
+      "symlink": null,
+      "sha256": "4078ca4af807e3f28b095df0c7539482ec79afc8c69160ef0480e6d7b67722e6",
+      "bytes": 2436308,
+      "version_strings": [
+        "application/vpuFirmware/vpu_fw/leon/main.c",
+        "Watchdog stop before going to VPU_IDLE failed, status = %d",
+        "application/vpuFirmware/vpu_fw/leon/Init.c",
+        "application/vpuFirmware/vpu_fw/leon/OutOfMemHandler.cpp",
+        "Invalid parameter: host_ssid=0x%08x vpu_ssid=0x%016llx bridge_ap_base=0x%016llx",
+        "Allocation successful: vpu_ssid=%u bridge_ap_base=0x%08x",
+        "VPU_IPC_MSG_ENGINE_RESET",
+        "VPU_IPC_MSG_ENGINE_PREEMPT",
+        "VPU_IPC_MSG_REGISTER_DB",
+        "VPU_IPC_MSG_UNREGISTER_DB",
+        "VPU_IPC_MSG_QUERY_ENGINE_HB",
+        "VPU_IPC_MSG_GET_POWER_LEVEL_COUNT"
+      ]
+    },
+    {
+      "file": "vpu_40xx_v0.0.bin",
+      "symlink": "vpu_40xx_v1.bin",
+      "sha256": "cdfe2ebd66aaec21d896134c93d82d60de2d8eede75a2c62898aeb9006e5a26f",
+      "bytes": 1012424,
+      "version_strings": [
+        "vpu_runtime_size",
+        "vpu_entry_point",
+        "RTEMS version: %s",
+        "Booting firmware, version: %s*%s*%s*%s*%s",
+        "Watchdog stop before going to VPU_IDLE failed, status = %d",
+        "Watchdog stopped successfully before going to VPU_IDLE",
+        "VPU_IPC_MSG_ENGINE_RESET",
+        "VPU_IPC_MSG_ENGINE_PREEMPT",
+        "VPU_IPC_MSG_REGISTER_DB",
+        "VPU_IPC_MSG_UNREGISTER_DB",
+        "VPU_IPC_MSG_QUERY_ENGINE_HB",
+        "VPU_IPC_MSG_GET_POWER_LEVEL_COUNT"
+      ]
+    },
+    {
+      "file": "vpu_40xx_v1.bin",
+      "symlink": null,
+      "sha256": "cdfe2ebd66aaec21d896134c93d82d60de2d8eede75a2c62898aeb9006e5a26f",
+      "bytes": 1012424,
+      "version_strings": [
+        "vpu_runtime_size",
+        "vpu_entry_point",
+        "RTEMS version: %s",
+        "Booting firmware, version: %s*%s*%s*%s*%s",
+        "Watchdog stop before going to VPU_IDLE failed, status = %d",
+        "Watchdog stopped successfully before going to VPU_IDLE",
+        "VPU_IPC_MSG_ENGINE_RESET",
+        "VPU_IPC_MSG_ENGINE_PREEMPT",
+        "VPU_IPC_MSG_REGISTER_DB",
+        "VPU_IPC_MSG_UNREGISTER_DB",
+        "VPU_IPC_MSG_QUERY_ENGINE_HB",
+        "VPU_IPC_MSG_GET_POWER_LEVEL_COUNT"
+      ]
+    },
+    {
+      "file": "vpu_50xx_v0.0.bin",
+      "symlink": "vpu_50xx_v1.bin",
+      "sha256": "c8ca936bc259198f040b1623ff632fd44b66ec006067c646dceb24b2ee3fbb3e",
+      "bytes": 722072,
+      "version_strings": [
+        "RTEMS version: %s",
+        "Can't alloc vpu_ssid for user ctx: %d",
+        "FW binary genID version: NPU%d does not match HW genID version: NPU%d",
+        "Booting firmware, version: %s*%s*%s*%s*%s",
+        "[Executor %d] assigning vpu_ssid=0x%x to host_map_id=0x%x",
+        "VPU_IPC_MSG_DCT_ENABLE_DONE",
+        "VPU_IPC_MSG_DCT_DISABLE_DONE"
+      ]
+    },
+    {
+      "file": "vpu_50xx_v1.bin",
+      "symlink": null,
+      "sha256": "c8ca936bc259198f040b1623ff632fd44b66ec006067c646dceb24b2ee3fbb3e",
+      "bytes": 722072,
+      "version_strings": [
+        "RTEMS version: %s",
+        "Can't alloc vpu_ssid for user ctx: %d",
+        "FW binary genID version: NPU%d does not match HW genID version: NPU%d",
+        "Booting firmware, version: %s*%s*%s*%s*%s",
+        "[Executor %d] assigning vpu_ssid=0x%x to host_map_id=0x%x",
+        "VPU_IPC_MSG_DCT_ENABLE_DONE",
+        "VPU_IPC_MSG_DCT_DISABLE_DONE"
+      ]
+    }
+  ],
+  "control_files": [
+    "control",
+    "md5sums"
+  ],
+  "copyright_sha256": "cf4b1337f9a3fb9f22658b34a28c618b751c17afb46539ca8ec1accc0ea9db7c",
+  "changelog_matches": [
+    "    - intel_vpu: Update NPU firmware",
+    "    - airoha: update AN7583 NPU firmwares to version 0.5",
+    "    - intel_vpu: Update NPU firmware",
+    "    - intel_vpu: Update NPU firmware",
+    "    - intel_vpu: Update NPU firmware",
+    "    - amdnpu: Restore old NPU firmware for compatibility (Closes: #1131751)",
+    "    - qcom: vpu: fix SC7280 VPU Gen2 firmware and add compatibility symlink",
+    "    - Update firmware for NPU PHX, STX and STX HALO",
+    "    - intel_vpu: Add firmware for 50xx NPUs and update older ones",
+    "    - intel_vpu: Update NPU firmware",
+    "    - intel_vpu: Update NPU firmware",
+    "    - firmware: qcom: Reorder VPU firmware entries in WHENCE",
+    "    - intel_vpu: Update NPU firmware",
+    "    - intel_vpu: Update NPU firmware",
+    "    - intel_vpu: Update NPU firmware",
+    "    - intel_vpu: Update NPU firmware",
+    "  * intel-misc: Add NPU firmware",
+    "  * d/config/amd-graphics: add AMD NPU firmware",
+    "  * d/copyright: Add paragraphs for AMD NPU firmware and wsm_22.bin",
+    "    - mediatek: Update MT8173 VPU firmware to v1.2.0",
+    "    - mediatek: Update MT8173 VPU firmware to v1.1.9",
+    "  * misc-nonfree: amphion: Add VPU firmware for NXP i.MX8Q SoCs",
+    "    - qcom: Add venus firmware files for VPU-2.0",
+    "    - qcom: Add venus firmware files for VPU-1.0",
+    "    - mediatek: update MT8173 VPU firmware to v1.1.6"
+  ],
+  "interface_review": {
+    "scope": "Documented firmware header/filename compatibility, no hardware execution or binary disassembly",
+    "files": [
+      {
+        "file": "vpu_37xx_v1.bin",
+        "sha256": "4078ca4af807e3f28b095df0c7539482ec79afc8c69160ef0480e6d7b67722e6",
+        "version_header": "20260820*MTL_CLIENT_SILICON-NVR+NN-deployment*6fc835a192052ac2261c4e1d5da7379ced95ae81*6fc835a192052ac2261c4e1d5da7379ced95ae81*6fc835a1920",
+        "api_boot": "3.37",
+        "api_jsm": "3.41",
+        "ordinary_header_checks": {
+          "header_version": true,
+          "boot_api_major": true,
+          "jsm_api_major": true,
+          "runtime_address": true,
+          "runtime_size": true,
+          "image_fits_file": true,
+          "load_range": true,
+          "shave_size": true,
+          "entry": true
+        }
+      },
+      {
+        "file": "vpu_40xx_v1.bin",
+        "sha256": "cdfe2ebd66aaec21d896134c93d82d60de2d8eede75a2c62898aeb9006e5a26f",
+        "version_header": "Aug 20 2026*NPU40xx*build/ci/npu-fw-ci-ci_branch_UD202638_npu_release_26ww32-20260813_185051-3a5e4dd1cf93522baa79e55a53f2ac7165723cad-1-g6fc835a1920*6fc835a192052ac2261c4e1d5da7379ced95ae81",
+        "api_boot": "3.37",
+        "api_jsm": "3.41",
+        "ordinary_header_checks": {
+          "header_version": true,
+          "boot_api_major": true,
+          "jsm_api_major": true,
+          "runtime_address": true,
+          "runtime_size": true,
+          "image_fits_file": true,
+          "load_range": true,
+          "shave_size": true,
+          "entry": true
+        }
+      },
+      {
+        "file": "vpu_50xx_v1.bin",
+        "sha256": "c8ca936bc259198f040b1623ff632fd44b66ec006067c646dceb24b2ee3fbb3e",
+        "version_header": "Aug 20 2026*NPU50xx*build/ci/npu-fw-ci-ci_branch_UD202638_npu_release_26ww32-20260813_185051-3a5e4dd1cf93522baa79e55a53f2ac7165723cad-1-g6fc835a1920*6fc835a192052ac2261c4e1d5da7379ced95ae81",
+        "api_boot": "3.37",
+        "api_jsm": "3.41",
+        "ordinary_header_checks": {
+          "header_version": true,
+          "boot_api_major": true,
+          "jsm_api_major": true,
+          "runtime_address": true,
+          "runtime_size": true,
+          "image_fits_file": true,
+          "load_range": true,
+          "shave_size": true,
+          "entry": true
+        }
+      }
+    ],
+    "all_package_symlinks_resolve_within_firmware_root": 27,
+    "source_hashes": {
+      "drivers/accel/ivpu/ivpu_fw.c": "5c29e578471a18ae2784384ed43bdad091a32dd973e3e4625061dd3547b2bb35",
+      "drivers/accel/ivpu/vpu_boot_api.h": "456d7d5c98023b31b6ab3ac99352d4bc46319f544292211cb4be82ccdb044c51",
+      "drivers/accel/ivpu/vpu_jsm_api.h": "1d1a355e8039a64f6a08a3b4110b620a155f605cf521c6184f1f34418ea035f5"
+    },
+    "limitations": "Header acceptance is not full runtime or hardware compatibility. New kernel needs repeat source-interface comparison; unchanged blobs are not signed anew."
+  },
+  "compatibility_review": {
+    "ice_default_driver_definitions": [
+      {
+        "file": "drivers/net/ethernet/intel/ice/ice_main.c",
+        "line": 37,
+        "text": "#define ICE_DDP_PKG_FILE\tICE_DDP_PKG_PATH \"ice.pkg\"",
+        "file_sha256": "2baf4bddf359e945bf0c449bd76f3f9ef564ed5b0236fcae037f9f39500123fd"
+      }
+    ],
+    "ice_default_alias_present": true,
+    "intel_firmware_license_text_unchanged": true,
+    "license_block_sha256": "0aafd56ef58dc670bd35e162265bc2806173705fc597155ab8ede5c2473b0d3a",
+    "old_package_list_sha256": "07afad6028399ed7cb1fdff09a345806507f2295ae75620abf88e9af78de2643"
+  },
+  "security_scope": {
+    "source": "firmware-nonfree",
+    "scopes": [
+      "root",
+      "installed",
+      "offline"
+    ],
+    "advisories": {
+      "CVE-2025-32735": "20251011-1",
+      "CVE-2026-20731": "20260410-1",
+      "CVE-2026-20769": "20260410-1",
+      "CVE-2026-20783": "20260410-1",
+      "CVE-2026-20786": "20260410-1",
+      "CVE-2026-40426": "20260622-1"
+    },
+    "status": "maintained corrected package prepared; frozen candidate unchanged; exact successor binding and ordinary installation verification pending",
+    "limits": "No inference from absent VM NPU. Vendor package thresholds do not establish physical NPU execution or all independent user-space NPU driver security."
+  }
+}

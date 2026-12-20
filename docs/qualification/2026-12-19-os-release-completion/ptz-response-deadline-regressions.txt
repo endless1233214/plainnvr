@@ -1,0 +1,9 @@
+...................WARNING:root:PTZ Stop failed for camera one; further movement is held
+...WARNING:root:PTZ Stop failed for camera synthetic-loopback-only; further movement is held
+..................
+----------------------------------------------------------------------
+Ran 40 tests in 11.759s
+
+OK
+Delayed headers response: Stop after 290.7 ms
+Delayed body response: Stop after 363.2 ms
