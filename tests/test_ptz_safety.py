@@ -160,6 +160,28 @@ class PtzSafetyTests(unittest.TestCase):
         timer.fire()
         self.assertEqual(self.calls[-1][1]["action"], "stop")
 
+    def test_legacy_iphone_continuous_is_capped_without_creating_a_lease(self):
+        self.command({"action": "left", "continuous": True, "duration_ms": 60000})
+        self.assertEqual(self.calls[-1][1]["duration_ms"], 300)
+        self.assertEqual(self.timers[-1].delay, 0.3)
+        self.assertIsNone(self.safety._cameras["one"].token)
+        self.timers[-1].fire()
+        self.command({"action": "right", "continuous": True})
+        self.timers[-1].fire()
+        self.assertEqual([p["action"] for _, p in self.calls], ["left", "stop", "right", "stop"])
+
+    def test_duplicate_legacy_requests_do_not_extend_the_active_pulse(self):
+        self.command({"action": "left", "continuous": True})
+        timer = self.timers[-1]
+        for now in (0.1, 0.31):
+            self.now = now
+            with self.assertRaisesRegex(ValueError, "still stopping"):
+                self.command({"action": "right", "continuous": True})
+        self.assertFalse(timer.cancelled)
+        self.assertEqual(len(self.calls), 1)
+        timer.fire()
+        self.assertEqual(self.calls[-1][1]["action"], "stop")
+
     def test_renewal_cannot_extend_expired_movement_before_timer_gets_cpu(self):
         token = self.lease()
         self.command({"action": "left", "lease": token, "sequence": 0, "duration_ms": 300})

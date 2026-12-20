@@ -98,6 +98,10 @@ class PtzSafety:
                 duration = max(80, min(int(command.get("duration_ms", 300)), 1500))
             except (ValueError, TypeError, OverflowError):
                 raise ValueError("Invalid PTZ duration.") from None
+            # Legacy clients cannot express a renewable gesture. Each request is
+            # a short pulse, regardless of continuous=true or requested duration.
+            if payload.get("lease") is None:
+                duration = min(duration, 300)
             command["duration_ms"] = duration
         # Snapshot binding survives selection/configuration changes in other requests.
         camera = dict(camera)
@@ -146,6 +150,10 @@ class PtzSafety:
                     camera = state.camera
                 elif state.token and self._clock() < state.expires:
                     raise ValueError("Another PTZ gesture is active.")
+                elif action in move_actions and state.timer:
+                    # Do not turn repeated legacy requests into implicit renewal.
+                    # The previous pulse must finish its Stop before another move.
+                    raise ValueError("Previous PTZ pulse is still stopping.")
 
                 if action != "stop":
                     state.camera = camera

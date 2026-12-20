@@ -85,6 +85,16 @@ class PtzLoopbackTests(unittest.TestCase):
         self.assertIn("PT0.30S", self.requests[0][1])
         self.assertEqual(len(self.requests), 2)
 
+    def test_legacy_iphone_continuous_remains_a_single_short_movement(self):
+        server.run_ptz_command(self.camera, {
+            "action": "left", "speed": 0.15, "duration_ms": 300, "continuous": True,
+        })
+        self.assertTrue(self.stop.wait(1))
+        self.assertIn("PT0.30S", self.requests[0][1])
+        self.assertEqual(len(self.requests), 2)
+        server.run_ptz_command(self.camera, {"action": "stop"})
+        self.assertIn("<tptz:Stop>", self.requests[-1][1])
+
 
 if __name__ == "__main__":
     unittest.main()
