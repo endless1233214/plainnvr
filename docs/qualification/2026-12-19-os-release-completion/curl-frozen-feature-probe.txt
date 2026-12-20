@@ -1,0 +1,69 @@
+{
+  "version": "8.14.1",
+  "host": "x86_64-pc-linux-gnu",
+  "features_hex": "0x57bf479d",
+  "ssl_backend": "GnuTLS/3.8.9",
+  "protocols": [
+    "dict",
+    "file",
+    "ftp",
+    "ftps",
+    "gopher",
+    "gophers",
+    "http",
+    "https",
+    "imap",
+    "imaps",
+    "ldap",
+    "ldaps",
+    "mqtt",
+    "pop3",
+    "pop3s",
+    "rtmp",
+    "rtmpe",
+    "rtmps",
+    "rtmpt",
+    "rtmpte",
+    "rtmpts",
+    "rtsp",
+    "scp",
+    "sftp",
+    "smb",
+    "smbs",
+    "smtp",
+    "smtps",
+    "telnet",
+    "tftp",
+    "ws",
+    "wss"
+  ],
+  "HTTP2": true,
+  "HTTP3": true
+}
+
+INDIRECT LIBINDI CONSUMERS
+usr/bin/indi_dsi_ccd
+790c5d126467f63b8196200b5cff324701c2b35bc83789ebd1c2c68c58723cab  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/bin/indi_dsi_ccd
+
+POLICY AND IDENTITY
+5ff7c39eefb2107e752513c4e361abc0dcd28d70673c8b379134a8fd4d4769f4  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/share/dbus-1/system.d/de.pengutronix.rauc.conf
+aa32be7533300fbb9618f59b6e1bab65908bacda6ff08cd470cfa7ae328073d4  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/worker.py
+49dca1a9bb578f7dc8051a10a9c238651da834f54b85820bed430db3a892857b  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py
+ad4b1fc9d318fbc45ca7c481c6f227d7190a4aef92ba6b2eda326c53ccd9499e  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/slots.py
+<!DOCTYPE busconfig PUBLIC
+ "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <!-- PlainNVR's verified local-bundle update worker runs as root. -->
+  <!-- It is usually installed to /usr/share/dbus-1/system.d -->
+
+  <policy context="default">
+    <deny send_destination="de.pengutronix.rauc"/>
+  </policy>
+
+  <policy user="root">
+    <allow own="de.pengutronix.rauc"/>
+    <allow send_destination="de.pengutronix.rauc"/>
+  </policy>
+</busconfig>
+SFTP and SCP update bundles are not supported by PlainNVR OS

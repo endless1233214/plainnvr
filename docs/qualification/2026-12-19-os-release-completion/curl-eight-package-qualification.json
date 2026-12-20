@@ -1,0 +1,27 @@
+{
+  "status": "isolated package qualification passed; VM integration and successor artifact qualification pending",
+  "version": "8.14.1-2+deb13u7+plainnvr2",
+  "runtime_package_sha256": "3ac54b915144e1773026a748d20dfc75c1f85ba6387621a259b3e3f30e3e473a",
+  "runtime_library_sha256": "affc3fc1808eb51ab019689aa0040b72f38795fc6d37f567b8821bd988676746",
+  "buildinfo_sha256": "6927fc5dfb0281fa15b2b13373c89ef9c23cdebc7fe5b1b9cef3ac354ff01bc7",
+  "executed_recipe_sha256": "b4e4e87d59e60e2b152ca6d97a12fc77f5bdef2e5acc1aa14007e0af76f2fec5",
+  "build_log_sha256": "e856e0202b89d19b331262c01cc5db10d1982e7e1d83867f2c89e19a60e3e3c7",
+  "ordinary_log_sha256": "40379a992fd6e6c22ccd5c4ca5a19efaeece8c1bd7f3244b125949a643a1ced0",
+  "ordinary_pass_count": 20,
+  "compiled_postimages_verified": 42,
+  "public_exports_unchanged": 97,
+  "public_headers_unchanged": 12,
+  "protocols_unchanged": 32,
+  "needed_libraries_and_symbol_versions_unchanged": true,
+  "abi_features_record_sha256": "3bdbdcd34cd6057a10915ba66631d59463a14916ffcea6374493661d84322558",
+  "preliminary_package_preserved_sha256": "eff1e8f1841255ef90b0434a5cca8995589835a494cd8819630eb9da1d9afc2a",
+  "scope": "Exact GnuTLS runtime only. Other package outputs are retained, not OS-qualified. No current/frozen artifact is changed. No release approval or risk acceptance.",
+  "subsequent_pin_integration": {
+    "package_only": "libcurl3t64-gnutls",
+    "version": "8.14.1-2+deb13u7+plainnvr2",
+    "sha256": "3ac54b915144e1773026a748d20dfc75c1f85ba6387621a259b3e3f30e3e473a",
+    "generic_stage_offline_pass": true,
+    "receipt_sha256": "e149676effe7fd01aad4280f2478426511f49bd3e06bfff6daf1e65d1de90d04",
+    "scope": "one-row projection and real artifact; successor-wide pool verification still pending"
+  }
+}

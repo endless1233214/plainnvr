@@ -1,0 +1,16 @@
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/lib/
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/lib/x86_64-linux-gnu/
+-rw-r--r-- root/root    963560 2026-12-20 06:39 ./usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4.8.0
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/share/doc/libcurl3t64-gnutls/
+-rw-r--r-- root/root     13821 2026-12-20 06:39 ./usr/share/doc/libcurl3t64-gnutls/changelog.Debian.gz
+-rw-r--r-- root/root       306 2025-06-04 01:42 ./usr/share/doc/libcurl3t64-gnutls/changelog.gz
+-rw-r--r-- root/root     22132 2026-10-13 00:42 ./usr/share/doc/libcurl3t64-gnutls/copyright
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/share/lintian/
+drwxr-xr-x root/root         0 2026-12-20 06:39 ./usr/share/lintian/overrides/
+-rw-r--r-- root/root        70 2026-10-13 00:42 ./usr/share/lintian/overrides/libcurl3t64-gnutls
+lrwxrwxrwx root/root         0 2026-12-20 06:39 ./usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.3 -> libcurl-gnutls.so.4
+lrwxrwxrwx root/root         0 2026-12-20 06:39 ./usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4 -> libcurl-gnutls.so.4.8.0

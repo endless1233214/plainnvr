@@ -1,0 +1,40 @@
+indi-dsi: /usr/bin/indi_dsi_ccd
+libindidriver1:amd64: /usr/lib/x86_64-linux-gnu/libindidriver.so.1.9.9
+indi-dsi 0.4+20221223123028-2 indi-dsi 0.4+20221223123028-2
+libindi-data 1.9.9+dfsg-3 indi 1.9.9+dfsg-3
+libindidriver1:amd64 1.9.9+dfsg-3+b5 indi 1.9.9+dfsg-3
+    15: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN4INDI3CCD15addFITSKeywordsEPNS_7CCDChipE
+    51: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN4INDI3CCD9ISNewBLOBEPKcS2_PiS3_PPcS5_S5_i
+STARTUP REFERENCES
+EXACT CURL DEPENDENCIES
+ 0x0000000000000001 (NEEDED)             Shared library: [libnghttp3.so.9]
+ 0x0000000000000001 (NEEDED)             Shared library: [libngtcp2_crypto_gnutls.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libngtcp2.so.16]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnghttp2.so.14]
+ 0x0000000000000001 (NEEDED)             Shared library: [libidn2.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [librtmp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssh2.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpsl.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnettle.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgnutls.so.30]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgssapi_krb5.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libldap.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblber.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbrotlidec.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+CFITSIO INPUT SYMBOLS
+FROZEN UPDATE URL PATH
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:25:    return (parsed.scheme == 'https' and not parsed.username and not parsed.password
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:36:def open_url(url):
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:52:    url = f'https://github.com/{REPOSITORY}/releases/download/{tag}/{name}'
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:59:            'page': f'https://github.com/{REPOSITORY}/releases/tag/{tag}'}
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:67:        with open_url(f'https://api.github.com/repos/{REPOSITORY}/releases?per_page=100&page={page}') as response:
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:94:            'downloaded': downloaded.get('version') if (STATE / 'download.raucb').is_file() else None,
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/manager.py:116:        if not release or not (STATE / 'download.raucb').is_file(): raise ValueError('Download and verify an update first.')
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/worker.py:12:from manager import COMPATIBLE, VERSION, discover, open_url, version_tuple
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/worker.py:44:        with open_url(release['url']) as response, partial.open('wb') as output:
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/worker.py:56:        os.replace(partial, STATE / 'download.raucb')
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/worker.py:69:    if not rollback: verify_bundle(STATE / 'download.raucb', request['release'])
+/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/plainnvr/update/worker.py:85:            run('rauc', 'install', STATE / 'download.raucb', timeout=2400)

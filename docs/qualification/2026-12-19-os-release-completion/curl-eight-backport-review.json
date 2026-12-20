@@ -1,0 +1,128 @@
+{
+  "status": "all eight reviewed by parent agent; fresh fuzz-zero composition verified, package build pending",
+  "version": "8.14.1-2+deb13u7+plainnvr2",
+  "previous_six_fix_build": "preserved separately; not integrated",
+  "patches": [
+    {
+      "path": "debian-u7-six-corrections.patch",
+      "sha256": "4dcccd1d0a889d90951d53a5099882762932810cb600a5f1c623e3e3d8ea10eb"
+    },
+    {
+      "path": "CVE-2026-92387.debian-context.patch",
+      "sha256": "d42c7ed1af42bc7a5ef0bc88b49c83392a266f555c811dccc6fc155fd22d9f7b"
+    },
+    {
+      "path": "CVE-2026-92389.vendor-production.patch",
+      "sha256": "3883d8ce61f186894aeeabb8264df4e8282e4b4a37307e955dd28df1d0ec5fc3"
+    }
+  ],
+  "postimages": [
+    {
+      "path": "lib/cf-h1-proxy.c",
+      "before": "18338ece67066bb2fea662ba8fee333c43cf235edef30adb360456e792963a43",
+      "after": "9bbed8d685cad8f5791631d68a6f2b5adc179d33800b9016c6835977c73a86c0"
+    },
+    {
+      "path": "lib/cf-h2-proxy.c",
+      "before": "7df406be79b20774d8292f20557f3514c4410fc21177dc2cac8dbf9adcb774d0",
+      "after": "a23fba8e8519388e0feeafa2d7bc0a6db9ff3ae740149f13a251946018f65593"
+    },
+    {
+      "path": "lib/getinfo.c",
+      "before": "b861a975dc3429409de2a92bde4a5cdfaa15acb543fd9a60df4e3a36236f631f",
+      "after": "1ee14bc2dd10c7dc3f638c652ba96c42be3718ca3dc349e3082489d6c011576c"
+    },
+    {
+      "path": "lib/ldap.c",
+      "before": "4f57aeb22229bdaf8377c48ac9710d3a9b0c1a060b9200fd26e5c8709a1433ab",
+      "after": "dd9bb54859a7de63517a06edd7344d76cb83ca8991c8d01de25b45c2f578e031"
+    },
+    {
+      "path": "lib/netrc.c",
+      "before": "a47daa68a7c477e3ec177c1fb6bdc27d5d5c95c0652dc161103ec65420443b71",
+      "after": "120c392fc16334b2490fade2bd90a75c74db383bf2e21294b7181ac5b282fd74"
+    },
+    {
+      "path": "lib/pingpong.c",
+      "before": "c6bb000bb5f76fe5edfbb0cb8d16ffcd6163b7d873f08cc79518713244d6fb5f",
+      "after": "bf9aced34ab606ad5ebcedda0adb406e76ca7e676eba7444aedad26de74c0edc"
+    },
+    {
+      "path": "lib/tftp.c",
+      "before": "c2fc6673a771c0dcdf48533b9fc6cdcc4569afb3ea14bcf5323d67f62facd71b",
+      "after": "2cebea2e4b65488f6e0f914d4150bfc422a4b2427cd3e2752ba9f3989654aea8"
+    },
+    {
+      "path": "lib/transfer.c",
+      "before": "5c8b6967cd91a55190e7fb796e5a5ae8ab833fd1a5c032bf2ddbc55b7f1ca8a6",
+      "after": "13cbe2d6ea31c199747a12e7c6292f1373800599216fc63969d6611d8574963f"
+    },
+    {
+      "path": "lib/url.c",
+      "before": "53c1a82d3243235a1505b7138fdbb8a2b42bf39dc6966395850b2b508d44b9cb",
+      "after": "f80765a84a4e801e551a4b04a4d1e407672f543b43fb6467cf3f74f9c98f36c4"
+    },
+    {
+      "path": "lib/urldata.h",
+      "before": "432c90c2b1dc71e694254aa9e1bf138ab4c43ef66895dbcd282447a87882dd8a",
+      "after": "ba1b958c596fd58c1922b9c4e68d3e545844726319ea2380eec676e52165c9fc"
+    },
+    {
+      "path": "lib/vssh/libssh.c",
+      "before": "974c9c68aa79093f71d5f80e1702324fa0245698be2abdfa6d01ca15f4e45ae1",
+      "after": "5b6f9cddd169b06cf382c41bfd3e62bdfc287277a97e96ee006108a8ef38b294"
+    },
+    {
+      "path": "lib/vssh/libssh2.c",
+      "before": "48d8dc27e5d2220c4231c13accc2a12ffeed77c7e842aa1a3e7043750f75258a",
+      "after": "712830d7fd887d01a9b45d6cde3f77dc42f45a61045c659aca6385264c9794b3"
+    },
+    {
+      "path": "lib/vtls/gtls.c",
+      "before": "f5865c2ee5f898939bcad0253a4afb7da150ba44db1ab9f11dee9481359b9554",
+      "after": "0e864ea0318fbf10665fc3d0ded4103abb8a455b4c059da5490bd8355d3ac797"
+    },
+    {
+      "path": "lib/vtls/mbedtls.c",
+      "before": "67a329523099ce32a0881f7cd76bf592cfe964c76c099396363766027b3f7288",
+      "after": "3acbda021533b11f4aef2f1d54356ed8e37cc34eb001b1145ecc8f0c0cf7b23b"
+    },
+    {
+      "path": "lib/vtls/openssl.c",
+      "before": "8f39892de2ea2143e1ce86a7b30b2df209e80812fe9117043b160661defe938d",
+      "after": "98770911724c6246822c59deb20742366516f70aae1ed8673487c32fd3082251"
+    },
+    {
+      "path": "lib/vtls/rustls.c",
+      "before": "71c085894382550a1ed025beada6b729a8db50e6ba1160a9587758d93950c6b8",
+      "after": "964feb7c72260a1e56328977e7bdb2829d017c7cf808ba8bf7d45999fbcd6cac"
+    },
+    {
+      "path": "lib/vtls/schannel.c",
+      "before": "d6fd7e2f079201fcf1909844667ef48d5d11ded1723b052b72c4511b8c9348f5",
+      "after": "cfc7fca04829db2153e3ccb0a078b8fccc8c5b6fc7f22994b542a2b433f02552"
+    },
+    {
+      "path": "lib/vtls/vtls.c",
+      "before": "2412c491ac92b315e82f457ee8a108e53a23ad3be1161b55f248e7619682797a",
+      "after": "52402128b00c4ec17c92e3a4a3cfc0f82f83b32728f10256837d275db12614da"
+    },
+    {
+      "path": "lib/vtls/vtls_scache.c",
+      "before": "a7ccdc82121ac9b26a8319bcf2445f4eb9142fc954363aaea047350d3967745d",
+      "after": "8932ed5c1630d3849f4ea1a875fca9e16dfbbcfe1ffb49781f1f92a7d6134193"
+    },
+    {
+      "path": "lib/vtls/vtls_scache.h",
+      "before": "144c1ef8ece4b95b9d2f0a6bd463a153a463bda580dfd9e925bbb27019f72804",
+      "after": "336f68371d2202c9a8db588eb55f6a464a6abdd5948e508886de4463826667e8"
+    },
+    {
+      "path": "lib/vtls/wolfssl.c",
+      "before": "43b43790c3c9f0b06038bfa2a3dff885bf335e7da995f84b61f46de37f3422cf",
+      "after": "7c387138252d708c3aad0f1666b9606bb6d3b01ae240999bfd8d333c2704d7dc"
+    }
+  ],
+  "recipe_sha256": "b4e4e87d59e60e2b152ca6d97a12fc77f5bdef2e5acc1aa14007e0af76f2fec5",
+  "scope": "Review is technical agent review, not protected independent GitHub approval or risk acceptance."
+}

@@ -1,0 +1,177 @@
+77a80048a1e62094a11197adc5918a3a9b9d2993636596f29fabd169ca71274c  /work/qualification-fixtures/ordinary-client.c
+147ce827522e13b357cef0b170cf0452b5216b84a8fdeaf874bf3fa47e23781f  /work/qualification-fixtures/ordinary-fixtures.py
+d744208190324f0e602b1d7b8be790a4f5dd3fdb249363f412f54952718d15fd  /work/qualification-fixtures/ordinary-protocol-client.c
+0a079b9ef355eb9a9676f9bccd8232e45215b286e21aa50677f6ff88f73b77f9  /work/qualification-fixtures/ordinary-protocol-fixtures.py
+affc3fc1808eb51ab019689aa0040b72f38795fc6d37f567b8821bd988676746  /work/qualification-stage/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4.8.0
+d578f341b96b926dbd42a53ba53ebf8110f6cbe2a14575679115db0a0fb2d8f4  /work/output/curl-dbgsym_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+732a5375308b64595a755939b8e9f1ae9257895f709b14b054b5a7d91a955004  /work/output/curl_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+4256a32f6a6711ddeba5a2628ed035fe21a088e1dd95d337bb61abf3028c6c70  /work/output/libcurl3t64-gnutls-dbgsym_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+3ac54b915144e1773026a748d20dfc75c1f85ba6387621a259b3e3f30e3e473a  /work/output/libcurl3t64-gnutls_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+2b29da3d897583da751fa0f4d12642941e9d3594bad39cee18285515aaffea77  /work/output/libcurl4-doc_8.14.1-2+deb13u7+plainnvr2_all.deb
+c7f96fdd06259a08f7506817bbb1f730bbc163032ecfbcfc6fdf603cb855eb00  /work/output/libcurl4-gnutls-dev_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+830eae2b3d5d80f7939600dea5bc63253120e7313086332800915c7751906b93  /work/output/libcurl4-openssl-dev_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+03bd7435add5824e6a2135ff89dc241e52f0120fda8bb50335ca1d8a0622db82  /work/output/libcurl4t64-dbgsym_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+9e107d6ec0d52c28bf8b89414c76b71aae9d87e125d3c748d44cfe72197e6074  /work/output/libcurl4t64_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+
+Displaying notes found in: .note.gnu.build-id
+  Owner                Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)
+    Build ID: 656835996380d25c41b68cc7df8136e8c66674ab
+ 0x0000000000000001 (NEEDED)             Shared library: [libnghttp3.so.9]
+ 0x0000000000000001 (NEEDED)             Shared library: [libngtcp2_crypto_gnutls.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libngtcp2.so.16]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnghttp2.so.14]
+ 0x0000000000000001 (NEEDED)             Shared library: [libidn2.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [librtmp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssh2.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpsl.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnettle.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgnutls.so.30]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgssapi_krb5.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libldap.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblber.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbrotlidec.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+	linux-vdso.so.1 (0x00007ffd250bb000)
+	libcurl-gnutls.so.4 => /work/qualification-stage/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4 (0x00007f6fbbbec000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6fbb9f5000)
+	libnghttp3.so.9 => /lib/x86_64-linux-gnu/libnghttp3.so.9 (0x00007f6fbb9cb000)
+	libngtcp2_crypto_gnutls.so.8 => /lib/x86_64-linux-gnu/libngtcp2_crypto_gnutls.so.8 (0x00007f6fbb9bf000)
+	libngtcp2.so.16 => /lib/x86_64-linux-gnu/libngtcp2.so.16 (0x00007f6fbb972000)
+	libnghttp2.so.14 => /lib/x86_64-linux-gnu/libnghttp2.so.14 (0x00007f6fbb940000)
+	libidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x00007f6fbb90d000)
+	librtmp.so.1 => /lib/x86_64-linux-gnu/librtmp.so.1 (0x00007f6fbb8ef000)
+	libssh2.so.1 => /lib/x86_64-linux-gnu/libssh2.so.1 (0x00007f6fbb8a6000)
+	libpsl.so.5 => /lib/x86_64-linux-gnu/libpsl.so.5 (0x00007f6fbb892000)
+	libnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x00007f6fbb83a000)
+	libgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007f6fbb600000)
+	libgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007f6fbb5aa000)
+	libldap.so.2 => /lib/x86_64-linux-gnu/libldap.so.2 (0x00007f6fbb546000)
+	liblber.so.2 => /lib/x86_64-linux-gnu/liblber.so.2 (0x00007f6fbb829000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f6fbb47c000)
+	libbrotlidec.so.1 => /lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x00007f6fbb46c000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f6fbb44c000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f6fbbce0000)
+	libunistring.so.5 => /lib/x86_64-linux-gnu/libunistring.so.5 (0x00007f6fbb264000)
+	libhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007f6fbb219000)
+	libgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x00007f6fbb18f000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f6fbaa00000)
+	libp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007f6fba85f000)
+	libtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007f6fbb177000)
+	libkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007f6fbb09f000)
+	libk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007f6fbb071000)
+	libcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007f6fbb069000)
+	libkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007f6fbb05b000)
+	libsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007f6fbb03f000)
+	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007f6fba74f000)
+	libbrotlicommon.so.1 => /lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007f6fba72c000)
+	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007f6fba71d000)
+	libkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007f6fba716000)
+	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f6fba705000)
+5678296550ee312f3607421a91d193e0a3fd444f4b4163c4926e59b15b6e665f  /work/ordinary-client
+	linux-vdso.so.1 (0x00007ffc353d5000)
+	libcurl-gnutls.so.4 => /work/qualification-stage/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4 (0x00007436260d0000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000743625ed9000)
+	libnghttp3.so.9 => /lib/x86_64-linux-gnu/libnghttp3.so.9 (0x0000743625eaf000)
+	libngtcp2_crypto_gnutls.so.8 => /lib/x86_64-linux-gnu/libngtcp2_crypto_gnutls.so.8 (0x0000743625ea3000)
+	libngtcp2.so.16 => /lib/x86_64-linux-gnu/libngtcp2.so.16 (0x0000743625e56000)
+	libnghttp2.so.14 => /lib/x86_64-linux-gnu/libnghttp2.so.14 (0x0000743625e24000)
+	libidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x0000743625df1000)
+	librtmp.so.1 => /lib/x86_64-linux-gnu/librtmp.so.1 (0x0000743625dd3000)
+	libssh2.so.1 => /lib/x86_64-linux-gnu/libssh2.so.1 (0x0000743625d8a000)
+	libpsl.so.5 => /lib/x86_64-linux-gnu/libpsl.so.5 (0x0000743625d76000)
+	libnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x0000743625d1e000)
+	libgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x0000743625a00000)
+	libgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x0000743625cc8000)
+	libldap.so.2 => /lib/x86_64-linux-gnu/libldap.so.2 (0x0000743625c64000)
+	liblber.so.2 => /lib/x86_64-linux-gnu/liblber.so.2 (0x0000743625c53000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x0000743625936000)
+	libbrotlidec.so.1 => /lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x0000743625c43000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000743625916000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007436261c3000)
+	libunistring.so.5 => /lib/x86_64-linux-gnu/libunistring.so.5 (0x000074362572e000)
+	libhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007436256e3000)
+	libgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x0000743625659000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x0000743625000000)
+	libp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x0000743624e5f000)
+	libtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x0000743625c2b000)
+	libkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x0000743624d87000)
+	libk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x0000743624d59000)
+	libcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x0000743625653000)
+	libkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x0000743625645000)
+	libsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x0000743624d3d000)
+	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x0000743624c2d000)
+	libbrotlicommon.so.1 => /lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x0000743624c0a000)
+	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x0000743624bfd000)
+	libkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x0000743624bf6000)
+	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x0000743624be5000)
+011c1a3a25d2d8f250fdabadb985d8ff28dfc515c465863e9d65e2ba6ddfadfa  /work/ordinary-protocol-client
+PASS URL API
+PASS HTTP GET
+PASS ordinary redirect
+PASS effective URL
+PASS range GET
+PASS ordinary POST
+PASS reused handle GET
+PASS duplicate handle GET
+PASS ordinary matching netrc
+PASS HTTPS verified localhost
+PASS HTTPS reused handle
+PASS HTTPS through ordinary CONNECT proxy
+PASS ordinary mutual TLS first identity
+PASS ordinary mutual TLS changed identity
+PASS mutual TLS duplicate config
+PASS file transfer
+ORDINARY_CURL_COMPATIBILITY_PASS
+TLS_FIXTURE_KEYS_PRIVATE_AND_DISPOSABLE; NO PRODUCTION TRUST CHANGES
+PASS ordinary FTP download
+PASS ordinary FTP upload
+PASS ordinary TFTP download
+PASS ordinary TFTP upload
+ORDINARY_PROTOCOL_TRANSFERS_PASS
+COMPILED_RUNTIME_FEATURES {"version": "8.14.1", "host": "x86_64-pc-linux-gnu", "features_hex": "0x57bf479d", "ssl_backend": "GnuTLS/3.8.9", "protocols": ["dict", "file", "ftp", "ftps", "gopher", "gophers", "http", "https", "imap", "imaps", "ldap", "ldaps", "mqtt", "pop3", "pop3s", "rtmp", "rtmpe", "rtmps", "rtmpt", "rtmpte", "rtmpts", "rtsp", "scp", "sftp", "smb", "smbs", "smtp", "smtps", "telnet", "tftp", "ws", "wss"], "HTTP2": true, "HTTP3": true}
+lib/cf-h1-proxy.c: OK
+lib/cf-h2-proxy.c: OK
+lib/getinfo.c: OK
+lib/ldap.c: OK
+lib/netrc.c: OK
+lib/pingpong.c: OK
+lib/tftp.c: OK
+lib/transfer.c: OK
+lib/url.c: OK
+lib/urldata.h: OK
+lib/vssh/libssh.c: OK
+lib/vssh/libssh2.c: OK
+lib/vtls/gtls.c: OK
+lib/vtls/mbedtls.c: OK
+lib/vtls/openssl.c: OK
+lib/vtls/rustls.c: OK
+lib/vtls/schannel.c: OK
+lib/vtls/vtls.c: OK
+lib/vtls/vtls_scache.c: OK
+lib/vtls/vtls_scache.h: OK
+lib/vtls/wolfssl.c: OK
+lib/cf-h1-proxy.c: OK
+lib/cf-h2-proxy.c: OK
+lib/getinfo.c: OK
+lib/ldap.c: OK
+lib/netrc.c: OK
+lib/pingpong.c: OK
+lib/tftp.c: OK
+lib/transfer.c: OK
+lib/url.c: OK
+lib/urldata.h: OK
+lib/vssh/libssh.c: OK
+lib/vssh/libssh2.c: OK
+lib/vtls/gtls.c: OK
+lib/vtls/mbedtls.c: OK
+lib/vtls/openssl.c: OK
+lib/vtls/rustls.c: OK
+lib/vtls/schannel.c: OK
+lib/vtls/vtls.c: OK
+lib/vtls/vtls_scache.c: OK
+lib/vtls/vtls_scache.h: OK
+lib/vtls/wolfssl.c: OK
+ORDINARY_EIGHT_FIX_PACKAGE_QUALIFICATION_PASS

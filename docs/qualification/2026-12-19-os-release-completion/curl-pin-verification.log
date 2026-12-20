@@ -1,0 +1,6 @@
+/mnt/d/PlainNVR-024-release-completion-2026-12-19/curl-review/eight-fix-build/libcurl3t64-gnutls_8.14.1-2+deb13u7+plainnvr2_amd64.deb: OK
+libcurl3t64-gnutls	8.14.1-2+deb13u7+plainnvr2	amd64	deb	3ac54b915144e1773026a748d20dfc75c1f85ba6387621a259b3e3f30e3e473a	/mnt/plainnvr-chromium159-build/curl-pin-check.DeCuXR/binary/pool/main/p/plainnvr/libcurl3t64-gnutls_8.14.1-2+deb13u7+plainnvr2_amd64.deb
+cae71e607f2918fda53d70a372cb915fd5908acc184014e5dfe70844b732fb04  /mnt/c/Users/Zack/.codex/worktrees/plainnvr-os-maintenance/plainnvr/appliance/installer/security-packages.lock
+4e30f55b1f8b6cc536defec037cc1137c70589cbc89eb37105b6997f83543799  /mnt/c/Users/Zack/.codex/worktrees/plainnvr-os-maintenance/plainnvr/appliance/installer/security-packages.sh
+CURL_EXACT_PIN_GENERIC_STAGE_OFFLINE_PASS
+Retained disposable check: /mnt/plainnvr-chromium159-build/curl-pin-check.DeCuXR

@@ -1,0 +1,143 @@
+{
+  "scope": "39 former evidence-hold curl rows; not whole-artifact clearance",
+  "counts": {
+    "reviewed-consumer exclusion": 24,
+    "component exclusion": 9,
+    "supported-worker exclusion; custom remote hold": 6
+  },
+  "frozen_library": {
+    "package": "libcurl3t64-gnutls=8.14.1-2+deb13u7",
+    "path": "usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4.8.0",
+    "sha256": "66e11cde15c921f44da4b27c7b815e29bc165696fa103c632121c8277841a713"
+  },
+  "protocol_flags": {
+    "HTTP2": true,
+    "HTTP3": true,
+    "features_hex": "0x57bf479d",
+    "backend": "GnuTLS/3.8.9"
+  },
+  "review_receipts": [
+    {
+      "file": "inspect.txt",
+      "sha256": "cd7b8ccf224bf22592e0cb47935f4659de189560e40b0a169af3ac74b025dbfc"
+    },
+    {
+      "file": "features.txt",
+      "sha256": "6422b17c5646a161bd6c62b95c40907e74f65eec876141075cf147970e668c64"
+    },
+    {
+      "file": "native.txt",
+      "sha256": "d0876854b293aff02034b8d7ec402227654d3bcd4ebe0b8a83f8aec8af7074c0"
+    },
+    {
+      "file": "source-intake.json",
+      "sha256": "a56a2fdfc61c5f20a1a4538e3cbee3f0a04535183ba683d6dea5b3cdaac4acc6"
+    },
+    {
+      "file": "tracker-review.json",
+      "sha256": "7c668b7bee89d7821c0237c44f67da8887b9d412dd0ce61ef30e6e2ddfc2c344"
+    },
+    {
+      "file": "current-vendor.json",
+      "sha256": "26e05adc49f69e565f42d02a77dc8fa5161be799779e45565e321314ee249b7b"
+    },
+    {
+      "file": "source/rauc/rauc-1.13/src/nbd.c",
+      "sha256": "0a9cf56b9e4381ef846fd1cee87e6f0b0eec1b18d54b6e0d1825cc4787ee3d31"
+    },
+    {
+      "file": "source/rauc/rauc-1.13/src/network.c",
+      "sha256": "a15ec6df6a5e8fabe415bd924b5e179a253287dd8ef6c47acae57a5f33daf550"
+    },
+    {
+      "file": "source/rauc/rauc-1.13/src/bundle.c",
+      "sha256": "64d97a4db019fb942a5cbc9747344ffdb670b106e6a4c24495f978bd87b0d7b1"
+    },
+    {
+      "file": "source/cfitsio/cfitsio-4.6.2/drvrnet.c",
+      "sha256": "fdda97dd464274d6899babad012687b3f12fae79cd3891ce2605da2e892c5802"
+    }
+  ],
+  "source_authentication": {
+    "signed_sources_sha256": "bf5985d42584fc9c4459e0413bd78c40ee9683021f0e8bfb2423567711dd1766",
+    "files": [
+      {
+        "package": "curl",
+        "file": "curl_8.14.1-2+deb13u7.dsc",
+        "sha256": "a559b829ff852b2ee1ac0e448b5d9c18e0f94875bc820d037609d4d807ac6f57",
+        "bytes": 3263
+      },
+      {
+        "package": "curl",
+        "file": "curl_8.14.1.orig.tar.gz",
+        "sha256": "6766ada7101d292b42b8b15681120acd68effa4a9660935853cf6d61f0d984d4",
+        "bytes": 4250332
+      },
+      {
+        "package": "curl",
+        "file": "curl_8.14.1.orig.tar.gz.asc",
+        "sha256": "39cc2ec8ddc39d04e3e7101bbed46d858d0875cbb297a6bfa20959fa2bc7d5c7",
+        "bytes": 488
+      },
+      {
+        "package": "curl",
+        "file": "curl_8.14.1-2+deb13u7.debian.tar.xz",
+        "sha256": "e0f627ee2b9ae61078b2835edc25c8b94a0b57e180a1bc72dd8636ef260c370b",
+        "bytes": 75756
+      },
+      {
+        "package": "cfitsio",
+        "file": "cfitsio_4.6.2-2.dsc",
+        "sha256": "3452f9d4916121d32f73f39a5e05bcd5122c537aceaa80a69d92b392a1c511b4",
+        "bytes": 2456
+      },
+      {
+        "package": "cfitsio",
+        "file": "cfitsio_4.6.2.orig.tar.gz",
+        "sha256": "66fd078cc0bea896b0d44b120d46d6805421a5361d3a5ad84d9f397b1b5de2cb",
+        "bytes": 4680361
+      },
+      {
+        "package": "cfitsio",
+        "file": "cfitsio_4.6.2-2.debian.tar.xz",
+        "sha256": "94c9c119dcfcd8be53b74a682e14b7641ba215345ff9b9902883e99d11b05332",
+        "bytes": 24668
+      },
+      {
+        "package": "rauc",
+        "file": "rauc_1.13-3+deb13u1.dsc",
+        "sha256": "f230df71787837e720776fdf3eeed54a24104066c2df08f60600e98bbb721c4a",
+        "bytes": 2600
+      },
+      {
+        "package": "rauc",
+        "file": "rauc_1.13.orig.tar.xz",
+        "sha256": "1ddb218a5d713c8dbd6e04d5501d96629f1c8e2521576fbd9e7751edb7da113e",
+        "bytes": 960616
+      },
+      {
+        "package": "rauc",
+        "file": "rauc_1.13.orig.tar.xz.asc",
+        "sha256": "016a7df0a1d667194a986649192cf6617aded11885227087e7c7bcce693d95c2",
+        "bytes": 833
+      },
+      {
+        "package": "rauc",
+        "file": "rauc_1.13-3+deb13u1.debian.tar.xz",
+        "sha256": "c50713d55577f37a3ddfb69c1fbc6df41871261ec514c162051c8ef4e508ce1b",
+        "bytes": 11556
+      }
+    ]
+  },
+  "baseline_sha256": "3914056072e443b26875d822f96d7c7b62eeefcb48b46ecd90bcdc6a036d5c8b",
+  "supplement_sha256": "baee9276cdf52c2114ff68e7d16a4c3985d9c44a9f8aec41c1ecb9a73264fbd2",
+  "limits": [
+    "No VM changes or production access",
+    "No exploit fixtures or cryptanalytic work",
+    "No package/source mutation, build, risk acceptance or release approval",
+    "Native CFITSIO/INDI remote use and arbitrary added consumers are not cleared",
+    "No extrapolation from source-level scanner matches to all executable paths"
+  ],
+  "initial_raw_supplement_sha256": "1e6b36684c38b03b3427c09b5a6c4d94e59cb328accdc0917c6df85c2e2c5fa5",
+  "supplement_normalization": "Repository TSV normalized to LF for stable Git identity; original CRLF receipt retained in curl-review/initial-disposition-supplement.tsv. Dispositions unchanged."
+}

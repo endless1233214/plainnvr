@@ -1,0 +1,115 @@
+[
+  {
+    "advisory": "CVE-2026-1965",
+    "vendor_metadata_sha256": "69de26c752f782c49eb26796b7e8af6dfa6f99da758d5a2c477460ef2e86d943",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-1965_2.patch",
+        "sha256": "157bb9a263134dda41945a6ba5398ee274ab3c251a1da611689e407aceda66b9",
+        "listed_in_authenticated_series": true
+      },
+      {
+        "path": "debian/patches/CVE-2026-1965_1.patch",
+        "sha256": "9aaf4c3eb03649c54e8f8cfbd0a28c5ea786550c06aaeb573109c010d98be65c",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-4873",
+    "vendor_metadata_sha256": "7e43147a01313d436ce1f6fe4667d85347e4e09652daa9b11222dee0b2d363ae",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-4873.patch",
+        "sha256": "e7a537702e76a3e9a6fb3eb2954a02da63c8e75bc7bd81a77b59e379364c0a56",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-5545",
+    "vendor_metadata_sha256": "e303687dae1cb3463b423cdba08d7641a7f3a37b580f3d15a6eed9cc6bb0d5de",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-5545.patch",
+        "sha256": "30dfaabbc84d4cbb46bd06110fbc85d5f205f4a0bd1badeb8089ceb743d6519c",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-6253",
+    "vendor_metadata_sha256": "d60fb575e85ead2b9295eeb4f1bfc60d5f40b91c508a53bf4f52635d2dce5472",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-6253.patch",
+        "sha256": "da3fa4a7206e852d0aca021781e6bb4349d118e9d53a3ebc391429baeab3a275",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-6276",
+    "vendor_metadata_sha256": "fd8f5b4d9522bf426d2b8993f4dfd981794a8a5a9be6c933164b4be5abbbb207",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-6276.patch",
+        "sha256": "fdd4049c2cde0daf0db6bdaa4ec9dba5c2d7589497e70ac01b4aaaae894d7e1e",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-6429",
+    "vendor_metadata_sha256": "276e378ded88cfc73d3c958e637c93edcd8b9716b3aa7d0ca4a13356113ae40c",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-6429.patch",
+        "sha256": "375cd321c8e525877993861d32203da2cc8f988294803855e322632ed4443bb2",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-8286",
+    "vendor_metadata_sha256": "7eb4e6958cca590747a210984320ea15da20a106e0075b3d62c89fb11ef53a06",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-8286.patch",
+        "sha256": "5a666ac0d88bc3ced2ad0a625cb2881ef25785f10a892929ab5f75e469d1d3f7",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-8924",
+    "vendor_metadata_sha256": "1598c934f2f630d91fa0c6688a8ba7aada6d56e9f51339d49ff792923c2bc12e",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-8924.patch",
+        "sha256": "67550b143b7642c10b7db8141daa8868878d75a24ddba8cd9ae73766e3a845cf",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-8927",
+    "vendor_metadata_sha256": "d8ffc046c658c2ebaa0121adf279e5c5744ab9921cda77eca396506e69bf5d31",
+    "status": "Debian tracker marks exact frozen 8.14.1-2+deb13u7 fixed",
+    "patch_references": [
+      {
+        "path": "debian/patches/CVE-2026-8927.patch",
+        "sha256": "ba1ffbdacc8ad33571dcce8955145b4f3493eb9830a22d31e74993128140aa45",
+        "listed_in_authenticated_series": true
+      }
+    ]
+  }
+]

@@ -2,3 +2,8 @@
 offline-package-gate-tests.txt -text
 offline-package-gate-independent-tests.txt -text
 sqlite-vm-qualification.json -text
+curl-eight-package-ordinary.log -text
+curl-pin-verification.log -text
+curl-ubuntu-source-signature.log -text
+curl-vm-finish.log -text
+curl-vm-install.log -text

@@ -1,0 +1,23 @@
+{
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "old_completed_count": 606,
+  "after_completed_count": 610,
+  "recent_segments": 13
+}
+ONLY_EXACT_RUNTIME_PACKAGE_CHANGED {"libcurl3t64-gnutls:amd64": ["8.14.1-2+deb13u7", "8.14.1-2+deb13u7+plainnvr2"]}
+BACKEND_HTTP_PASS 200
+KIOSK_RENDERER_SANDBOX_PASS [{"NoNewPrivs": "1", "Seccomp": "2"}, {"NoNewPrivs": "1", "Seccomp": "2"}, {"NoNewPrivs": "1", "Seccomp": "2"}]
+CURL_CURRENT_MAPPED_PROCESSES ['rauc'] OLD_DELETED []
+active
+active
+f49e005151c968b4a4afb99f3281d62a2c3a90e43bd9e8c190f564fead7c139e  before.json
+56e4a1cb0b91e2ceb7fa037ce29b9ce951c2aa09500829c6aad9d4d06de3a9c2  after.json
+711733d5933931f1785563675dd426e088b78c02215cda4a74c1dbc810986eca  packages-before.txt
+13de4576130e5e19a9476133bd120b55b722e103b81e45383a1ea5b798ddf145  packages-after.txt
