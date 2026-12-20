@@ -24,12 +24,18 @@ struct OKResponse: Decodable {
     let ok: Bool
 }
 
+struct PTZLeaseResponse: Decodable {
+    let lease: String
+}
+
 struct PTZCommandRequest: Encodable {
     let action: String
     let speed: Double
     let durationMs: Int
     let continuous: Bool?
     let presetToken: String?
+    let lease: String?
+    let sequence: Int?
 
     enum CodingKeys: String, CodingKey {
         case action
@@ -37,6 +43,7 @@ struct PTZCommandRequest: Encodable {
         case durationMs = "duration_ms"
         case continuous
         case presetToken = "preset_token"
+        case lease, sequence
     }
 }
 
@@ -250,7 +257,9 @@ final class PlainNVRClient {
         speed: Double,
         durationMs: Int = 300,
         continuous: Bool = false,
-        presetToken: String? = nil
+        presetToken: String? = nil,
+        lease: String? = nil,
+        sequence: Int? = nil
     ) async throws {
         let _: OKResponse = try await post(
             "/api/cameras/\(cameraID)/ptz",
@@ -259,9 +268,21 @@ final class PlainNVRClient {
                 speed: speed,
                 durationMs: durationMs,
                 continuous: continuous ? true : nil,
-                presetToken: presetToken
-            )
+                presetToken: presetToken,
+                lease: lease,
+                sequence: sequence
+            ), retryTransientErrors: false
         )
+    }
+
+    func acquirePTZLease(cameraID: String) async throws -> String {
+        let response: PTZLeaseResponse = try await post(
+            "/api/cameras/\(cameraID)/ptz",
+            body: PTZCommandRequest(action: "lease", speed: 0, durationMs: 0,
+                                    continuous: nil, presetToken: nil, lease: nil, sequence: nil),
+            retryTransientErrors: false
+        )
+        return response.lease
     }
 
     func downloadSegment(_ segment: RecordingSegment, streamToken: String) async throws -> URL {
@@ -311,13 +332,15 @@ final class PlainNVRClient {
     }
 
     private func post<T: Decodable, Body: Encodable>(
-        _ path: String, body: Body, timeout: TimeInterval? = nil
+        _ path: String, body: Body, timeout: TimeInterval? = nil, retryTransientErrors: Bool = true
     ) async throws -> T {
-        try await request(path, method: "POST", bodyData: encoder.encode(body), timeout: timeout)
+        try await request(path, method: "POST", bodyData: encoder.encode(body), timeout: timeout,
+                          retryTransientErrors: retryTransientErrors)
     }
 
     private func request<T: Decodable>(
-        _ path: String, method: String, bodyData: Data?, timeout: TimeInterval? = nil
+        _ path: String, method: String, bodyData: Data?, timeout: TimeInterval? = nil,
+        retryTransientErrors: Bool = true
     ) async throws -> T {
         guard let url = absoluteURL(for: path) else {
             throw PlainNVRClientError.invalidServerURL
@@ -338,7 +361,7 @@ final class PlainNVRClient {
 
         let data: Data
         let response: URLResponse
-        (data, response) = try await responseData(for: request)
+        (data, response) = try await responseData(for: request, retryTransientErrors: retryTransientErrors)
         guard let httpResponse = response as? HTTPURLResponse else {
             throw PlainNVRClientError.invalidResponse
         }
@@ -357,7 +380,7 @@ final class PlainNVRClient {
         return try decoder.decode(T.self, from: data)
     }
 
-    private func responseData(for request: URLRequest) async throws -> (Data, URLResponse) {
+    private func responseData(for request: URLRequest, retryTransientErrors: Bool) async throws -> (Data, URLResponse) {
         for attempt in 0..<2 {
             do {
                 return try await session.data(for: request)
@@ -365,7 +388,9 @@ final class PlainNVRClient {
                 if Task.isCancelled || error.code == .cancelled {
                     throw CancellationError()
                 }
-                if traffic == .regular && attempt == 0 && Self.shouldRetry(error) {
+                // PTZ delivery can be uncertain after a transport error. Only
+                // deliberate gesture/coordinator/user actions may issue it again.
+                if retryTransientErrors && traffic == .regular && attempt == 0 && Self.shouldRetry(error) {
                     try await Task.sleep(nanoseconds: 350_000_000)
                     continue
                 }

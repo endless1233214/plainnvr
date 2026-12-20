@@ -1,0 +1,118 @@
+[
+  {
+    "advisory": "CVE-2026-98972",
+    "patch_sha256": "b9b3a9225f50e433ee0930b49c65778b217b787fc3f5d870b7cf9a0d6761db89",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: kernel/cgroup/cpuset.c:152\nerror: kernel/cgroup/cpuset.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "kernel/cgroup/cpuset.c",
+        "sha256": "294c6c06b0955be7ffbad366461bb0528f2a6a15efd248432bd8437dbed2cefb"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-98983",
+    "patch_sha256": "9340d7c2048e264949ad7e78c874ba0d246cc1b84c610d38ccfc865fe267d1dd",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: kernel/nsproxy.c:61\nerror: kernel/nsproxy.c: patch does not apply\nerror: patch failed: kernel/fork.c:3338\nerror: kernel/fork.c: patch does not apply\nerror: patch failed: include/linux/nsproxy.h:100\nerror: include/linux/nsproxy.h: patch does not apply\n",
+    "files": [
+      {
+        "path": "include/linux/nsproxy.h",
+        "sha256": "2b76160db39bb21e8c05478f236f19f66c1da9a393ee3081c8a1c24290eceeb9"
+      },
+      {
+        "path": "kernel/fork.c",
+        "sha256": "c18b6b5c422354f8488ffc76c30c2a7d7a5db881c8b23bbf0db10c714e61bc72"
+      },
+      {
+        "path": "kernel/nsproxy.c",
+        "sha256": "4c99f8e702eaee6be02148b171dc79d32df6afe1fe360db8c496f01edeabb633"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99215",
+    "patch_sha256": "029cc1dd0c7248139efd2c147cd3d46aebdab2979d025ace7ecb511ae3f7db5a",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: include/linux/power_supply.h:351\nerror: include/linux/power_supply.h: patch does not apply\nerror: patch failed: drivers/power/supply/power_supply_core.c:1530\nerror: drivers/power/supply/power_supply_core.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "drivers/power/supply/power_supply_core.c",
+        "sha256": "1aa3bc3701587b5d61e5f356097a9a31191138489931acb2f8717b7723c4d775"
+      },
+      {
+        "path": "include/linux/power_supply.h",
+        "sha256": "f1682f84d52c510faf10adc2ec6b2b0cd777908dd62e0d57471516c0c5e02f9e"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99380",
+    "patch_sha256": "354f2e6aca4f4b4e2ad9847a959205d51b083ae7ddd789d9c60b5c7838b9e3bc",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: fs/smb/client/cifssmb.c:3787\nerror: fs/smb/client/cifssmb.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "fs/smb/client/cifssmb.c",
+        "sha256": "795420a38ef11db3db5da1f2bd783bd31464e5f72a59c43587385044ae914a30"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99381",
+    "patch_sha256": "4a976129a9f2928e9d7fd10732e9d3fb313f004ba1ab495021f68d65608b80ed",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: fs/smb/client/trace.h:30\nerror: fs/smb/client/trace.h: patch does not apply\nerror: patch failed: fs/smb/client/cifssmb.c:4408\nerror: fs/smb/client/cifssmb.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "fs/smb/client/cifssmb.c",
+        "sha256": "795420a38ef11db3db5da1f2bd783bd31464e5f72a59c43587385044ae914a30"
+      },
+      {
+        "path": "fs/smb/client/trace.h",
+        "sha256": "5a43ff4ceabf4ead9ab6f391fa7752e83a5a853e2b26de3fd14a4cce562468be"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99664",
+    "patch_sha256": "4ce609003ea8be6966d78e981eaaa362a64f66a38c52e2f7a115fd9d42780396",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: mm/gup.c:658\nerror: mm/gup.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "mm/gup.c",
+        "sha256": "1b0da1ed96a4249ff625ae15edd148403966d743e3c03e0f7bef9d98f8d4708e"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99873",
+    "patch_sha256": "b1c1afe11ae0520ff7910dc5bc7add8ea6ec5009ef13dab316c3dd9431b18ba0",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: drivers/gpu/drm/amd/amdkfd/kfd_device.c:1814\nerror: drivers/gpu/drm/amd/amdkfd/kfd_device.c: patch does not apply\nerror: patch failed: drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:4331\nerror: drivers/gpu/drm/amd/amdgpu/amdgpu_device.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "sha256": "2c98177c58787f046de70e4c40a34d79699f66fd41655396bcae89c46ecbc0d8"
+      },
+      {
+        "path": "drivers/gpu/drm/amd/amdkfd/kfd_device.c",
+        "sha256": "7cf9f3dd6859493f09ff825231d261a3a864739f1b832535cd2ace24f59ebfaa"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99934",
+    "patch_sha256": "13c5643669d08a37ce05140a0d024ddd2aaef64092d35913cf472c8f59f85838",
+    "reverse_check_rc": 1,
+    "log": "error: patch failed: drivers/scsi/sd.c:4268\nerror: drivers/scsi/sd.c: patch does not apply\n",
+    "files": [
+      {
+        "path": "drivers/scsi/sd.c",
+        "sha256": "0960e5da297424320ecc2a4c50c8cffed5d828fba02cdf91fe7b8049e7e65c92"
+      }
+    ]
+  }
+]

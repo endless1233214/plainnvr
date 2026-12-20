@@ -1,0 +1,99 @@
+{
+  "source_version": "1.2.14-1+deb13u1",
+  "scope": "Debian ALSA package matches in preserved revision 26 five-scope inventory",
+  "hashes": {
+    "intake.json": "6f14cd0f58a0f22c5e7ab9e26b0a1b7091e7736c67fe5b16e0fa4027f0e37c0f",
+    "inspect.txt": "c62580d1155757104d993a7ef42a317bfda5e135d7dfff9f83edbdc56b43af98",
+    "source/alsa-lib-1.2.14/src/topology/Makefile.am": "cd5385cea15e14cefa14038a63d2c0a6693865e4a3a00307262bd063b5b78331",
+    "source/alsa-lib-1.2.14/src/Makefile.am": "a22a8959a27d261c8b0debe40c7787cd9d19803987594edc2e763b4235dd20da",
+    "source/debian/rules": "1d84c0796ac1238945d4ae7465d60dc6d29ade077ff429883ad21b5143849e87",
+    "source/debian/libatopology2t64.install": "57daf3645feaa8da714155d20c3f6aed5ce40c8357bad6f0894f5c693b69c3ea",
+    "source/debian/libasound2-udeb.install": "65f3728a6406eee4405860b2a5c2a824c4cc26374f57de81d6ead3a0aa6a7d9d",
+    "source/debian/patches/series": "9999e209b1b3e7fb749a20ced3499cc885ea8dbb11f279ea2a7da4e25b684f72",
+    "source/alsa-lib-1.2.14/src/conf/alsa.conf": "fbcae1033c90a32bbda2d88296ba104ee0527dcbe2fec4380b1cee65f895b89c",
+    "source/alsa-lib-1.2.14/src/control/control_remap.c": "525e402b75e102bbb7ea8bf719d709b8670f43bc0ef5c90d9e509b2be8fadd54",
+    "source/alsa-lib-1.2.14/src/ucm/main.c": "63e93d21533c8558e7a2f6fc8f1d776fbccd74ca7cd9ef008f507f5d5bd11ac1",
+    "source/alsa-lib-1.2.14/src/ucm/ucm_cond.c": "978bfe93df362085a56595eeaf2225e0cdfc60e31fab985930334e0a4a528efb",
+    "boundaries.txt": "7c7aab285da7dc1d3d0af67708f4caff2307c3e58e19055b2949e10263039cee",
+    "correction-intake.json": "471b14d0d8a226ba3ebf9d86acbfc036360345e30ce855826211d6f0988aeae0",
+    "CVE-2026-56109.patch": "5f10936d71a89401716b378b650f2cc752c998c5f2df8601c4c3fcaf4b3df0c7",
+    "CVE-2026-90781.patch": "fc88545f165594e9e7119b3c934562fcc71a7c8b2f4c78999e85662e669d02af",
+    "ctlparse-prerequisite.patch": "b5feedede39a198822f716a427b1514c347b1a02855108c8d3ea135d9781e325",
+    "correction-preimages.sha256": "0b8da1b76f8ed0612eaf92b967b653a8d73d7a3cd000f201658ebe1d7f062522",
+    "correction-postimages.sha256": "ea966b6730b2e0fa80ec8b19e20733aaa5d98cfe07835331e134d34d99329b1e",
+    "patch-preparation.log": "f2f9970e201be64938cbd1feef68df0b9a34169a6e82ef898c163a1b6b9b60c4"
+  },
+  "source_intake": {
+    "source_index_sha256": "bf5985d42584fc9c4459e0413bd78c40ee9683021f0e8bfb2423567711dd1766",
+    "files": [
+      {
+        "name": "alsa-lib_1.2.14-1+deb13u1.dsc",
+        "sha256": "45f15d45b0329394de2e59c85052d0ac084e4e0ac215346ac5299a09432f515e",
+        "size": 2951
+      },
+      {
+        "name": "alsa-lib_1.2.14.orig.tar.bz2",
+        "sha256": "be9c88a0b3604367dd74167a2b754a35e142f670292ae47a2fdef27a2ee97a32",
+        "size": 1115517
+      },
+      {
+        "name": "alsa-lib_1.2.14.orig.tar.bz2.asc",
+        "sha256": "d4d73561754d9e0956a77aa5edf9c7120f80129bda6832257d98c2010915b3e8",
+        "size": 833
+      },
+      {
+        "name": "alsa-lib_1.2.14-1+deb13u1.debian.tar.xz",
+        "sha256": "8c04f2d76c4566f21d044ea52eed39d97bdbf5a5a9cb21582662dd76f2dad38e",
+        "size": 34100
+      }
+    ]
+  },
+  "dispositions": [
+    {
+      "advisory": "CVE-2026-56109",
+      "scopes": [
+        "root",
+        "installed",
+        "gtk",
+        "text",
+        "offline"
+      ],
+      "status": "hold for input-boundary evidence"
+    },
+    {
+      "advisory": "CVE-2026-90781",
+      "scopes": [
+        "root",
+        "installed",
+        "gtk",
+        "text",
+        "offline"
+      ],
+      "status": "hold for input-boundary evidence"
+    },
+    {
+      "advisory": "CVE-2026-96674",
+      "scopes": [
+        "root",
+        "installed",
+        "gtk",
+        "text",
+        "offline"
+      ],
+      "status": "component exclusion"
+    },
+    {
+      "advisory": "CVE-2026-96675",
+      "scopes": [
+        "root",
+        "installed",
+        "gtk",
+        "text",
+        "offline"
+      ],
+      "status": "hold for input-boundary evidence"
+    }
+  ],
+  "approval": false,
+  "runtime_changes": false
+}

@@ -1,0 +1,141 @@
+{
+  "patch_sha256": "a391e72abebba7fc2a3ff50dd622b911e6a858d427a4d60e386e3c7061de4bb8",
+  "status": "source preparation only; independent composition review and compile/ordinary qualification required",
+  "files": [
+    {
+      "file": "archival/Config.src",
+      "baseline_sha256": "5d34cd126ad02d5c34dffa1a836897687165b0fcda6ff537f3af60e18e69a3fb",
+      "postimage_sha256": "8a31eed44ee832f69ebed5511fcb170c33f6298bd5bb25128fa47acb74974154"
+    },
+    {
+      "file": "archival/dpkg.c",
+      "baseline_sha256": "450aac3baa380f80df0b081c28f36cf23424308741f2be5958052744ef658d71",
+      "postimage_sha256": "cf282b93b7887655d460b997e8ed9c34dd57e7428630aad3f96ce2d79f423c31"
+    },
+    {
+      "file": "archival/libarchive/data_extract_all.c",
+      "baseline_sha256": "b9770bbdde551ebdce64c22cbccb1e4b073b8c678d7249c100fe510e7ba852d1",
+      "postimage_sha256": "155127982eee8cbce817b5354ce776e9736bf19db758ae7c34170a17754289f5"
+    },
+    {
+      "file": "archival/libarchive/get_header_tar.c",
+      "baseline_sha256": "e2695123b05f6f022045d6a19c93fdf7bdd9e076f129fe1249634ef43f03f6c9",
+      "postimage_sha256": "b030654d54f8d582a9828d71dbe3df9e8a748e2adbbe8d0b9aa474a64f31f6dc"
+    },
+    {
+      "file": "archival/libarchive/header_list.c",
+      "baseline_sha256": "2eee8ffe21e4a7b7a5d756ab40b4fa61f6b15e62662a2dc7e9cc713122023ee4",
+      "postimage_sha256": "2cee4edb302763bdf62108c16cc75b4295d6438ed4af6dc8cae2cfb3b8390cb5"
+    },
+    {
+      "file": "archival/libarchive/header_verbose_list.c",
+      "baseline_sha256": "7ede849da2634efcdab09eed39ee5254e77a1bcc0579eb825829866b8adc96b6",
+      "postimage_sha256": "607a864fe01bb7e354e8618cfc4b92a98f02a6b051a1452f34c7c862ba80cf69"
+    },
+    {
+      "file": "archival/libarchive/unsafe_prefix.c",
+      "baseline_sha256": "da59456d1348bb6c79d7f0037b92463a707642773324513203633347ca5e8149",
+      "postimage_sha256": "bc195dab42e6ad83e4103e1def394ed72caf90a2e27ccd7ff43b4b5a43860ecc"
+    },
+    {
+      "file": "archival/libarchive/unsafe_symlink_target.c",
+      "baseline_sha256": "698e469933ce4fb6a40c8658c716282dd099f03e33d9b8ef89fa3e919f01dc1e",
+      "postimage_sha256": "66e85f55d0682bca0a355ab9d15d330bbcfa0ca4b457313338741aef6f4f843c"
+    },
+    {
+      "file": "archival/tar.c",
+      "baseline_sha256": "97153818ce7be84f7deeae2bf682d5dfa0d5e0b07521c91565d7f780ba45a480",
+      "postimage_sha256": "23e2184804e63644f6834c47c8e55c9f0165082582119f4d3e65046f70b5bbf7"
+    },
+    {
+      "file": "archival/unzip.c",
+      "baseline_sha256": "404e511d8772e705ad66db00baa118ba00def75fa26fb377061d1f4bd55e9e38",
+      "postimage_sha256": "2204b6775210acad935dffdd86252d788149fcece4bc4c7f2ed2f30d978457b5"
+    },
+    {
+      "file": "debian/config/pkg/deb",
+      "baseline_sha256": "9576c169c7d8b1317c68c819ca5af6497f4d173536719ac0fc78ce30d2ce201d",
+      "postimage_sha256": "8b01b3f9e68c7c87fc56dfb48c0706c8c4f7686ed081db84ba52a0b2cabfa245"
+    },
+    {
+      "file": "debian/config/pkg/static",
+      "baseline_sha256": "92c3d7cb5f476f0664da5ecc300e6a179eaa3679099739f2ed4499abe8e81e3b",
+      "postimage_sha256": "45ddb895b19f3bd6efec66ee8f2aaa03d6683db05bdca2e5f335f71df905ed26"
+    },
+    {
+      "file": "debian/config/pkg/udeb",
+      "baseline_sha256": "dc2c5315f683eec808b900f5ba5993544be3d8bab03192718046d77cbd809a8a",
+      "postimage_sha256": "98d754c5c0d39cdeef761f619000bf83229ce756b9ee3b5b5bd3e72751b0bcc4"
+    },
+    {
+      "file": "editors/awk.c",
+      "baseline_sha256": "82b8473de1900c8e394cc88361f4db969421e40de06f1a30047b98c8e8fcc6e5",
+      "postimage_sha256": "d6cdc91a166df5e689ee7181e178767a042dcc4e35836b3db342c579f1fe2dd4"
+    },
+    {
+      "file": "include/bb_archive.h",
+      "baseline_sha256": "9aaffed17ca622793bb470f80a8f50b04ae75fe401a9805ae5f52878aebd0819",
+      "postimage_sha256": "2ef646b6e2e7cfe4c413c6ccdeb2733a0c695df8f332b102c15cf54e351c6c89"
+    },
+    {
+      "file": "libpwdgrp/pwd_grp.c",
+      "baseline_sha256": "fc1b09608fffd1e65b1039e35a334cc1d876725bee8fb0e2cd4f0f181c7f562c",
+      "postimage_sha256": "563916281b1cec7145a51ae279348992c4fb50714ff4c7b95b5426f88ccd48c7"
+    },
+    {
+      "file": "networking/netstat.c",
+      "baseline_sha256": "740597cbb3cdbd0d6a8500966d6e0d6b52b040a8a2ace6084543b803ad63a0dc",
+      "postimage_sha256": "df45fc9fe9690a4b4a6faed5a0b3357f248164e8e7041621a35f22a8b187f3ad"
+    },
+    {
+      "file": "networking/udhcp/d6_common.h",
+      "baseline_sha256": "24f29e30499f9cac01b2ee8b9b61b5e9c4adb1f519c2f91a810ac1b5c1a60420",
+      "postimage_sha256": "db86b0dd6be77d5a4e97d51d4871cc2e146c167263687c3c753d910827d518d9"
+    },
+    {
+      "file": "networking/udhcp/d6_dhcpc.c",
+      "baseline_sha256": "d11c6cda6b2d698a3b8e29d8f36b19dcdb9e8321cd940019b4aede11db5fc6e5",
+      "postimage_sha256": "b0046fbabc4c9a32c845f421f4e5210e7fb297428a03d081820f21cf3f881ef8"
+    },
+    {
+      "file": "networking/udhcp/dhcpc.c",
+      "baseline_sha256": "0f14b3fbdebd24b4611d5308b0b6f70a006773b75d46c827fe5927336f81c78a",
+      "postimage_sha256": "b3d62f02fc18dc38768abad9fca7fbf8d8a77e207103a6789f8c582daa5bbc96"
+    },
+    {
+      "file": "networking/wget.c",
+      "baseline_sha256": "331d555fb827e73bb6b6b0b9fa79bb054794b916f062621dc2340877a6fd746a",
+      "postimage_sha256": "3a6da4d90a800d5b8d408f7807d3894724a42c68d54451ead2ad956a138a0bc5"
+    },
+    {
+      "file": "shell/ash.c",
+      "baseline_sha256": "6c4a91a6d4ee2d8d68213488aa0838824de2f7e4f836369aa1984fab130ca8c5",
+      "postimage_sha256": "e7b8d96634f2eadbfc3105a1c0f2d66cad63887eb9de93a6f589e1d27d6b5e34"
+    },
+    {
+      "file": "util-linux/volume_id/fat.c",
+      "baseline_sha256": "e5c41ec8dc220247710ee67fce345bd385f3ab870e7f72069c607e8baef68c7d",
+      "postimage_sha256": "d9de1a2563db7b20954d1866ed76e57c64702fa7fa0b62d0b6730197d2f1ed97"
+    },
+    {
+      "file": "util-linux/volume_id/hfs.c",
+      "baseline_sha256": "07f6a644fecfac53f995e81476e8f59b1ee9608f2561782d8d07d5fd4c12bfdb",
+      "postimage_sha256": "84383f95c38839917e6c5064a158a84d19cf69b6d73a9d02a114f090074b2ae1"
+    },
+    {
+      "file": "util-linux/volume_id/romfs.c",
+      "baseline_sha256": "0415f43736bb3b01f62a7ff2e537759ab8b3258140ce5f1d1d895d00225bb37e",
+      "postimage_sha256": "b6a735b982304d1bd557e8eb42a411a64e53e6fa68537cab62d9311170a44122"
+    },
+    {
+      "file": "util-linux/volume_id/util.c",
+      "baseline_sha256": "00d10502c36ff6b1386234b3b9fcb2edeca6f985c67319d4010f2764b43f56ba",
+      "postimage_sha256": "5fad086dc54d195a0e4ee10c23aa3df6c4565fac093fa0591ebca485ae9045de"
+    },
+    {
+      "file": "util-linux/volume_id/volume_id_internal.h",
+      "baseline_sha256": "83583a4cc57ff780d7b3c0609b1882a23081eb3b9b1c57cddaedc892ed1c6cd3",
+      "postimage_sha256": "d13a6f5e3b6f2281058bfaf77965c76abe14d7a24dd27e9cc696a5f3067e7436"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+liblzma5_5.8.1-1+deb13u2+plainnvr1_amd64.deb: OK
+xz-utils_5.8.1-1+deb13u2+plainnvr1_amd64.deb: OK
+liblzma5-udeb_5.8.1-1+deb13u2+plainnvr1_amd64.udeb: OK
+ordinary-api: OK
+text-kmod: OK
+text-libkmod.so.2.5.1: OK
+kernel.core_pattern = core
+fs.suid_dumpable = 0
+BEFORE: 525 completed recordings; 13 recent; integrity ok
+(Reading database ... 57778 files and directories currently installed.)
+Preparing to unpack liblzma5_5.8.1-1+deb13u2+plainnvr1_amd64.deb ...
+Unpacking liblzma5:amd64 (5.8.1-1+deb13u2+plainnvr1) over (5.8.1-1+deb13u2) ...
+Preparing to unpack xz-utils_5.8.1-1+deb13u2+plainnvr1_amd64.deb ...
+Unpacking xz-utils (5.8.1-1+deb13u2+plainnvr1) over (5.8.1-1+deb13u2) ...
+Setting up liblzma5:amd64 (5.8.1-1+deb13u2+plainnvr1) ...
+Setting up xz-utils (5.8.1-1+deb13u2+plainnvr1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+/usr/lib/python3.13/http/client.py: OK
+/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6: OK
+/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0: OK
+/usr/lib/chromium/chromium: OK
+PASS ordinary buffer roundtrip; two completed MT encode lifetimes; stream decode; liblzma=5.8.1
+PASS ordinary buffer roundtrip; two completed MT encode lifetimes; stream decode; liblzma=5.8.1

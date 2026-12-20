@@ -1,0 +1,8 @@
+Delayed body response: Stop after 357.0 ms
+Delayed headers response: Stop after 311.7 ms
+Release-to-Stop during delayed headers: 311.6 ms
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.909s
+
+OK

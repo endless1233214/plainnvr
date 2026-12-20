@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "mode": "actual exact BusyBox deb and udeb staging plus offline uniqueness/hash/metadata",
+  "output": "busybox\t1:1.37.0-6+plainnvr1\tamd64\tdeb\td6df31e0248442202a1a2362c3f07c67f640038dd58888fbc4c17a01815d44b7\t/tmp/pnvr-busybox-gates-h_ez9oag/binary/pool/busybox_1.37.0-6+plainnvr1_amd64.deb\nbusybox-udeb\t1:1.37.0-6+plainnvr1\tamd64\tudeb\tb84f14b42a08944716708ec25f82471c65380f55fe94590abb8030b7bddfd463\t/tmp/pnvr-busybox-gates-h_ez9oag/binary/pool-udeb/busybox-udeb_1.37.0-6+plainnvr1_amd64.udeb\n",
+  "gate_sha256": "2c645a7778618270d35f5d6c66c26ed3745bf072b30ac1c952f1a16414d072ff",
+  "lock_sha256": "c4e4ffa65d200e00408c2ed86761243f06f6eb1439d5a0b43303b873b271ef64",
+  "tests_sha256": "1eae76590b7875ca3f4805cb7d6c53b6f6d1883a42db8e24864d64a1cc413c1c"
+}

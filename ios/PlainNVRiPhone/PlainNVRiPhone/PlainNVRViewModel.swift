@@ -32,6 +32,7 @@ final class PlainNVRViewModel: ObservableObject {
     @Published var serverAddress: String {
         didSet {
             guard serverAddress != oldValue else { return }
+            cancelPTZ()
             cancelConnectionAttempt()
             connectionMessage = nil
             if connectionState != .signedIn {
@@ -51,18 +52,41 @@ final class PlainNVRViewModel: ObservableObject {
     @Published private(set) var status: StatusResponse?
     @Published private(set) var coverage: RecordingCoverage?
     @Published private(set) var segments: [RecordingSegment] = []
-    @Published var selectedCameraID: String?
+    @Published var selectedCameraID: String? {
+        didSet { if selectedCameraID != oldValue { cancelPTZ() } }
+    }
     @Published var selectedRecordingDate = Date()
     @Published var activeSegment: RecordingSegment?
     @Published var livePlaybackEnabled = true
     @Published var liveStatusMessage: String?
     @Published private(set) var liveReloadID = 0
+    struct PTZStopFailure: Identifiable {
+        let id = UUID()
+        let cameraName: String
+        let serverLabel: String
+        fileprivate let cameraID: String
+        fileprivate let client: PlainNVRClient
+    }
+    @Published private(set) var failedPTZStops: [PTZStopFailure] = []
+    @Published private(set) var retryingPTZStops: Set<UUID> = []
 
     private let defaults: UserDefaults
     private var client: PlainNVRClient?
     private var attemptID: UUID?
     private var connectionTask: Task<Void, Never>?
     private var didCheckSavedSession = false
+    private final class PTZGesture {
+        let client: PlainNVRClient
+        let camera: Camera
+        var lease: String?
+        var cancelled = false
+        var stopSent = false
+        init(client: PlainNVRClient, camera: Camera) {
+            self.client = client
+            self.camera = camera
+        }
+    }
+    private var ptzGesture: PTZGesture?
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -294,6 +318,7 @@ final class PlainNVRViewModel: ObservableObject {
     }
 
     func stopLiveStream() async {
+        cancelPTZ()
         do {
             if let client, let camera = selectedCamera {
                 try await client.stopLive(cameraID: camera.id)
@@ -317,6 +342,9 @@ final class PlainNVRViewModel: ObservableObject {
             guard camera.supportsPTZ else {
                 throw PlainNVRClientError.server("PTZ is not enabled for this camera.")
             }
+            if action != "stop", hasFailedPTZStop(client: client, cameraID: camera.id) {
+                throw PlainNVRClientError.server("Retry the pending Stop for this camera before moving.")
+            }
             let durationMs = ["stop", "home"].contains(action) ? 0 : 300
             try await client.sendPTZ(
                 cameraID: camera.id,
@@ -338,12 +366,96 @@ final class PlainNVRViewModel: ObservableObject {
         await sendPTZ(action: action)
     }
 
-    func beginPTZ(action: String) async {
-        await sendPTZ(action: action, continuous: true)
+    func beginPTZ(action: String) {
+        cancelPTZ()
+        guard let client, let camera = selectedCamera, camera.supportsPTZ else { return }
+        guard !hasFailedPTZStop(client: client, cameraID: camera.id) else {
+            errorMessage = "Retry the pending Stop for this camera before moving."
+            return
+        }
+        let gesture = PTZGesture(client: client, camera: camera)
+        ptzGesture = gesture
+        Task {
+            defer { if ptzGesture === gesture { ptzGesture = nil } }
+            do {
+                gesture.lease = try await client.acquirePTZLease(cameraID: camera.id)
+                var sequence = 0
+                let clock = ContinuousClock()
+                while !gesture.cancelled {
+                    let renewal = clock.now.advanced(by: .milliseconds(150))
+                    try await client.sendPTZ(cameraID: camera.id, action: action,
+                                             speed: camera.ptzSpeed ?? 0.55, durationMs: 300,
+                                             continuous: true, lease: gesture.lease, sequence: sequence)
+                    sequence += 1
+                    if !gesture.cancelled { try await clock.sleep(until: renewal) }
+                }
+            } catch {
+                gesture.cancelled = true
+                errorMessage = userFacingError(error)
+            }
+            await finishPTZ(gesture)
+        }
     }
 
     func stopPTZ() async {
-        await sendPTZ(action: "stop")
+        cancelPTZ()
+    }
+
+    func cancelPTZ() {
+        guard let gesture = ptzGesture else { return }
+        ptzGesture = nil
+        gesture.cancelled = true
+        // Cancellation never waits for an outstanding movement response.
+        Task { await finishPTZ(gesture) }
+    }
+
+    private func finishPTZ(_ gesture: PTZGesture) async {
+        guard let lease = gesture.lease, !gesture.stopSent else { return }
+        gesture.stopSent = true
+        do {
+            try await gesture.client.sendPTZ(cameraID: gesture.camera.id, action: "stop",
+                                             speed: 0, durationMs: 0, lease: lease)
+        } catch {
+            if !hasFailedPTZStop(client: gesture.client, cameraID: gesture.camera.id) {
+                let url = URL(string: gesture.client.serverAddress)
+                let host = url?.host ?? "original server"
+                let port = url?.port.map { ":\($0)" } ?? ""
+                failedPTZStops.append(PTZStopFailure(cameraName: gesture.camera.name,
+                    serverLabel: host + port, cameraID: gesture.camera.id, client: gesture.client))
+            }
+            if let active = ptzGesture, active.camera.id == gesture.camera.id,
+               active.client.serverAddress == gesture.client.serverAddress {
+                // A delayed failure from an older Stop also ends a newer local
+                // hold on this target, using that newer gesture's scoped Stop.
+                cancelPTZ()
+            }
+            errorMessage = "Stop failed. Movement expiry remains active. Retry Stop. \(userFacingError(error))"
+        }
+    }
+
+    private func hasFailedPTZStop(client: PlainNVRClient, cameraID: String) -> Bool {
+        failedPTZStops.contains { $0.cameraID == cameraID && $0.client.serverAddress == client.serverAddress }
+    }
+
+    func retryFailedPTZStop(id: UUID) async {
+        guard let failure = failedPTZStops.first(where: { $0.id == id }),
+              !retryingPTZStops.contains(id) else { return }
+        if let gesture = ptzGesture, gesture.camera.id == failure.cameraID,
+           gesture.client.serverAddress == failure.client.serverAddress {
+            errorMessage = "Release the current PTZ gesture before retrying Stop."
+            return
+        }
+        retryingPTZStops.insert(id)
+        defer { retryingPTZStops.remove(id) }
+        do {
+            // Deliberate user recovery targets the captured server and camera.
+            // An expired lease cannot clear the backend's failed-Stop hold.
+            try await failure.client.sendPTZ(cameraID: failure.cameraID, action: "stop",
+                                             speed: 0, durationMs: 0)
+            failedPTZStops.removeAll { $0.id == id }
+        } catch {
+            errorMessage = "Stop retry failed for \(failure.cameraName). \(userFacingError(error))"
+        }
     }
 
     func goToPreset(_ preset: PTZPreset) async {
@@ -387,6 +499,7 @@ final class PlainNVRViewModel: ObservableObject {
     }
 
     func logout() async {
+        cancelPTZ()
         cancelConnectionAttempt()
         await runBusy {
             let signedInClient = client

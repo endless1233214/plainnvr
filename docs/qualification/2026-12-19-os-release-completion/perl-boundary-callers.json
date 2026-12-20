@@ -1,0 +1,942 @@
+[
+  {
+    "path": "usr/bin/ptar",
+    "sha256": "126fc379885309b476100e1150430256ab892c5b5650741af17478984a389758",
+    "matches": [
+      {
+        "line": 39,
+        "text": "my $tar         = Archive::Tar->new();"
+      },
+      {
+        "line": 63,
+        "text": "my $tar = Archive::Tar->new;"
+      },
+      {
+        "line": 81,
+        "text": "my $iter = Archive::Tar->iter( $file );"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/podchecker",
+    "sha256": "3fb5209d8caaf69cadcd04c685390d9b43d1ae33ac8a363f2a10d8a193279588",
+    "matches": [
+      {
+        "line": 104,
+        "text": "GetOptions(\\%options, qw(help man quiet warnings+ nowarnings))  ||  pod2usage(2);"
+      },
+      {
+        "line": 105,
+        "text": "pod2usage(1)  if ($options{help});"
+      },
+      {
+        "line": 106,
+        "text": "pod2usage(-verbose => 2)  if ($options{man});"
+      },
+      {
+        "line": 116,
+        "text": "pod2usage(2) if ((@ARGV == 0) && (-t STDIN));"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/pod2text",
+    "sha256": "e0372745722b8d7eeb3ce932606493381c936886e754913d25578cadfce29a13",
+    "matches": [
+      {
+        "line": 47,
+        "text": "pod2usage (1) if $options{help};"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/ptardiff",
+    "sha256": "1d7d45bd4f48409a479886e6cfb6e3e8093fea89b10ce906d399484d92a86cc0",
+    "matches": [
+      {
+        "line": 23,
+        "text": "my $tar  = Archive::Tar->new( $arch )   or die \"Couldn't read '$arch': $!\";"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/ptargrep",
+    "sha256": "0bca747354107929ecefbab2a8128923763bfa622124e20a1194c7f8a914a20f",
+    "matches": [
+      {
+        "line": 28,
+        "text": "pod2usage(-exitval => 1,  -verbose => 0);"
+      },
+      {
+        "line": 32,
+        "text": "pod2usage(-exitstatus => 0, -verbose => 2) if $opt{help};"
+      },
+      {
+        "line": 34,
+        "text": "pod2usage(-exitval => 1,  -verbose => 0,"
+      },
+      {
+        "line": 39,
+        "text": "pod2usage(-exitval => 1,  -verbose => 0,"
+      },
+      {
+        "line": 64,
+        "text": "my $next = Archive::Tar->iter($filename);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/pod2usage",
+    "sha256": "6405327f3f8660ed89c068b760f61ffb9bd180e2997e9ba881be00f6989c6da3",
+    "matches": [
+      {
+        "line": 102,
+        "text": "B<pod2usage> invokes the B<pod2usage()> function in the B<Pod::Usage>"
+      },
+      {
+        "line": 103,
+        "text": "module. Please see L<Pod::Usage/pod2usage()>."
+      },
+      {
+        "line": 137,
+        "text": "GetOptions(\\%options, @opt_specs)  ||  pod2usage(2);"
+      },
+      {
+        "line": 141,
+        "text": "pod2usage(1)  if ($options{help});"
+      },
+      {
+        "line": 142,
+        "text": "pod2usage(VERBOSE => 2)  if ($options{man});"
+      },
+      {
+        "line": 145,
+        "text": "pod2usage(2) if ((@ARGV == 0) && (-t STDIN));"
+      },
+      {
+        "line": 149,
+        "text": "pod2usage(2);"
+      },
+      {
+        "line": 160,
+        "text": "pod2usage(\\%usage);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/corelist",
+    "sha256": "667bc0d6d8de3048ec84678355647805a9e1ecfc53169a780edbc49b5a0da7b5",
+    "matches": [
+      {
+        "line": 162,
+        "text": "pod2usage(1) if $Opts{help};"
+      },
+      {
+        "line": 163,
+        "text": "pod2usage(-verbose=>2) if $Opts{man};"
+      },
+      {
+        "line": 322,
+        "text": "pod2usage(0);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/instmodsh",
+    "sha256": "724aba7a26b1ba4f83af264e7bb31334aee0b56897b41d09c9dfd0b3389d6965",
+    "matches": [
+      {
+        "line": 123,
+        "text": "Archive::Tar->create_archive($file, 0, $Inst->files($module));"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/pod2man",
+    "sha256": "fdcf8ff920a7461cad02121890b58039f01206809cea6e09eef84692eb793a17",
+    "matches": [
+      {
+        "line": 39,
+        "text": "pod2usage (0) if $options{help};"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN.pm",
+    "sha256": "46def695726005a547f672a2fde41e3c5ad2d1b7db5b8079b57e1afd26ac2018",
+    "matches": [
+      {
+        "line": 1165,
+        "text": "my $atv = Archive::Tar->VERSION;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Getopt/Long.pm",
+    "sha256": "aa835b315b6d96506317f528c6b9e45762325833b1e6ee19d675667462309ab1",
+    "matches": [
+      {
+        "line": 1454,
+        "text": "pod2usage(setup_pa_args(\"help\", @_));"
+      },
+      {
+        "line": 2026,
+        "text": "GetOptions('help|?' => \\$help, man => \\$man) or pod2usage(2);"
+      },
+      {
+        "line": 2027,
+        "text": "pod2usage(1) if $help;"
+      },
+      {
+        "line": 2028,
+        "text": "pod2usage(-exitval => 0, -verbose => 2) if $man;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/TAP/Harness.pm",
+    "sha256": "dd073c98bdd01aae5188c632c3c72d5ab17212ef1a2388ad54daa27f825ad379",
+    "matches": [
+      {
+        "line": 332,
+        "text": "parallel. If no rules are declared and L<CPAN::Meta::YAML> is available,"
+      },
+      {
+        "line": 493,
+        "text": "if ( ! eval { require CPAN::Meta::YAML; 1} ) {"
+      },
+      {
+        "line": 494,
+        "text": "warn \"CPAN::Meta::YAML required to process $rulesfile\" ;"
+      },
+      {
+        "line": 501,
+        "text": "my $yaml = CPAN::Meta::YAML->read_string($yaml_text)"
+      },
+      {
+        "line": 502,
+        "text": "or die CPAN::Meta::YAML->errstr;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/File/Fetch.pm",
+    "sha256": "4f5af5cdf655573630144a3206aa668f7aff45bf1374498b2ff2652b614a288f",
+    "matches": [
+      {
+        "line": 578,
+        "text": "unless( can_load( modules => $use_list ) ) {"
+      },
+      {
+        "line": 637,
+        "text": "unless( can_load(modules => $use_list) ) {"
+      },
+      {
+        "line": 678,
+        "text": "unless( can_load(modules => $use_list) ) {"
+      },
+      {
+        "line": 760,
+        "text": "unless( can_load(modules => $use_list) ) {"
+      },
+      {
+        "line": 845,
+        "text": "unless( can_load( modules => $use_list ) ) {"
+      },
+      {
+        "line": 854,
+        "text": "unless( $ftp = Net::FTP->new( @options ) ) {"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/File/Temp.pm",
+    "sha256": "6d8149ddd738ccf19b694f5d8efb6ba5d85a943b6ee4de7a96c1991f3ac089c1",
+    "matches": [
+      {
+        "line": 3446,
+        "text": "File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 3467,
+        "text": "$newlevel = File::Temp->safe_level( File::Temp::HIGH );"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/libnetFAQ.pod",
+    "sha256": "0ce5fc034571c0ce5c3a9d28d7a182ed2979d80d2fb7d19258b1f27d3d428ffc",
+    "matches": [
+      {
+        "line": 92,
+        "text": "$ftp = Net::FTP->new('target_site.somewhere.xxx');"
+      },
+      {
+        "line": 148,
+        "text": "$ftp = Net::FTP->new($host, Debug => 1);"
+      },
+      {
+        "line": 176,
+        "text": "$ftp = Net::FTP->new($firewall) or die $@;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP.pm",
+    "sha256": "4b70eeb34165be8064ced669aceb26dceaa64fa8b8fb1aef6b18d45b4d7f4857",
+    "matches": [
+      {
+        "line": 1409,
+        "text": "$ftp = Net::FTP->new(\"some.host.name\", Debug => 0)"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Usage.pm",
+    "sha256": "975114b4d7f03bdcf09608e2c23575d3dfa1d80522922421fa369db23a146d23",
+    "matches": [
+      {
+        "line": 404,
+        "text": "pod2usage($message_text);"
+      },
+      {
+        "line": 406,
+        "text": "pod2usage($exit_status);"
+      },
+      {
+        "line": 408,
+        "text": "pod2usage( { -message => $message_text ,"
+      },
+      {
+        "line": 413,
+        "text": "pod2usage(   -msg     => $message_text ,"
+      },
+      {
+        "line": 418,
+        "text": "pod2usage(   -verbose => 2,"
+      },
+      {
+        "line": 421,
+        "text": "pod2usage(   -verbose => 2,"
+      },
+      {
+        "line": 509,
+        "text": "pod2usage(-verbose => 99, -sections => ["
+      },
+      {
+        "line": 528,
+        "text": "If you are calling B<pod2usage()> from a module and want to display"
+      },
+      {
+        "line": 532,
+        "text": "pod2usage( -input => pod_where({-inc => 1}, __PACKAGE__) );"
+      },
+      {
+        "line": 678,
+        "text": "ability of B<pod2usage()> to accept a single number or a string makes it"
+      },
+      {
+        "line": 687,
+        "text": "GetOptions(\\%opt, \"help|?\", \"man\", \"flag1\")  ||  pod2usage(2);"
+      },
+      {
+        "line": 688,
+        "text": "pod2usage(1)  if ($opt{help});"
+      },
+      {
+        "line": 689,
+        "text": "pod2usage(-exitval => 0, -verbose => 2)  if ($opt{man});"
+      },
+      {
+        "line": 692,
+        "text": "pod2usage(\"$0: Too many files given.\\n\")  if (@ARGV > 1);"
+      },
+      {
+        "line": 705,
+        "text": "pod2usage(-verbose => 0);"
+      },
+      {
+        "line": 707,
+        "text": "pod2usage(-verbose => 1)  if ($opt{help});"
+      },
+      {
+        "line": 708,
+        "text": "pod2usage(-verbose => 2)  if ($opt{man});"
+      },
+      {
+        "line": 711,
+        "text": "pod2usage(-verbose => 2, -message => \"$0: Too many files given.\\n\")"
+      },
+      {
+        "line": 716,
+        "text": "B<pod2usage()> adheres to this philosophy.  If you are interested in"
+      },
+      {
+        "line": 729,
+        "text": "Each of the following invocations of C<pod2usage()> will print just the"
+      },
+      {
+        "line": 732,
+        "text": "pod2usage();"
+      },
+      {
+        "line": 734,
+        "text": "pod2usage(2);"
+      },
+      {
+        "line": 736,
+        "text": "pod2usage(-verbose => 0);"
+      },
+      {
+        "line": 738,
+        "text": "pod2usage(-exitval => 2);"
+      },
+      {
+        "line": 740,
+        "text": "pod2usage({-exitval => 2, -output => \\*STDERR});"
+      },
+      {
+        "line": 742,
+        "text": "pod2usage({-verbose => 0, -output  => \\*STDERR});"
+      },
+      {
+        "line": 744,
+        "text": "pod2usage(-exitval => 2, -verbose => 0);"
+      },
+      {
+        "line": 746,
+        "text": "pod2usage(-exitval => 2, -verbose => 0, -output => \\*STDERR);"
+      },
+      {
+        "line": 748,
+        "text": "Each of the following invocations of C<pod2usage()> will print a message"
+      },
+      {
+        "line": 753,
+        "text": "pod2usage(\"Syntax error.\");"
+      },
+      {
+        "line": 755,
+        "text": "pod2usage(-message => \"Syntax error.\", -verbose => 0);"
+      },
+      {
+        "line": 757,
+        "text": "pod2usage(-msg  => \"Syntax error.\", -exitval => 2);"
+      },
+      {
+        "line": 759,
+        "text": "pod2usage({-msg => \"Syntax error.\", -exitval => 2, -output => \\*STDERR});"
+      },
+      {
+        "line": 761,
+        "text": "pod2usage({-msg => \"Syntax error.\", -verbose => 0, -output => \\*STDERR});"
+      },
+      {
+        "line": 763,
+        "text": "pod2usage(-msg  => \"Syntax error.\", -exitval => 2, -verbose => 0);"
+      },
+      {
+        "line": 765,
+        "text": "pod2usage(-message => \"Syntax error.\","
+      },
+      {
+        "line": 770,
+        "text": "Each of the following invocations of C<pod2usage()> will print the"
+      },
+      {
+        "line": 774,
+        "text": "pod2usage(1);"
+      },
+      {
+        "line": 776,
+        "text": "pod2usage(-verbose => 1);"
+      },
+      {
+        "line": 778,
+        "text": "pod2usage(-exitval => 1);"
+      },
+      {
+        "line": 780,
+        "text": "pod2usage({-exitval => 1, -output => \\*STDOUT});"
+      },
+      {
+        "line": 782,
+        "text": "pod2usage({-verbose => 1, -output => \\*STDOUT});"
+      },
+      {
+        "line": 784,
+        "text": "pod2usage(-exitval => 1, -verbose => 1);"
+      },
+      {
+        "line": 786,
+        "text": "pod2usage(-exitval => 1, -verbose => 1, -output => \\*STDOUT});"
+      },
+      {
+        "line": 788,
+        "text": "Each of the following invocations of C<pod2usage()> will print the"
+      },
+      {
+        "line": 791,
+        "text": "pod2usage(-verbose  => 2);"
+      },
+      {
+        "line": 793,
+        "text": "pod2usage({-verbose => 2, -output => \\*STDOUT});"
+      },
+      {
+        "line": 795,
+        "text": "pod2usage(-exitval  => 1, -verbose => 2);"
+      },
+      {
+        "line": 797,
+        "text": "pod2usage({-exitval => 1, -verbose => 2, -output => \\*STDOUT});"
+      },
+      {
+        "line": 818,
+        "text": "GetOptions('help|?' => \\$help, man => \\$man) or pod2usage(2);"
+      },
+      {
+        "line": 819,
+        "text": "pod2usage(1) if $help;"
+      },
+      {
+        "line": 820,
+        "text": "pod2usage(-verbose => 2) if $man;"
+      },
+      {
+        "line": 824,
+        "text": "pod2usage(\"$0: No files given.\")  if ((@ARGV == 0) && (-t STDIN));"
+      },
+      {
+        "line": 863,
+        "text": "By default, B<pod2usage()> will use C<$0> as the path to the pod input"
+      },
+      {
+        "line": 865,
+        "text": "properly (although if C<$0> is not found, B<pod2usage()> will search"
+      },
+      {
+        "line": 871,
+        "text": "pod2usage(-exitval => 2, -input => \"/path/to/your/pod/docs\");"
+      },
+      {
+        "line": 880,
+        "text": "pod2usage(-input => $FindBin::Bin . \"/\" . $FindBin::Script);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/Load.pm",
+    "sha256": "8731cef095ccbb156e458140e58d4af64498aaa04604c643c7b7a929a80f292f",
+    "matches": [
+      {
+        "line": 52,
+        "text": "sub load_remote($$;@){"
+      },
+      {
+        "line": 59,
+        "text": "sub autoload_remote($$;@){"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/CoreList.pm",
+    "sha256": "f5cebdb8f71597575d5a906120d5850c8386bc934e73dc99b87a4583f1cf99e5",
+    "matches": [
+      {
+        "line": 5364,
+        "text": "'CPAN::Meta::YAML'      => '0.003',"
+      },
+      {
+        "line": 6236,
+        "text": "'CPAN::Meta::YAML'      => '0.004',"
+      },
+      {
+        "line": 6496,
+        "text": "'CPAN::Meta::YAML'      => '0.005',"
+      },
+      {
+        "line": 6716,
+        "text": "'CPAN::Meta::YAML'      => '0.007',"
+      },
+      {
+        "line": 7043,
+        "text": "'CPAN::Meta::YAML'      => '0.008',"
+      },
+      {
+        "line": 9060,
+        "text": "'CPAN::Meta::YAML'      => '0.010',"
+      },
+      {
+        "line": 9604,
+        "text": "'CPAN::Meta::YAML'      => '0.011',"
+      },
+      {
+        "line": 9806,
+        "text": "'CPAN::Meta::YAML'      => '0.012',"
+      },
+      {
+        "line": 11612,
+        "text": "'CPAN::Meta::YAML'      => '0.016',"
+      },
+      {
+        "line": 11807,
+        "text": "'CPAN::Meta::YAML'      => '0.017',"
+      },
+      {
+        "line": 12172,
+        "text": "'CPAN::Meta::YAML'      => '0.018',"
+      },
+      {
+        "line": 22487,
+        "text": "'CPAN::Meta::YAML'      => '0.020',"
+      },
+      {
+        "line": 24142,
+        "text": "'CPAN::Meta::YAML'      => 'cpan',"
+      },
+      {
+        "line": 24702,
+        "text": "'CPAN::Meta::YAML'      => 'https://github.com/Perl-Toolchain-Gang/YAML-Tiny/issues',"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Tarzip.pm",
+    "sha256": "fe7a523f58b79e3c2d6db01de51a73e0ad4a666fa53a95a7d48c1d37cbe3f8e6",
+    "matches": [
+      {
+        "line": 382,
+        "text": "my $tar = Archive::Tar->new($file,1);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/FTP.pm",
+    "sha256": "d1dfaa4943befc8ddaa33b25f6a014f560eef78eaf159eb3fb047b341d844804",
+    "matches": [
+      {
+        "line": 254,
+        "text": "my $ftp = Net::FTP->new($host);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta.pm",
+    "sha256": "f8c49980b9bc7ae9adee796f551d44be667af0b87e9d48f7f50861aaadd7fa82",
+    "matches": [
+      {
+        "line": 782,
+        "text": "is serialized to YAML.  CPAN::Meta::YAML is the default YAML backend.  You may"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IPC/Cmd.pm",
+    "sha256": "e9f22c60fa41ed8392e8a5b56cf0d0cfb9e1749cd9d92d72ac9ff2c63a924f58",
+    "matches": [
+      {
+        "line": 148,
+        "text": "return unless can_load("
+      },
+      {
+        "line": 175,
+        "text": "return unless can_load("
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Archive/Tar.pm",
+    "sha256": "b46ebbba5898fa4d050d610aaf79e6a90e90b4f8d44689c3d9e361145d14a704",
+    "matches": [
+      {
+        "line": 65,
+        "text": "my $tar = Archive::Tar->new;"
+      },
+      {
+        "line": 182,
+        "text": "my $iter = Archive::Tar->iter( $file,  1, {md5 => 1} );"
+      },
+      {
+        "line": 1135,
+        "text": "my $archive = Archive::Tar->new;"
+      },
+      {
+        "line": 1146,
+        "text": "my $next = Archive::Tar->iter( @$iterargs );"
+      },
+      {
+        "line": 1774,
+        "text": "Archive::Tar->create_archive( 'out.tgz', COMPRESS_GZIP, @filelist );"
+      },
+      {
+        "line": 1777,
+        "text": "Archive::Tar->create_archive( 'out.tbz', COMPRESS_BZIP, @filelist );"
+      },
+      {
+        "line": 1780,
+        "text": "Archive::Tar->create_archive( 'out.txz', COMPRESS_XZ, @filelist );"
+      },
+      {
+        "line": 1830,
+        "text": "my $next = Archive::Tar->iter( \"example.tar.gz\", 1, {filter => qr/\\.pm$/} );"
+      },
+      {
+        "line": 2325,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 2333,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 2343,
+        "text": "my $tar = Archive::Tar->new();"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/App/Prove.pm",
+    "sha256": "3ec1d685c52a70e3657b83eecf26f4f7923e752f2e9204304dbc243dadabedc8",
+    "matches": [
+      {
+        "line": 276,
+        "text": "Pod::Usage::pod2usage( { -verbose => $verbosity } );"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/Load/Conditional.pm",
+    "sha256": "55be3ff9eb74208af63a82851e5978486aa70e2cd71379817e519ebce0ffabb3",
+    "matches": [
+      {
+        "line": 51,
+        "text": "print can_load( modules => $use_list )"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta/YAML.pm",
+    "sha256": "83d5ffa35df03913b2a518e38883502e6b5b8126b92a9ca1a2d47849ff570a2e",
+    "matches": [
+      {
+        "line": 4,
+        "text": "package CPAN::Meta::YAML; # git description: v1.68-2-gcc5324e"
+      },
+      {
+        "line": 8,
+        "text": "$CPAN::Meta::YAML::VERSION = '0.018';"
+      },
+      {
+        "line": 26,
+        "text": "return CPAN::Meta::YAML->new(@_)->_dump_string;"
+      },
+      {
+        "line": 33,
+        "text": "my $self = CPAN::Meta::YAML->_load_string(@_);"
+      },
+      {
+        "line": 51,
+        "text": "return CPAN::Meta::YAML->new(@_)->_dump_file($file);"
+      },
+      {
+        "line": 56,
+        "text": "my $self = CPAN::Meta::YAML->_load_file($file);"
+      },
+      {
+        "line": 274,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify the line '$lines[0]'\";"
+      },
+      {
+        "line": 294,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify the line '$lines[0]'\";"
+      },
+      {
+        "line": 347,
+        "text": "die \\\"CPAN::Meta::YAML does not support a feature in line '$string'\";"
+      },
+      {
+        "line": 354,
+        "text": "die \\\"CPAN::Meta::YAML found illegal characters in plain scalar: '$string'\""
+      },
+      {
+        "line": 362,
+        "text": "die \\\"CPAN::Meta::YAML failed to find multi-line scalar content\" unless @$lines;"
+      },
+      {
+        "line": 368,
+        "text": "die \\\"CPAN::Meta::YAML found bad indenting in line '$lines->[0]'\";"
+      },
+      {
+        "line": 402,
+        "text": "die \\\"CPAN::Meta::YAML found bad indenting in line '$lines->[0]'\";"
+      },
+      {
+        "line": 438,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify line '$lines->[0]'\";"
+      },
+      {
+        "line": 459,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify line '$lines->[0]'\";"
+      },
+      {
+        "line": 484,
+        "text": "die \\\"CPAN::Meta::YAML found bad indenting in line '$lines->[0]'\";"
+      },
+      {
+        "line": 508,
+        "text": "die \\\"CPAN::Meta::YAML does not support a feature in line '$lines->[0]'\";"
+      },
+      {
+        "line": 511,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify line '$lines->[0]'\";"
+      },
+      {
+        "line": 515,
+        "text": "warn \"CPAN::Meta::YAML found a duplicate key '$key' in line '$lines->[0]'\";"
+      },
+      {
+        "line": 695,
+        "text": "die \\\"CPAN::Meta::YAML does not support circular references\";"
+      },
+      {
+        "line": 724,
+        "text": "die \\\"CPAN::Meta::YAML does not support $type references\";"
+      },
+      {
+        "line": 734,
+        "text": "die \\\"CPAN::Meta::YAML does not support circular references\";"
+      },
+      {
+        "line": 764,
+        "text": "die \\\"CPAN::Meta::YAML does not support $type references\";"
+      },
+      {
+        "line": 791,
+        "text": "Carp::carp( \"CPAN::Meta::YAML->errstr and \\$CPAN::Meta::YAML::errstr is deprecated\" )"
+      },
+      {
+        "line": 856,
+        "text": "delete $CPAN::Meta::YAML::{refaddr};"
+      },
+      {
+        "line": 877,
+        "text": "CPAN::Meta::YAML - Read and write a subset of YAML for CPAN Meta files"
+      },
+      {
+        "line": 885,
+        "text": "use CPAN::Meta::YAML;"
+      },
+      {
+        "line": 890,
+        "text": "$yaml = CPAN::Meta::YAML->read_string($yaml_text)"
+      },
+      {
+        "line": 891,
+        "text": "or die CPAN::Meta::YAML->errstr;"
+      },
+      {
+        "line": 898,
+        "text": "or die CPAN::Meta::YAML->errstr;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Archive/Tar/File.pm",
+    "sha256": "a65acb350797e1eb90f545486f8873ff6a229dc6d192ba84c3db1ece540660d2",
+    "matches": [
+      {
+        "line": 459,
+        "text": "See C<< Archive::Tar->extract_file >> for details."
+      },
+      {
+        "line": 472,
+        "text": "return Archive::Tar->_extract_file( $self, @_ );"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/FAQ.pod",
+    "sha256": "7b8c4b3e3b221e4f741ee17ea6078541bb1eb2a2d32a4aeef328bee2a63116ad",
+    "matches": [
+      {
+        "line": 61,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 71,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 83,
+        "text": "my $tar = Archive::Tar->new();"
+      },
+      {
+        "line": 471,
+        "text": "my $ftp = Net::FTP->new( ... )"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Parse/CPAN/Meta.pm",
+    "sha256": "53ab5a7774ec89794c6ca646829ea06a01e5f7d433314f814bedc4b1a5bb6a66",
+    "matches": [
+      {
+        "line": 64,
+        "text": "_can_load( 'CPAN::Meta::YAML', 0.011 )"
+      },
+      {
+        "line": 65,
+        "text": "or croak \"CPAN::Meta::YAML 0.011 is not available\\n\";"
+      },
+      {
+        "line": 66,
+        "text": "return \"CPAN::Meta::YAML\";"
+      },
+      {
+        "line": 70,
+        "text": "_can_load( $backend )"
+      },
+      {
+        "line": 80,
+        "text": "_can_load( 'JSON::PP' => 2.27300 )"
+      },
+      {
+        "line": 85,
+        "text": "_can_load( $decoder )"
+      },
+      {
+        "line": 96,
+        "text": "_can_load( 'JSON::PP' => 2.27300 )"
+      },
+      {
+        "line": 101,
+        "text": "_can_load( $backend )"
+      },
+      {
+        "line": 108,
+        "text": "_can_load( 'JSON::PP' => 2.27300 )"
+      },
+      {
+        "line": 113,
+        "text": "_can_load( 'JSON' => 2.5 )"
+      },
+      {
+        "line": 152,
+        "text": "require CPAN::Meta::YAML;"
+      },
+      {
+        "line": 153,
+        "text": "my $object = eval { CPAN::Meta::YAML::Load(shift) };"
+      },
+      {
+        "line": 201,
+        "text": "L<JSON::PP> and/or L<CPAN::Meta::YAML>."
+      },
+      {
+        "line": 339,
+        "text": "By default, L<CPAN::Meta::YAML> will be used for deserializing YAML data. If"
+      }
+    ]
+  }
+]

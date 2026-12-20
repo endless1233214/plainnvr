@@ -39,6 +39,7 @@
   }
 
   function navigate(page, { updateHash = true } = {}) {
+    if (typeof ptzHold !== "undefined") ptzHold.cancel();
     const next = normalizedPage(page);
     activePage = next;
 

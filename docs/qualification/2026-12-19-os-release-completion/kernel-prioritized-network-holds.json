@@ -1,0 +1,148 @@
+{
+  "scope": "Prioritized unresolved paths; this record does not demonstrate exploitability or close any advisory.",
+  "source_inputs": {
+    "files": [
+      {
+        "path": "drivers/block/nbd.c",
+        "sha256": "e29c4d9f10ca25d6a9c14ab2be89828b7afd0c837cbfe048a3929d8148e6a96a"
+      },
+      {
+        "path": "drivers/media/usb/dvb-usb/dw2102.c",
+        "sha256": "8ea3118b679b49ae0a50ddb250f33d37cfea091ae6808d9cf368e6d319c42fbc"
+      },
+      {
+        "path": "include/linux/netfilter/x_tables.h",
+        "sha256": "25b68750a3df91f0094231935a30ff5f06c778283cee903e2ba2c88163607dfa"
+      },
+      {
+        "path": "net/netfilter/x_tables.c",
+        "sha256": "9cde7ff9a3eb011bc7d790a01dc1dfae9425676952e72c4c7305aac07c34a6ae"
+      }
+    ],
+    "debian_patch_matches": []
+  },
+  "kernels": [
+    {
+      "version": "6.12.122-1",
+      "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+      "features": {
+        "USER_NS": "y",
+        "NET_NS": "y",
+        "NETFILTER_XTABLES": "m",
+        "NETFILTER_XTABLES_LEGACY": "not enabled",
+        "IP_NF_IPTABLES_LEGACY": "m",
+        "IP6_NF_IPTABLES_LEGACY": "m",
+        "SMC": "m",
+        "BT": "m",
+        "OVERLAY_FS": "m"
+      },
+      "source_files": {
+        "net/netfilter/x_tables.c": {
+          "sha256": "d0322f90573eaf49e534f59fd613a2a1cae4adf66660a761565cd957b5dafad0",
+          "xt_recseq_present": true
+        },
+        "include/linux/netfilter/x_tables.h": {
+          "sha256": "8a01afc959f5b816bdf5eb968bb4fda589517990beb1a8d9bad83cf642611156",
+          "xt_recseq_present": true
+        }
+      }
+    },
+    {
+      "version": "7.3.9-1",
+      "config_sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800",
+      "features": {
+        "USER_NS": "y",
+        "NET_NS": "y",
+        "NETFILTER_XTABLES": "m",
+        "NETFILTER_XTABLES_LEGACY": "y",
+        "IP_NF_IPTABLES_LEGACY": "m",
+        "IP6_NF_IPTABLES_LEGACY": "m",
+        "SMC": "not enabled",
+        "BT": "m",
+        "OVERLAY_FS": "m"
+      },
+      "source_files": {
+        "net/netfilter/x_tables.c": {
+          "sha256": "9cde7ff9a3eb011bc7d790a01dc1dfae9425676952e72c4c7305aac07c34a6ae",
+          "xt_recseq_present": true
+        },
+        "include/linux/netfilter/x_tables.h": {
+          "sha256": "25b68750a3df91f0094231935a30ff5f06c778283cee903e2ba2c88163607dfa",
+          "xt_recseq_present": true
+        }
+      }
+    }
+  ],
+  "vm_namespace_evidence": {
+    "file": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/amd-microcode-review/vm/namespace-readonly.txt",
+    "sha256": "fe85d2e9ab1a67172c325bb8ca8e26dff81c682d937cdaa4dc739544741b3576",
+    "unprivileged_userns_clone": 1,
+    "max_user_namespaces": 10979,
+    "unit_RestrictNamespaces": "no for backend and kiosk",
+    "backend_NoNewPrivileges": true,
+    "kiosk_unit_NoNewPrivileges": false,
+    "limits": "Read-only parent observation on disposable VM. CapabilityBoundingSet is a ceiling, not evidence of effective capabilities. Browser renderers have separate seccomp/NNP protections; their bypass is not assumed. VM observation does not establish production configuration."
+  },
+  "findings": [
+    {
+      "advisory": "CVE-2020-36694",
+      "disposition": "hold for maintained correction or source/path evidence",
+      "reason": "Legacy iptables and user/network namespaces are enabled. VM has no blanket user-namespace prohibition. Debian kernel-team records the earlier RCU correction reverted. Neither newest version nor service non-root identity proves this path excluded. No supported replacement correction established by this review."
+    },
+    {
+      "advisory": "CVE-2022-0400",
+      "disposition": "frozen6.12 hold; alternative7.3.9 feature exclusion separately",
+      "reason": "Frozen kernel enablesSMC. Alternative vendor7.3.9 disables the requiredDIBS feature; see kernel-iwl-smc-scope-review.json for actualKbuild/config proof. No global advisory closure."
+    },
+    {
+      "advisory": "CVE-2024-21803",
+      "disposition": "hold for authoritative advisory-to-correction mapping",
+      "reason": "Bluetooth supported. Debian kernel-team suspects a duplicate of2023-51779 but records conflicting fixed-version attribution. Do not infer closure from7.3.9 being newer."
+    },
+    {
+      "advisory": "CVE-2021-3847",
+      "disposition": "hold for supported execution-path assessment",
+      "reason": "OverlayFS and user namespaces enabled. Vendor discusses configuration semantics; this does not establish the actual appliance path excluded or authorize configuration changes."
+    },
+    {
+      "advisory": "CVE-2021-3864",
+      "disposition": "hold for exact core-dump/SUID configuration assessment",
+      "reason": "Disposable VM has relative core pattern core and suid_dumpable0. The latter alone does not exclude the described descendant credential behavior. Exact eligible SUID consumer/core policy remains to be assessed; no core generated."
+    }
+  ],
+  "vendor_records": [
+    {
+      "advisory": "CVE-2020-36694",
+      "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2020-36694.html",
+      "sha256": "cccc9ce94cf69c64a68a01ee8786354ee0a0e080d8f79608de00aa422564c4f9"
+    },
+    {
+      "advisory": "CVE-2022-0400",
+      "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2022-0400.html",
+      "sha256": "951569f11fa79540540bafb5991fe669d385e9cdb942848340fbf16d60408350"
+    },
+    {
+      "advisory": "CVE-2024-21803",
+      "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2024-21803.html",
+      "sha256": "0bd5915cd8c00d1e27dc1cb10e5df6596e99c7899f8e482a365f6e7edd1058fb"
+    },
+    {
+      "advisory": "CVE-2021-3847",
+      "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2021-3847.html",
+      "sha256": "af5430c35484cda3a2881f27b5ea3e4b64fd7b1ba87664723b7051d3daa3ed5d"
+    },
+    {
+      "advisory": "CVE-2021-3864",
+      "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2021-3864.html",
+      "sha256": "2e5c2552500cbcd8d3ed6b60a4122a7696032a038073a8c6ecdeb7c68ed8ddd2"
+    }
+  ],
+  "limits": "No exploit, race/fault reproduction, namespace creation, packet injection, production operation, security setting change, alert dismissal or risk acceptance.",
+  "vm_coredump_evidence": {
+    "file": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/xz-vm/kernel-readonly-sysctls.txt",
+    "sha256": "003762948207b302f1a8815f9269bfa296fe98bcb0f2b41e7ec242e5238f265c",
+    "kernel.core_pattern": "core",
+    "fs.suid_dumpable": 0,
+    "limitation": "Relative core pattern is present. suid_dumpable0 alone does not exclude the described descendant credential/core behavior. No core generation or production check."
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "alert": 24,
+    "ref": "refs/pull/83/head",
+    "state": "fixed",
+    "commit_sha": "79763904cfe8b65f2085a7fad2a2cfe6fef2f6fb",
+    "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+    "category": "/language:python"
+  },
+  {
+    "alert": 25,
+    "ref": "refs/pull/83/head",
+    "state": "fixed",
+    "commit_sha": "0f7d669d4db65e3967efdf2746d153546781f8a6",
+    "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+    "category": "/language:python"
+  },
+  {
+    "alert": 26,
+    "ref": "refs/pull/83/head",
+    "state": "fixed",
+    "commit_sha": "0f7d669d4db65e3967efdf2746d153546781f8a6",
+    "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+    "category": "/language:python"
+  },
+  {
+    "alert": 27,
+    "ref": "refs/pull/83/head",
+    "state": "fixed",
+    "commit_sha": "79763904cfe8b65f2085a7fad2a2cfe6fef2f6fb",
+    "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+    "category": "/language:python"
+  },
+  {
+    "alert": 28,
+    "ref": "refs/pull/83/head",
+    "state": "fixed",
+    "commit_sha": "79763904cfe8b65f2085a7fad2a2cfe6fef2f6fb",
+    "analysis_key": "dynamic/github-code-scanning/codeql:analyze",
+    "category": "/language:python"
+  }
+]

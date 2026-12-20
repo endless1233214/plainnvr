@@ -1,0 +1,128 @@
+{
+  "complete": true,
+  "all_passed": true,
+  "results": [
+    {
+      "variant": "deb",
+      "protocol": "IPv4",
+      "bound": {
+        "event": "bound",
+        "interface": "pnvr-c",
+        "ip": "10.73.0.127",
+        "lease": "120",
+        "subnet": "255.255.255.0",
+        "router": "10.73.0.1"
+      },
+      "renewed": {
+        "event": "renew",
+        "interface": "pnvr-c",
+        "ip": "10.73.0.127",
+        "lease": "120",
+        "subnet": "255.255.255.0",
+        "router": "10.73.0.1"
+      },
+      "package_sha256": "d6df31e0248442202a1a2362c3f07c67f640038dd58888fbc4c17a01815d44b7",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "protocol": "IPv6",
+      "bound": {
+        "event": "bound",
+        "interface": "pnvr-c",
+        "ipv6": "fd00:0073:0000:0000:0000:0000:0000:0122",
+        "lease": "120"
+      },
+      "renewed": {
+        "event": "renew",
+        "interface": "pnvr-c",
+        "ipv6": "fd00:0073:0000:0000:0000:0000:0000:0122",
+        "lease": "120"
+      },
+      "package_sha256": "d6df31e0248442202a1a2362c3f07c67f640038dd58888fbc4c17a01815d44b7",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "protocol": "IPv4",
+      "bound": {
+        "event": "bound",
+        "interface": "pnvr-c",
+        "ip": "10.73.0.127",
+        "lease": "120",
+        "subnet": "255.255.255.0",
+        "router": "10.73.0.1"
+      },
+      "renewed": {
+        "event": "renew",
+        "interface": "pnvr-c",
+        "ip": "10.73.0.127",
+        "lease": "120",
+        "subnet": "255.255.255.0",
+        "router": "10.73.0.1"
+      },
+      "package_sha256": "b84f14b42a08944716708ec25f82471c65380f55fe94590abb8030b7bddfd463",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "protocol": "IPv6",
+      "bound": {
+        "event": "bound",
+        "interface": "pnvr-c",
+        "ipv6": "fd00:0073:0000:0000:0000:0000:0000:0171",
+        "lease": "120"
+      },
+      "renewed": {
+        "event": "renew",
+        "interface": "pnvr-c",
+        "ipv6": "fd00:0073:0000:0000:0000:0000:0000:0171",
+        "lease": "120"
+      },
+      "package_sha256": "b84f14b42a08944716708ec25f82471c65380f55fe94590abb8030b7bddfd463",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "protocol": "IPv4",
+      "bound": {
+        "event": "bound",
+        "interface": "pnvr-c",
+        "ip": "10.73.0.127",
+        "lease": "120",
+        "subnet": "255.255.255.0",
+        "router": "10.73.0.1"
+      },
+      "renewed": {
+        "event": "renew",
+        "interface": "pnvr-c",
+        "ip": "10.73.0.127",
+        "lease": "120",
+        "subnet": "255.255.255.0",
+        "router": "10.73.0.1"
+      },
+      "package_sha256": "48a824c57a6f617331649a2570fad6e65020ef7dcf760b6d94e28adc3ab299ae",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "protocol": "IPv6",
+      "bound": {
+        "event": "bound",
+        "interface": "pnvr-c",
+        "ipv6": "fd00:0073:0000:0000:0000:0000:0000:012a",
+        "lease": "120"
+      },
+      "renewed": {
+        "event": "renew",
+        "interface": "pnvr-c",
+        "ipv6": "fd00:0073:0000:0000:0000:0000:0000:012a",
+        "lease": "120"
+      },
+      "package_sha256": "48a824c57a6f617331649a2570fad6e65020ef7dcf760b6d94e28adc3ab299ae",
+      "pass": true
+    }
+  ],
+  "error": null,
+  "scope": "Normal valid dnsmasq leases and explicit renewal in separate child/server and container/client network namespaces with private veth pair; no malformed/flood/reproduction traffic"
+}

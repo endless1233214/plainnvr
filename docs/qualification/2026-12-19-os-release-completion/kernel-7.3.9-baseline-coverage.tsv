@@ -1,0 +1,405 @@
+advisory	baseline_scope	frozen_r26_screen	forky_status	vendor_fixed_version	candidate_source_assessment	artifact_status	tracker	source_review	source_review_evidence
+CVE-2004-0230	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2004-0230		
+CVE-2005-3660	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2005-3660		
+CVE-2007-3719	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2007-3719		
+CVE-2008-2544	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2008-2544		
+CVE-2008-4609	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2008-4609		
+CVE-2010-4563	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2010-4563		
+CVE-2010-5321	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2010-5321		
+CVE-2011-4915	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2011-4915		
+CVE-2011-4916	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2011-4916		
+CVE-2011-4917	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2011-4917		
+CVE-2012-4542	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2012-4542		
+CVE-2013-7445	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2013-7445		
+CVE-2014-9892	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2014-9892	excluded reported source condition	kernel-three-source-guard-review.json
+CVE-2014-9900	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2014-9900	excluded reported source condition	kernel-open-source-condition-review.json
+CVE-2015-2877	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2015-2877		
+CVE-2016-10723	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2016-10723		
+CVE-2016-8660	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2016-8660		
+CVE-2017-0630	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2017-0630		
+CVE-2017-13693	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2017-13693		
+CVE-2017-13694	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2017-13694		
+CVE-2018-1121	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2018-1121		
+CVE-2018-12928	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2018-12928		
+CVE-2018-17977	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2018-17977		
+CVE-2019-11191	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-11191	excluded removed feature	kernel-console-mpt-aout-review.json
+CVE-2019-12378	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12378	excluded reported source condition	kernel-open-source-condition-review.json
+CVE-2019-12379	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12379	excluded reported source condition	kernel-console-mpt-aout-review.json
+CVE-2019-12380	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12380		
+CVE-2019-12381	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12381	excluded reported source condition	kernel-open-source-condition-review.json
+CVE-2019-12382	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12382	excluded reported source condition	kernel-open-source-condition-review.json
+CVE-2019-12455	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12455	excluded compiled feature	kernel-additional-feature-review.json
+CVE-2019-12456	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-12456	excluded reported source condition	kernel-console-mpt-aout-review.json
+CVE-2019-15213	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-15213	maintained corrective source present	kernel-nbd-dw2102-source-review.json
+CVE-2019-16089	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16089	excluded reported source condition	kernel-nbd-dw2102-source-review.json
+CVE-2019-16229	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16229	excluded reported source condition	kernel-driver-allocation-review.json
+CVE-2019-16230	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16230	excluded reported source condition	kernel-driver-allocation-review.json
+CVE-2019-16231	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16231	excluded reported source condition	kernel-three-source-guard-review.json
+CVE-2019-16232	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16232	excluded reported source condition	kernel-driver-allocation-review.json
+CVE-2019-16233	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16233	excluded reported source condition	kernel-three-source-guard-review.json
+CVE-2019-16234	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-16234	excluded reported source condition	kernel-iwl-smc-scope-review.json
+CVE-2019-19070	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-19070		
+CVE-2019-19378	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-19378		
+CVE-2019-19449	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-19449		
+CVE-2019-19814	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-19814		
+CVE-2019-20794	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2019-20794		
+CVE-2020-0347	installed,root	hold for evidence	undetermined		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2020-0347		
+CVE-2020-11725	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2020-11725		
+CVE-2020-14304	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2020-14304		
+CVE-2020-35501	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2020-35501		
+CVE-2020-36694	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2020-36694		
+CVE-2021-26934	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2021-26934		
+CVE-2021-3714	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2021-3714		
+CVE-2021-3847	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2021-3847		
+CVE-2021-3864	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2021-3864		
+CVE-2022-0400	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-0400	excluded compiled feature for alternative 7.3.9 only	kernel-iwl-smc-scope-review.json
+CVE-2022-1247	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-1247		
+CVE-2022-25265	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-25265		
+CVE-2022-2961	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-2961		
+CVE-2022-3238	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-3238		
+CVE-2022-41848	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-41848		
+CVE-2022-44032	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-44032		
+CVE-2022-44033	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-44033		
+CVE-2022-4543	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-4543		
+CVE-2022-45884	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-45884		
+CVE-2022-45885	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2022-45885		
+CVE-2023-23039	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-23039	excluded compiled feature	kernel-additional-feature-review.json
+CVE-2023-26242	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-26242		
+CVE-2023-31081	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-31081		
+CVE-2023-31082	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-31082	excluded compiled feature	kernel-ngsm-feature-review.json
+CVE-2023-31085	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-31085		
+CVE-2023-3397	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-3397		
+CVE-2023-3640	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-3640		
+CVE-2023-37454	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-37454		
+CVE-2023-6238	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-6238		
+CVE-2023-6240	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2023-6240		
+CVE-2024-0564	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-0564		
+CVE-2024-21803	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-21803		
+CVE-2024-2193	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-2193		
+CVE-2024-21963	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-21963		
+CVE-2024-24864	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-24864		
+CVE-2024-25740	installed,root	hold for evidence	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-25740		
+CVE-2024-58015	installed,root	hold for evidence	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2024-58015		
+CVE-2025-21752	installed,root	hold for evidence	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-21752		
+CVE-2025-21949	installed,root	excluded path	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-21949		
+CVE-2025-37880	installed,root	excluded path	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-37880		
+CVE-2025-38036	installed,root	hold for evidence	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-38036		
+CVE-2025-38311	installed,root	hold for evidence	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-38311		
+CVE-2025-39762	installed,root	hold for evidence	resolved	6.16.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-39762		
+CVE-2025-39822	installed,root	hold for evidence	resolved	6.16.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-39822		
+CVE-2025-40025	installed,root	hold for evidence	resolved	6.17.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-40025		
+CVE-2025-40146	installed,root	hold for evidence	resolved	6.17.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-40146		
+CVE-2025-40217	installed,root	hold for evidence	resolved	6.17.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-40217		
+CVE-2025-40247	installed,root	hold for evidence	resolved	6.17.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-40247		
+CVE-2025-68304	installed,root	hold for evidence	resolved	6.17.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-68304		
+CVE-2025-68751	installed,root	excluded path	resolved	6.17.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-68751		
+CVE-2025-71188	installed,root	hold for evidence	resolved	6.18.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-71188		
+CVE-2025-71202	installed,root	hold for evidence	resolved	6.18.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-71202		
+CVE-2025-71302	installed,root	hold for evidence	resolved	6.19.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-71302		
+CVE-2025-71315	installed,root	conditional exclusion	resolved	6.19.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2025-71315		
+CVE-2026-0004	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-0004		
+CVE-2026-100007	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-100007		
+CVE-2026-100053	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-100053		
+CVE-2026-100085	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-100085		
+CVE-2026-138833	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-138833		
+CVE-2026-138922	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-138922		
+CVE-2026-138944	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-138944		
+CVE-2026-139055	installed,root	excluded path	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139055		
+CVE-2026-139079	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139079		
+CVE-2026-139080	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139080		
+CVE-2026-139082	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139082		
+CVE-2026-139085	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139085		
+CVE-2026-139104	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139104		
+CVE-2026-139120	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139120		
+CVE-2026-139138	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139138		
+CVE-2026-139165	installed,root	conditional exclusion	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139165		
+CVE-2026-139188	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139188		
+CVE-2026-139192	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139192		
+CVE-2026-139193	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139193		
+CVE-2026-139204	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139204		
+CVE-2026-139226	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139226		
+CVE-2026-139235	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139235		
+CVE-2026-139237	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139237		
+CVE-2026-139239	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139239		
+CVE-2026-139270	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139270		
+CVE-2026-139296	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139296		
+CVE-2026-139299	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139299		
+CVE-2026-139304	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139304		
+CVE-2026-139310	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139310		
+CVE-2026-139311	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139311		
+CVE-2026-139321	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139321		
+CVE-2026-139325	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139325		
+CVE-2026-139402	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139402		
+CVE-2026-139403	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139403		
+CVE-2026-139452	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139452		
+CVE-2026-139453	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139453		
+CVE-2026-139454	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139454		
+CVE-2026-139455	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139455		
+CVE-2026-139550	installed,root	conditional exclusion	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139550		
+CVE-2026-139555	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139555		
+CVE-2026-139565	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139565		
+CVE-2026-139566	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139566		
+CVE-2026-139606	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139606		
+CVE-2026-139615	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139615		
+CVE-2026-139636	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139636		
+CVE-2026-139706	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139706		
+CVE-2026-139738	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139738		
+CVE-2026-139795	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-139795		
+CVE-2026-142814	installed,root	conditional exclusion	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-142814		
+CVE-2026-142815	installed,root	conditional exclusion	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-142815		
+CVE-2026-142898	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-142898		
+CVE-2026-142928	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-142928		
+CVE-2026-142930	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-142930		
+CVE-2026-142947	installed,root	hold for evidence	resolved	7.3.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-142947		
+CVE-2026-143038	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143038		
+CVE-2026-143060	installed,root	conditional exclusion	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143060		
+CVE-2026-143085	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143085		
+CVE-2026-143109	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143109		
+CVE-2026-143220	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143220		
+CVE-2026-143233	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143233		
+CVE-2026-143261	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143261		
+CVE-2026-143279	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143279		
+CVE-2026-143299	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143299		
+CVE-2026-143400	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143400		
+CVE-2026-143574	installed,root	hold for evidence	resolved	7.3.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143574		
+CVE-2026-143655	installed,root	hold for evidence	resolved	7.3.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-143655		
+CVE-2026-145909	installed,root	hold for evidence	resolved	7.3.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-145909		
+CVE-2026-145929	installed,root	excluded path	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-145929		
+CVE-2026-145952	installed,root	hold for evidence	resolved	7.3.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-145952		
+CVE-2026-145970	installed,root	hold for evidence	resolved	7.3.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-145970		
+CVE-2026-145989	installed,root	hold for evidence	resolved	7.3.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-145989		
+CVE-2026-146005	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146005		
+CVE-2026-146009	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146009		
+CVE-2026-146019	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146019		
+CVE-2026-146023	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146023		
+CVE-2026-146025	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146025		
+CVE-2026-146029	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146029		
+CVE-2026-146030	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146030		
+CVE-2026-146036	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146036		
+CVE-2026-146038	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146038		
+CVE-2026-146041	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146041		
+CVE-2026-146042	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146042		
+CVE-2026-146043	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146043		
+CVE-2026-146052	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146052		
+CVE-2026-146060	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146060		
+CVE-2026-146061	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146061		
+CVE-2026-146063	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146063		
+CVE-2026-146076	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146076		
+CVE-2026-146078	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146078		
+CVE-2026-146083	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146083		
+CVE-2026-146085	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146085		
+CVE-2026-146101	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146101		
+CVE-2026-146115	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146115		
+CVE-2026-146116	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146116		
+CVE-2026-146120	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146120		
+CVE-2026-146128	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146128		
+CVE-2026-146136	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146136		
+CVE-2026-146144	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146144		
+CVE-2026-146151	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146151		
+CVE-2026-146155	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146155		
+CVE-2026-146163	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146163		
+CVE-2026-146167	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146167		
+CVE-2026-146168	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146168		
+CVE-2026-146173	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146173		
+CVE-2026-146178	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146178		
+CVE-2026-146180	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146180		
+CVE-2026-146181	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146181		
+CVE-2026-146189	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146189		
+CVE-2026-146191	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146191		
+CVE-2026-146192	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146192		
+CVE-2026-146193	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146193		
+CVE-2026-146208	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146208		
+CVE-2026-146212	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146212		
+CVE-2026-146214	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146214		
+CVE-2026-146219	installed,root	hold for evidence	resolved	7.3.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-146219		
+CVE-2026-23102	installed,root	excluded path	resolved	6.18.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-23102		
+CVE-2026-23152	installed,root	hold for evidence	resolved	6.18.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-23152		
+CVE-2026-23265	installed,root	hold for evidence	resolved	6.18.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-23265		
+CVE-2026-23348	installed,root	hold for evidence	resolved	6.19.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-23348		
+CVE-2026-31435	installed,root	hold for evidence	resolved	6.19.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31435		
+CVE-2026-31536	installed,root	conditional exclusion	resolved	6.18.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31536		
+CVE-2026-31537	installed,root	conditional exclusion	resolved	6.18.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31537		
+CVE-2026-31568	installed,root	excluded path	resolved	6.19.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31568		
+CVE-2026-31591	installed,root	hold for evidence	resolved	6.19.14-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31591		
+CVE-2026-31692	installed,root	hold for evidence	resolved	6.19.14-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31692		
+CVE-2026-31777	installed,root	hold for evidence	resolved	6.19.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-31777		
+CVE-2026-43029	installed,root	hold for evidence	resolved	6.19.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-43029		
+CVE-2026-43115	installed,root	hold for evidence	resolved	6.19.14-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-43115		
+CVE-2026-43301	installed,root	hold for evidence	resolved	6.19.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-43301		
+CVE-2026-43326	installed,root	hold for evidence	resolved	6.19.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-43326		
+CVE-2026-43416	installed,root	excluded path	resolved	6.19.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-43416		
+CVE-2026-46017	installed,root	hold for evidence	resolved	7.0.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46017		
+CVE-2026-46096	installed,root	hold for evidence	resolved	7.0.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46096		
+CVE-2026-46147	installed,root	excluded path	resolved	7.0.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46147		
+CVE-2026-46153	installed,root	hold for evidence	resolved	7.0.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46153		
+CVE-2026-46279	installed,root	hold for evidence	resolved	7.0.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46279		
+CVE-2026-46314	installed,root	hold for evidence	resolved	7.0.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46314		
+CVE-2026-46317	installed,root	excluded path	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-46317		
+CVE-2026-52953	installed,root	hold for evidence	resolved	7.0.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-52953		
+CVE-2026-52994	installed,root	hold for evidence	resolved	7.0.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-52994		
+CVE-2026-53106	installed,root	hold for evidence	resolved	7.0.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-53106		
+CVE-2026-53107	installed,root	hold for evidence	resolved	7.0.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-53107		
+CVE-2026-63819	installed,root	hold for evidence	resolved	7.1.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-63819		
+CVE-2026-63858	installed,root	hold for evidence	resolved	7.0.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-63858		
+CVE-2026-63941	installed,root	excluded path	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-63941		
+CVE-2026-64066	installed,root	hold for evidence	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64066		
+CVE-2026-64067	installed,root	hold for evidence	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64067		
+CVE-2026-64078	installed,root	hold for evidence	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64078		
+CVE-2026-64160	installed,root	hold for evidence	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64160		
+CVE-2026-64212	installed,root	hold for evidence	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64212		
+CVE-2026-64255	installed,root	hold for evidence	resolved	7.1.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64255		
+CVE-2026-64520	installed,root	hold for evidence	resolved	7.0.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-64520		
+CVE-2026-68086	installed,root	hold for evidence	resolved	7.1.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-68086		
+CVE-2026-68382	installed,root	hold for evidence	resolved	7.1.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-68382		
+CVE-2026-72042	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-72042		
+CVE-2026-72355	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-72355		
+CVE-2026-72365	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-72365		
+CVE-2026-72454	installed,root	conditional exclusion	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-72454		
+CVE-2026-74314	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74314		
+CVE-2026-74324	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74324		
+CVE-2026-74337	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74337		
+CVE-2026-74342	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74342		
+CVE-2026-74354	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74354		
+CVE-2026-74560	installed,root	hold for evidence	resolved	7.1.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74560		
+CVE-2026-74638	installed,root	hold for evidence	resolved	7.1.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-74638		
+CVE-2026-80579	installed,root	hold for evidence	resolved	7.1.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80579		
+CVE-2026-80580	installed,root	hold for evidence	resolved	7.1.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80580		
+CVE-2026-80670	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80670		
+CVE-2026-80721	installed,root	hold for evidence	resolved	7.1.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80721		
+CVE-2026-80785	installed,root	hold for evidence	resolved	7.1.12-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80785		
+CVE-2026-80872	installed,root	hold for evidence	resolved	7.1.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80872		
+CVE-2026-80899	installed,root	hold for evidence	resolved	7.1.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-80899		
+CVE-2026-89610	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89610		
+CVE-2026-89611	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89611		
+CVE-2026-89632	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89632		
+CVE-2026-89637	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89637		
+CVE-2026-89639	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89639		
+CVE-2026-89675	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89675		
+CVE-2026-89722	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89722		
+CVE-2026-89826	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89826		
+CVE-2026-89862	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-89862		
+CVE-2026-90040	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90040		
+CVE-2026-90098	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90098		
+CVE-2026-90211	installed,root	excluded path	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90211		
+CVE-2026-90261	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90261		
+CVE-2026-90306	installed,root	excluded path	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90306		
+CVE-2026-90315	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90315		
+CVE-2026-90317	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90317		
+CVE-2026-90379	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90379		
+CVE-2026-90401	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-90401		
+CVE-2026-92493	installed,root	conditional exclusion	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-92493		
+CVE-2026-92500	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-92500		
+CVE-2026-92518	installed,root	excluded path	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-92518		
+CVE-2026-93047	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-93047		
+CVE-2026-93099	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-93099		
+CVE-2026-93154	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-93154		
+CVE-2026-93237	installed,root	excluded path	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-93237		
+CVE-2026-93276	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-93276		
+CVE-2026-97499	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-97499		
+CVE-2026-97526	installed,root	excluded path	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-97526		
+CVE-2026-97563	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-97563		
+CVE-2026-97565	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-97565		
+CVE-2026-98087	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98087		
+CVE-2026-98115	installed,root	conditional exclusion	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98115		
+CVE-2026-98118	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98118		
+CVE-2026-98119	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98119		
+CVE-2026-98125	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98125		
+CVE-2026-98162	installed,root	conditional exclusion	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98162		
+CVE-2026-98273	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98273		
+CVE-2026-98277	installed,root	conditional exclusion	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98277		
+CVE-2026-98279	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98279		
+CVE-2026-98284	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98284		
+CVE-2026-98285	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98285		
+CVE-2026-98286	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98286		
+CVE-2026-98288	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98288		
+CVE-2026-98289	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98289		
+CVE-2026-98292	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98292		
+CVE-2026-98294	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98294		
+CVE-2026-98296	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98296		
+CVE-2026-98304	installed,root	conditional exclusion	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98304		
+CVE-2026-98313	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98313		
+CVE-2026-98317	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98317		
+CVE-2026-98321	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98321		
+CVE-2026-98330	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98330		
+CVE-2026-98332	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98332		
+CVE-2026-98333	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98333		
+CVE-2026-98338	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98338		
+CVE-2026-98341	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98341		
+CVE-2026-98355	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98355		
+CVE-2026-98376	installed,root	hold for evidence	resolved	7.1.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98376		
+CVE-2026-98389	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98389		
+CVE-2026-98393	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98393		
+CVE-2026-98420	installed,root	conditional exclusion	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98420		
+CVE-2026-98424	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98424		
+CVE-2026-98431	installed,root	hold for evidence	resolved	7.2.8-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98431		
+CVE-2026-98436	installed,root	hold for evidence	resolved	7.2.7-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98436		
+CVE-2026-98444	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98444		
+CVE-2026-98471	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98471		
+CVE-2026-98551	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98551		
+CVE-2026-98556	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98556		
+CVE-2026-98558	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98558		
+CVE-2026-98589	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98589		
+CVE-2026-98599	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98599		
+CVE-2026-98616	installed,root	conditional exclusion	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98616		
+CVE-2026-98628	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98628		
+CVE-2026-98652	installed,root	excluded path	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98652		
+CVE-2026-98740	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98740		
+CVE-2026-98747	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98747		
+CVE-2026-98789	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98789		
+CVE-2026-98795	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98795		
+CVE-2026-98799	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98799		
+CVE-2026-98800	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98800		
+CVE-2026-98802	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98802		
+CVE-2026-98803	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98803		
+CVE-2026-98810	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98810		
+CVE-2026-98813	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98813		
+CVE-2026-98814	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98814		
+CVE-2026-98815	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98815		
+CVE-2026-98816	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98816		
+CVE-2026-98820	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98820		
+CVE-2026-98824	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98824		
+CVE-2026-98829	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98829		
+CVE-2026-98839	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98839		
+CVE-2026-98843	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98843		
+CVE-2026-98874	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98874		
+CVE-2026-98875	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98875		
+CVE-2026-98878	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98878		
+CVE-2026-98883	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98883		
+CVE-2026-98894	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98894		
+CVE-2026-98897	installed,root	conditional exclusion	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98897		
+CVE-2026-98914	installed,root	hold for evidence	resolved	7.2.6-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98914		
+CVE-2026-98917	installed,root	excluded path	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98917		
+CVE-2026-98924	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98924		
+CVE-2026-98926	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98926		
+CVE-2026-98929	installed,root	hold for evidence	resolved	7.2.9-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98929		
+CVE-2026-98932	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98932		
+CVE-2026-98942	installed,root	hold for evidence	resolved	7.2.10-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98942		
+CVE-2026-98946	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98946		
+CVE-2026-98951	installed,root	excluded path	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98951		
+CVE-2026-98954	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98954		
+CVE-2026-98958	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98958		
+CVE-2026-98966	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98966		
+CVE-2026-98972	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98972		
+CVE-2026-98983	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98983		
+CVE-2026-98999	installed,root	hold for evidence	resolved	7.2.11-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-98999		
+CVE-2026-99125	installed,root	excluded path	resolved	7.2.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99125		
+CVE-2026-99189	installed,root	hold for evidence	resolved	7.2.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99189		
+CVE-2026-99208	installed,root	hold for evidence	resolved	7.2.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99208		
+CVE-2026-99209	installed,root	hold for evidence	resolved	7.2.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99209		
+CVE-2026-99215	installed,root	hold for evidence	resolved	7.2.13-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99215		
+CVE-2026-99369	installed,root	hold for evidence	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99369		
+CVE-2026-99380	installed,root	hold for evidence	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99380		
+CVE-2026-99381	installed,root	hold for evidence	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99381		
+CVE-2026-99447	installed,root	conditional exclusion	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99447		
+CVE-2026-99472	installed,root	hold for evidence	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99472		
+CVE-2026-99493	installed,root	excluded path	resolved	7.3.3-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99493		
+CVE-2026-99586	installed,root	hold for evidence	resolved	7.3.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99586		
+CVE-2026-99652	installed,root	hold for evidence	resolved	7.3.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99652		
+CVE-2026-99664	installed,root	hold for evidence	resolved	7.3.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99664		
+CVE-2026-99792	installed,root	conditional exclusion	resolved	7.3.5-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99792		
+CVE-2026-99860	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99860		
+CVE-2026-99873	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99873		
+CVE-2026-99906	installed,root	excluded path	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99906		
+CVE-2026-99934	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99934		
+CVE-2026-99975	installed,root	hold for evidence	resolved	7.3.4-1	vendor-reports-fixed-in-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/CVE-2026-99975		
+TEMP-0000000-F7A20F	installed,root	hold for evidence	open		unresolved-for-7.3.9-1	not integrated or qualified	https://security-tracker.debian.org/tracker/TEMP-0000000-F7A20F		

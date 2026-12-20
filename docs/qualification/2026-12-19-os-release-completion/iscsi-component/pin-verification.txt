@@ -1,0 +1,27 @@
+/mnt/plainnvr-chromium159-build/iscsi-maintenance/work/output/open-iscsi-udeb_2.1.11-1+deb13u2+plainnvr1_amd64.udeb: OK
+open-iscsi-udeb	2.1.11-1+deb13u2+plainnvr1	amd64	udeb	cb88089f814a733cbdfca9f8f8e17c5b6dc11679affa860ab7929be1c3331584	/mnt/plainnvr-chromium159-build/iscsi-pin-check.RkCQB9Kn/binary/pool-udeb/open-iscsi-udeb_2.1.11-1+deb13u2+plainnvr1_amd64.udeb
+test_exact_busybox_pin_is_required_in_both_profiles (test_security_packages.BusyBoxInitrdStatusTests.test_exact_busybox_pin_is_required_in_both_profiles) ... ok
+test_missing_busybox_is_rejected_in_both_profiles (test_security_packages.BusyBoxInitrdStatusTests.test_missing_busybox_is_rejected_in_both_profiles) ... ok
+test_old_busybox_is_rejected_in_both_profiles (test_security_packages.BusyBoxInitrdStatusTests.test_old_busybox_is_rejected_in_both_profiles) ... ok
+test_exact_lzma_pin_is_required_in_both_profiles (test_security_packages.InstallerLzmaPin.test_exact_lzma_pin_is_required_in_both_profiles) ... ok
+test_missing_lzma_is_rejected_in_both_profiles (test_security_packages.InstallerLzmaPin.test_missing_lzma_is_rejected_in_both_profiles) ... ok
+test_old_lzma_is_rejected_in_both_profiles (test_security_packages.InstallerLzmaPin.test_old_lzma_is_rejected_in_both_profiles) ... ok
+test_changed_payload_with_valid_metadata_is_rejected (test_security_packages.OfflineSecurityPackages.test_changed_payload_with_valid_metadata_is_rejected) ... ok
+test_duplicate_in_another_pool_subdirectory_is_rejected (test_security_packages.OfflineSecurityPackages.test_duplicate_in_another_pool_subdirectory_is_rejected) ... ok
+test_duplicate_lock_entry_is_rejected (test_security_packages.OfflineSecurityPackages.test_duplicate_lock_entry_is_rejected) ... ok
+test_missing_package_is_rejected (test_security_packages.OfflineSecurityPackages.test_missing_package_is_rejected) ... ok
+test_old_extra_package_is_rejected_and_not_deleted (test_security_packages.OfflineSecurityPackages.test_old_extra_package_is_rejected_and_not_deleted) ... ok
+test_renamed_duplicate_cannot_evade_metadata_scan (test_security_packages.OfflineSecurityPackages.test_renamed_duplicate_cannot_evade_metadata_scan) ... ok
+test_udeb_in_deb_pool_is_rejected (test_security_packages.OfflineSecurityPackages.test_udeb_in_deb_pool_is_rejected) ... ok
+test_valid_amd64_all_and_udeb_with_epoch (test_security_packages.OfflineSecurityPackages.test_valid_amd64_all_and_udeb_with_epoch) ... ok
+test_wrong_architecture_is_rejected (test_security_packages.OfflineSecurityPackages.test_wrong_architecture_is_rejected) ... ok
+test_wrong_metadata_package_name_is_rejected (test_security_packages.OfflineSecurityPackages.test_wrong_metadata_package_name_is_rejected) ... ok
+test_absent_iscsi_is_optional_in_both_profiles (test_security_packages.OptionalIscsiInitrdStatusTests.test_absent_iscsi_is_optional_in_both_profiles) ... ok
+test_old_iscsi_is_rejected_in_both_profiles (test_security_packages.OptionalIscsiInitrdStatusTests.test_old_iscsi_is_rejected_in_both_profiles) ... ok
+test_present_iscsi_matches_pin_in_both_profiles (test_security_packages.OptionalIscsiInitrdStatusTests.test_present_iscsi_matches_pin_in_both_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.727s
+
+OK
+Exact iSCSI-only stage/offline gate passed; full successor pool remains pending.

@@ -1,0 +1,1617 @@
+--- a/archival/Config.src
++++ b/archival/Config.src
+@@ -35,4 +35,15 @@
+ 	This option reduces decompression time by about 25% at the cost of
+ 	a 1K bigger binary.
+ 
++config FEATURE_PATH_TRAVERSAL_PROTECTION
++	bool "Prevent extraction of filenames with /../ path component"
++	default n
++	help
++	busybox tar and unzip remove "PREFIX/../" (if it exists)
++	from extracted names.
++	This option enables this behavior for all other unpacking applets,
++	such as cpio, ar, rpm.
++	GNU cpio 2.15 has NO such sanity check.
++# try other archivers and document their behavior?
++
+ endmenu
+--- a/archival/dpkg.c
++++ b/archival/dpkg.c
+@@ -531,90 +531,98 @@
+ }
+ 
+ /*
+- * Gets the next package field from package_buffer, separated into the field name
+- * and field value, it returns the int offset to the first character of the next field
++ * Gets the next package field from pkg_buf:
++ * "NAME:<spaces|tabs>VALUE{\n|NUL}"
++ * "NAME:<spaces|tabs>VALUE\n
++ * " VALUE_LINE2{\n|NUL}"
++ * separated into "NAME" and "VALUE", both strdup()ed.
++ * (Debian does not allow whitespace before/after NAME).
++ * Returns offset to the first character of the next field (or to NUL).
++ * The pkg_buf parameter is NUL-terminated.
++ *
++ * https://manpages.debian.org/testing/dpkg-dev/deb-control.5.en.html
++ * """
++ * This file contains a number of fields. Each field begins with a tag,
++ * such as Package or Version (case insensitive), followed by a colon,
++ * and the body of the field (case sensitive unless stated otherwise).
++ * Fields are delimited only by field tags. In other words, field text
++ * may be multiple lines in length, but the installation tools will
++ * generally join lines when processing the body of the field (except
++ * in the case of the Description field, see below).
++ * ...
++ * Description: short-description (recommended)
++ *  long-description
++ * The format for the package description is a short brief summary
++ * on the first line (after the Description field). The following lines
++ * should be used as a longer, more detailed description. Each line
++ * of the long description must be preceded by a space, and blank
++ * lines in the long description must contain a single '.' following
++ * the preceding space."""
++ *
++ * Seen in libgtk-3-0t64_3.24.52: source package's control:
++ * Recommends: ibus-gtk3,
++ *             libgtk-3-bin,
++ *             librsvg2-common
++ * gets translated to this in binary package's control:
++ * Recommends: ibus-gtk3, libgtk-3-bin, librsvg2-common
+  */
+-static int read_package_field(const char *package_buffer, char **field_name, char **field_value)
+-{
+-	int offset_name_start = 0;
+-	int offset_name_end = 0;
+-	int offset_value_start = 0;
+-	int offset_value_end = 0;
+-	int offset = 0;
+-	int next_offset;
+-	int name_length;
+-	int value_length;
+-	int exit_flag = FALSE;
+-
+-	if (package_buffer == NULL) {
+-		*field_name = NULL;
+-		*field_value = NULL;
+-		return -1;
+-	}
++static int read_package_field(const char *pkg_buf, char **pname, char **pvalue)
++{
++	int name_start;
++	int name_end;
++	int value_start = 0;
++	int offset;
++
++	*pname = NULL;
++	*pvalue = NULL;
++
++	offset = 0;
++	name_start = 0;
++	name_end = 0; /* "we did not see ':' yet" */
+ 	while (1) {
+-		next_offset = offset + 1;
+-		switch (package_buffer[offset]) {
+-			case '\0':
+-				exit_flag = TRUE;
++		char ch = pkg_buf[offset];
++		switch (ch) {
++		case ':':
++			if (name_end == 0) {
++				offset++;
++				name_end = offset; /* points AFTER ':' - think of empty NAME case */
++				while (isblank(pkg_buf[offset])) /* skip spaces/tabs (not newlines!) */
++					offset++;
++				value_start = offset;
++				continue; /* check next char */
++			}
++			break;
++		case '\n':
++			if (pkg_buf[offset + 1] == ' ')
+ 				break;
+-			case ':':
+-				if (offset_name_end == 0) {
+-					offset_name_end = offset;
+-					offset_value_start = next_offset;
++			/* end of VALUE - fall through */
++		case '\0':
++			/* Did we see the ':'? */
++			if (name_end != 0) {
++				/* Yes. Check that NAME is not empty */
++				int nlen = (name_end - 1) - name_start;
++				if (nlen > 0) {
++//TODO: why do we disallow empty NAME? Imagine a ": VALUE\n" line
++					*pname = xstrndup(&pkg_buf[name_start], nlen);
++					*pvalue = xstrndup(&pkg_buf[value_start], offset - value_start); /* could be "" */
++					if (ch)
++						offset++; /* skip '\n' */
++					return offset;
+ 				}
+-				/* TODO: Name might still have trailing spaces if ':' isn't
+-				 * immediately after name */
+-				break;
+-			case '\n':
+-				/* TODO: The char next_offset may be out of bounds */
+-				if (package_buffer[next_offset] != ' ') {
+-					exit_flag = TRUE;
+-					break;
+-				}
+-			case '\t':
+-			case ' ':
+-				/* increment the value start point if its a just filler */
+-				if (offset_name_start == offset) {
+-					offset_name_start++;
+-				}
+-				if (offset_value_start == offset) {
+-					offset_value_start++;
+-				}
+-				break;
+-		}
+-		if (exit_flag) {
+-			/* Check that the names are valid */
+-			offset_value_end = offset;
+-			name_length = offset_name_end - offset_name_start;
+-			value_length = offset_value_end - offset_value_start;
+-			if (name_length == 0) {
+-				break;
+ 			}
+-			if ((name_length > 0) && (value_length > 0)) {
+-				break;
+-			}
+-
+-			/* If not valid, start fresh with next field */
+-			exit_flag = FALSE;
+-			offset_name_start = offset + 1;
+-			offset_name_end = 0;
+-			offset_value_start = offset + 1;
+-			offset_value_end = offset + 1;
+-			offset++;
++			if (!ch)
++				return offset; /* stop at NUL */
++
++			/* Not valid: skip '\n', start fresh with next field */
++			name_start = offset + 1;
++			name_end = 0; /* "we did not see ':' yet" */
++			break;
+ 		}
+ 		offset++;
+-	}
+-	*field_name = NULL;
+-	if (name_length) {
+-		*field_name = xstrndup(&package_buffer[offset_name_start], name_length);
+-	}
+-	*field_value = NULL;
+-	if (value_length > 0) {
+-		*field_value = xstrndup(&package_buffer[offset_value_start], value_length);
+-	}
+-	return next_offset;
+-}
+-
++	} /* while (1) */
++}
++
++/* The parameter is NUL-terminated */
+ static unsigned fill_package_struct(char *control_buffer)
+ {
+ 	static const char field_names[] ALIGN1 =
+@@ -623,14 +631,13 @@
+ 		"Conflicts\0""Suggests\0""Recommends\0""Enhances\0";
+ 
+ 	common_node_t *new_node = xzalloc(sizeof(common_node_t));
+-	char *field_name;
+-	char *field_value;
+ 	int field_start = 0;
+-	int num = -1;
+-	int buffer_length = strlen(control_buffer);
++	int num;
+ 
+ 	new_node->version = search_name_hashtable("unknown");
+-	while (field_start < buffer_length) {
++	while (control_buffer[field_start]) {
++		char *field_name;
++		char *field_value;
+ 		unsigned field_num;
+ 
+ 		field_start += read_package_field(&control_buffer[field_start],
+@@ -799,7 +806,7 @@
+ 	char *name;
+ 	char *value;
+ 	int start = 0;
+-	while (1) {
++	while (control_buffer[start]) {
+ 		start += read_package_field(&control_buffer[start], &name, &value);
+ 		if (name == NULL) {
+ 			break;
+@@ -807,6 +814,8 @@
+ 		if (strcmp(name, "Status") != 0) {
+ 			fprintf(new_status_file, "%s: %s\n", name, value);
+ 		}
++		free(name);
++		free(value);
+ 	}
+ }
+ 
+@@ -815,34 +824,31 @@
+ {
+ 	FILE *old_status_file = xfopen_for_read("/var/lib/dpkg/status");
+ 	FILE *new_status_file = xfopen_for_write("/var/lib/dpkg/status.udeb");
+-	char *package_name;
+-	char *status_from_file;
+-	char *control_buffer = NULL;
+-	char *tmp_string;
++	char *control_buffer;
+ 	int status_num;
+-	int field_start = 0;
+-	int write_flag;
+-	int i = 0;
++	int i;
+ 
+ 	/* Update previously known packages */
+ 	while ((control_buffer = xmalloc_fgetline_str(old_status_file, "\n\n")) != NULL) {
++		char *package_name;
++		char *status_from_file;
++		char *tmp_string;
++		int write_flag;
++
+ 		tmp_string = strstr(control_buffer, "Package:");
+ 		if (tmp_string == NULL) {
++			free(control_buffer);
+ 			continue;
+ 		}
+-
+-		tmp_string += 8;
+-		tmp_string += strspn(tmp_string, " \n\t");
++		tmp_string = skip_whitespace(tmp_string + 8);
+ 		package_name = xstrndup(tmp_string, strcspn(tmp_string, "\n"));
++
+ 		write_flag = FALSE;
++		status_from_file = NULL;
+ 		tmp_string = strstr(control_buffer, "Status:");
+ 		if (tmp_string != NULL) {
+-			/* Separate the status value from the control buffer */
+-			tmp_string += 7;
+-			tmp_string += strspn(tmp_string, " \n\t");
++			tmp_string = skip_whitespace(tmp_string + 7);
+ 			status_from_file = xstrndup(tmp_string, strcspn(tmp_string, "\n"));
+-		} else {
+-			status_from_file = NULL;
+ 		}
+ 
+ 		/* Find this package in the status hashtable */
+@@ -870,7 +876,7 @@
+ 						}
+ 						i++;
+ 					}
+-					/* This is temperary, debugging only */
++					/* This is temporary, debugging only */
+ 					if (deb_file[i] == NULL) {
+ 						bb_error_msg_and_die("ALERT: cannot find a control file, "
+ 							"your status file may be broken, status may be "
+@@ -878,14 +884,18 @@
+ 					}
+ 				}
+ 				else if (strcmp("not-installed", name_hashtable[state_status]) == 0) {
++					int field_start = 0;
++
+ 					/* Only write the Package, Status, Priority and Section lines */
+ 					fprintf(new_status_file, "Package: %s\n", package_name);
+ 					fprintf(new_status_file, "Status: %s\n", status_from_hashtable);
+ 
+-					while (1) {
++					while (control_buffer[field_start]) {
+ 						char *field_name;
+ 						char *field_value;
+ 						field_start += read_package_field(&control_buffer[field_start], &field_name, &field_value);
++//FIXME: the questionable ": VALUE" lines (empty NAME)
++//probably should not stop parsing of the entire file?
+ 						if (field_name == NULL) {
+ 							break;
+ 						}
+@@ -894,13 +904,17 @@
+ 						) {
+ 							fprintf(new_status_file, "%s: %s\n", field_name, field_value);
+ 						}
++						free(field_name);
++						free(field_value);
+ 					}
+ 					write_flag = TRUE;
+ 					fputs("\n", new_status_file);
+ 				}
+ 				else if (strcmp("config-files", name_hashtable[state_status]) == 0) {
++					int field_start = 0;
++
+ 					/* only change the status line */
+-					while (1) {
++					while (control_buffer[field_start]) {
+ 						char *field_name;
+ 						char *field_value;
+ 						field_start += read_package_field(&control_buffer[field_start], &field_name, &field_value);
+@@ -913,13 +927,15 @@
+ 						} else {
+ 							fprintf(new_status_file, "%s: %s\n", field_name, field_value);
+ 						}
++						free(field_name);
++						free(field_value);
+ 					}
+ 					write_flag = TRUE;
+ 					fputs("\n", new_status_file);
+ 				}
+ 			}
+ 		}
+-		/* If the package from the status file wasn't handle above, do it now*/
++		/* If the package from the status file wasn't handled above, do it now */
+ 		if (!write_flag) {
+ 			fprintf(new_status_file, "%s\n\n", control_buffer);
+ 		}
+@@ -927,7 +943,7 @@
+ 		free(status_from_file);
+ 		free(package_name);
+ 		free(control_buffer);
+-	}
++	} /* while (control_buffer) */
+ 
+ 	/* Write any new packages */
+ 	for (i = 0; deb_file[i] != NULL; i++) {
+--- a/archival/libarchive/data_extract_all.c
++++ b/archival/libarchive/data_extract_all.c
+@@ -65,6 +65,14 @@
+ 		} while (--n != 0);
+ 	}
+ #endif
++#if ENABLE_FEATURE_PATH_TRAVERSAL_PROTECTION
++	/* Skip leading "/" and past last ".." path component */
++	dst_name = (char *)skip_unsafe_prefix(dst_name);
++#endif
++// ^^^ This may be a problem if some applets do need to extract absolute names.
++// (Probably will need to invent ARCHIVE_ALLOW_UNSAFE_NAME flag).
++// You might think that rpm needs it, but in my tests rpm's internal cpio
++// archive has names like "./usr/bin/FOO", not "/usr/bin/FOO".
+ 
+ 	if (archive_handle->ah_flags & ARCHIVE_CREATE_LEADING_DIRS) {
+ 		char *slash = strrchr(dst_name, '/');
+@@ -135,9 +143,11 @@
+ 	case S_IFREG: {
+ 		/* Regular file */
+ 		char *dst_nameN;
+-		int flags = O_WRONLY | O_CREAT | O_EXCL;
++		int flags = O_WRONLY | O_CREAT | O_NOFOLLOW;
+ 		if (archive_handle->ah_flags & ARCHIVE_O_TRUNC)
+-			flags = O_WRONLY | O_CREAT | O_TRUNC;
++			flags |= O_TRUNC;
++		else
++			flags |= O_EXCL;
+ 		dst_nameN = dst_name;
+ #ifdef ARCHIVE_REPLACE_VIA_RENAME
+ 		if (archive_handle->ah_flags & ARCHIVE_REPLACE_VIA_RENAME)
+@@ -177,8 +187,7 @@
+ 
+ 		/* To avoid a directory traversal attack via symlinks,
+ 		 * do not restore symlinks with ".." components
+-		 * or symlinks starting with "/", unless a magic
+-		 * envvar is set.
++		 * or symlinks starting with "/"
+ 		 *
+ 		 * For example, consider a .tar created via:
+ 		 *  $ tar cvf bug.tar anything.txt
+--- a/archival/libarchive/get_header_tar.c
++++ b/archival/libarchive/get_header_tar.c
+@@ -454,8 +454,15 @@
+ #endif
+ 
+ 	/* Everything up to and including last ".." component is stripped */
+-	overlapping_strcpy(file_header->name, strip_unsafe_prefix(file_header->name));
+-//TODO: do the same for file_header->link_target?
++	strip_unsafe_prefix(file_header->name);
++	if (file_header->link_target) {
++		/* GNU tar 1.34 examples:
++		 * tar: Removing leading '/' from hard link targets
++		 * tar: Removing leading '../' from hard link targets
++		 * tar: Removing leading 'etc/../' from hard link targets
++		 */
++		strip_unsafe_prefix(file_header->link_target);
++	}
+ 
+ 	/* Strip trailing '/' in directories */
+ 	/* Must be done after mode is set as '/' is used to check if it's a directory */
+--- a/archival/libarchive/header_list.c
++++ b/archival/libarchive/header_list.c
+@@ -8,5 +8,5 @@
+ void FAST_FUNC header_list(const file_header_t *file_header)
+ {
+ //TODO: cpio -vp DIR should output "DIR/NAME", not just "NAME" */
+-	puts(file_header->name);
++	puts(printable_string(file_header->name));
+ }
+--- a/archival/libarchive/header_verbose_list.c
++++ b/archival/libarchive/header_verbose_list.c
+@@ -40,7 +40,7 @@
+ 		ptm->tm_hour,
+ 		ptm->tm_min,
+ 		ptm->tm_sec,
+-		file_header->name);
++		printable_string(file_header->name));
+ 
+ #else /* !FEATURE_TAR_UNAME_GNAME */
+ 
+@@ -57,13 +57,13 @@
+ 		ptm->tm_hour,
+ 		ptm->tm_min,
+ 		ptm->tm_sec,
+-		file_header->name);
++		printable_string(file_header->name));
+ 
+ #endif /* FEATURE_TAR_UNAME_GNAME */
+ 
+ 	/* NB: GNU tar shows "->" for symlinks and "link to" for hardlinks */
+ 	if (file_header->link_target) {
+-		printf(" -> %s", file_header->link_target);
++		printf(" -> %s", printable_string(file_header->link_target));
+ 	}
+ 	bb_putchar('\n');
+ }
+--- a/archival/libarchive/unsafe_prefix.c
++++ b/archival/libarchive/unsafe_prefix.c
+@@ -5,23 +5,48 @@
+ #include "libbb.h"
+ #include "bb_archive.h"
+ 
+-const char* FAST_FUNC strip_unsafe_prefix(const char *str)
++const char* FAST_FUNC skip_unsafe_prefix(const char *str)
+ {
+ 	const char *cp = str;
++
++	/* if "..": malicious, return "" */
++	/* (causes harmless errors trying to create or hardlink a file named "") */
++	if (cp[0] == '.' && cp[1] == '.' && cp[2] == '\0')
++		return cp + 2;
++
+ 	while (1) {
+-		char *cp2;
++		const char *cp2;
+ 		if (*cp == '/') {
+ 			cp++;
+ 			continue;
+ 		}
+-		if (is_prefixed_with(cp, "/../"+1)) {
++		/* We are called lots of times.
++		 * is_prefixed_with(cp, "../") is slower than open-coding it,
++		 * with minimal code growth (~few bytes).
++		 */
++		if (cp[0] == '.' && cp[1] == '.' && cp[2] == '/') {
+ 			cp += 3;
+ 			continue;
+ 		}
+-		cp2 = strstr(cp, "/../");
++		cp2 = cp;
++ find_dotdot:
++		cp2 = strstr(cp2, "/..");
+ 		if (!cp2)
+-			break;
+-		cp = cp2 + 4;
++			break; /* No (more) malicious components */
++
++		/* We found "/..something" */
++		cp2 += 3;
++		if (*cp2 != '/') {
++			if (*cp2 == '\0') {
++				/* Trailing "/..": malicious, return "" */
++				/* (causes harmless errors trying to create or hardlink a file named "") */
++				return cp2;
++			}
++			/* "/..name" is not malicious, look for next "/.." */
++			goto find_dotdot;
++		}
++		/* Found "/../": malicious, advance past it */
++		cp = cp2 + 1;
+ 	}
+ 	if (cp != str) {
+ 		static smallint warned = 0;
+@@ -33,3 +58,8 @@
+ 	}
+ 	return cp;
+ }
++
++void FAST_FUNC strip_unsafe_prefix(char *str)
++{
++	overlapping_strcpy(str, skip_unsafe_prefix(str));
++}
+--- a/archival/libarchive/unsafe_symlink_target.c
++++ b/archival/libarchive/unsafe_symlink_target.c
+@@ -17,25 +17,64 @@
+ 		return;
+ 	}
+ 	if (symlink(target, linkname) != 0) {
+-		/* shared message */
++		// shared message
+ 		bb_perror_msg_and_die("can't create %slink '%s' to '%s'",
+ 			"sym", linkname, target
+ 		);
+ 	}
+ }
+ 
++static int all_dir_components_are_dirs(char *path)
++{
++	struct stat sb;
++	char *slash;
++
++	slash = path;
++	while ((slash = strchr(slash, '/')) != NULL) {
++		int ok;
++		*slash = '\0';
++		ok = (lstat(path, &sb) == 0 && S_ISDIR(sb.st_mode));
++		*slash++ = '/';
++		if (!ok)
++			return 0;
++	}
++	return 1;
++}
++
+ void FAST_FUNC create_links_from_list(llist_t *list)
+ {
++	// This idea sounds better (fewer file ops):
++        //  Create hardlinks first, then symlinks.
++	// ^^^ but it breaks the "hardlink to symlink" case:
++	//  mkdir dir
++	//  >dir/a
++	//  ln -s ../dir/a dir/b
++	//  ln dir/b dir/c
++	//  mkdir new; tar cf - dir/a dir/b dir/c | tar -C new -xvf -
++	// On extract, 'c' will have no 'b' to be a hardlink to.
++
+ 	while (list) {
+ 		char *target;
++		char *linkname = list->data + 1;
+ 
+-		target = list->data + 1 + strlen(list->data + 1) + 1;
+-		if ((*list->data ? link : symlink) (target, list->data + 1)) {
+-			/* shared message */
+-			bb_error_msg_and_die("can't create %slink '%s' to '%s'",
+-				*list->data ? "hard" : "sym",
+-				list->data + 1, target
++		target = linkname + strlen(linkname) + 1;
++
++		// Check whether the linkname has suspicious components:
++		// SYMLINK_OUTSIDE_EXTRACT_DIR/etc/passwd sort of thing.
++		// (Our delayed creation of symlinks is not defending against it,
++		// we could create SYMLINK_OUTSIDE_EXTRACT_DIR ourself!)
++		if (!all_dir_components_are_dirs(linkname)) {
++			errno = ENOTDIR;
++			goto err;
++		}
++		if ((list->data[0] ? link : symlink) (target, linkname)) {
++			// shared message
++ err:
++			bb_perror_msg_and_die("can't create %slink '%s' to '%s'",
++				list->data[0] ? "hard" : "sym",
++				linkname, target
+ 			);
++			// Note: GNU tar 1.34 errors out only _after_ all links are (attempted to be) created
+ 		}
+ 		list = list->link;
+ 	}
+--- a/archival/tar.c
++++ b/archival/tar.c
+@@ -475,7 +475,7 @@
+ 	DBG("writeFileToTarball('%s')", fileName);
+ 
+ 	/* Strip leading '/' and such (must be before memorizing hardlink's name) */
+-	header_name = strip_unsafe_prefix(fileName);
++	header_name = skip_unsafe_prefix(fileName);
+ 
+ 	if (header_name[0] == '\0')
+ 		return TRUE;
+--- a/archival/unzip.c
++++ b/archival/unzip.c
+@@ -860,7 +860,7 @@
+ 
+ 		/* Guard against "/abspath", "/../" and similar attacks */
+ // NB: UnZip 6.00 has option -: to disable this
+-		overlapping_strcpy(dst_fn, strip_unsafe_prefix(dst_fn));
++		strip_unsafe_prefix(dst_fn);
+ 
+ 		/* Filter zip entries */
+ 		if (find_list_entry(zreject, dst_fn)
+--- a/debian/config/pkg/deb
++++ b/debian/config/pkg/deb
+@@ -197,6 +197,7 @@
+ CONFIG_FEATURE_UNZIP_LZMA=y
+ CONFIG_FEATURE_UNZIP_XZ=y
+ CONFIG_FEATURE_LZMA_FAST=y
++CONFIG_FEATURE_PATH_TRAVERSAL_PROTECTION=y
+ 
+ #
+ # Coreutils
+--- a/debian/config/pkg/static
++++ b/debian/config/pkg/static
+@@ -197,6 +197,7 @@
+ CONFIG_FEATURE_UNZIP_LZMA=y
+ CONFIG_FEATURE_UNZIP_XZ=y
+ CONFIG_FEATURE_LZMA_FAST=y
++CONFIG_FEATURE_PATH_TRAVERSAL_PROTECTION=y
+ 
+ #
+ # Coreutils
+--- a/debian/config/pkg/udeb
++++ b/debian/config/pkg/udeb
+@@ -197,6 +197,7 @@
+ # CONFIG_FEATURE_UNZIP_LZMA is not set
+ # CONFIG_FEATURE_UNZIP_XZ is not set
+ # CONFIG_FEATURE_LZMA_FAST is not set
++CONFIG_FEATURE_PATH_TRAVERSAL_PROTECTION=y
+ 
+ #
+ # Coreutils
+--- a/editors/awk.c
++++ b/editors/awk.c
+@@ -638,6 +638,7 @@
+ 	smalluint exitcode;
+ 
+ 	unsigned evaluate__seed;
++	unsigned evaluate__func_depth;
+ 	var *evaluate__fnargs;
+ 	regex_t evaluate__sreg;
+ 
+@@ -709,6 +710,7 @@
+ static const char EMSG_DIV_BY_ZERO[] ALIGN1 = "Division by zero";
+ static const char EMSG_INV_FMT[] ALIGN1 = "Invalid format specifier";
+ static const char EMSG_TOO_FEW_ARGS[] ALIGN1 = "Too few arguments";
++static const char EMSG_RECURSION[] ALIGN1 = "Recursion limit exceeded";
+ static const char EMSG_NOT_ARRAY[] ALIGN1 = "Not an array";
+ static const char EMSG_POSSIBLE_ERROR[] ALIGN1 = "Possible syntax error";
+ static const char EMSG_UNDEF_FUNC[] ALIGN1 = "Call to undefined function";
+@@ -1234,9 +1236,11 @@
+ 					s[-1] = bb_process_escape_sequence((const char **)&pp);
+ 					if (*p == '\\')
+ 						*s++ = '\\';
+-					if (pp == p)
++					if (pp == p) {
++						if (*p == '\0')
++							syntax_error(EMSG_UNEXP_EOS);
+ 						*s++ = *p++;
+-					else
++					} else
+ 						p = pp;
+ 				}
+ 			}
+@@ -2559,6 +2563,7 @@
+ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,int subexp*/)
+ {
+ 	char *resbuf;
++	char *repl_copy;
+ 	const char *sp;
+ 	int match_no, residx, replen, resbufsize;
+ 	int regexec_flags;
+@@ -2576,7 +2581,9 @@
+ 	resbuf = NULL;
+ 	residx = 0;
+ 	match_no = 0;
++	repl_copy = xstrdup(repl);
+ 	regex = as_regex(rn, &sreg);
++	repl = repl_copy;
+ 	sp = getvar_s(src ? src : intvar[F0]);
+ #if defined(REG_STARTEND)
+ 	src_string = sp;
+@@ -2666,6 +2673,7 @@
+ 	setvar_p(dest ? dest : intvar[F0], resbuf);
+ 	if (regex == &sreg)
+ 		regfree(regex);
++	free(repl_copy);
+ 	return match_no;
+ }
+ 
+@@ -2994,6 +3002,7 @@
+ #define fnargs (G.evaluate__fnargs)
+ /* seed is initialized to 1 */
+ #define seed   (G.evaluate__seed)
++#define func_depth (G.evaluate__func_depth)
+ #define sreg   (G.evaluate__sreg)
+ 
+ 	var *tmpvars;
+@@ -3305,13 +3314,17 @@
+ 			var *argvars, *sv_fnargs;
+ 			const char *sv_progname;
+ 			int nargs, i;
++			enum { MAX_AWK_FUNC_DEPTH = 1000 };
+ 
+ 			debug_printf_eval("FUNC\n");
+ 
+ 			if (!op->r.f->defined)
+ 				syntax_error(EMSG_UNDEF_FUNC);
++			if (func_depth >= MAX_AWK_FUNC_DEPTH)
++				syntax_error(EMSG_RECURSION);
+ 
+ 			/* The body might be empty, still has to eval the args */
++			func_depth++;
+ 			nargs = op->r.f->nargs;
+ 			argvars = nvalloc(nargs);
+ 			i = 0;
+@@ -3339,6 +3352,7 @@
+ 
+ 			g_progname = sv_progname;
+ 			fnargs = sv_fnargs;
++			func_depth--;
+ 
+ 			break;
+ 		}
+@@ -3696,6 +3710,7 @@
+ 	return res;
+ #undef fnargs
+ #undef seed
++#undef func_depth
+ #undef sreg
+ }
+ 
+--- a/include/bb_archive.h
++++ b/include/bb_archive.h
+@@ -202,7 +202,8 @@
+ void seek_by_jump(int fd, off_t amount) FAST_FUNC;
+ void seek_by_read(int fd, off_t amount) FAST_FUNC;
+ 
+-const char *strip_unsafe_prefix(const char *str) FAST_FUNC;
++const char *skip_unsafe_prefix(const char *str) FAST_FUNC;
++void strip_unsafe_prefix(char *str) FAST_FUNC;
+ void create_or_remember_link(llist_t **link_placeholders,
+ 		const char *target,
+ 		const char *linkname,
+--- a/libpwdgrp/pwd_grp.c
++++ b/libpwdgrp/pwd_grp.c
+@@ -171,7 +171,7 @@
+ 			if (p != end)
+ 				overlapping_strcpy(p, end);
+ 			num_fields++;
+-			if (*end == '\0') {
++			if (*p == '\0') {
+ 				S.tokenize_end = p + 1;
+ 				return num_fields;
+ 			}
+--- a/networking/netstat.c
++++ b/networking/netstat.c
+@@ -42,6 +42,7 @@
+ 
+ #include "libbb.h"
+ #include "inet_common.h"
++#include "unicode.h"
+ 
+ //usage:#define netstat_trivial_usage
+ //usage:       "[-"IF_ROUTE("r")"al] [-tuwx] [-en"IF_FEATURE_NETSTAT_WIDE("W")IF_FEATURE_NETSTAT_PRG("p")"]"
+@@ -315,9 +316,12 @@
+ 		return FALSE;
+ 	cmdline_buf[n] = '\0';
+ 
++	/* don't write process-controlled argv[0] to the user's terminal as-is */
++	const char *argv0base = printable_string(bb_basename(cmdline_buf));
++
+ 	/* go through all files in /proc/PID/fd and check whether they are sockets */
+ 	strcpy(proc_pid_fname + len - (sizeof("cmdline")-1), "fd");
+-	pid_slash_progname = concat_path_file(pid, bb_basename(cmdline_buf)); /* "PID/argv0" */
++	pid_slash_progname = concat_path_file(pid, argv0base); /* "PID/argv0" */
+ 	n = recursive_action(proc_pid_fname,
+ 			ACTION_RECURSE | ACTION_QUIET,
+ 			add_to_prg_cache_if_socket,
+@@ -687,6 +691,7 @@
+ 	unsigned opt;
+ 
+ 	INIT_G();
++	init_unicode();
+ 
+ 	/* Option string must match NETSTAT_xxx constants */
+ 	opt = getopt32(argv, NETSTAT_OPTS);
+--- a/networking/udhcp/d6_common.h
++++ b/networking/udhcp/d6_common.h
+@@ -34,8 +34,7 @@
+ 		uint8_t d6_msg_type;
+ 		uint32_t d6_xid32;
+ 	} d6_u;
+-	uint8_t d6_options[576 - sizeof(struct ip6_hdr) - sizeof(struct udphdr) - 4
+-			+ CONFIG_UDHCPC_SLACK_FOR_BUGGY_SERVERS];
++	uint8_t d6_options[/*IPv6 minimum MTU*/1280 - sizeof(struct ip6_hdr) - sizeof(struct udphdr) - 4];
+ } PACKED;
+ #define d6_msg_type d6_u.d6_msg_type
+ #define d6_xid32    d6_u.d6_xid32
+--- a/networking/udhcp/d6_dhcpc.c
++++ b/networking/udhcp/d6_dhcpc.c
+@@ -288,8 +288,8 @@
+  * |                        valid-lifetime                         |
+  * +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+  */
+-			/* Make sure payload contains an address */
+-			if (option[3] < 24)
++			/* Make sure payload exists */
++			if (option[3] < (16 + 4 + 4))
+ 				break;
+ 
+ 			sprint_nip6(ipv6str, option + 4);
+@@ -333,6 +333,9 @@
+  * |               |
+  * +-+-+-+-+-+-+-+-+
+  */
++			/* Make sure payload exists */
++			if (option[3] < (4 + 4 + 1 + 16))
++				break;
+ 			move_from_unaligned32(v32, option + 4 + 4);
+ 			v32 = ntohl(v32);
+ 			*new_env() = xasprintf("ipv6prefix_lease=%u", (unsigned)v32);
+@@ -352,15 +355,15 @@
+ 			addrs = option[3] >> 4;
+ 
+ 			/* Setup environment variable */
+-			*new_env() = dlist = xmalloc(4 + addrs * 40 - 1);
++			*new_env() = dlist = xmalloc(4 + addrs * 40 + 1);
+ 			dlist = stpcpy(dlist, "dns=");
+ 			option_offset = 0;
+ 
+-			while (addrs--) {
++			while (addrs-- != 0) {
+ 				sprint_nip6(dlist, option + 4 + option_offset);
+ 				dlist += 39;
+ 				option_offset += 16;
+-				if (addrs)
++				if (addrs != 0)
+ 					*dlist++ = ' ';
+ 			}
+ 
+@@ -508,16 +511,22 @@
+ 	return ptr;
+ }
+ 
+-static uint8_t *add_d6_client_options(uint8_t *ptr)
++static uint8_t *add_d6_client_options(uint8_t *ptr, uint8_t *end)
+ {
+ 	struct option_set *curr;
+ 	uint8_t *start = ptr;
+ 	unsigned option;
+-	uint16_t len;
+-
++	int rem = end - ptr;
++
++	rem -= 4;
++	if (rem < 0)
++		return NULL;
+ 	ptr += 4;
+ 	for (option = 1; option < 256; option++) {
+ 		if (client_data.opt_mask[option >> 3] & (1 << (option & 7))) {
++			rem -= 2;
++			if (rem < 0)
++				return NULL;
+ 			ptr[0] = (option >> 8);
+ 			ptr[1] = option;
+ 			ptr += 2;
+@@ -533,13 +542,19 @@
+ 		ptr = start;
+ 
+ #if ENABLE_FEATURE_UDHCPC6_RFC4704
++	rem -= sizeof(opt_fqdn_req);
++	if (rem < 0)
++		return NULL;
+ 	ptr = mempcpy(ptr, &opt_fqdn_req, sizeof(opt_fqdn_req));
+ #endif
+ 	/* Add -x options if any */
+ 	curr = client_data.options;
+ 	while (curr) {
+-		len = (curr->data[D6_OPT_LEN] << 8) | curr->data[D6_OPT_LEN + 1];
+-		ptr = mempcpy(ptr, curr->data, D6_OPT_DATA + len);
++		uint16_t len16 = (curr->data[D6_OPT_LEN] << 8) | curr->data[D6_OPT_LEN + 1];
++		rem -= D6_OPT_DATA + len16;
++		if (rem < 0)
++			return NULL;
++		ptr = mempcpy(ptr, curr->data, D6_OPT_DATA + len16);
+ 		curr = curr->next;
+ 	}
+ 
+@@ -599,7 +614,9 @@
+ 	/* Add options: client-id,
+ 	 * "param req" option according to -O, options specified with -x
+ 	 */
+-	opt_ptr = add_d6_client_options(opt_ptr);
++	opt_ptr = add_d6_client_options(opt_ptr, packet.d6_options + sizeof(packet.d6_options));
++	if (!opt_ptr)
++		return -1;
+ 
+ 	bb_error_msg("sending %s", "info request");
+ 	return d6_mcast_from_client_data_ifindex(&packet, opt_ptr);
+@@ -729,7 +746,9 @@
+ 	/* Add options: client-id,
+ 	 * "param req" option according to -O, options specified with -x
+ 	 */
+-	opt_ptr = add_d6_client_options(opt_ptr);
++	opt_ptr = add_d6_client_options(opt_ptr, packet.d6_options + sizeof(packet.d6_options));
++	if (!opt_ptr)
++		return -1;
+ 
+ 	bb_info_msg("sending %s", "discover");
+ 	return d6_mcast_from_client_data_ifindex(&packet, opt_ptr);
+@@ -769,10 +788,21 @@
+ static NOINLINE int send_d6_select(void)
+ {
+ 	struct d6_packet packet;
++	uint8_t *end = packet.d6_options + sizeof(packet.d6_options);
+ 	uint8_t *opt_ptr;
++	int rem;
+ 
+ 	/* Fill in: msg type, xid, ELAPSED_TIME */
+ 	opt_ptr = init_d6_packet(&packet, D6_MSG_REQUEST);
++
++	rem = end - opt_ptr;
++	rem -= client6_data.server_id->len + 2+2;
++	if (client6_data.ia_na)
++		rem -= client6_data.ia_na->len + 2+2;
++	if (client6_data.ia_pd)
++		rem -= client6_data.ia_pd->len + 2+2;
++	if (rem < 0)
++		return -1;
+ 
+ 	/* server id */
+ 	opt_ptr = mempcpy(opt_ptr, client6_data.server_id, client6_data.server_id->len + 2+2);
+@@ -786,7 +816,9 @@
+ 	/* Add options: client-id,
+ 	 * "param req" option according to -O, options specified with -x
+ 	 */
+-	opt_ptr = add_d6_client_options(opt_ptr);
++	opt_ptr = add_d6_client_options(opt_ptr, end);
++	if (!opt_ptr)
++		return -1;
+ 
+ 	bb_info_msg("sending %s", "select");
+ 	return d6_mcast_from_client_data_ifindex(&packet, opt_ptr);
+@@ -842,10 +874,21 @@
+ static NOINLINE int send_d6_renew(struct in6_addr *server_ipv6, struct in6_addr *our_cur_ipv6)
+ {
+ 	struct d6_packet packet;
++	uint8_t *end = packet.d6_options + sizeof(packet.d6_options);
+ 	uint8_t *opt_ptr;
++	int rem;
+ 
+ 	/* Fill in: msg type, xid, ELAPSED_TIME */
+ 	opt_ptr = init_d6_packet(&packet, D6_MSG_RENEW);
++
++	rem = end - opt_ptr;
++	rem -= client6_data.server_id->len + 2+2;
++	if (client6_data.ia_na)
++		rem -= client6_data.ia_na->len + 2+2;
++	if (client6_data.ia_pd)
++		rem -= client6_data.ia_pd->len + 2+2;
++	if (rem < 0)
++		return -1;
+ 
+ 	/* server id */
+ 	opt_ptr = mempcpy(opt_ptr, client6_data.server_id, client6_data.server_id->len + 2+2);
+@@ -859,7 +902,9 @@
+ 	/* Add options: client-id,
+ 	 * "param req" option according to -O, options specified with -x
+ 	 */
+-	opt_ptr = add_d6_client_options(opt_ptr);
++	opt_ptr = add_d6_client_options(opt_ptr, end);
++	if (!opt_ptr)
++		return -1;
+ 
+ 	bb_info_msg("sending %s", "renew");
+ 	if (server_ipv6)
+@@ -917,7 +962,8 @@
+ 		return bytes; /* returns -1 */
+ 	}
+ 
+-	if (bytes < (int) (sizeof(packet.ip6) + sizeof(packet.udp))) {
++	/* Validate received header availability before reading its declared length. */
++	if (bytes < (int) sizeof(packet.ip6)) {
+ 		log1s("packet is too short, ignoring");
+ 		return -2;
+ 	}
+@@ -930,6 +976,15 @@
+ 
+ 	/* ignore any extra garbage bytes */
+ 	bytes = sizeof(packet.ip6) + ntohs(packet.ip6.ip6_plen);
++
++	if (bytes < (int) (
++			sizeof(packet.ip6) + sizeof(packet.udp)
++			+ offsetof(struct d6_packet, d6_options)
++			/* + 4 - does DHCPv6 require that at least one option is present? */
++	)) {
++		log1s("packet is too short, ignoring");
++		return -2;
++	}
+ 
+ 	/* make sure its the right packet for us, and that it passes sanity checks */
+ 	if (packet.ip6.ip6_nxt != IPPROTO_UDP
+@@ -1187,7 +1242,7 @@
+ 	int discover_retries = 3;
+ 	struct in6_addr srv6_buf;
+ 	struct in6_addr ipv6_buf;
+-	struct in6_addr *requested_ipv6;
++	struct in6_addr *requested_ipv6; /* either NULL or -> ipv6_buf */
+ 	int packet_num;
+ 	int timeout; /* must be signed */
+ 	int lease_remaining; /* must be signed */
+@@ -1775,10 +1830,8 @@
+ 							"IAADDR", iaaddr->len);
+ 						continue;
+ 					}
+-					/* Note: the address is sufficiently aligned for cast:
+-					 * we _copied_ IA-NA, and copy is always well-aligned.
+-					 */
+-					requested_ipv6 = (struct in6_addr*) iaaddr->data;
++					memcpy(&ipv6_buf, iaaddr->data, sizeof(ipv6_buf));
++					requested_ipv6 = &ipv6_buf;
+ 					move_from_unaligned32(lease_seconds, iaaddr->data + 16 + 4);
+ 					lease_seconds = ntohl(lease_seconds);
+ /// TODO: check for 0 lease time?
+--- a/networking/udhcp/dhcpc.c
++++ b/networking/udhcp/dhcpc.c
+@@ -900,7 +900,8 @@
+ 		break;
+ 	}
+ 
+-	if (bytes < (int) (sizeof(packet.ip) + sizeof(packet.udp))) {
++	/* Validate received header availability before reading its declared length. */
++	if (bytes < (int) sizeof(packet.ip)) {
+ 		log1s("packet is too short, ignoring");
+ 		return -2;
+ 	}
+@@ -913,6 +914,16 @@
+ 
+ 	/* ignore any extra garbage bytes */
+ 	bytes = ntohs(packet.ip.tot_len);
++
++	if (bytes < (int) (
++			sizeof(packet.ip) + sizeof(packet.udp)
++			+ offsetof(struct dhcp_packet, options)
++			/* DHCP requires option 255 is always present, IOW: at least one byte in options[]: */
++			+ 1
++	)) {
++		log1s("packet is too short, ignoring");
++		return -2;
++	}
+ 
+ 	/* make sure its the right packet for us, and that it passes sanity checks */
+ 	if (packet.ip.protocol != IPPROTO_UDP
+@@ -954,7 +965,7 @@
+ 	packet.ip.tot_len = packet.udp.len; /* yes, this is needed */
+ 	check = packet.udp.check;
+ 	packet.udp.check = 0;
+-	if (check && check != inet_cksum(&packet, bytes)) {
++	if (check != 0 && check != inet_cksum(&packet, bytes)) {
+ 		log1s("packet with bad UDP checksum, ignoring");
+ 		return -2;
+ 	}
+--- a/networking/wget.c
++++ b/networking/wget.c
+@@ -536,6 +536,15 @@
+ {
+ 	char *url, *p, *sp;
+ 
++	/* Fix for CVE-2025-60876 - don't allow control characters or spaces in the URL */
++	/* otherwise a malicious URL can be used to inject HTTP headers in the request */
++	const unsigned char *u = (void *) src_url;
++	while (*u) {
++		if (*u <= ' ')
++			bb_simple_error_msg_and_die("Unencoded control character found in the URL!");
++		u++;
++	}
++
+ 	free(h->allocated);
+ 	h->allocated = url = xstrdup(src_url);
+ 
+@@ -898,9 +907,14 @@
+ 
+ 	if (G.beg_range != 0) {
+ 		sprintf(G.wget_buf, "REST %"OFF_FMT"u", G.beg_range);
+-		if (ftpcmd(G.wget_buf, NULL, sfp) == 350)
++		if (ftpcmd(G.wget_buf, NULL, sfp) == 350) {
++			/* Server-supplied SIZE can be smaller than what we have:
++			 * content_len must not go negative (CVE-2026-124747) */
++			if (G.got_clen && G.beg_range > G.content_len)
++				bb_error_msg_and_die("REST offset %"OFF_FMT"u exceeds file size %"OFF_FMT"u",
++					G.beg_range, G.content_len);
+ 			G.content_len -= G.beg_range;
+-		else
++		} else
+ 			reset_beg_range_to_zero();
+ 	}
+ 
+@@ -968,7 +982,7 @@
+ 			rdsz = sizeof(G.wget_buf);
+ 			if (G.got_clen) {
+ 				if (G.content_len < (off_t)sizeof(G.wget_buf)) {
+-					if ((int)G.content_len <= 0)
++					if (G.content_len <= 0) /* don't truncate off_t to int */
+ 						break;
+ 					rdsz = (unsigned)G.content_len;
+ 				}
+@@ -1546,7 +1560,7 @@
+ 	G.user_agent = "Wget"; /* "User-Agent" header field */
+ 
+ 	GETOPT32(argv, "^"
+-		"cqSO:o:P:Y:U:T:+"
++		"cqSO:o:P:Y:U:" IF_FEATURE_WGET_TIMEOUT("T:+")
+ 		/*ignored:*/ "t:"
+ 		/*ignored:*/ "n::"
+ 		/* wget has exactly four -n<letter> opts, all of which we can ignore:
+--- a/shell/ash.c
++++ b/shell/ash.c
+@@ -414,6 +414,7 @@
+ 	int shlvl;
+ #define rootshell (!shlvl)
+ 	int errlinno;
++	unsigned func_depth;
+ 
+ 	char *minusc;  /* argument to -c option */
+ 
+@@ -506,6 +507,7 @@
+ #define rootpid     (G_misc.rootpid    )
+ #define shlvl       (G_misc.shlvl      )
+ #define errlinno    (G_misc.errlinno   )
++#define func_depth  (G_misc.func_depth )
+ #define minusc      (G_misc.minusc     )
+ #define curdir      (G_misc.curdir     )
+ #define physdir     (G_misc.physdir    )
+@@ -5472,6 +5474,7 @@
+  */
+ /* openhere needs this forward reference */
+ static void expandhere(union node *arg);
++static void ifsfree(void);
+ static int
+ openhere(union node *redir)
+ {
+@@ -5913,6 +5916,17 @@
+ 	//	preverrout_fd = copied_fd2;
+ }
+ 
++static void
++restore_handler_expandarg(struct jmploc *savehandler, int err)
++{
++	exception_handler = savehandler;
++	if (err) {
++		if (exception_type != EXERROR)
++			longjmp(exception_handler->loc, 1);
++		ifsfree();
++	}
++}
++
+ static int
+ redirectsafe(union node *redir, int flags)
+ {
+@@ -5928,9 +5942,7 @@
+ 		exception_handler = &jmploc;
+ 		redirect(redir, flags);
+ 	}
+-	exception_handler = savehandler;
+-	if (err && exception_type != EXERROR)
+-		longjmp(exception_handler->loc, 1);
++	restore_handler_expandarg(savehandler, err);
+ 	RESTORE_INT(saveint);
+ 	return err;
+ }
+@@ -9445,9 +9457,7 @@
+ 			trap_depth--;
+ 			in_trap_ERR = 0;
+ 
+-			exception_handler = savehandler;
+-			if (err && exception_type != EXERROR)
+-				longjmp(exception_handler->loc, 1);
++			restore_handler_expandarg(savehandler, err);
+ 
+ 			exitstatus = savestatus;
+ 		}
+@@ -9920,6 +9930,10 @@
+ 	int savefuncline;
+ 	char *savefuncname;
+ 	char *savetrap = NULL;
++	enum { MAX_ASH_FUNC_DEPTH = 1000 };
++
++	if (func_depth >= MAX_ASH_FUNC_DEPTH)
++		ash_msg_and_raise_error("function recursion limit exceeded");
+ 
+ 	if (!Eflag) {
+ 		savetrap = trap[NTRAP_ERR];
+@@ -9938,6 +9952,7 @@
+ 	exception_handler = &jmploc;
+ 	shellparam.malloced = 0;
+ 	func->count++;
++	func_depth++;
+ 	funcname = func->n.ndefun.text;
+ 	funcline = func->n.ndefun.linno;
+ 	INT_ON;
+@@ -9959,6 +9974,7 @@
+ 	}
+ 	funcline = savefuncline;
+ 	lineno = savelineno;
++	func_depth--;
+ 	freefunc(func);
+ 	freeparam(&shellparam);
+ 	shellparam = saveparam;
+@@ -13479,9 +13495,7 @@
+ 	result = stackblock();
+ 
+ out:
+-	exception_handler = savehandler;
+-	if (err && exception_type != EXERROR)
+-		longjmp(exception_handler->loc, 1);
++	restore_handler_expandarg(savehandler, err);
+ 
+ 	doprompt = saveprompt;
+ 	/* Try: PS1='`xxx(`' */
+--- a/util-linux/volume_id/fat.c
++++ b/util-linux/volume_id/fat.c
+@@ -39,41 +39,43 @@
+ 
+ struct vfat_super_block {
+ 	uint8_t		boot_jump[3];
+-	uint8_t		sysid[8];
+-	uint16_t	sector_size_bytes;
+-	uint8_t		sectors_per_cluster;
+-	uint16_t	reserved_sct;
+-	uint8_t		fats;
+-	uint16_t	dir_entries;
+-	uint16_t	sectors;
+-	uint8_t		media;
+-	uint16_t	fat_length;
+-	uint16_t	secs_track;
+-	uint16_t	heads;
+-	uint32_t	hidden;
+-	uint32_t	total_sect;
++	uint8_t		sysid[8];            /* 003 name - can be used to special case partition manager volumes */
++	uint16_t	sector_size_bytes;   /* 00b bytes per logical sector */
++	uint8_t		sectors_per_cluster; /* 00d sectors/cluster */
++	uint16_t	reserved_sct;        /* 00e reserved sectors (sector offset of 1st FAT relative to volume start) */
++	uint8_t		fats;                /* 010 number of FATs */
++	uint16_t	dir_entries;         /* 011 root directory entries */
++	uint16_t	sectors;             /* 013 volume size in sectors */
++	uint8_t		media;               /* 015 media code */
++	uint16_t	fat_length;          /* 016 sectors/FAT, must be 0 for FAT32 */
++	uint16_t	secs_track;          /* 018 sectors per track */
++	uint16_t	heads;               /* 01a number of heads */
++	uint32_t	hidden;              /* 01c hidden sectors (sector offset of volume within physical disk) */
++	uint32_t	total_sect;          /* 020 volume size in sectors (if sectors == 0 at offset 013) */
+ 	union {
+ 		struct fat_super_block {
+-			uint8_t		unknown[3];
+-			uint8_t		serno[4];
+-			uint8_t		label[11];
+-			uint8_t		magic[8];
++			uint8_t		unknown[3];      /* 024 drive number,flags,ext_boot_sign(0x28/0x29)*/
++			uint8_t		serno[4];        /* 027 volume serial number */
++			uint8_t		label[11];       /* 02b volume label (exists if ext_boot_sign=0x29) */
++			uint8_t		magic[8];        /* 036 typically "FATnn" (exists if ext_boot_sign=0x29) */
+ 			uint8_t		dummy2[192];
+ 			uint8_t		pmagic[2];
+ 		} PACKED fat;
+ 		struct fat32_super_block {
+-			uint32_t	fat32_length;
+-			uint16_t	flags;
+-			uint8_t		version[2];
+-			uint32_t	root_cluster;
+-			uint16_t	insfo_sector;
+-			uint16_t	backup_boot;
+-			uint16_t	reserved2[6];
+-			uint8_t		unknown[3];
+-			uint8_t		serno[4];
+-			uint8_t		label[11];
+-			uint8_t		magic[8];
+-			uint8_t		dummy2[164];
++			uint32_t	fat32_length;    /* 024 sectors/FAT */
++			uint16_t	flags;           /* 028 bit 8: fat mirroring, low 4: active fat */
++			uint8_t		version[2];      /* 02a major, minor filesystem version (I see 0,0) */
++			uint32_t	root_cluster;    /* 02c first cluster in root directory */
++			uint16_t	insfo_sector;    /* 030 filesystem info sector (usually 1) */
++			uint16_t	backup_boot;     /* 032 backup boot sector (usually 6) */
++			uint16_t	reserved2[6];    /* 034 unused */
++			uint8_t		drive_number;    /* 040 BIOS drive number */
++			uint8_t		reserved3;       /* 041 unused */
++			uint8_t		ext_boot_sign;   /* 042 0x29 if fields below exist (DOS 3.3+) */
++			uint8_t		serno[4];        /* 043 volume serial number */
++			uint8_t		label[11];       /* 047 volume label */
++			uint8_t		magic[8];        /* 052 typically "FATnn" */
++			uint8_t		dummy2[164];     /* 05a */
+ 			uint8_t		pmagic[2];
+ 		} PACKED fat32;
+ 	} PACKED type;
+@@ -152,24 +154,27 @@
+ 	if (vs == NULL)
+ 		return -1;
+ 
++	/* cluster size check */
++	if (vs->sectors_per_cluster == 0
++	 || (vs->sectors_per_cluster & (vs->sectors_per_cluster-1))
++	) {
++		return -1;
++	}
++	/* ^^^ ensuring nonzero _before_ "goto valid"s below, or else DIV/0 later */
++
+ 	/* believe only that's fat, don't trust the version
+ 	 * the cluster_count will tell us
+ 	 */
+ 	if (memcmp(vs->sysid, "NTFS", 4) == 0)
+ 		return -1;
+-
+ 	if (memcmp(vs->type.fat32.magic, "MSWIN", 5) == 0)
+ 		goto valid;
+-
+ 	if (memcmp(vs->type.fat32.magic, "FAT32   ", 8) == 0)
+ 		goto valid;
+-
+ 	if (memcmp(vs->type.fat.magic, "FAT16   ", 8) == 0)
+ 		goto valid;
+-
+ 	if (memcmp(vs->type.fat.magic, "MSDOS", 5) == 0)
+ 		goto valid;
+-
+ 	if (memcmp(vs->type.fat.magic, "FAT12   ", 8) == 0)
+ 		goto valid;
+ 
+@@ -184,23 +189,15 @@
+ 	) {
+ 		return -1;
+ 	}
+-
++//TODO: the above check is bogus, FAT partitions are not required to contain boot code
+ 	/* heads check */
+ 	if (vs->heads == 0)
+ 		return -1;
+-
+-	/* cluster size check */
+-	if (vs->sectors_per_cluster == 0
+-	 || (vs->sectors_per_cluster & (vs->sectors_per_cluster-1))
+-	) {
+-		return -1;
+-	}
+-
++//TODO: the heads value is meaningless (and unused) on most modern storage
+ 	/* media check */
+ 	if (vs->media < 0xf8 && vs->media != 0xf0)
+ 		return -1;
+-
+-	/* fat count*/
++	/* fat count */
+ 	if (vs->fats != 2)
+ 		return -1;
+ 
+@@ -227,6 +224,7 @@
+ 	fat_size_sct = le16_to_cpu(vs->fat_length);
+ 	if (fat_size_sct == 0)
+ 		fat_size_sct = le32_to_cpu(vs->type.fat32.fat32_length);
++//TODO: zero here means it's not a FAT volume (FAT table can't have zero sectors). > 0x7fffffff bogus too
+ 	fat_size_sct *= vs->fats;
+ 	dbg("fat_size_sct 0x%x", fat_size_sct);
+ 
+@@ -250,6 +248,9 @@
+ 	if (cluster_count > FAT16_MAX)
+ 		goto fat32;
+ 
++//TODO: check "dir_entries != 0"? It can't be zero for FAT12/16
++//TODO: check "vs->fat_length != 0"? FAT12/16 must use this 16-bit field for FAT sector count, only FAT32 can fall back to vs->type.fat32.fat32_length
++
+ 	/* the label may be an attribute in the root directory */
+ 	root_start_off = (reserved_sct + fat_size_sct) * sector_size_bytes;
+ 	dbg("root dir start 0x%llx", (unsigned long long) root_start_off);
+--- a/util-linux/volume_id/hfs.c
++++ b/util-linux/volume_id/hfs.c
+@@ -18,7 +18,7 @@
+  *	Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+  */
+ //config:config FEATURE_VOLUMEID_HFS
+-//config:	bool "hfs filesystem"
++//config:	bool "HFS filesystem"
+ //config:	default y
+ //config:	depends on VOLUMEID
+ 
+@@ -26,7 +26,7 @@
+ 
+ #include "volume_id_internal.h"
+ 
+-struct hfs_finder_info{
++struct hfs_finder_info {
+ 	uint32_t	boot_folder;
+ 	uint32_t	start_app;
+ 	uint32_t	open_folder;
+@@ -96,7 +96,7 @@
+ 	uint32_t	block_count;
+ } PACKED;
+ 
+-#define HFSPLUS_EXTENT_COUNT		8
++#define HFSPLUS_EXTENT_COUNT 8
+ struct hfsplus_fork {
+ 	uint64_t	total_size;
+ 	uint32_t	clump_size;
+@@ -162,19 +162,18 @@
+ {
+ 	uint64_t off = 0;
+ 	unsigned blocksize;
++	uint8_t blocksize_shift;
+ 	unsigned cat_block;
+ 	unsigned ext_block_start;
+ 	unsigned ext_block_count;
+ 	int ext;
+ 	unsigned leaf_node_head;
+-	unsigned leaf_node_count;
+ 	unsigned leaf_node_size;
+ 	unsigned leaf_block;
+ 	uint64_t leaf_off;
+ 	unsigned alloc_block_size;
+ 	unsigned alloc_first_block;
+ 	unsigned embed_first_block;
+-	unsigned record_count;
+ 	struct hfsplus_vol_header *hfsplus;
+ 	struct hfsplus_bnode_descriptor *descr;
+ 	struct hfsplus_bheader_record *bnode;
+@@ -228,43 +227,54 @@
+ 
+  checkplus:
+ 	hfsplus = (struct hfsplus_vol_header *) buf;
+-	if (hfs->signature[0] == 'H')
+-		if (hfs->signature[1] == '+' || hfs->signature[1] == 'X')
+-			goto hfsplus;
+-	return -1;
+-
+- hfsplus:
++	if (hfs->signature[0] != 'H'
++	 || (hfs->signature[1] != '+' && hfs->signature[1] != 'X')
++	) {
++		return -1;
++	}
++
+ 	hfs_set_uuid(id, hfsplus->finder_info.id);
+ 
+ 	blocksize = be32_to_cpu(hfsplus->blocksize);
+-	dbg("blocksize %u", blocksize);
++	dbg("blocksize %u", blocksize); // usually 4K, can be 512(?) to 1M
++	blocksize_shift = good_blocksize_512(blocksize);
++	if (!blocksize_shift || blocksize_shift > 20)
++		return -1; // invalid blocksize
+ 
+ 	memcpy(extents, hfsplus->cat_file.extents, sizeof(extents));
+ 	cat_block = be32_to_cpu(extents[0].start_block);
+ 	dbg("catalog start block 0x%x", cat_block);
+-
+-	buf = volume_id_get_buffer(id, off + (cat_block * blocksize), 0x2000);
++	if (cat_block == 0)
++		return -1;
++
++	buf = volume_id_get_buffer(id, off + ((off_t)cat_block << blocksize_shift), 0x2000); //can't overflow 64 bits
+ 	if (buf == NULL)
+-		goto found;
++		return -1;
+ 
+ 	bnode = (struct hfsplus_bheader_record *)
+ 		&buf[sizeof(struct hfsplus_bnode_descriptor)];
+ 
++	dbg("leaf node count 0x%x", be32_to_cpu(bnode->leaf_count));
++	if (bnode->leaf_count == 0)
++		goto found;
++
+ 	leaf_node_head = be32_to_cpu(bnode->leaf_head);
+ 	dbg("catalog leaf node 0x%x", leaf_node_head);
+ 
+ 	leaf_node_size = be16_to_cpu(bnode->node_size);
+ 	dbg("leaf node size 0x%x", leaf_node_size);
+-
+-	leaf_node_count = be32_to_cpu(bnode->leaf_count);
+-	dbg("leaf node count 0x%x", leaf_node_count);
+-	if (leaf_node_count == 0)
+-		goto found;
+-
+-	leaf_block = (leaf_node_head * leaf_node_size) / blocksize;
++	if (!good_blocksize_512(leaf_node_size))
++		goto found; // < 512 or not power-of-2
++
++	leaf_off = ((uint64_t)leaf_node_head * leaf_node_size) >> blocksize_shift; // hijack a 64-bit variable for a sec
++	if (leaf_off > 0xFFFFFFFFu)
++		goto found;
++	leaf_block = leaf_off; // truncate to 32-bit
++	if (leaf_block == 0)
++		goto found;
+ 
+ 	/* get physical location */
+-	for (ext = 0; ext < HFSPLUS_EXTENT_COUNT; ext++) {
++	for (ext = 0;;) {
+ 		ext_block_start = be32_to_cpu(extents[ext].start_block);
+ 		ext_block_count = be32_to_cpu(extents[ext].block_count);
+ 		dbg("extent start block 0x%x, count 0x%x", ext_block_start, ext_block_count);
+@@ -277,30 +287,27 @@
+ 			break;
+ 
+ 		leaf_block -= ext_block_count;
++		if (++ext == HFSPLUS_EXTENT_COUNT)
++			goto found;
+ 	}
+-	if (ext == HFSPLUS_EXTENT_COUNT)
+-		goto found;
+ 	dbg("found block in extent %i", ext);
+ 
+-	leaf_off = (ext_block_start + leaf_block) * blocksize;
++	leaf_off = ((uint64_t)ext_block_start + leaf_block) << blocksize_shift;
+ 
+ 	buf = volume_id_get_buffer(id, off + leaf_off, leaf_node_size);
+ 	if (buf == NULL)
+ 		goto found;
+ 
+ 	descr = (struct hfsplus_bnode_descriptor *) buf;
++
++	dbg("number of records %u", be16_to_cpu(descr->num_recs));
++	if (descr->num_recs == 0)
++		goto found;
+ 	dbg("descriptor type 0x%x", descr->type);
+-
+-	record_count = be16_to_cpu(descr->num_recs);
+-	dbg("number of records %u", record_count);
+-	if (record_count == 0)
+-		goto found;
+-
+ 	if (descr->type != HFS_NODE_LEAF)
+ 		goto found;
+ 
+-	key = (struct hfsplus_catalog_key *)
+-		&buf[sizeof(struct hfsplus_bnode_descriptor)];
++	key = (struct hfsplus_catalog_key *) (descr + 1);
+ 
+ 	dbg("parent id 0x%x", be32_to_cpu(key->parent_id));
+ 	if (key->parent_id != cpu_to_be32(HFSPLUS_POR_CNID))
+@@ -308,6 +315,8 @@
+ 
+ 	label_len = be16_to_cpu(key->unicode_len) * 2;
+ 	dbg("label unicode16 len %i", label_len);
++	if (label_len > leaf_node_size - (key->unicode - buf))
++		label_len = leaf_node_size - (key->unicode - buf);
+ //	volume_id_set_label_raw(id, key->unicode, label_len);
+ 	volume_id_set_label_unicode16(id, key->unicode, BE, label_len);
+ 
+--- a/util-linux/volume_id/romfs.c
++++ b/util-linux/volume_id/romfs.c
+@@ -44,8 +44,8 @@
+ 	if (rfs == NULL)
+ 		return -1;
+ 
+-	if (memcmp(rfs->magic, "-rom1fs-", 4) == 0) {
+-		size_t len = strlen((char *)rfs->name);
++	if (memcmp(rfs->magic, "-rom1fs-", 8) == 0) {
++		size_t len = strnlen((char *)rfs->name, VOLUME_ID_LABEL_SIZE);
+ 
+ 		if (len) {
+ //			volume_id_set_label_raw(id, rfs->name, len);
+--- a/util-linux/volume_id/util.c
++++ b/util-linux/volume_id/util.c
+@@ -17,8 +17,23 @@
+  *	License along with this library; if not, write to the Free Software
+  *	Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+  */
+-
+ #include "volume_id_internal.h"
++
++int FAST_FUNC good_blocksize_512(unsigned blksz)
++{
++	unsigned bitshift;
++	if (blksz < 512)
++		return 0;
++	if (blksz & (blksz-1))
++		return 0;
++	bitshift = bb_popcnt_32(blksz - 1);
++	return bitshift;
++}
++int FAST_FUNC good_blocksize_512_to_4k(unsigned blksz)
++{
++	unsigned bitshift = good_blocksize_512(blksz);
++	return bitshift <= 12 ? bitshift : 0;
++}
+ 
+ void volume_id_set_unicode16(char *str, size_t len, const uint8_t *buf, enum endian endianess, size_t count)
+ {
+@@ -116,6 +131,10 @@
+ {
+ 	unsigned i;
+ 
++	/* Do not overflow label[VOLUME_ID_LABEL_SIZE+1] */
++	if (count > VOLUME_ID_LABEL_SIZE)
++		count = VOLUME_ID_LABEL_SIZE;
++
+ 	memcpy(id->label, buf, count);
+ 
+ 	/* remove trailing whitespace */
+--- a/util-linux/volume_id/volume_id_internal.h
++++ b/util-linux/volume_id/volume_id_internal.h
+@@ -142,6 +142,8 @@
+ void *volume_id_get_buffer(struct volume_id *id, uint64_t off, size_t len);
+ void volume_id_free_buffer(struct volume_id *id);
+ 
++int FAST_FUNC good_blocksize_512(unsigned blksz);
++int FAST_FUNC good_blocksize_512_to_4k(unsigned blksz);
+ 
+ /* Probe routines */
+ 

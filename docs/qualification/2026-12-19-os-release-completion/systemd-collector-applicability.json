@@ -1,0 +1,204 @@
+{
+  "baseline_rows": [
+    {
+      "Source": "systemd",
+      "Advisory": "CVE-2013-4392",
+      "Source join": "installed,root",
+      "Feature group": "Service management",
+      "Debian status": "open",
+      "Technical disposition": "hold for evidence",
+      "Scope and next check": "Review enabled units, timers, socket activation and privileged D-Bus methods. A disabled unit alone is insufficient for exclusion.",
+      "Evidence": "Review CVE-2013-4392 in systemd against specific binaries listed in components.tsv.",
+      "Reported symbols or files for review": "",
+      "Tracker": "https://security-tracker.debian.org/tracker/CVE-2013-4392"
+    },
+    {
+      "Source": "systemd",
+      "Advisory": "CVE-2023-31437",
+      "Source join": "installed,root",
+      "Feature group": "Service management",
+      "Debian status": "open",
+      "Technical disposition": "conditional exclusion",
+      "Scope and next check": "No reliance on sealed journal authenticity for qualification or update authorization. Do not use journal alone as proof.",
+      "Evidence": "",
+      "Reported symbols or files for review": "",
+      "Tracker": "https://security-tracker.debian.org/tracker/CVE-2023-31437"
+    },
+    {
+      "Source": "systemd",
+      "Advisory": "CVE-2023-31438",
+      "Source join": "installed,root",
+      "Feature group": "Service management",
+      "Debian status": "open",
+      "Technical disposition": "conditional exclusion",
+      "Scope and next check": "No reliance on sealed journal authenticity for qualification or update authorization. Do not use journal alone as proof.",
+      "Evidence": "",
+      "Reported symbols or files for review": "",
+      "Tracker": "https://security-tracker.debian.org/tracker/CVE-2023-31438"
+    },
+    {
+      "Source": "systemd",
+      "Advisory": "CVE-2023-31439",
+      "Source join": "installed,root",
+      "Feature group": "Service management",
+      "Debian status": "open",
+      "Technical disposition": "conditional exclusion",
+      "Scope and next check": "No reliance on sealed journal authenticity for qualification or update authorization. Do not use journal alone as proof.",
+      "Evidence": "",
+      "Reported symbols or files for review": "",
+      "Tracker": "https://security-tracker.debian.org/tracker/CVE-2023-31439"
+    },
+    {
+      "Source": "systemd",
+      "Advisory": "CVE-2026-15059",
+      "Source join": "installed,root",
+      "Feature group": "Service management",
+      "Debian status": "open",
+      "Technical disposition": "excluded path",
+      "Scope and next check": "Neither systemd-oomd nor systemd-homed executable or unit in inspected base root. Recheck target changes.",
+      "Evidence": "Debian note Minor issue",
+      "Reported symbols or files for review": "",
+      "Tracker": "https://security-tracker.debian.org/tracker/CVE-2026-15059"
+    },
+    {
+      "Source": "systemd",
+      "Advisory": "CVE-2026-16742",
+      "Source join": "installed,root",
+      "Feature group": "Service management",
+      "Debian status": "open",
+      "Technical disposition": "excluded path",
+      "Scope and next check": "Neither systemd-oomd nor systemd-homed executable or unit in inspected base root. Recheck target changes.",
+      "Evidence": "Debian note Minor issue",
+      "Reported symbols or files for review": "",
+      "Tracker": "https://security-tracker.debian.org/tracker/CVE-2026-16742"
+    }
+  ],
+  "delta_rows": [],
+  "all_tracker_source_rows": 63,
+  "tracker_sha256": "e4304d2bd6a198495954cc5b50d97a39ec17dca34aa269822ea3e8497ba2d73e",
+  "tracker_trixie_status_counts": {
+    "resolved": 57,
+    "open": 6
+  },
+  "open_tracker_ids": [
+    "CVE-2013-4392",
+    "CVE-2023-31437",
+    "CVE-2023-31438",
+    "CVE-2023-31439",
+    "CVE-2026-15059",
+    "CVE-2026-16742"
+  ],
+  "collector_files_sha256": "40c00e24ddc2284663884f91ea5a6ed9c602c39322f810f80c7fa75efa69b1c0",
+  "unchanged_absent_components": {
+    "usr/lib/systemd/systemd-oomd": true,
+    "usr/lib/systemd/systemd-homed": true,
+    "usr/lib/systemd/system/systemd-oomd.service": true,
+    "usr/lib/systemd/system/systemd-homed.service": true
+  },
+  "collector_does_not_add_oomd_or_homed": true,
+  "kernel_config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+  "kernel_security_config": [
+    "CONFIG_SECURITY_SELINUX=y",
+    "CONFIG_SECURITY_SELINUX_DEVELOP=y",
+    "CONFIG_SECURITY_SELINUX_AVC_STATS=y",
+    "CONFIG_SECURITY_SELINUX_SIDTAB_HASH_BITS=9",
+    "CONFIG_SECURITY_SELINUX_SID2STR_CACHE_SIZE=256",
+    "CONFIG_DEFAULT_SECURITY_APPARMOR=y",
+    "CONFIG_LSM=\"landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor,selinux,smack,tomoyo,bpf,ipe\""
+  ],
+  "vendor_collector_records": [
+    {
+      "advisory": "CVE-2022-4415",
+      "trixie": {
+        "status": "resolved",
+        "repositories": {
+          "trixie": "257.13-1~deb13u1"
+        },
+        "fixed_version": "252.4-1",
+        "urgency": "not yet assigned"
+      },
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2022-4415"
+    },
+    {
+      "advisory": "CVE-2022-45873",
+      "trixie": {
+        "status": "resolved",
+        "repositories": {
+          "trixie": "257.13-1~deb13u1"
+        },
+        "fixed_version": "252-1",
+        "urgency": "not yet assigned"
+      },
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2022-45873"
+    },
+    {
+      "advisory": "CVE-2025-4598",
+      "trixie": {
+        "status": "resolved",
+        "repositories": {
+          "trixie": "257.13-1~deb13u1"
+        },
+        "fixed_version": "257.6-1",
+        "urgency": "not yet assigned"
+      },
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2025-4598"
+    }
+  ],
+  "scope": "All baseline/delta systemd rows plus vendor metadata for newly introduced collector. Prior journal records preserved without further cryptographic investigation or approval.",
+  "individual_review": [
+    {
+      "advisory": "CVE-2013-4392",
+      "disposition": "SELinux-dependent finding remains open for preserved/custom policy",
+      "basis": "Debian says only relevant with SELinux. Vendor kernel has SELinux support compiled; default LSM/config inspection is recorded, but no owner appliance boot-policy change or acceptance is inferred. Collector adds tmpfiles-managed storage and is not used to dismiss this pre-existing row.",
+      "remaining": "No whole-system exclusion: validate final boot LSM configuration and any preserved SELinux policy before final disposition."
+    },
+    {
+      "advisory": "CVE-2023-31437",
+      "disposition": "prior conditional record retained; not reassessed or approved",
+      "basis": "Prior journal authenticity scope remains unchanged; collector does not change journal sealing configuration.",
+      "remaining": "Protected individual disposition remains pending; no cryptographic weakness analysis performed."
+    },
+    {
+      "advisory": "CVE-2023-31438",
+      "disposition": "prior conditional record retained; not reassessed or approved",
+      "basis": "Prior journal authenticity scope remains unchanged; collector does not change journal sealing configuration.",
+      "remaining": "Protected individual disposition remains pending; no cryptographic weakness analysis performed."
+    },
+    {
+      "advisory": "CVE-2023-31439",
+      "disposition": "prior conditional record retained; not reassessed or approved",
+      "basis": "Prior journal authenticity scope remains unchanged; collector does not change journal sealing configuration.",
+      "remaining": "Protected individual disposition remains pending; no cryptographic weakness analysis performed."
+    },
+    {
+      "advisory": "CVE-2026-15059",
+      "disposition": "component exclusion retained after collector addition",
+      "basis": "Affected executable/unit absent in exact frozen root and authenticated collector package; collector does not install either component.",
+      "remaining": "Exact successor inventory recheck; adding oomd/homed reopens this finding."
+    },
+    {
+      "advisory": "CVE-2026-16742",
+      "disposition": "component exclusion retained after collector addition",
+      "basis": "Affected executable/unit absent in exact frozen root and authenticated collector package; collector does not install either component.",
+      "remaining": "Exact successor inventory recheck; adding oomd/homed reopens this finding."
+    },
+    {
+      "advisory": "CVE-2022-4415",
+      "disposition": "vendor-fixed collector package; component qualification passed",
+      "basis": "Debian trixie resolved; fixed from 252.4-1; installed package exact257.13-1~deb13u1. No absent-collector exclusion carried over.",
+      "remaining": "Exact successor integration and inherited policy review; no privileged/security reproduction or risk acceptance."
+    },
+    {
+      "advisory": "CVE-2022-45873",
+      "disposition": "vendor-fixed collector package; component qualification passed",
+      "basis": "Debian trixie resolved; fixed from 252-1; installed package exact257.13-1~deb13u1. No absent-collector exclusion carried over.",
+      "remaining": "Exact successor integration and inherited policy review; no privileged/security reproduction or risk acceptance."
+    },
+    {
+      "advisory": "CVE-2025-4598",
+      "disposition": "vendor-fixed collector package; component qualification passed",
+      "basis": "Debian trixie resolved; fixed from 257.6-1; installed package exact257.13-1~deb13u1. No absent-collector exclusion carried over.",
+      "remaining": "Exact successor integration and inherited policy review; no privileged/security reproduction or risk acceptance."
+    }
+  ]
+}

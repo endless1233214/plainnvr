@@ -6,6 +6,7 @@ import ipaddress
 import re
 import secrets
 import socket
+import threading
 from datetime import datetime, timezone
 from urllib import error as urllib_error
 from urllib import request as urllib_request
@@ -294,9 +295,106 @@ def envelope(body, credentials=None, password_mode="digest"):
 </s:Envelope>"""
 
 
-def _http_open(request, url, credentials, timeout):
+class _RejectRedirects(urllib_request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if fp is not None:
+            fp.close()
+        raise OnvifError("ONVIF redirects are not permitted; configure the camera endpoint directly.")
+
+
+class _GuardTransport:
+    def __init__(self, before_send):
+        super().__init__()
+        self.before_send = before_send
+
+    def do_open(self, connection_class, req, **kwargs):
+        if self.before_send:
+            remaining = self.before_send()
+            if isinstance(remaining, (int, float)) and not isinstance(remaining, bool):
+                req.timeout = min(req.timeout, remaining)
+        guard = self.before_send
+        connections = []
+
+        class GuardedConnection(connection_class):
+            def __init__(self, *args, **options):
+                super().__init__(*args, **options)
+                self._movement_deadline_timer = None
+                connections.append(self)
+
+            def _cancel_movement_deadline(self):
+                if self._movement_deadline_timer is not None:
+                    self._movement_deadline_timer.cancel()
+                    self._movement_deadline_timer = None
+
+            def getresponse(self):
+                response = super().getresponse()
+                original_close = response.close
+                def close():
+                    try:
+                        original_close()
+                    finally:
+                        self._cancel_movement_deadline()
+                response.close = close
+                return response
+
+            def send(self, data):
+                # DNS, TCP establishment and TLS can outlast a movement lease.
+                # Establish the connection first, then recheck before each
+                # header/body write. Keep urllib's ordinary TLS/auth handling.
+                if self.sock is None and self.auto_open:
+                    self.connect()
+                if guard:
+                    remaining = guard()
+                    if isinstance(remaining, (int, float)) and not isinstance(remaining, bool):
+                        if remaining <= 0:
+                            raise ValueError("PTZ movement response deadline expired.")
+                        self.sock.settimeout(min(self.sock.gettimeout() or remaining, remaining))
+                        if self._movement_deadline_timer is None:
+                            # Keep the owned socket even if getresponse() transfers
+                            # it to response.fp and clears connection.sock. Per-read
+                            # timeouts alone do not bound a slowly arriving body.
+                            owned_socket = self.sock
+                            def expire_response():
+                                try:
+                                    owned_socket.shutdown(socket.SHUT_RDWR)
+                                except OSError:
+                                    pass  # Response already closed; never another socket.
+                            self._movement_deadline_timer = threading.Timer(remaining, expire_response)
+                            self._movement_deadline_timer.daemon = True
+                            self._movement_deadline_timer.start()
+                return super().send(data)
+
+        try:
+            return super().do_open(GuardedConnection, req, **kwargs)
+        except BaseException:
+            for connection in connections:
+                connection._cancel_movement_deadline()
+            raise
+
+
+class _GuardHTTP(_GuardTransport, urllib_request.HTTPHandler):
+    pass
+
+class _GuardHTTPS(_GuardTransport, urllib_request.HTTPSHandler):
+    pass
+
+
+class _ClosingDigestAuth(urllib_request.HTTPDigestAuthHandler):
+    def http_error_401(self, req, fp, code, msg, headers):
+        # Authentication retries use a new connection. Release the prior response
+        # and its movement-deadline timer before urllib performs that retry.
+        if fp is not None:
+            fp.close()
+        return super().http_error_401(req, fp, code, msg, headers)
+
+
+def _http_open(request, url, credentials, timeout, before_send=None):
+    def opener(*auth):
+        return urllib_request.build_opener(
+            _RejectRedirects(), _GuardHTTP(before_send), _GuardHTTPS(before_send), *auth
+        )
     try:
-        return urllib_request.urlopen(request, timeout=timeout)
+        return opener().open(request, timeout=timeout)
     except urllib_error.HTTPError as exc:
         if exc.code != 401 or not credentials:
             raise
@@ -306,8 +404,7 @@ def _http_open(request, url, credentials, timeout):
         # Let the digest handler replace the initial Basic challenge response.
         request.remove_header("Authorization")
         exc.close()
-        opener = urllib_request.build_opener(urllib_request.HTTPDigestAuthHandler(manager))
-        return opener.open(request, timeout=timeout)
+        return opener(_ClosingDigestAuth(manager)).open(request, timeout=timeout)
 
 
 def validated_onvif_request(safe_url, payload):
@@ -326,7 +423,7 @@ def validated_onvif_request(safe_url, payload):
     )
 
 
-def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None):
+def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None, before_send=None):
     first_fault = None
     for password_mode in ("digest", "text"):
         safe_url = validated_onvif_url(url, allowed_hosts=allowed_hosts)
@@ -341,12 +438,17 @@ def soap_post(url, body, credentials=None, timeout=5, allowed_hosts=None):
             )
             request.add_header("Authorization", f"Basic {token}")
         try:
-            with _http_open(request, safe_url, credentials, timeout) as response:
+            with _http_open(request, safe_url, credentials, timeout, before_send=before_send) as response:
                 data = response.read(MAX_XML_BYTES + 1)
                 if len(data) > MAX_XML_BYTES:
                     raise OnvifError("ONVIF XML exceeds the response size limit.")
+                if before_send:
+                    before_send()  # Do not report success after expiry/cancellation.
         except urllib_error.HTTPError as exc:
-            detail = exc.read(8192).decode("utf-8", errors="replace").strip()
+            try:
+                detail = exc.read(8192).decode("utf-8", errors="replace").strip()
+            finally:
+                exc.close()
             raise OnvifError(f"HTTP {exc.code}: {detail or exc.reason}") from exc
         except (TimeoutError, OSError, urllib_error.URLError, http.client.HTTPException) as exc:
             raise OnvifError(str(exc)) from exc

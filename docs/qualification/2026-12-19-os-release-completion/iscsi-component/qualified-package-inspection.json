@@ -1,0 +1,117 @@
+{
+  "old": {
+    "sha256": "e2a5184c092e30a4e7ffc7b5a3944771696e538158387844f550b3d2c51a09b5",
+    "metadata": "Package: open-iscsi-udeb\nVersion: 2.1.11-1+deb13u2\nArchitecture: amd64\nDepends: scsi-modules, libc6-udeb (>= 2.41), libcrypto3-udeb (>= 3.5.5), libisns-udeb, libkmod2-udeb (>= 33~), libmount1-udeb (>= 2.33)",
+    "files": {
+      "./etc/iscsi/iscsid.conf": {
+        "sha256": "fd23a045213b28a9356ba5f0e3da4656cef38c4a4a2c70e103c0124cd4917c92",
+        "mode": "0o644",
+        "size": 15779
+      },
+      "./usr/lib/finish-install.d/10open-iscsi": {
+        "sha256": "d87b56696dbf8c8181c5a8e931a91c4160406cb445f41e6e7a1ff9670c55697e",
+        "mode": "0o755",
+        "size": 532
+      },
+      "./usr/lib/x86_64-linux-gnu/libopeniscsiusr.so.0.2.0": {
+        "sha256": "7cdbf5615c12a207ca7f490597ce35cd543f02671518d58e59e8891e6b92d76f",
+        "mode": "0o644",
+        "size": 128896
+      },
+      "./usr/sbin/iscsi-iname": {
+        "sha256": "1fc446d4d55337c09d197c5c6da8c031ff41d8f68ed09267ee35c3ffbfc2a2cb",
+        "mode": "0o755",
+        "size": 18376
+      },
+      "./usr/sbin/iscsi-start": {
+        "sha256": "95b52ca7dfcd54971f8e9ec7ce8cb8e5745d4108c2c4bb31daef683a1b92fbce",
+        "mode": "0o755",
+        "size": 1016
+      },
+      "./usr/sbin/iscsi_discovery": {
+        "sha256": "e861a844a5f12d45970e4652b553d31f9ba0b459b9a9f4f3ec93829899056eec",
+        "mode": "0o755",
+        "size": 5293
+      },
+      "./usr/sbin/iscsiadm": {
+        "sha256": "bed2189977cca5033e8a8469a502e645528ab87b26eb7baf09fa04dee3cb5ae4",
+        "mode": "0o755",
+        "size": 403576
+      },
+      "./usr/sbin/iscsid": {
+        "sha256": "4454e427b040f6f6b62645276d9cd8aa296d35b0ba6b9d3e4721ce6795b66db6",
+        "mode": "0o755",
+        "size": 428312
+      },
+      "./usr/sbin/iscsistart": {
+        "sha256": "10b4ca0a11e070be9e85ca5a72f70b16779c4274bf0214572dfe1d307daaa431",
+        "mode": "0o755",
+        "size": 383192
+      }
+    },
+    "links": {
+      "./usr/lib/x86_64-linux-gnu/libopeniscsiusr.so.0": "libopeniscsiusr.so.0.2.0"
+    }
+  },
+  "new": {
+    "sha256": "cb88089f814a733cbdfca9f8f8e17c5b6dc11679affa860ab7929be1c3331584",
+    "metadata": "Package: open-iscsi-udeb\nVersion: 2.1.11-1+deb13u2+plainnvr1\nArchitecture: amd64\nDepends: scsi-modules, libc6-udeb (>= 2.41), libcrypto3-udeb (>= 3.5.10), libisns-udeb, libkmod2-udeb (>= 33~), libmount1-udeb (>= 2.33)",
+    "files": {
+      "./etc/iscsi/iscsid.conf": {
+        "sha256": "fd23a045213b28a9356ba5f0e3da4656cef38c4a4a2c70e103c0124cd4917c92",
+        "mode": "0o644",
+        "size": 15779
+      },
+      "./usr/lib/finish-install.d/10open-iscsi": {
+        "sha256": "d87b56696dbf8c8181c5a8e931a91c4160406cb445f41e6e7a1ff9670c55697e",
+        "mode": "0o755",
+        "size": 532
+      },
+      "./usr/lib/x86_64-linux-gnu/libopeniscsiusr.so.0.2.0": {
+        "sha256": "7cdbf5615c12a207ca7f490597ce35cd543f02671518d58e59e8891e6b92d76f",
+        "mode": "0o644",
+        "size": 128896
+      },
+      "./usr/sbin/iscsi-iname": {
+        "sha256": "1fc446d4d55337c09d197c5c6da8c031ff41d8f68ed09267ee35c3ffbfc2a2cb",
+        "mode": "0o755",
+        "size": 18376
+      },
+      "./usr/sbin/iscsi-start": {
+        "sha256": "95b52ca7dfcd54971f8e9ec7ce8cb8e5745d4108c2c4bb31daef683a1b92fbce",
+        "mode": "0o755",
+        "size": 1016
+      },
+      "./usr/sbin/iscsi_discovery": {
+        "sha256": "e861a844a5f12d45970e4652b553d31f9ba0b459b9a9f4f3ec93829899056eec",
+        "mode": "0o755",
+        "size": 5293
+      },
+      "./usr/sbin/iscsiadm": {
+        "sha256": "f4746317e8c450329ca61e98bed53699f84f9af0401c2885fa409ac5163804b4",
+        "mode": "0o755",
+        "size": 403576
+      },
+      "./usr/sbin/iscsid": {
+        "sha256": "67ed098a59916b5116ca8b48cae10c5c87f0754cf5e12d922b14706f3aacd40c",
+        "mode": "0o755",
+        "size": 428312
+      },
+      "./usr/sbin/iscsistart": {
+        "sha256": "62a7ba118a8377e89fa92cff44f2c67f4de4c8962cc71a1f6de6eff68f111a7e",
+        "mode": "0o755",
+        "size": 383192
+      }
+    },
+    "links": {
+      "./usr/lib/x86_64-linux-gnu/libopeniscsiusr.so.0": "libopeniscsiusr.so.0.2.0"
+    }
+  },
+  "file_names_modes_symlinks_unchanged": true,
+  "dependency_delta": "libcrypto3-udeb minimum rises 3.5.5 to 3.5.10; existing exact wifi-security.lock pin and frozen offline package already 3.5.10-1~deb13u1; all other dependencies unchanged",
+  "existing_crypto_package_sha256": "32f5f5658ea475bf115c457e331a462f10e453209c3388573c911d93707c41c6",
+  "config_and_installer_helpers_unchanged": true,
+  "exported_symbols_unchanged": 61,
+  "only_shipped_component": "open-iscsi-udeb; no root package or iscsiuio added",
+  "scope": "Ordinary exact-package compatibility; not installer boot, login or block-storage qualification."
+}

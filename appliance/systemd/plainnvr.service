@@ -11,6 +11,7 @@ Group=plainnvr
 WorkingDirectory=/opt/plainnvr/current
 Environment=NVR_HOST=0.0.0.0
 Environment=NVR_PORT=8787
+Environment=NVR_KIOSK_CSP=1
 Environment=NVR_DATA_DIR=/var/lib/plainnvr
 Environment=NVR_RECORDINGS_DIR=/var/lib/plainnvr/recordings
 Environment=NVR_STATIC_DIR=/opt/plainnvr/current/static

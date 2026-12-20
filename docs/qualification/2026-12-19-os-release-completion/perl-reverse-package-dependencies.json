@@ -1,0 +1,62 @@
+[
+  {
+    "package": "debconf-i18n",
+    "version": "1.5.91",
+    "dependencies": "debconf (= 1.5.91), liblocale-gettext-perl, libtext-charwidth-perl, libtext-iconv-perl, libtext-wrapi18n-perl"
+  },
+  {
+    "package": "dpkg-dev",
+    "version": "1.22.22",
+    "dependencies": "perl:any, libdpkg-perl (= 1.22.22), tar (>= 1.28-1), bzip2, xz-utils (>= 5.4.0), patch (>= 2.7), make, binutils"
+  },
+  {
+    "package": "keyboard-configuration",
+    "version": "1.242~deb13u1",
+    "dependencies": "debconf (>= 0.5) | debconf-2.0, liblocale-gettext-perl, xkb-data (>= 2.42~), xkb-data (<< 2.42A) debconf | debconf-2.0"
+  },
+  {
+    "package": "libdpkg-perl",
+    "version": "1.22.22",
+    "dependencies": "perl:any, dpkg (>= 1.18.11)"
+  },
+  {
+    "package": "liblocale-gettext-perl",
+    "version": "1.07-7+b1",
+    "dependencies": "libc6 (>= 2.3) perl-base (>= 5.40.0-6), perlapi-5.40.0"
+  },
+  {
+    "package": "libperl5.40",
+    "version": "5.40.1-6+deb13u1",
+    "dependencies": "libbz2-1.0, libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libdb5.3t64, libgdbm-compat4t64 (>= 1.18-3), libgdbm6t64 (>= 1.21), zlib1g (>= 1:1.2.3.4), perl-modules-5.40 (>= 5.40.1-6+deb13u1)"
+  },
+  {
+    "package": "libtext-charwidth-perl",
+    "version": "0.04-11+b4",
+    "dependencies": "libc6 (>= 2.4), perl-base (>= 5.40.0-6), perlapi-5.40.0"
+  },
+  {
+    "package": "libtext-iconv-perl",
+    "version": "1.7-8+b4",
+    "dependencies": "libc6 (>= 2.4), perl-base (>= 5.40.0-6), perlapi-5.40.0"
+  },
+  {
+    "package": "libtext-wrapi18n-perl",
+    "version": "0.06-10",
+    "dependencies": "libtext-charwidth-perl"
+  },
+  {
+    "package": "perl",
+    "version": "5.40.1-6+deb13u1",
+    "dependencies": "perl-base (= 5.40.1-6+deb13u1), perl-modules-5.40 (>= 5.40.1-6+deb13u1), libperl5.40 (= 5.40.1-6+deb13u1)"
+  },
+  {
+    "package": "perl-modules-5.40",
+    "version": "5.40.1-6+deb13u1",
+    "dependencies": "perl-base (>= 5.40.1-1)"
+  },
+  {
+    "package": "ucf",
+    "version": "3.0052",
+    "dependencies": "debconf (>= 0.5) | debconf-2.0, libtext-wrapi18n-perl, procps, sensible-utils"
+  }
+]

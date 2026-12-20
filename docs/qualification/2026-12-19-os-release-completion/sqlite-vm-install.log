@@ -1,0 +1,47 @@
+check: OK
+2026-12-20T10:54:23Z
+libsqlite3-0_3.46.1-7+deb13u2+plainnvr1_amd64.deb: OK
+check: OK
+BEFORE: 398 completed recordings; 13 recent; integrity ok
+(Reading database ... 57769 files and directories currently installed.)
+Preparing to unpack libsqlite3-0_3.46.1-7+deb13u2+plainnvr1_amd64.deb ...
+Unpacking libsqlite3-0:amd64 (3.46.1-7+deb13u2+plainnvr1) over (3.46.1-7+deb13u2) ...
+Setting up libsqlite3-0:amd64 (3.46.1-7+deb13u2+plainnvr1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6: OK
+	linux-vdso.so.1 (0x00007f4a45c97000)
+	libsqlite3.so.0 => /lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007f4a45b05000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4a45911000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f4a45821000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f4a45c99000)
+PASS MATCH
+PASS NEAR
+PASS prefix
+PASS rank rows and scores
+PASS highlight
+PASS snippet
+PASS typed cursor SQL NULL behavior
+PASS custom auxiliary
+PASS vocabulary internal id
+PASS ordinary transactional update/delete
+PASS backup and restore row preservation
+PASS restored FTS index
+PASS ordinary integrity check
+ORDINARY_FTS_COMPATIBILITY_PASS
+PYTHON_ORDINARY_TRANSACTION_BACKUP_RESTORE_PASS 3.46.1
+LSLOGINS_READ_EXIT_0 lines=29
+SSHD_CONFIG_CHECK_PASS
+active
+active
+--- packages-before.txt	2026-12-20 05:54:23.296000000 -0500
++++ packages-after.txt	2026-12-20 05:54:26.536000000 -0500
+@@ -402,7 +402,7 @@
+ libsmartcols1:amd64 2.41.5-0+deb13u1
+ libsndfile1:amd64 1.2.2-2+deb13u1
+ libspectre1:amd64 0.2.12-1+b2
+-libsqlite3-0:amd64 3.46.1-7+deb13u2
++libsqlite3-0:amd64 3.46.1-7+deb13u2+plainnvr1
+ libss2:amd64 1.47.2-3+b12
+ libssh2-1t64:amd64 1.11.1-1+deb13u2
+ libssl3t64:amd64 3.5.10-1~deb13u1
+ONLY_RUNTIME_PACKAGE_CHANGED_PASS

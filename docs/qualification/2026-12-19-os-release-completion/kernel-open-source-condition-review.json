@@ -1,0 +1,159 @@
+{
+  "scope": "Exact unchanged source condition in frozen6.12.122 and independently authenticated alternative7.3.9. No artifact modification or release clearance.",
+  "findings": [
+    {
+      "advisory": "CVE-2019-12378",
+      "disposition": "excluded reported source condition",
+      "reason": "Allocation failure returns ENOMEM before any new_ra dereference; removal/null path also returns before dereference. Debian explicitly calls the historical report invalid/no security impact.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "net/ipv6/ipv6_sockglue.c",
+          "sha256": "c1f194e18b82b13f784461c46f6c529e7d6ff976c4a3f614c9cde209d93be15c",
+          "function": "ip6_ra_control",
+          "function_sha256": "57eea9ecfd6c290da4fb55521cedff6da76049e950728874c12f00379fabb432",
+          "guard_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "net/ipv6/ipv6_sockglue.c",
+          "sha256": "aa2aa50249482d8281c6ad071f16a32e6780a179c042be8965118d0a35d0a0e9",
+          "function": "ip6_ra_control",
+          "function_sha256": "5b317710c4ad27cab89c0bb78b816b27b2ddf7c13a487b0fb1ff7c7cac8b0e02",
+          "guard_before_use": true
+        }
+      ],
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12378"
+    },
+    {
+      "advisory": "CVE-2019-12381",
+      "disposition": "excluded reported source condition",
+      "reason": "Allocation failure returns ENOMEM before any new_ra dereference; the removal/null path also returns before dereference. Debian explicitly calls the historical report invalid/no security impact.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "net/ipv4/ip_sockglue.c",
+          "sha256": "42589e0a2968adafba5d049c233e4d9d7ce26c099aa86db9209c545a83dbf2ee",
+          "function": "ip_ra_control",
+          "function_sha256": "1785b75de80e93e4d6bec941a96f688db7486c5aea409f442060d89703c959d5",
+          "guard_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "net/ipv4/ip_sockglue.c",
+          "sha256": "984c7679729424ca9890f16a1af13d84f0586a2daa588c29704e9d6f6ebeeb87",
+          "function": "ip_ra_control",
+          "function_sha256": "c2c9f28c775fd5f72bfd6a746c6a4f50144725b00ee42e354347e0da72ddd17f",
+          "guard_before_use": true
+        }
+      ],
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12381"
+    },
+    {
+      "advisory": "CVE-2019-12382",
+      "disposition": "excluded reported source condition",
+      "reason": "kstrdup failure is checked and returns ERR_PTR(-ENOMEM) before use. Debian explicitly calls the historical report invalid/no security impact.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "drivers/gpu/drm/drm_edid_load.c",
+          "sha256": "abd5dbad7c2fe225d89e28da00f09d1e477b10646de5873bf5f8bd1b167a45b4",
+          "function": "drm_edid_load_firmware",
+          "function_sha256": "f0bd942d150dba6b0c0e9800c8bfa1156693859c902a9deaede67eb23e2a23f6",
+          "guard_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "drivers/gpu/drm/drm_edid_load.c",
+          "sha256": "abd5dbad7c2fe225d89e28da00f09d1e477b10646de5873bf5f8bd1b167a45b4",
+          "function": "drm_edid_load_firmware",
+          "function_sha256": "f0bd942d150dba6b0c0e9800c8bfa1156693859c902a9deaede67eb23e2a23f6",
+          "guard_before_use": true
+        }
+      ],
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12382"
+    },
+    {
+      "advisory": "CVE-2014-9900",
+      "disposition": "excluded reported source condition",
+      "reason": "The entire output structure is zero-initialized before the driver callback and copy_to_user. The reported uninitialized output condition is absent in both inspected exact sources.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "net/ethtool/ioctl.c",
+          "sha256": "4bd841c4705fb89d218d60a3304b4376855b47d75b62a4f5446eb4e4e8a471e0",
+          "function": "ethtool_get_wol",
+          "function_sha256": "88307a1058faf62b28abc17fabe08f5026affc8e0db2571e59bf9616e762a593",
+          "guard_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "net/ethtool/ioctl.c",
+          "sha256": "db803990ef25b3b1fbbd12a161a309e01f01b7c75c565b751a0bcc5ffb83034f",
+          "function": "ethtool_get_wol",
+          "function_sha256": "88307a1058faf62b28abc17fabe08f5026affc8e0db2571e59bf9616e762a593",
+          "guard_before_use": true
+        }
+      ],
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2014-9900"
+    }
+  ],
+  "new_source_binding": {
+    "files": [
+      {
+        "file": "drivers/clk/sunxi/Kconfig",
+        "sha256": "26d0f9a3467132d786d4b7256f7f2659c080fb064959bf9b45d8be08f781b4a4"
+      },
+      {
+        "file": "drivers/clk/sunxi/Makefile",
+        "sha256": "535e796586ef5fc317f6bd00c422017262f4f70b1fe05a98ab5cdce93b589b4a"
+      },
+      {
+        "file": "drivers/clk/sunxi/clk-sunxi.c",
+        "sha256": "af8312eca69ef20591b531e443c507eca5d699e20a7ca83f7eb05a4e493058bb"
+      },
+      {
+        "file": "drivers/gpu/drm/drm_edid_load.c",
+        "sha256": "abd5dbad7c2fe225d89e28da00f09d1e477b10646de5873bf5f8bd1b167a45b4"
+      },
+      {
+        "file": "drivers/net/fjes/fjes_main.c",
+        "sha256": "8bf17cb206c14592782c85254b9a7fd8adc1e9af70ad53825c0247f40dd85139"
+      },
+      {
+        "file": "drivers/scsi/qla2xxx/qla_os.c",
+        "sha256": "2ff15eef4185ea19ec52199b1b5dd83dea1ccc37e5d778e7af295e208d8c9caa"
+      },
+      {
+        "file": "drivers/tty/Kconfig",
+        "sha256": "ca71d34e3363d0907e8456d874d1cd4487b99498f9e966e73f1593639156f3d0"
+      },
+      {
+        "file": "drivers/tty/Makefile",
+        "sha256": "0b936e3b6e6ee89e94231a3ede210db8f0ed13acdacd4e0a7a2e7582ac42bd97"
+      },
+      {
+        "file": "drivers/tty/vcc.c",
+        "sha256": "1b08b35e4c685ff0cdf337938a9420e601d81d6d058e2859fe653f5f08e46ab1"
+      },
+      {
+        "file": "net/ethtool/ioctl.c",
+        "sha256": "db803990ef25b3b1fbbd12a161a309e01f01b7c75c565b751a0bcc5ffb83034f"
+      },
+      {
+        "file": "net/ipv4/ip_sockglue.c",
+        "sha256": "984c7679729424ca9890f16a1af13d84f0586a2daa588c29704e9d6f6ebeeb87"
+      },
+      {
+        "file": "net/ipv6/ipv6_sockglue.c",
+        "sha256": "aa2aa50249482d8281c6ad071f16a32e6780a179c042be8965118d0a35d0a0e9"
+      },
+      {
+        "file": "sound/core/compress_offload.c",
+        "sha256": "70ec2cae791cd1685dddc1509dc49ddde01b0964bbf9936b66fe3e3de17f891c"
+      }
+    ],
+    "debian_patch_matches": []
+  },
+  "limits": "No allocation failure, exploit, race or hardware test. Vendor tracker open entries remain preserved; these are narrower source-supported dispositions. Other kernel findings remain unresolved."
+}

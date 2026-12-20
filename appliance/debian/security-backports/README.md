@@ -3,18 +3,27 @@
 ## Python HTTP response framing
 
 `build-python-http.sh /absolute/new-output` rebuilds Debian Trixie's
-`python3.13` source package at `3.13.5-2+deb13u5` with a single
-CVE-2026-147483 standard-library patch. `python3.13-source.lock` pins all
+`python3.13` source package at `3.13.5-2+deb13u5` with the composed
+CVE-2026-147483 and CVE-2026-103995 standard-library corrections. `python3.13-source.lock` pins all
 authenticated source files, and the recipe checks the original source file,
 upstream 3.13 backport, adapted patch and resulting file hashes. The upstream
 backport targets a newer 3.13 branch and cannot apply verbatim to Debian's
 3.13.5 file; `debian-trixie-3.13.5.patch` carries the same conflicting-length
 rejection while preserving Debian's surrounding parser behavior. The resulting
-`+plainnvr1` packages retain Debian names and exact-version dependencies;
+`+plainnvr2` packages retain Debian names and exact-version dependencies;
 stage the matching minimal, stdlib and interpreter packages together. A later
 fixed Debian `+deb13u6` supersedes these packages under normal APT version
 ordering. The package build uses `nocheck` after the focused parser and ONVIF
 tests; exact-artifact VM qualification remains required.
+
+The second patch transfers upstream Python 3.13 commit
+`950b3787b3a63e9d1175c456c22a63f0b0e5df0d` response-framing validation
+while retaining the first patch's conflicting-length rejection. The recipe
+pins both patch files and the composed `http/client.py` postimage. Focused
+tests import only the reviewed file; they do not replace the builder's own
+standard library. `PLAINNVR_BUILD_JOBS` bounds compilation concurrency. Preserve
+the four matching packages, buildinfo, changes and SHA256SUMS together; an
+unfinished build or source test is not installed-package qualification.
 
 ## RAUC local-update restriction
 

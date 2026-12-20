@@ -1,0 +1,59 @@
+[
+  {
+    "source": "glibc",
+    "version": "2.41-12+deb13u6",
+    "proof": {
+      "release_sha256": "0f039dcc937855374fe78153b7987864cb57bb55d203da23b18504e328b10e83",
+      "index_sha256": "9fab4fcbfed51f5ca6e02bd73ee71e8e58f8a3af18d3a0dd65ebb2902dc85966",
+      "signature": "gpgv: Signature made Sun Dec 20 04:04:01 2026 EST\ngpgv:                using RSA key B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Sun Dec 20 04:04:02 2026 EST\ngpgv:                using RSA key 89C87ACEA5DD6B8E6A7068808E9F831205B4BA95\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"\n"
+    },
+    "files": [
+      {
+        "file": "glibc_2.41-12+deb13u6.dsc",
+        "sha256": "9d517f8d3de5e02723cae4a72cecb6716c12124650a1a5b64512cea6b5193bb3",
+        "bytes": 7576
+      },
+      {
+        "file": "glibc_2.41.orig.tar.xz",
+        "sha256": "f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998",
+        "bytes": 20323540
+      },
+      {
+        "file": "glibc_2.41-12+deb13u6.debian.tar.xz",
+        "sha256": "04dbed3792de0b90cef921e4c52720f62b1706703943dc3883d8249ecc2bf1e0",
+        "bytes": 538464
+      }
+    ]
+  },
+  {
+    "source": "perl",
+    "version": "5.40.1-6+deb13u1",
+    "proof": {
+      "release_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "index_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+      "signature": "gpgv: Signature made Sat Nov 21 04:16:20 2026 EST\ngpgv:                using RSA key 4CB50190207B4758A3F73A796ED0E7B82643E131\ngpgv: Good signature from \"Debian Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Sat Nov 21 04:16:21 2026 EST\ngpgv:                using RSA key B8E5F13176D2A7A75220028078DBA3BC47EF2265\ngpgv: Good signature from \"Debian Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"\ngpgv: Signature made Sat Nov 21 04:18:10 2026 EST\ngpgv:                using EDDSA key 41587F7DB8C774BCCF131416762F67A0B2C39DE4\ngpgv: Good signature from \"Debian Stable Release Key (13/trixie) <debian-release@lists.debian.org>\"\n"
+    },
+    "files": [
+      {
+        "file": "perl_5.40.1-6+deb13u1.dsc",
+        "sha256": "92d1cfb32167d77fada7284f1c291de72f93eb896f5cfd58247d020182b403a8",
+        "bytes": 2404
+      },
+      {
+        "file": "perl_5.40.1.orig-regen-configure.tar.xz",
+        "sha256": "4ea023d08101443f6ed9dc3bdd9bb5f5e08087678dc9e443d195df22da36209a",
+        "bytes": 421056
+      },
+      {
+        "file": "perl_5.40.1.orig.tar.xz",
+        "sha256": "dfa20c2eef2b4af133525610bbb65dd13777ecf998c9c5b1ccf0d308e732ee3f",
+        "bytes": 13930924
+      },
+      {
+        "file": "perl_5.40.1-6+deb13u1.debian.tar.xz",
+        "sha256": "5ee76db601d6f4638433ab9b0f5bd5cfb15b102a79d902ff282e762becb7e724",
+        "bytes": 186360
+      }
+    ]
+  }
+]

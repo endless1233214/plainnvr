@@ -1,0 +1,35 @@
+{
+  "status": "corrected v2 CIFS object compilation passed; semantic independent review and runtime qualification pending",
+  "jobs": 1,
+  "source_sha256": "f17a783cdef0416876799642887ae2714be787963cb754f3c89b1089613b3a41",
+  "object_sha256": "9eacd95148588ac4cd7d86c1f40b298fe6597f316e133f82aeb505f8a678cce6",
+  "command_sha256": "6a104241b934fb2a98ffbce13d05ec9c8e28c51e0b151a46217e3250547f5f86",
+  "evidence": [
+    {
+      "file": "compile-smb-v2.log",
+      "sha256": "d41bb936180dc63cd181c139300734031f342509ca5e46bdacaa9bf07d46d49e"
+    },
+    {
+      "file": "unchanged-inputs-v2.sha256",
+      "sha256": "31becff8b135f6c23ea4fbf830e5b8012fb34e1fb4fa49b21c3161276cc511ca"
+    },
+    {
+      "file": "object-hashes-v2.sha256",
+      "sha256": "c073cbc97f262d191af133d2f8e0d130955f8afa4d152478cec81b90061ec087"
+    },
+    {
+      "file": "layout-evidence.txt",
+      "sha256": "6d8bbe3aeb5ccafb74ba3a0ba5b8288907da75313f3a6f43baaafaf70e516eeb"
+    },
+    {
+      "file": "correct-smb-base-v2.py",
+      "sha256": "fa86043f4ad94fe49f91435a66c10bd53bb81b85da284dced14985e3616ba805"
+    },
+    {
+      "file": "compile-smb-v2.sh",
+      "sha256": "68169c8c169eba9d0a199144d17e60823559bcf8ab2f6af3975e221034b64d04"
+    }
+  ],
+  "superseded": "Initial SMB patches, manifest, compile logs and object retained. Compile success does not validate pointer semantics. Power object unchanged.",
+  "limitations": "No full linking, modpost, installation, module loading, runtime tests, exploit/fault reproduction, signing or approval."
+}

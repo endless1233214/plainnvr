@@ -1,0 +1,706 @@
+{
+  "scanned_elf_files": 2353,
+  "consumers": [
+    {
+      "path": "usr/bin/ssh-keygen",
+      "sha256": "c9148b9a724068f4c33a3c0bd45b79357309f22e49a37ed097f1a616d8bdd445",
+      "imports": [
+        "__res_state"
+      ]
+    },
+    {
+      "path": "usr/bin/printf",
+      "sha256": "e7c954d7c89a494227b35c537a0a42fe315b4ea687b90a90b3eeee06c52927dd",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/localedef",
+      "sha256": "723b35245fd3e1f8854eda6a941662a0261b2da6db11ac7f1805655246c33ea0",
+      "imports": [
+        "regcomp"
+      ]
+    },
+    {
+      "path": "usr/bin/busybox",
+      "sha256": "b8744863758c9e192ecc6aa758699b3ee865bf1df3727f7f6eff12021ea51ca3",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/sed",
+      "sha256": "69ff7292c0d081bdf5866bc84dde96d5a14f4a7deafeb9483739be68c48ac2b3",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/grep",
+      "sha256": "bd6686bf7a650a9717fd7e73fdb07dc63b70547a1da41bce093c56df937a66eb",
+      "imports": [
+        "regcomp",
+        "regexec",
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/pgrep",
+      "sha256": "23bb9ae1e4b5ab7e11558429d1ba2bba77b757da52cfc780382c668342b500b3",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/ip",
+      "sha256": "024784c6d16b183dc7c97d93a943a9270976f167f95f771e14d72442dc657f0c",
+      "imports": [
+        "glob64"
+      ]
+    },
+    {
+      "path": "usr/bin/more",
+      "sha256": "cac3eb3b2db220c2ab0d7c648c1e0d751f5402e35a948384e2d92f69b9c61f7a",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/diff",
+      "sha256": "ae8ef59bc4039e56ce184b6cd55e87526aceb72940e2c16a88113b2ae745613b",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/kmod",
+      "sha256": "a775c12b9d71d9548654ff98ecc0e5e3378bdaccd52ccb62fa80a5f41e849caf",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/cvtsudoers",
+      "sha256": "e78cda45894f48421d06e4972116318897e0a71288780d9bf6877e7c2f2c4a6e",
+      "imports": [
+        "glob",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/du",
+      "sha256": "3c0b05db84b02f20521c548adbe76fe05012a24effa6116e0752a81dd0faa9ba",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/hardlink",
+      "sha256": "86a868c9029abdf3ae3a53534c390415f7f4ddc42a4759c187f8715f3791d8da",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/bin/stat",
+      "sha256": "128754b37ab743a539d889a91441c440f9b52df77f4e008b345ff221ce1daeaa",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/od",
+      "sha256": "ca16d7371fff2f206e104955a5cc1e5765cf9301707f438e6b00ff82f2979861",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/make",
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/bin/gzip",
+      "sha256": "748e292cdaae29c1dbd3b6407086a27d5062331deb48d2da613d3912347cea5b",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/wget",
+      "sha256": "1682f2afcb3092f841c087e28f9fa29b721ad14a661f21bcf2dca28f05f42ce7",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/ssh-keyscan",
+      "sha256": "fdf00d1115d62fea3bfad9bb2d664481b3327f024139873d5eb70ea4b8ab8082",
+      "imports": [
+        "__res_state"
+      ]
+    },
+    {
+      "path": "usr/bin/df",
+      "sha256": "b0151157177079180b1e104c8c13962cf60dee40f8a415102aca57ac61998a69",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/bin/ssh",
+      "sha256": "cb7f8249aaa6458cc19613c2d340c25fad459c929d261d7b0d45bbf7020e6032",
+      "imports": [
+        "__res_state"
+      ]
+    },
+    {
+      "path": "usr/bin/xterm",
+      "sha256": "141372c1b48f0becdacc5649bbcbb0b26bb059c2e31f4a905c96ed0bdbad9b1d",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/sudoreplay",
+      "sha256": "7c3738ae9af12581ab8813a70ee149b53c1385d69b93a97776ac8ec4793f1ee1",
+      "imports": [
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/killall",
+      "sha256": "9a6d8a9de2fa091c51b81720c9595783ddb10ef8e683743389bbcf1358e8fb15",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/run-parts",
+      "sha256": "5470f76b78b478b3ef0c8cb72247fbb63700e4df32f2fd323c7bc286c6b6cace",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/tar",
+      "sha256": "38adf50825f773d353d6bda1a7cd70c22f8877823e44821c1d2bd0a52ddc3871",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/gprofng-archive",
+      "sha256": "f5763308a27afe3e8592e5a7ca82694d1a213b58bcf743ea0cc4019959dc1f16",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/nano",
+      "sha256": "a2d282a103fc4780a0d3cbc055e2a5ad5b19650c5cc9937e5adf6df8dcaf6175",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/pidwait",
+      "sha256": "23bb9ae1e4b5ab7e11558429d1ba2bba77b757da52cfc780382c668342b500b3",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/pslog",
+      "sha256": "291c476660a23e2a5d0f361bd633ca899f33b264196d649a1b2924772a91f108",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/bin/bash",
+      "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f",
+      "imports": [
+        "regcomp",
+        "regexec",
+        "wcrtomb",
+        "wcsrtombs"
+      ]
+    },
+    {
+      "path": "usr/sbin/logrotate",
+      "sha256": "848c922ed480976e4ac8eeac5d0ab06dde4d10045c59a61e2fc512f93adea6bf",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/sbin/visudo",
+      "sha256": "3b314d052c3b1d53285e131757ea3a141f23a097f1d8904447a285c88ce42226",
+      "imports": [
+        "glob",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/sbin/parted",
+      "sha256": "0c7828ec754ac8e1765c03ea593270a9071c95c409206243eabc78b46db3e96e",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/sbin/sshd",
+      "sha256": "178b686ad0a9a8d3a65825ae23a600beb12b2b87c20124d4c776f92d457824b1",
+      "imports": [
+        "__res_state"
+      ]
+    },
+    {
+      "path": "usr/sbin/mdmon",
+      "sha256": "970de8ff1fc10020813b126848a9839721f5785c82551f6d307a3ea80b458d21",
+      "imports": [
+        "glob64"
+      ]
+    },
+    {
+      "path": "usr/sbin/dhclient",
+      "sha256": "f2062ac9dd6ecbfa8e9b155099a35f4e758698387163f2c60ed1bb23a64081ed",
+      "imports": [
+        "catclose",
+        "catgets",
+        "catopen",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/sbin/sysctl",
+      "sha256": "9b22424d8cfeee75372890163ba9a770817cf23d97e582a94749f940c10c62aa",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/sbin/sudo_logsrvd",
+      "sha256": "9c5fdf09d0eff734d4f316bffe0966e1fae4b3080a033bd1671ddfc8f41be6d9",
+      "imports": [
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/sbin/smartctl",
+      "sha256": "b2917fafbc3d87c16ae9cc51850a58c818879197cb79509e404819632c3a32ee",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/sbin/smartd",
+      "sha256": "e99930e8d6c470ae8324de78fc3ef457b653bf115c540919a3d04e11c4065a02",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/sbin/mdadm",
+      "sha256": "7c3613cfc117a01525d3e9b4381926a6f4f455b39d715585aec3719b2c43781c",
+      "imports": [
+        "glob64"
+      ]
+    },
+    {
+      "path": "usr/sbin/cron",
+      "sha256": "58a1749be911f3ae2c0ac9a3d3be536b55be0c2c7ea4c0a9c645dc45808cfc58",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libgprofng.so.0.0.0",
+      "sha256": "fc60ed23346dd936686ec4b77ddc9f54f1003c47b3b560ec927e42d3bd27dc16",
+      "imports": [
+        "catgets",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libsmartcols.so.1.1.0",
+      "sha256": "f97455584112dae5d2594ca9a771af006343088444ca1d62a02329eb51534c47",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libnftables.so.1.1.0",
+      "sha256": "86b9679e5c020a6a77b516d9d81f4dbbfbd6254269ee2dea34f7f1724b17af6f",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2",
+      "sha256": "c290f761873ebeac539911010526e1c5db86218bfcb29672760da46841741de0",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libasound.so.2.0.0",
+      "sha256": "0faa79c7a37189b9efcd9bff5874cd1af1c05b0cc66831733087d84cbe87e811",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libpci.so.3.13.0",
+      "sha256": "2884e9ebcdd2bd3f16092da0b821f068e3bf5f76e6593a8902b1691d5edc737c",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libformw.so.6.5",
+      "sha256": "10b2e85c3e0ebb8ebc6ef72892260bbede80bfaa4a89ecee6019513d879a25de",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libcups.so.2",
+      "sha256": "4a1b185e46ed19f279a437d16619c0bfec8a0c21a25afc1b3e85320f4d219e4c",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libnvpair.so.3.0.0",
+      "sha256": "98fcbd93693d11072588be27c90324b37b052fbe59ab0963eba24c9fa0da2847",
+      "imports": [
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0.0.0",
+      "sha256": "af1229604d80d73422ff3767f572849dce074a0ecdba8254e93a06a88cfec2e6",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libkrb5.so.3.3",
+      "sha256": "b9d170cb4c920d2b8c5b14d87533603b0f9875156b6f06c7dfe293214ad8734b",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libmagic.so.1.0.0",
+      "sha256": "325da9f3233b9e19d7695b767b0f8b4489a77b7c7ef941109c833cc2a55e8e57",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libreadline.so.8.2",
+      "sha256": "a3334d88f3f6c6a25736667e0b39db0f68b4e7e6bf758a475aff681ddb33ad8b",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libunistring.so.5.2.0",
+      "sha256": "9c200ec975ff24c0a259d4f6cf0d0fc1736d0c86da30fff3d499ad3d9a368b65",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+      "sha256": "f23b1758d6c64c778776f6916ddb4a8fa2855df4c5d31ebacb174e9b30f5487b",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libquadmath.so.0.0.0",
+      "sha256": "da70fb5c2cbdc1a3fbe984f44dd06a3b19454c75ca40bd92684328cc7a4d275a",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libzfs.so.6.0.0",
+      "sha256": "c940ca44a5fd8ab7869b496b60b230d666df618b0f8da3989f0d08e778275a7e",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libncursesw.so.6.5",
+      "sha256": "ea1e3fea29b3d3f35e240f626e5e783885d1d17f7915e7840f2a1542058c154c",
+      "imports": [
+        "wcrtomb",
+        "wcsrtombs"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so",
+      "sha256": "5597543f11c2ef62bc95b0237a8a81339aed87e225d82ae2c6570f8973b1cee5",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libgnutls.so.30.40.3",
+      "sha256": "4b14edde42e7cbeefd8a6d88d035e096f2e6412a535388bb1d073a1c196e2822",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+      "sha256": "437380a0336b0f5e5338c290162bf3c698f215bcc8b3e0a49cee5971e5352bd7",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libedit.so.2.0.75",
+      "sha256": "4cde661dc336a1a835e605532086c629f6279a312374c91795215b8489ad4bcf",
+      "imports": [
+        "regcomp",
+        "regexec",
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libGLX_mesa.so.0.0.0",
+      "sha256": "9abdae7df51fef149a1d343ae6f1c6c8e4afb8984b9fa0ef540a3d1010f19072",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libsemanage.so.2",
+      "sha256": "1f0723499bf719b57845b67679f95e79f7a0c799d69601e40e166dcc11fff376",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libpopt.so.0.0.2",
+      "sha256": "f17e0e11908c7ce3a54c7e24ef99b8a571e410c78c3ac1d3abdca94d11152e41",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libxatracker.so.2.5.0",
+      "sha256": "74706d271d62012adafa06ce71c513b25032e35591bba000f41a90fd4977b395",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/gbm/dri_gbm.so",
+      "sha256": "a531aefcba357db8c3bfd268ea3d22333301975ad46b0729c2f4f9dae591e9b2",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/POSIX/POSIX.so",
+      "sha256": "b27d0f6cc497f17235a4497a0877586e15a89517da4922b0b88597824a37ec5d",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/perl/5.40.1/auto/POSIX/POSIX.so",
+      "sha256": "c44915c5296300d7e74be1c70ae10109b9cf45d96a598e005b98fccd7075b842",
+      "imports": [
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-257.so",
+      "sha256": "9f6f06ff4883d23eee5e628c625878e8bc7f60613e945e04ead7793ae969f37c",
+      "imports": [
+        "glob64"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/gprofng/libgp-collector.so",
+      "sha256": "b2e399ec0264575402fa7dcd83e4db656741f69cccb2f63b15d6833abe121afe",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so",
+      "sha256": "916b99b9bf3d354bdffa0aedc26480655d1ecf697e0d481ef02dc7ba5039024f",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/security/pam_namespace.so",
+      "sha256": "88dbb862c28ee158cd949b7e99cc852ddce107776c17c0210fb0b4f47eebc3be",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/security/pam_access.so",
+      "sha256": "d0274c0e50f83ee538cd0ee78b4c13739106075fe837e80be713ac38e6f37574",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/security/pam_limits.so",
+      "sha256": "30ced4e077edbefac25b4ed816733c487a1be087d8db98ca69f6bd8353de59e2",
+      "imports": [
+        "glob"
+      ]
+    },
+    {
+      "path": "usr/lib/chromium/libVkLayer_khronos_validation.so",
+      "sha256": "9e38391f78102dfa65ff4f45313815efba5fd2b16d89b883fa96f7f3b16974bd",
+      "imports": [
+        "catclose",
+        "catgets",
+        "catopen",
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/chromium/chromium",
+      "sha256": "694181a5c37e85e61eda9bf8d6ca7c36e4eeb9a925a60b2aaaf8901b4a799332",
+      "imports": [
+        "__res_state",
+        "catclose",
+        "catgets",
+        "catopen",
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/chromium/chrome_crashpad_handler",
+      "sha256": "092f42697cd2b3ec1726203879f897c2843a97dc967b28d00e6868516362f798",
+      "imports": [
+        "catclose",
+        "catgets",
+        "catopen",
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/chromium/libvk_swiftshader.so",
+      "sha256": "0370ba973a74faa50a2d191fcc14e697b51e8485ec778bafb6539064e66b9a3a",
+      "imports": [
+        "catclose",
+        "catgets",
+        "catopen",
+        "wcrtomb"
+      ]
+    },
+    {
+      "path": "usr/lib/xorg/Xorg",
+      "sha256": "225c750470e477317db949ef4b9c721bf791978a08f1d71c0387c969c93e9451",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/systemd/system-generators/zfs-mount-generator",
+      "sha256": "cedb9ca2522075351b6d27b6ae448d3c80f48263696c0a92b3256d42aca3db27",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/linux-kbuild-6.12.122+deb13/scripts/kconfig/conf",
+      "sha256": "8017ff5467b1dc4c607a58d6798682800e736e3db19597288a74d0ef58b5e5c2",
+      "imports": [
+        "regcomp",
+        "regexec"
+      ]
+    },
+    {
+      "path": "usr/lib/dracut/dracut-install",
+      "sha256": "930079d65d28f9b44000a9721952ddcc224a9243d0042a634107d15bc492bd36",
+      "imports": [
+        "glob",
+        "regcomp",
+        "regexec"
+      ]
+    }
+  ],
+  "scope": "Exact frozen dynamic imports only; static/dlopen/custom consumers are not exhausted."
+}

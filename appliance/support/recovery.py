@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Inspect and repair a verified single-disk PlainNVR A/B install from live USB."""
 import contextlib
+import importlib.util
 import json
 import os
 import re
@@ -9,6 +10,12 @@ import subprocess
 import tempfile
 from pathlib import Path
 from diagnostics import command, redact, UNITS
+
+_efi_spec = importlib.util.spec_from_file_location(
+    'plainnvr_vendor_efi', Path(__file__).resolve().parents[1] / 'update/vendor_efi.py')
+_vendor_efi = importlib.util.module_from_spec(_efi_spec)
+_efi_spec.loader.exec_module(_vendor_efi)
+vendor_efi_images = _vendor_efi.vendor_efi_images
 
 
 def run(*args, timeout=30):
@@ -302,6 +309,10 @@ def repair_bootloader(item):
     if os.geteuid() != 0 or 'boot=live' not in Path('/proc/cmdline').read_text().split():
         raise ValueError('Run this repair from the PlainNVR live USB.')
     plan = boot_plan(item)
+    try:
+        efi_images = vendor_efi_images()
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from exc
     # Preflight root GRUB paths read-only before touching boot code.
     for ref in plan['slots'].values():
         with mounted(device(ref)) as root:
@@ -318,11 +329,13 @@ def repair_bootloader(item):
                 raise ValueError('EFI partition changed since inspection. No boot code was written.')
             run('grub-install', '--target=i386-pc', '--boot-directory=' + temporary,
                 '--recheck', plan['disk'], timeout=180)
-            run('grub-install', '--target=x86_64-efi', '--efi-directory=' + temporary,
-                '--boot-directory=' + temporary, '--removable', '--no-nvram', '--force', timeout=180)
-            if Path('/sys/firmware/efi/efivars').is_dir():
-                run('grub-install', '--target=x86_64-efi', '--efi-directory=' + temporary,
-                    '--boot-directory=' + temporary, '--bootloader-id=PlainNVR', '--force', timeout=180)
+            try:
+                _vendor_efi.install_vendor_efi(temporary, efi_images,
+                    register=Path('/sys/firmware/efi/efivars').is_dir(),
+                    run=lambda *args: run(*args, timeout=180))
+            except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
+                raise ValueError('EFI repair stopped during verification. Do not reboot; save a log dump. '
+                                 + str(exc)) from exc
             bootstrap = Path(temporary) / 'boot/grub/grub.cfg'
             bootstrap.parent.mkdir(parents=True, exist_ok=True)
             if bootstrap.is_symlink() or (bootstrap.exists() and not bootstrap.is_file()):
@@ -403,6 +416,7 @@ def show(parent):
             accepted = confirmation.run() == Gtk.ResponseType.OK
             confirmation.destroy()
             if accepted:
+                dialog.set_response_sensitive(3, False)
                 try:
                     state['text'] += '\n\n' + repair(items[select.get_active()])
                     dialog.set_response_sensitive(3, True)
@@ -419,6 +433,7 @@ def show(parent):
                 accepted = confirmation.run() == Gtk.ResponseType.OK
                 confirmation.destroy()
                 if accepted:
+                    dialog.set_response_sensitive(3, False)
                     state['text'] += '\n\n' + repair_bootloader(item)
                     dialog.set_response_sensitive(3, True)
             except (OSError, ValueError, subprocess.SubprocessError) as exc:

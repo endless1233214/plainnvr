@@ -1,0 +1,384 @@
+[
+  {
+    "scope": "root",
+    "path": "usr/bin/grub-mkstandalone",
+    "sha256": "b022f3a4b9863d217c179bd1057988ca0685672825e7c48ff78da19d457e6c83",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/lzmainfo",
+    "sha256": "0be94cd86e17b51c87b30f9e36690e21874173486ce9acbccc54eb6044392783",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_properties_decode@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/grub-editenv",
+    "sha256": "0dde04f5be2125267afc8a9953513c7010ec5bb97c95d386f7f9a9b195981c95",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/kmod",
+    "sha256": "a775c12b9d71d9548654ff98ecc0e5e3378bdaccd52ccb62fa80a5f41e849caf",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/xz",
+    "sha256": "133d08171b67ba0216b26bfd523b91442a91a1a9a253ba016849b85b6f70d088",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_alone_decoder@XZ_5.0",
+      "lzma_alone_encoder@XZ_5.0",
+      "lzma_block_compressed_size@XZ_5.0",
+      "lzma_block_header_decode@XZ_5.0",
+      "lzma_check_is_supported@XZ_5.0",
+      "lzma_check_size@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_cputhreads@XZ_5.2",
+      "lzma_end@XZ_5.0",
+      "lzma_file_info_decoder@XZ_5.4",
+      "lzma_filters_free@XZ_5.4",
+      "lzma_filters_update@XZ_5.0",
+      "lzma_get_progress@XZ_5.2",
+      "lzma_index_block_count@XZ_5.0",
+      "lzma_index_checks@XZ_5.0",
+      "lzma_index_end@XZ_5.0",
+      "lzma_index_file_size@XZ_5.0",
+      "lzma_index_iter_init@XZ_5.0",
+      "lzma_index_iter_next@XZ_5.0",
+      "lzma_index_iter_rewind@XZ_5.0",
+      "lzma_index_stream_count@XZ_5.0",
+      "lzma_index_uncompressed_size@XZ_5.0",
+      "lzma_lzip_decoder@XZ_5.4",
+      "lzma_lzma_preset@XZ_5.0",
+      "lzma_memusage@XZ_5.0",
+      "lzma_mt_block_size@XZ_5.6.0",
+      "lzma_physmem@XZ_5.0",
+      "lzma_properties_decode@XZ_5.0",
+      "lzma_raw_decoder@XZ_5.0",
+      "lzma_raw_decoder_memusage@XZ_5.0",
+      "lzma_raw_encoder@XZ_5.0",
+      "lzma_raw_encoder_memusage@XZ_5.0",
+      "lzma_str_from_filters@XZ_5.4",
+      "lzma_str_list_filters@XZ_5.4",
+      "lzma_str_to_filters@XZ_5.4",
+      "lzma_stream_decoder_mt@XZ_5.4",
+      "lzma_stream_encoder@XZ_5.0",
+      "lzma_stream_encoder_mt@XZ_5.2",
+      "lzma_stream_encoder_mt_memusage@XZ_5.2",
+      "lzma_version_number@XZ_5.0",
+      "lzma_version_string@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/dpkg-deb",
+    "sha256": "5346e5fdfdc81d58bbc9d2a3de20ff3738dc479cdb04cc52b91503cbb13440eb",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_alone_decoder@XZ_5.0",
+      "lzma_alone_encoder@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_cputhreads@XZ_5.2",
+      "lzma_end@XZ_5.0",
+      "lzma_lzma_preset@XZ_5.0",
+      "lzma_physmem@XZ_5.0",
+      "lzma_stream_decoder_mt@XZ_5.4",
+      "lzma_stream_encoder_mt@XZ_5.2",
+      "lzma_stream_encoder_mt_memusage@XZ_5.2"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/grub-mknetdir",
+    "sha256": "3e10b9fe01c0a38668a29645de2e171417b59174558aa3199beab824e9dbc1ca",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/grub-mkrescue",
+    "sha256": "29216a0c52c80206eb595b0c6e4463f1d766e4d23bd3ca746980fa9d38435af7",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/bin/grub-mkimage",
+    "sha256": "ba597ec7096d34e46ca32b32d0d3d8e5658ea40dd7fd55f4711ff70d822b94db",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/sbin/grub-install",
+    "sha256": "5bfef21231cc5f7afc123babd2c7437aecc66b492b55f4d18d8af6d236589257",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0.0.0",
+    "sha256": "4ee27f69f3097980f79fa22ca54f533d3dded0e8c9ca11ce8f67be241ee6dc61",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_index_buffer_decode@XZ_5.0",
+      "lzma_index_end@XZ_5.0",
+      "lzma_index_size@XZ_5.0",
+      "lzma_index_uncompressed_size@XZ_5.0",
+      "lzma_stream_buffer_decode@XZ_5.0",
+      "lzma_stream_footer_decode@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+    "sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_auto_decoder@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_properties_decode@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+    "sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libdw-0.192.so",
+    "sha256": "47b1ae7f0347f6a248e49bfbe2f6ede871a0e88cfb79710b68d2b4bad03e9413",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_auto_decoder@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libtiff.so.6.1.0",
+    "sha256": "7f2309b13404f98171b54c07f75ad7c54673cec26ecaa874ac5273feda916c6f",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_lzma_preset@XZ_5.0",
+      "lzma_memusage@XZ_5.0",
+      "lzma_stream_decoder@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0",
+    "sha256": "c59f9015342de9c2dcb2decccb3d83218849fe3e4388c723a6528254fd7606f0",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libmagic.so.1.0.0",
+    "sha256": "325da9f3233b9e19d7695b767b0f8b4489a77b7c7ef941109c833cc2a55e8e57",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_auto_decoder@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+    "sha256": "f23b1758d6c64c778776f6916ddb4a8fa2855df4c5d31ebacb174e9b30f5487b",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_alone_encoder@XZ_5.0",
+      "lzma_auto_decoder@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_easy_encoder@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_lzma_preset@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8.1.0",
+    "sha256": "16e5e304811046269edc71fadea00ded923d0d7c8cfac2ce4a5e1fe8447d0012",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_index_buffer_decode@XZ_5.0",
+      "lzma_index_end@XZ_5.0",
+      "lzma_index_size@XZ_5.0",
+      "lzma_index_uncompressed_size@XZ_5.0",
+      "lzma_stream_buffer_decode@XZ_5.0",
+      "lzma_stream_footer_decode@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libunwind.so.8.1.0",
+    "sha256": "2da9fe641c4824df74830606e6e6b6642ed9fb530ed7a67c4aff54afa08dfa45",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_index_buffer_decode@XZ_5.0",
+      "lzma_index_end@XZ_5.0",
+      "lzma_index_size@XZ_5.0",
+      "lzma_index_uncompressed_size@XZ_5.0",
+      "lzma_stream_buffer_decode@XZ_5.0",
+      "lzma_stream_footer_decode@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0.0.0",
+    "sha256": "8ec0540ab03737dc8b9fe93d1c1d83867f90845ccc75380319c183c0334104e8",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_index_buffer_decode@XZ_5.0",
+      "lzma_index_end@XZ_5.0",
+      "lzma_index_size@XZ_5.0",
+      "lzma_index_uncompressed_size@XZ_5.0",
+      "lzma_stream_buffer_decode@XZ_5.0",
+      "lzma_stream_footer_decode@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/libkmod.so.2.5.1",
+    "sha256": "809c34b8243c8833ee21781e7688f34a0282db75ef5158d16f838f91ef43c251",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-257.so",
+    "sha256": "9f6f06ff4883d23eee5e628c625878e8bc7f60613e945e04ead7793ae969f37c",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/x86_64-linux-gnu/imlib2/loaders/lzma.so",
+    "sha256": "1672b43cceb0ae1d0b358ce2743b84269e190c2340a525e793b59c427c2cf7df",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_auto_decoder@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "root",
+    "path": "usr/lib/python3.13/lib-dynload/_lzma.cpython-313-x86_64-linux-gnu.so",
+    "sha256": "014864dd6c1ff6b9a5301f8077ff1658c180efed77a32c5c9cf6145d24ab2eac",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_alone_decoder@XZ_5.0",
+      "lzma_alone_encoder@XZ_5.0",
+      "lzma_auto_decoder@XZ_5.0",
+      "lzma_check_is_supported@XZ_5.0",
+      "lzma_code@XZ_5.0",
+      "lzma_easy_encoder@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_get_check@XZ_5.0",
+      "lzma_lzma_preset@XZ_5.0",
+      "lzma_properties_decode@XZ_5.0",
+      "lzma_properties_encode@XZ_5.0",
+      "lzma_properties_size@XZ_5.0",
+      "lzma_raw_decoder@XZ_5.0",
+      "lzma_raw_encoder@XZ_5.0",
+      "lzma_stream_decoder@XZ_5.0",
+      "lzma_stream_encoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "installer-text",
+    "path": "usr/bin/kmod",
+    "sha256": "eb06dd2983d82ec4fea34d80fa4dc71d33b946fbcc8da94d85a7579f9e5aacdb",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_stream_decoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "installer-text",
+    "path": "usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+    "sha256": "ca8df175b54189fa421554739623e3e30823fa04869989314e627e67f7d5ce51",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "installer-text",
+    "path": "usr/lib/libkmod.so.2.5.1",
+    "sha256": "d9d8c74a8ad33f3e4acbaf47382373df973dca264cae79826953b0af9a2ec188",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_stream_decoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "installer-gtk",
+    "path": "usr/bin/kmod",
+    "sha256": "eb06dd2983d82ec4fea34d80fa4dc71d33b946fbcc8da94d85a7579f9e5aacdb",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_stream_decoder@XZ_5.0"
+    ]
+  },
+  {
+    "scope": "installer-gtk",
+    "path": "usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+    "sha256": "ca8df175b54189fa421554739623e3e30823fa04869989314e627e67f7d5ce51",
+    "direct_needed": false,
+    "imported_symbols": []
+  },
+  {
+    "scope": "installer-gtk",
+    "path": "usr/lib/libkmod.so.2.5.1",
+    "sha256": "d9d8c74a8ad33f3e4acbaf47382373df973dca264cae79826953b0af9a2ec188",
+    "direct_needed": true,
+    "imported_symbols": [
+      "lzma_code@XZ_5.0",
+      "lzma_end@XZ_5.0",
+      "lzma_stream_decoder@XZ_5.0"
+    ]
+  }
+]

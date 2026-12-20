@@ -1,0 +1,80 @@
+{
+  "signature_check": "gpgv passed using previously preserved revision26 Debian archive keyring",
+  "signature_output": "gpgv: Signature made Sun Dec 20 04:04:01 2026 EST\ngpgv:                using RSA key B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Sun Dec 20 04:04:02 2026 EST\ngpgv:                using RSA key 89C87ACEA5DD6B8E6A7068808E9F831205B4BA95\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"",
+  "inrelease_sha256": "0f039dcc937855374fe78153b7987864cb57bb55d203da23b18504e328b10e83",
+  "packages_sha256": "ec8cd1a37c92c98d6958da07efbcf487437a70a73aea19ca34f24af5d9485d18",
+  "packages_size": 2371707,
+  "date": "Sun, 20 Dec 2026 09:04:01 UTC",
+  "valid_until": "Sun, 27 Dec 2026 09:04:01 UTC",
+  "packages": {
+    "chromium": {
+      "sha256": "b212668f037ca9f5ae8474bfc30c330cd39d81392bcaa5398de36010800eea40",
+      "size": 91746912,
+      "version": "156.0.8078.159-1~deb13u1",
+      "architecture": "amd64",
+      "control_sha256": "f40029d07043977ffa61cdfa7ed2d827149ac1d536ce3cdaea76873366d994ad",
+      "files": {
+        "usr/lib/chromium/chromium": {
+          "sha256": "f1095b76c1ccb0e86021b751d456295a130683c273bc48819021c454fc79d55d",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "size": 331463512
+        }
+      },
+      "member_count": 66,
+      "changelog": {
+        "sha256": "34aa1b7a78d0639e762773a5b6e07dc43cf4c5fcb699028e070e665c99542a1b",
+        "first_version": "chromium (156.0.8078.159-1~deb13u1) trixie-security; urgency=high",
+        "required_cves": [
+          "CVE-2026-147895",
+          "CVE-2026-147986",
+          "CVE-2026-148009",
+          "CVE-2026-148081",
+          "CVE-2026-153128",
+          "CVE-2026-153232",
+          "CVE-2026-153233",
+          "CVE-2026-153311",
+          "CVE-2026-155242",
+          "CVE-2026-155244",
+          "CVE-2026-155247",
+          "CVE-2026-155248",
+          "CVE-2026-155250",
+          "CVE-2026-155251",
+          "CVE-2026-155252",
+          "CVE-2026-155255",
+          "CVE-2026-155256",
+          "CVE-2026-155257"
+        ],
+        "missing": []
+      }
+    },
+    "chromium-common": {
+      "sha256": "7264f9917907ecb3494f75d4a1b854afe53e5c2727c39dcab7aefa1c8ab6e780",
+      "size": 31680608,
+      "version": "156.0.8078.159-1~deb13u1",
+      "architecture": "amd64",
+      "control_sha256": "e1f6a49ca14056b36ffff5a680d1ae68c4fe5120525ac3e5d4ea1b9c762b1de9",
+      "files": {},
+      "member_count": 27
+    },
+    "chromium-sandbox": {
+      "sha256": "eef7f98e2bb23d8615b922309e4fd508bdc048562ed03c596e70f9e8bf757612",
+      "size": 163924,
+      "version": "156.0.8078.159-1~deb13u1",
+      "architecture": "amd64",
+      "control_sha256": "ca8a27fdedae634ec71da33bcf650090af16a010aeb988d12cdc7f80ff115cae",
+      "files": {
+        "usr/lib/chromium/chrome-sandbox": {
+          "sha256": "df25de1a557f1d038387c6ac8d1937490074121b59c809af07a50a7ba382e336",
+          "mode": "0o4755",
+          "uid": 0,
+          "gid": 0,
+          "size": 15472
+        }
+      },
+      "member_count": 14
+    }
+  },
+  "qualification": "package inspection only; not graphical/media/runtime or reproducibility qualification"
+}

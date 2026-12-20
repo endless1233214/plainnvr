@@ -1,0 +1,157 @@
+{
+  "scope": "actual Debian signed-vendor file installation into a new FAT image, not boot qualification",
+  "image": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/vendor-efi-runtime/fallback-1797763500379889563.img",
+  "commands": [
+    [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot,upperdir=/tmp/plainnvr-vendor-efi-xertabxh/upper,workdir=/tmp/plainnvr-vendor-efi-xertabxh/work",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root"
+    ],
+    [
+      "dpkg-deb",
+      "-x",
+      "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.binary/grub-efi-amd64-signed_1+2.12+9+deb13u4_amd64.deb",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root"
+    ],
+    [
+      "dpkg-deb",
+      "-x",
+      "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.binary/shim-signed_1.51~1+deb13u1+16.1-2~deb13u1_amd64.deb",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root"
+    ],
+    [
+      "dpkg-deb",
+      "-x",
+      "/mnt/plainnvr-r26-browser-runtime/build/iso26/cache/packages.binary/shim-helpers-amd64-signed_1+16.1+2~deb13u1_amd64.deb",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root"
+    ],
+    [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=4m,nosuid",
+      "tmpfs",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root/dev"
+    ],
+    [
+      "mount",
+      "-t",
+      "proc",
+      "-o",
+      "ro,nosuid,nodev,noexec",
+      "proc",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root/proc"
+    ],
+    [
+      "mount",
+      "-t",
+      "sysfs",
+      "-o",
+      "ro,nosuid,nodev,noexec",
+      "sysfs",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root/sys"
+    ],
+    [
+      "losetup",
+      "--find",
+      "--show",
+      "/mnt/d/PlainNVR-024-release-completion-2026-12-19/vendor-efi-runtime/fallback-1797763500379889563.img"
+    ],
+    [
+      "losetup",
+      "--noheadings",
+      "--output",
+      "BACK-FILE",
+      "/dev/loop2"
+    ],
+    [
+      "chroot",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root",
+      "/usr/sbin/mkfs.fat",
+      "-F",
+      "32",
+      "-n",
+      "PNVRFIXTURE",
+      "/dev/loop2"
+    ],
+    [
+      "mount",
+      "-t",
+      "vfat",
+      "-o",
+      "rw,nosuid,nodev,noexec",
+      "/dev/loop2",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root/efi"
+    ],
+    [
+      "chroot",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root",
+      "/usr/sbin/grub-install",
+      "--version"
+    ],
+    [
+      "chroot",
+      "/tmp/plainnvr-vendor-efi-xertabxh/root",
+      "/usr/bin/python3",
+      "/efi-test/check.py"
+    ]
+  ],
+  "loop": "/dev/loop2",
+  "helper_sha256": "002da0e21218ddc192d4c95ae13d72dd65219607ae460a621ea3b8e33b1f55bb",
+  "grub_version": "/usr/sbin/grub-install (GRUB) 2.12-9+deb13u4",
+  "grub_install_sha256": "5bfef21231cc5f7afc123babd2c7437aecc66b492b55f4d18d8af6d236589257",
+  "check_output": "",
+  "install": {
+    "passed": true,
+    "vendor_inputs": {
+      "shim": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+      "grub": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+      "manager": "30ea13138310f0819c1d875fcf3a6cdce8a1607cfd7578053a2df894a41630ae"
+    },
+    "installed_files": {
+      "EFI/BOOT/BOOTX64.EFI": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+      "EFI/BOOT/grubx64.efi": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+      "EFI/BOOT/mmx64.efi": "30ea13138310f0819c1d875fcf3a6cdce8a1607cfd7578053a2df894a41630ae",
+      "EFI/BOOT/grub.cfg": "6c1c93ca7fb4136cfa1e11cda44cf524116808f1ba77858304e702611a94e678"
+    }
+  },
+  "passed": true,
+  "cleanup": [
+    {
+      "target": "/tmp/plainnvr-vendor-efi-xertabxh/root/efi",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "target": "/tmp/plainnvr-vendor-efi-xertabxh/root/sys",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "target": "/tmp/plainnvr-vendor-efi-xertabxh/root/proc",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "target": "/tmp/plainnvr-vendor-efi-xertabxh/root/dev",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "target": "/tmp/plainnvr-vendor-efi-xertabxh/root",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "loop": "/dev/loop2",
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "image_sha256": "fed4c0da20ca55062d4b151cf357c4535424c6e29d969ff61a0932890510d592"
+}

@@ -1,0 +1,129 @@
+{
+  "scope": "Exact source condition only; no broad hardware or kernel clearance. Frozen artifacts unchanged.",
+  "findings": [
+    {
+      "advisory": "CVE-2019-16229",
+      "disposition": "excluded reported source condition",
+      "reason": "KFD interrupt workqueue failure frees the FIFO and returns ENOMEM before work and lock initialization.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "drivers/gpu/drm/amd/amdkfd/kfd_interrupt.c",
+          "sha256": "e471bd71396e22d3da64f995f67ca580441c8d9c124b73e2b7c5947db11f282c",
+          "function": "kfd_interrupt_init",
+          "function_sha256": "66eeecf34e54d0f1d8206327f10dcc7f7290f5c1a556f6aa99e1f133e433d094",
+          "checked_failure_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "drivers/gpu/drm/amd/amdkfd/kfd_interrupt.c",
+          "sha256": "5b749ec470ff639b740eae679befb9c3b50e50eb513e28996d344cc51cdd10e9",
+          "function": "kfd_interrupt_init",
+          "function_sha256": "66eeecf34e54d0f1d8206327f10dcc7f7290f5c1a556f6aa99e1f133e433d094",
+          "checked_failure_before_use": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-16229.html",
+        "sha256": "dde552fa864312c0236c17e530318f0ca9f705d66c4fbb13f34421a41e3a00d0"
+      }
+    },
+    {
+      "advisory": "CVE-2019-16230",
+      "disposition": "excluded reported source condition",
+      "reason": "Radeon flip-queue failure frees the CRTC allocation and returns before CRTC registration.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "drivers/gpu/drm/radeon/radeon_display.c",
+          "sha256": "55fae8d1878331d3a89bfd65f9abd1258cf2db15d5cd668c6aeb1c9b4ab31664",
+          "function": "radeon_crtc_init",
+          "function_sha256": "5db49b6e6b706770d183cea0f6b3a2e502992585dabfa01421bd27f03a2e306d",
+          "checked_failure_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "drivers/gpu/drm/radeon/radeon_display.c",
+          "sha256": "a46337809f619c338a6a090e74d12fb5b010e5f34403ffeae6b2bca350027ecb",
+          "function": "radeon_crtc_init",
+          "function_sha256": "0597c16391dae5afcbbd5ff24a5743a1366c4b148c7fa545db935a0ce532ce2f",
+          "checked_failure_before_use": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-16230.html",
+        "sha256": "684bfa29f217c6a9ba574daafa75e04dce292d13bc8317ff912b53f4f0a072b7"
+      }
+    },
+    {
+      "advisory": "CVE-2019-16232",
+      "disposition": "excluded reported source condition",
+      "reason": "Libertas SDIO workqueue failure sets ENOMEM and goes to card cleanup before work initialization.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "drivers/net/wireless/marvell/libertas/if_sdio.c",
+          "sha256": "80f4183edd0f472c8bf77e345d08b9b828a2b7db62435d91db2e81dee09f9e22",
+          "function": "if_sdio_probe",
+          "function_sha256": "a556f75247a101f727abecbe136e849df0fdcd6f4c7ede55c18ca5e58bd05900",
+          "checked_failure_before_use": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "drivers/net/wireless/marvell/libertas/if_sdio.c",
+          "sha256": "e67a98ff4d435dbc048504f7c3bd5e524bd0f694e970779e518b60604af4d466",
+          "function": "if_sdio_probe",
+          "function_sha256": "018c65d14efb0d0fea84c6a5f2bf5073a968175f563d2cdbeb8715b6d4887bf6",
+          "checked_failure_before_use": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-16232.html",
+        "sha256": "524369359b8e51f906b8c173f608d97ea6821f5af1d540d1a2d85fdd305277a0"
+      }
+    }
+  ],
+  "new_source_binding": {
+    "files": [
+      {
+        "file": "drivers/gpu/drm/amd/amdkfd/kfd_interrupt.c",
+        "sha256": "5b749ec470ff639b740eae679befb9c3b50e50eb513e28996d344cc51cdd10e9"
+      },
+      {
+        "file": "drivers/gpu/drm/radeon/radeon_display.c",
+        "sha256": "a46337809f619c338a6a090e74d12fb5b010e5f34403ffeae6b2bca350027ecb"
+      },
+      {
+        "file": "drivers/net/wireless/marvell/libertas/if_sdio.c",
+        "sha256": "e67a98ff4d435dbc048504f7c3bd5e524bd0f694e970779e518b60604af4d466"
+      },
+      {
+        "file": "drivers/tty/vt/consolemap.c",
+        "sha256": "aa40eab1206dd2df168fa61ed2a2d983a2bed42c877f0649440e72a7fd5e7268"
+      },
+      {
+        "file": "drivers/scsi/mpt3sas/mpt3sas_ctl.c",
+        "sha256": "a47f3a9421cdd45857305938d57f07af6e034d55ba29f3d9b9d2ebe10c855436"
+      },
+      {
+        "file": "fs/Kconfig.binfmt",
+        "sha256": "94e922c13950645542c0a8e442a1aff83e0125907f204e0aff15842794e044ca"
+      },
+      {
+        "file": "fs/Makefile",
+        "sha256": "5e8462335c1749e142a7ee484cf4fbca9cc88ff4a6e3a3face705b885dbde074"
+      },
+      {
+        "file": "drivers/spi/spi-gpio.c",
+        "sha256": "3b5a471a1f47e1f478d97666a0688694cd8d9ff5d4583dc67fb1b73ad3f8da5d"
+      },
+      {
+        "file": "include/uapi/sound/compress_offload.h",
+        "sha256": "f44c1dc4b5aaf197109579ef7ff2c039eeb507f2ebc623481ed2a8d348c5344d"
+      }
+    ],
+    "debian_patch_matches": [],
+    "extraction_note": "Initial extraction asserted all ten paths, but old iwlwifi pcie/trans.c path absent in7.3.9 archive; nine files extracted successfully. No finding excluded based on path absence."
+  },
+  "limits": "No fault injection, allocation-failure tests, exploit reproduction or hardware operation. Vendor open records retained; future artifact binding required."
+}

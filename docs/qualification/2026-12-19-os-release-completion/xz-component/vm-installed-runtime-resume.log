@@ -1,0 +1,22 @@
+kmod version 34.2
+-ZSTD +XZ -ZLIB -OPENSSL
+	linux-vdso.so.1 (0x00007fb22ebbb000)
+	liblzma.so.5 => /tmp/plainnvr-xz-qualification.mziimbuh/udeb/usr/lib/x86_64-linux-gnu/liblzma.so.5 (0x00007fb22eb70000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb22e976000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fb22ebbd000)
+{"ordinary_python_checks": ["python-format-1", "python-format-2", "python-raw-lzma2", "python-ordinary-native-bcj", "python-cli-bidirectional"], "pass": true}
+active
+active
+{
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "old_completed_count": 525,
+  "after_completed_count": 531,
+  "recent_segments": 13
+}

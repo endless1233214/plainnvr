@@ -1,0 +1,453 @@
+[
+  {
+    "path": "networking/udhcp/d6_dhcpc.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=networking/udhcp/d6_dhcpc.c&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "4bddbf3e3811d8c5e220385092fe50e7a50b3582",
+        "date": "2026-11-23T17:14:42Z",
+        "subject": "udhcpc[6]: make -b and -n mutually exclusive, last one wins"
+      },
+      {
+        "sha": "0eba9072d84be88c91b62da5e443529bf31e0613",
+        "date": "2026-11-21T23:44:37Z",
+        "subject": "udhcpc6: make requested IP a copy, not a pointer - now without malloc"
+      },
+      {
+        "sha": "41d60c3429ca1dd533ad141cc512a51a926bfe61",
+        "date": "2026-11-21T23:17:10Z",
+        "subject": "udhcpc6: make requested IP a copy, not a pointer"
+      },
+      {
+        "sha": "30bfacdf6a0f8873d7989926b993501a0d1dc7b6",
+        "date": "2026-11-21T22:53:19Z",
+        "subject": "udhcpc6: detect options field overflow when constructing replies"
+      },
+      {
+        "sha": "56e9d36bb64fe508b4d5b9fb01f02bdee6dba792",
+        "date": "2026-11-07T13:05:35Z",
+        "subject": "udhcpc[6]: check minimum packet size after reducing it to ip.tot_len"
+      },
+      {
+        "sha": "15e0ea385dfaf870b1a5d30241e90e83bfdf7bfd",
+        "date": "2026-10-11T13:52:33Z",
+        "subject": "udhcpc6: code shrink by reusing \"deconfig\" code path"
+      },
+      {
+        "sha": "a65bea40f482f0b91d4e382ea9414710c460e4f4",
+        "date": "2026-10-11T01:08:34Z",
+        "subject": "udhcpc6: restart acquisition after a zero valid lifetime"
+      },
+      {
+        "sha": "57c5bba044df638abb2460c9c2d5b7680cc354a7",
+        "date": "2026-10-11T00:41:42Z",
+        "subject": "udhcpc6: send proper Rebind messages"
+      },
+      {
+        "sha": "89032255bb443b763b9c0c661017518eadaafe9c",
+        "date": "2026-10-11T00:36:32Z",
+        "subject": "udhcp: export IPv6 preferred_lifetime to the script"
+      }
+    ]
+  },
+  {
+    "path": "networking/udhcp/dhcpc.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=networking/udhcp/dhcpc.c&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "4bddbf3e3811d8c5e220385092fe50e7a50b3582",
+        "date": "2026-11-23T17:14:42Z",
+        "subject": "udhcpc[6]: make -b and -n mutually exclusive, last one wins"
+      },
+      {
+        "sha": "56e9d36bb64fe508b4d5b9fb01f02bdee6dba792",
+        "date": "2026-11-07T13:05:35Z",
+        "subject": "udhcpc[6]: check minimum packet size after reducing it to ip.tot_len"
+      },
+      {
+        "sha": "8d4ac0d17bbb09db91746b73ca6229b9edb531bf",
+        "date": "2026-10-11T13:52:33Z",
+        "subject": "udhcpc: code shrink by reusing \"deconfig\" code path"
+      },
+      {
+        "sha": "fd1972099f28636b5deea200022b528f3a0bd523",
+        "date": "2026-09-21T10:15:19Z",
+        "subject": "udhcpc: ensure packet.data.cookie exists before we access it"
+      }
+    ]
+  },
+  {
+    "path": "networking/udhcp/packet.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=networking/udhcp/packet.c&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": []
+  },
+  {
+    "path": "libpwdgrp/pwd_grp.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=libpwdgrp/pwd_grp.c&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "c2dec52d37380d27d89827cf01a770f6b3b04e3a",
+        "date": "2026-09-22T00:19:06Z",
+        "subject": "libpwdgrp: tokenizer fix for trailing whitespace removeal."
+      }
+    ]
+  },
+  {
+    "path": "archival/dpkg.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=archival/dpkg.c&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "0b7c16d7d2ca3a8e84865644478728d212a6db4c",
+        "date": "2026-11-26T13:31:06Z",
+        "subject": "dpkg: reject missing operator in dependency version constraint"
+      },
+      {
+        "sha": "f172c0d7d9cbce3c6c754904d4bcae287a5ba009",
+        "date": "2026-11-24T16:40:56Z",
+        "subject": "dpkg: in fill_package_struct(), require that packahe has name and version"
+      },
+      {
+        "sha": "4d30fb707975072835b3352520bd66983721a135",
+        "date": "2026-11-21T16:39:51Z",
+        "subject": "libbb: introduce and use bb_die_corrupted_data()"
+      },
+      {
+        "sha": "aac079e98e19d25ed4274211e8799b64955f67be",
+        "date": "2026-11-20T23:00:14Z",
+        "subject": "dpkg: detect common_node_t::num_of_edges, edge_t::version, hashtable overflow"
+      },
+      {
+        "sha": "9a8357e207d5243f297742fbd5c8696445a9a1b5",
+        "date": "2026-11-20T22:33:55Z",
+        "subject": "dpkg: simplify make_hash(), code shrink"
+      },
+      {
+        "sha": "1361b2d3cc5fbc06fc2c9eab3efeb52e126f73b9",
+        "date": "2026-11-20T22:02:25Z",
+        "subject": "dpkg: code shrink"
+      },
+      {
+        "sha": "61e244e5ee8ba054e8d89def585fb99eb751f4e2",
+        "date": "2026-09-22T14:12:33Z",
+        "subject": "dpkk: stop allowing spaces in NAME: parts. Debian does not do this, it seems"
+      },
+      {
+        "sha": "d5cc94063b2bb5b54fe1021e54600cbcbce6a350",
+        "date": "2026-09-21T23:05:07Z",
+        "subject": "dpkg: fix field handling in write_status_file()"
+      },
+      {
+        "sha": "7a055991de874c63c16a3aa7248ba7dbeac2babd",
+        "date": "2026-09-21T22:48:46Z",
+        "subject": "dpkg: improve --help"
+      },
+      {
+        "sha": "6b366627e137e0cb1d8e43fa1b9d3df06c0621ba",
+        "date": "2026-09-21T21:32:37Z",
+        "subject": "dpkg: remove const from non-pointer variables"
+      },
+      {
+        "sha": "89a2512144cf1e830919a4c476c99b966e9900b9",
+        "date": "2026-09-21T20:33:15Z",
+        "subject": "dpkg: code shrink by improving make_hash() API"
+      },
+      {
+        "sha": "bef7bcf4ce785d148a12810c2bbc4d64666e3a7c",
+        "date": "2026-09-21T20:30:23Z",
+        "subject": "dpkg: improve --help"
+      },
+      {
+        "sha": "21f9c36676634787d60a32dc09a1f1520f93124b",
+        "date": "2026-09-21T15:16:17Z",
+        "subject": "dpkg: avoid strlen in fill_package_struct()"
+      },
+      {
+        "sha": "7c611860df44c2e214579548795cf0c073936d2d",
+        "date": "2026-09-21T15:13:27Z",
+        "subject": "dpkg: deindent read_package_field(), rename variables. No logic changes"
+      },
+      {
+        "sha": "f5a4a02a157e250d28976e2ba4ea61a2fa7eb51f",
+        "date": "2026-09-21T14:59:56Z",
+        "subject": "dpkg: fix cases where read_package_field() returns offset past NUL"
+      },
+      {
+        "sha": "43a9d7d31560ad4e9d6a341207b1aa191cb9b0db",
+        "date": "2026-09-21T14:32:43Z",
+        "subject": "dpkg: reformat code in read_package_field(), exposing why it's buggy"
+      },
+      {
+        "sha": "e2c5cc04206008acc82d28dac4fcb1963e8f0acf",
+        "date": "2026-09-21T14:16:47Z",
+        "subject": "dpkg: free results of read_package_field(), preliminary cleanups in read_package_field()"
+      }
+    ]
+  },
+  {
+    "path": "archival/libarchive",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=archival/libarchive&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "9c79b6b1c7fea130d4bbff20d574b3496a1d9322",
+        "date": "2026-11-27T05:49:03Z",
+        "subject": "libarchive/decompress_unlzma: explain possible further optimization"
+      },
+      {
+        "sha": "9df7fa63c6d46faefef148daa1c4cd77e3542cee",
+        "date": "2026-11-26T12:05:03Z",
+        "subject": "libarchive/decompress_unlzma: rework helpers to avoid pass-by-reference parameters"
+      },
+      {
+        "sha": "012c5e297a4b7b2eb4fad44d4b39e09b65f36029",
+        "date": "2026-11-26T07:46:16Z",
+        "subject": "libarchive/decompress_unlzma: code shrink"
+      },
+      {
+        "sha": "363db53b1a1c770a4705cfa97241113ba05e7eae",
+        "date": "2026-11-26T02:24:53Z",
+        "subject": "libarchive/decompress_unlzma: explain properties byte"
+      },
+      {
+        "sha": "148c7e3f4f80669de6e085a96c82f2956708e985",
+        "date": "2026-11-24T19:24:13Z",
+        "subject": "gunzip: add a test for extra long extra header field"
+      },
+      {
+        "sha": "2d2bd6d2c9bd9ae80ca731f94bd958df3bf2ab36",
+        "date": "2026-11-24T17:46:49Z",
+        "subject": "gzip/gunzip: document header fields, explain our code"
+      },
+      {
+        "sha": "8acee66075146fc88606490ed2b3f4ccd5568c6a",
+        "date": "2026-11-24T14:52:06Z",
+        "subject": "gunzip: support RFC 1952 FEXTRA fields larger than 16 KiB"
+      },
+      {
+        "sha": "b15e51f796f99ba9dcd78d1f6ccea35f30ffba02",
+        "date": "2026-11-24T14:45:03Z",
+        "subject": "gunzip: code shrink check_header_gzip()"
+      },
+      {
+        "sha": "c895324bffebf4648298f5436058e68a4e9f6987",
+        "date": "2026-11-24T14:09:28Z",
+        "subject": "libarchive: x86 window byte copying: fix \"safe for word copy\" jump target"
+      },
+      {
+        "sha": "6bfb712c36cd50a001a36a99023d9d80c70e4745",
+        "date": "2026-11-24T13:57:19Z",
+        "subject": "libarchive: optimize window byte copying for x86"
+      },
+      {
+        "sha": "f39e6edde021a1c8fd8fce186ab4104a365dcd8c",
+        "date": "2026-11-24T10:29:46Z",
+        "subject": "libarchive: code shrink decompress_gunzip"
+      },
+      {
+        "sha": "bb871bded44000b2fb67672bc007970a7170869b",
+        "date": "2026-11-24T10:04:39Z",
+        "subject": "libarchive: code shrink decompress_gunzip"
+      },
+      {
+        "sha": "ce09b4d974e14e888667ce727bf790324f7564c0",
+        "date": "2026-11-24T02:55:44Z",
+        "subject": "libarchive: code shrink decompress_gunzip"
+      },
+      {
+        "sha": "04315959f811a56004acb61b218a7d27ff53f33d",
+        "date": "2026-11-24T00:40:25Z",
+        "subject": "libarchive: code shrink in decompress_gunzip"
+      },
+      {
+        "sha": "2a2d2268c4258cb35bbd7a1c8943de003f6f5981",
+        "date": "2026-11-24T00:14:13Z",
+        "subject": "libarchive: remove double output size counting in decompress_gunzip"
+      },
+      {
+        "sha": "cce923569426d68ae4708834d45027eca9e79586",
+        "date": "2026-11-23T02:31:55Z",
+        "subject": "tar: avoid signed left shift in base-256 getOctal()"
+      },
+      {
+        "sha": "4d30fb707975072835b3352520bd66983721a135",
+        "date": "2026-11-21T16:39:51Z",
+        "subject": "libbb: introduce and use bb_die_corrupted_data()"
+      },
+      {
+        "sha": "b3df05ff7613957d0e3c439c35f2efc6317c2128",
+        "date": "2026-11-21T16:23:37Z",
+        "subject": "unzip: detect integer overflow while walking CDF"
+      },
+      {
+        "sha": "d0f6a39516d86cd9d880e208a3389274c7263fd3",
+        "date": "2026-11-20T16:20:16Z",
+        "subject": "lzop: code shrink"
+      },
+      {
+        "sha": "d86d78679d61fffc4bd3cc89c74628ef984e1eab",
+        "date": "2026-11-20T11:43:16Z",
+        "subject": "lzop: check remaining input bytes before reading match/literal offsets"
+      },
+      {
+        "sha": "32653c392c7fb181a104131c832b32dbbea9f91c",
+        "date": "2026-10-09T14:56:50Z",
+        "subject": "libarchive: comment tweak"
+      },
+      {
+        "sha": "382008b3f07d78e3abbc50d00bb857622dbbfac6",
+        "date": "2026-10-09T14:45:23Z",
+        "subject": "tar: protect against Symlink+Hardlink attack"
+      },
+      {
+        "sha": "5da20102b5db249c76edddd2cf608394a1ad34dc",
+        "date": "2026-10-09T13:09:26Z",
+        "subject": "tar: \"..\" is also an unsafe filename, treat as such"
+      },
+      {
+        "sha": "14f6b6b580a4c5a64029ea77ef4dbeca7ebdfd8f",
+        "date": "2026-10-02T18:35:04Z",
+        "subject": "bunzip2: reject blocks whose run-length count overflows"
+      },
+      {
+        "sha": "7473045ad3504db9b421427a452fd9b146346306",
+        "date": "2026-08-10T04:30:18Z",
+        "subject": "tar: fix verbose output with extract-to-stdout"
+      }
+    ]
+  },
+  {
+    "path": "util-linux/volume_id",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=util-linux/volume_id&since=2026-05-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "a00ac5f13ca1643090c80202e460c69288e0c573",
+        "date": "2026-12-17T21:47:45Z",
+        "subject": "volume_id/fat: fix up one potential arithmetic overflow"
+      },
+      {
+        "sha": "885220d55fa163ecedecb9066966858ce6516706",
+        "date": "2026-12-17T21:27:07Z",
+        "subject": "*: synchronize various FAT field names across applets"
+      },
+      {
+        "sha": "be1724da723a50dfb9c06c05771fbb6c7a971003",
+        "date": "2026-12-15T12:20:38Z",
+        "subject": "mkfs.exfat: extend to support large clusters (no -c CLUSTSIZE option yet)"
+      },
+      {
+        "sha": "394f1002438211793dd23e2dba2ecb36c987eef6",
+        "date": "2026-12-14T15:32:25Z",
+        "subject": "mkfs.exfat: new applet, can create only 512-byte sector, 512-byte cluster filesystems"
+      },
+      {
+        "sha": "eb3e73c1e23aa998c7696d738958cff995ae154e",
+        "date": "2026-12-08T12:19:17Z",
+        "subject": "*: clean up some unicode chars in the source, no code changes"
+      },
+      {
+        "sha": "60e1aa1d62fb6b59c9b3b96ab2b3446c50ef537a",
+        "date": "2026-12-06T09:47:27Z",
+        "subject": "volume_id/exfat: fail detection if FAT count is not 1 or 2"
+      },
+      {
+        "sha": "7d7d29d80e13ea6019b36d88f15d40b7fc88cd3e",
+        "date": "2026-11-22T01:43:14Z",
+        "subject": "volume_id/exfat: add documentation comments"
+      },
+      {
+        "sha": "f96052fb4f0aa8a818f9e525907fcdfd1dce0be4",
+        "date": "2026-11-21T21:55:11Z",
+        "subject": "volume_id/exfat: do not wrap around 32-bit offset when looking for rootdir"
+      },
+      {
+        "sha": "736c303e332f40d106660d92d8078f4406717594",
+        "date": "2026-11-21T21:04:37Z",
+        "subject": "volume_id: clamp exFAT label length and validate sector/cluster shifts"
+      },
+      {
+        "sha": "b9a4e86d7767b812cc09cec653a5eefcb9d8a962",
+        "date": "2026-11-21T20:59:21Z",
+        "subject": "volume_id/fat,ntfs: use good_blocksize_512...() helpers where appropriate"
+      },
+      {
+        "sha": "f783338e5eabe206c9803b5f55a9769358bdf372",
+        "date": "2026-11-21T20:58:22Z",
+        "subject": "volume_id/hfs: robustify"
+      },
+      {
+        "sha": "290c5e7be443b6269ee37879e8c5dfccefc47c66",
+        "date": "2026-11-21T13:23:08Z",
+        "subject": "volume_id: do not discard buffer on short read"
+      },
+      {
+        "sha": "9387a70346e576d0fcc604e203381eecd58eace5",
+        "date": "2026-11-21T12:42:16Z",
+        "subject": "volume_id/ntfs: add a lot of sanity checking"
+      },
+      {
+        "sha": "6a839afdee6e99781306f2130ba1c807ff67cdc1",
+        "date": "2026-11-10T02:25:03Z",
+        "subject": "volume_id/fat: follow kernel example in deciding what is FAT32"
+      },
+      {
+        "sha": "bd8c4f7ce9cc1d425255deca1c6aae0f15db393a",
+        "date": "2026-11-09T23:43:35Z",
+        "subject": "volume_id/fat: decrease maximum valid FAT table size to 0x02000000 sectors"
+      },
+      {
+        "sha": "8015168a75c051a1b67a6ac3fa9f89159ca39efb",
+        "date": "2026-11-09T22:43:17Z",
+        "subject": "Share \"NO NAME    \" string"
+      },
+      {
+        "sha": "d04e804beed681d326a82baa0052c0587882057d",
+        "date": "2026-11-09T11:50:07Z",
+        "subject": "volume_id/fat: in root dir scan, stop at first cluster# larger than FAT size"
+      },
+      {
+        "sha": "0c1060dee10ba9eb141efc3e5266000f3894c508",
+        "date": "2026-11-09T11:37:21Z",
+        "subject": "volume_id/fat: add validity checks for FAT12/16 (rootdir can't have 0 sectors)"
+      },
+      {
+        "sha": "484e887ce61b363453b1a4eea8ec7011d485c3f1",
+        "date": "2026-11-08T20:13:58Z",
+        "subject": "volume_id/fat: avoid rereading of 1st sector - use it when we have it initially"
+      },
+      {
+        "sha": "0338bee40eaa8b7e29f310ef558f44f0180d4271",
+        "date": "2026-11-08T19:54:48Z",
+        "subject": "volume_id/fat: allow FAT partitions with one FAT, tighten some validity checks"
+      },
+      {
+        "sha": "7584233f642f99e5699d6b604f76352fa6e4e39d",
+        "date": "2026-11-08T18:20:57Z",
+        "subject": "volume_id/fat: remove test for non-zero head count in FAT superblock probe."
+      },
+      {
+        "sha": "b7c89c493a889e749d98cd9b7fd55be124639215",
+        "date": "2026-11-08T17:25:22Z",
+        "subject": "volume_id/fat: prevent possible division by zero and crash"
+      },
+      {
+        "sha": "e58cb22366ba13514db0b1fc4ebe039e217e2cb6",
+        "date": "2026-10-18T14:55:01Z",
+        "subject": "volume_id: code shrink"
+      },
+      {
+        "sha": "13562b93512795876aa280e2ee4e2f895322c47d",
+        "date": "2026-09-24T14:20:36Z",
+        "subject": "volume_id: add FAST_FUNCs"
+      },
+      {
+        "sha": "f5c0543fd156eef5ad40e04ae8a68a9f70517317",
+        "date": "2026-09-24T00:21:18Z",
+        "subject": "swaplabel: new applet"
+      },
+      {
+        "sha": "9073c1d15c9953c6f1e39145815fc5dccfa6081c",
+        "date": "2026-09-21T03:34:19Z",
+        "subject": "volume_id/romfs: limit the maximum size of label to VOLUME_ID_LABEL_SIZE"
+      }
+    ]
+  }
+]

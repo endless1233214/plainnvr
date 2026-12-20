@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "advisory": "CVE-2023-23039",
+      "disposition": "excluded compiled feature",
+      "reason": "VCC is not enabled; its Kbuild object is controlled by CONFIG_VCC, whose Kconfig depends on SUN_LDOMS. Debian independently documents this as SPARC64-only.",
+      "checks": [
+        {
+          "version": "6.12.122-1",
+          "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+          "symbol": "VCC",
+          "enabled": false,
+          "makefile": "drivers/tty/Makefile",
+          "makefile_sha256": "bb6ca72a697e897e6ac313aa623826a47fb5f1c9936a8f5d638de2f373694707",
+          "kconfig": "drivers/tty/Kconfig",
+          "kconfig_sha256": "976b9055ac74dfd5c86041e407cd2ccb89978798666f62841371df25edceef32"
+        },
+        {
+          "version": "7.3.9-1",
+          "config_sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800",
+          "symbol": "VCC",
+          "enabled": false,
+          "makefile": "drivers/tty/Makefile",
+          "makefile_sha256": "0b936e3b6e6ee89e94231a3ede210db8f0ed13acdacd4e0a7a2e7582ac42bd97",
+          "kconfig": "drivers/tty/Kconfig",
+          "kconfig_sha256": "ca71d34e3363d0907e8456d874d1cd4487b99498f9e966e73f1593639156f3d0"
+        }
+      ],
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-23039"
+    },
+    {
+      "advisory": "CVE-2019-12455",
+      "disposition": "excluded compiled feature",
+      "reason": "Affected clock object is controlled by CONFIG_CLK_SUNXI_CLOCKS, which is not enabled. Its parent CLK_SUNXI depends on ARM/ARCH_SUNXI or COMPILE_TEST, also not enabled in these amd64 configs.",
+      "checks": [
+        {
+          "version": "6.12.122-1",
+          "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+          "symbol": "CLK_SUNXI_CLOCKS",
+          "enabled": false,
+          "makefile": "drivers/clk/sunxi/Makefile",
+          "makefile_sha256": "535e796586ef5fc317f6bd00c422017262f4f70b1fe05a98ab5cdce93b589b4a",
+          "kconfig": "drivers/clk/sunxi/Kconfig",
+          "kconfig_sha256": "10910a4fa50c8b367081c5fd2497009dd7f985f82eeb191c10850859ec5fe0a9"
+        },
+        {
+          "version": "7.3.9-1",
+          "config_sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800",
+          "symbol": "CLK_SUNXI_CLOCKS",
+          "enabled": false,
+          "makefile": "drivers/clk/sunxi/Makefile",
+          "makefile_sha256": "535e796586ef5fc317f6bd00c422017262f4f70b1fe05a98ab5cdce93b589b4a",
+          "kconfig": "drivers/clk/sunxi/Kconfig",
+          "kconfig_sha256": "26d0f9a3467132d786d4b7256f7f2659c080fb064959bf9b45d8be08f781b4a4"
+        }
+      ],
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12455"
+    }
+  ],
+  "limits": "Scoped compiled-feature exclusions for verified configs; not hardware-absence inference, no feature configuration changes. Reopen for config/architecture changes and bind future artifacts separately."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 6387721920,
+    "reviewer": "github-advanced-security[bot]",
+    "type": "Bot",
+    "state": "COMMENTED",
+    "commit_id": "ddd211e51ae3357b17bd797021db36dffc67dbeb",
+    "submitted_at": "2026-12-17T08:36:31Z",
+    "url": "https://github.com/endless1233214/plainnvr/pull/83#pullrequestreview-6387721920"
+  },
+  {
+    "id": 6392764922,
+    "reviewer": "github-advanced-security[bot]",
+    "type": "Bot",
+    "state": "COMMENTED",
+    "commit_id": "8f2a6020c1a3a19493b6c1e691938974974fcb96",
+    "submitted_at": "2026-12-17T14:01:06Z",
+    "url": "https://github.com/endless1233214/plainnvr/pull/83#pullrequestreview-6392764922"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "version": "156.0.8078.159-1~deb13u1",
+  "architecture": "amd64",
+  "url": "https://buildinfos.debian.net/buildinfo-pool/c/chromium/chromium_156.0.8078.159-1~deb13u1_amd64.buildinfo",
+  "buildinfo_sha256": "f564f3ab733be1691bb0ed883957ed849035ff128ebde9233a33139027f8580f",
+  "buildinfo_bytes": 31644,
+  "buildinfo_signature_verified": false,
+  "expected_signer_fingerprint": "9ADAF829431AB28D8443A36B4F0B7FEB938DEB37",
+  "packages": [
+    {
+      "file": "chromium_156.0.8078.159-1~deb13u1_amd64.deb",
+      "sha256": "b212668f037ca9f5ae8474bfc30c330cd39d81392bcaa5398de36010800eea40",
+      "size": 91746912,
+      "buildinfo_match": true
+    },
+    {
+      "file": "chromium-common_156.0.8078.159-1~deb13u1_amd64.deb",
+      "sha256": "7264f9917907ecb3494f75d4a1b854afe53e5c2727c39dcab7aefa1c8ab6e780",
+      "size": 31680608,
+      "buildinfo_match": true
+    },
+    {
+      "file": "chromium-sandbox_156.0.8078.159-1~deb13u1_amd64.deb",
+      "sha256": "eef7f98e2bb23d8615b922309e4fd508bdc048562ed03c596e70f9e8bf757612",
+      "size": 163924,
+      "buildinfo_match": true
+    }
+  ],
+  "environment": "DEB_BUILD_OPTIONS=\"parallel=6\"\n LANG=\"C.UTF-8\"\n LC_COLLATE=\"C.UTF-8\"\n LC_CTYPE=\"C.UTF-8\"\n SOURCE_DATE_EPOCH=\"1797578437\"",
+  "reproducibility_established": false,
+  "official_compile_flags_obtained": false
+}

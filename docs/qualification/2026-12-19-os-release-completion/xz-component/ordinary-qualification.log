@@ -1,0 +1,31 @@
+XZ_ORDINARY_QUALIFICATION_START
+(Reading database ... 4951 files and directories currently installed.)
+Preparing to unpack .../liblzma5_5.8.1-1+deb13u2+plainnvr1_amd64.deb ...
+Unpacking liblzma5:amd64 (5.8.1-1+deb13u2+plainnvr1) over (5.8.1-1+deb13u1) ...
+Selecting previously unselected package xz-utils.
+Preparing to unpack .../xz-utils_5.8.1-1+deb13u2+plainnvr1_amd64.deb ...
+Unpacking xz-utils (5.8.1-1+deb13u2+plainnvr1) ...
+Setting up liblzma5:amd64 (5.8.1-1+deb13u2+plainnvr1) ...
+Setting up xz-utils (5.8.1-1+deb13u2+plainnvr1) ...
+update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
+liblzma5 5.8.1-1+deb13u2+plainnvr1 amd64
+xz-utils 5.8.1-1+deb13u2+plainnvr1 amd64
+	linux-vdso.so.1 (0x00007ffe6bdb8000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x0000794a02e9e000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000794a02caa000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000794a02ed7000)
+PASS ordinary buffer roundtrip; two completed MT encode lifetimes; stream decode; liblzma=5.8.1
+PASS ordinary buffer roundtrip; two completed MT encode lifetimes; stream decode; liblzma=5.8.1
+PASS bidirectional old/new XZ interoperability payload.txt
+PASS bidirectional old/new XZ interoperability payload.bin
+PASS ordinary native executable BCJ roundtrip with new and old decoders
+PASS ordinary LZMA-alone roundtrip
+dpkg-deb: building package 'plainnvr-xz-fixture' in 'fixture.deb'.
+PASS installed dpkg-deb ordinary XZ archive create/extract
+01040f94d8f0fb2a07ccf21fa37e2de6211c99ffb9e57fa6ec75c5eb5beeb11c  /usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1
+133d08171b67ba0216b26bfd523b91442a91a1a9a253ba016849b85b6f70d088  /usr/bin/xz
+9ee7e83eb915e308b53485acee7eeea6e552cc7c7a0b43de2701436086beb2f2  /qa/udeb/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1
+a6f9f0d31a2ee451cd45e0629ac7a233d2893ec06251442026bfc4ca60f70ec4  ./ordinary-api
+0309439ef7caa87ec369b3c0f71400963f276cc8ce376e29194ab85bd84514cc  ./ordinary-api.c
+XZ_ORDINARY_QUALIFICATION_PASS

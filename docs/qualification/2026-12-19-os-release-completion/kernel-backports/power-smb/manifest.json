@@ -1,0 +1,46 @@
+[
+  {
+    "advisory": "CVE-2026-99380",
+    "upstream": "83d0d5e0ca22233c75daf139ec0063b9d2ff1ac7 via 20261210220440.102109-1-aivanov@corebit.ru",
+    "adaptation": "Exact published 6.1/6.6/6.12 patch; regenerated context only; preserve Protocol-relative offsets and length.",
+    "patch_sha256": "df40b88720035d5dc37c36bc28910a04ba8505542d5d98158ac768e16bf7975f",
+    "files": [
+      {
+        "file": "fs/smb/client/cifssmb.c",
+        "preimage_sha256": "795420a38ef11db3db5da1f2bd783bd31464e5f72a59c43587385044ae914a30",
+        "postimage_sha256": "9e5884854fd0864d82e19a2a759266a162fe7f74b83f5fc7188e66e9d9b5e52b"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99381",
+    "upstream": "531aa4239b0d80d7146b102b98f7aa7da989ccdd via stable 2cf23e25a9bd60d39608a369b917d79c19ad31cf",
+    "adaptation": "Keep released stable Protocol-relative rsp_len correction; use -EINVAL and omit unavailable trace instrumentation as upstream instructs for older branches. Apply after 99380.",
+    "patch_sha256": "159f70df928adaa0c8ca369b67a1c652593734b5b41e858aa089abdd56829aa7",
+    "files": [
+      {
+        "file": "fs/smb/client/cifssmb.c",
+        "preimage_sha256": "9e5884854fd0864d82e19a2a759266a162fe7f74b83f5fc7188e66e9d9b5e52b",
+        "postimage_sha256": "01cd4a8af7611ea65297d951d5ca265e7821e683b0311a075a20a02a046c6c84"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99215",
+    "upstream": "5b4bd13e0552926648a46c2c9a12a24dfaee3715",
+    "adaptation": "Preserve upstream semaphore/callback/unregister logic. Add explicit rwsem include; initialize before device_add. Omit extension-API-only comment/context because .122 has no extensions_sem; helper routing prerequisite already present.",
+    "patch_sha256": "01493efbf4ecc20d9673e88fde304475220f780ab7ec6bfe67a844058a0abae9",
+    "files": [
+      {
+        "file": "drivers/power/supply/power_supply_core.c",
+        "preimage_sha256": "1aa3bc3701587b5d61e5f356097a9a31191138489931acb2f8717b7723c4d775",
+        "postimage_sha256": "d337607ebfea45547dc8493d05ebeaeb8e5ada4c6a45b34502e51169ba39179b"
+      },
+      {
+        "file": "include/linux/power_supply.h",
+        "preimage_sha256": "f1682f84d52c510faf10adc2ec6b2b0cd777908dd62e0d57471516c0c5e02f9e",
+        "postimage_sha256": "20aab1ffe4be2bfc9e5858acdee766f7ecdd32cde64cacd30d70be9835c915c1"
+      }
+    ]
+  }
+]

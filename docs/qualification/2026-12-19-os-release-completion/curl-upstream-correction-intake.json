@@ -1,0 +1,90 @@
+[
+  {
+    "advisory": "CVE-2026-111950",
+    "url": "https://github.com/curl/curl/commit/5d4eaac8f222643a1a59f3567e0e58498388d4fe.patch",
+    "resolved_commit": "5d4eaac8f222643a1a59f3567e0e58498388d4fe",
+    "download_sha256": "4393648d9f1ddf3daab19fc656d9483f6746bd580b7920dca04f7f71b6fa9000",
+    "retained_production_sha256": "3968318531625ae4ad8ea734cae4b768a515ade58095b832b11f72f22be9b52f",
+    "paths": [
+      "lib/vtls/vtls_scache.c"
+    ]
+  },
+  {
+    "advisory": "CVE-2026-111954",
+    "url": "https://github.com/curl/curl/commit/acf8a65be79d0757f592f33662aea0d272b744f0.patch",
+    "resolved_commit": "acf8a65be79d0757f592f33662aea0d272b744f0",
+    "download_sha256": "6e3eba3509f96385ddc1ed7bd110ed8d6d4849092c86cb47a23ab0d00c2688da",
+    "retained_production_sha256": "f0aa0e864b43ad072f7f46a2755da9f3c225bbbc4862fb671bb0bb6d4befce91",
+    "paths": [
+      "lib/transfer.c"
+    ]
+  },
+  {
+    "advisory": "CVE-2026-86414",
+    "url": "https://github.com/curl/curl/commit/2956af6c7451029fb12c12f8166.patch",
+    "resolved_commit": "2956af6c7451029fb12c12f8166dff211f930d52",
+    "download_sha256": "17c92e371a5c992003e14900f5f0aa1139211f531f012baa9760faf4c6a40c47",
+    "retained_production_sha256": "6ae0815e74fba2775b1090c0986f7e87886c9fa76d3b0d47071c2d6e7696d4df",
+    "paths": [
+      "lib/cf-h1-proxy.c",
+      "lib/http_proxy.c"
+    ]
+  },
+  {
+    "advisory": "CVE-2026-8926",
+    "url": "https://github.com/curl/curl/commit/4ae1d7cc2643e47.patch",
+    "resolved_commit": "4ae1d7cc2643e4773a136395f12bc02fc6867854",
+    "download_sha256": "7a71792bbf3d27daca17b41ff2e33a12dd0e9cea4c49e2b957eef21503a9b28c",
+    "retained_production_sha256": "463a4f89ad700de743569cb751888ddf185785a4b4fa0ac3e952f0a00db71428",
+    "paths": [
+      "lib/netrc.c",
+      "lib/netrc.h",
+      "lib/url.c"
+    ]
+  },
+  {
+    "advisory": "CVE-2026-8932",
+    "url": "https://github.com/curl/curl/commit/7541ae569d82fb308a5e2d94.patch",
+    "resolved_commit": "7541ae569d82fb308a5e2d94916027da4fa3ba3e",
+    "download_sha256": "5c81b452b748796d2c4a7977b1c8228e2a4402683af4e4dba98d9aee2f87ee07",
+    "retained_production_sha256": "14ffbd850ea57d8f05d76f89c7a48238690a85efa443e23baa5aca6e7f8c7b94",
+    "paths": [
+      "lib/ldap.c",
+      "lib/urldata.h",
+      "lib/vssh/libssh.c",
+      "lib/vssh/libssh2.c",
+      "lib/vtls/gtls.c",
+      "lib/vtls/mbedtls.c",
+      "lib/vtls/openssl.c",
+      "lib/vtls/rustls.c",
+      "lib/vtls/schannel.c",
+      "lib/vtls/vtls.c",
+      "lib/vtls/vtls_scache.c",
+      "lib/vtls/vtls_scache.h",
+      "lib/vtls/wolfssl.c"
+    ]
+  },
+  {
+    "advisory": "CVE-2026-94266",
+    "url": "https://github.com/curl/curl/commit/7a6bd027d0de2b6857472d35d.patch",
+    "resolved_commit": "7a6bd027d0de2b6857472d35da090ef60cc29f19",
+    "download_sha256": "3a97eb4b29dab589f9d4495e3d3ed75f526fad8c3874d1d98c76a280cdffcea2",
+    "retained_production_sha256": "75598a997116dadd9b3a2bc788cd08b372fb28604c77bce82ad9b93e6aa798f0",
+    "paths": [
+      "lib/getinfo.c",
+      "lib/transfer.c",
+      "lib/url.c",
+      "lib/urldata.h"
+    ]
+  },
+  {
+    "url": "https://curl.se/download/curl-8.24.0.tar.xz",
+    "file": "curl-8.24.0.tar.xz",
+    "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+  },
+  {
+    "url": "https://curl.se/download/curl-8.24.0.tar.xz.asc",
+    "file": "curl-8.24.0.tar.xz.asc",
+    "sha256": "a015edb44530b3ddd28e32aeb4db316bf37e075a0d0cda32e9d3be0849a6b8d9"
+  }
+]

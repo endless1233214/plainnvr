@@ -1,0 +1,97 @@
+{
+  "status": "exact runtime package ordinary VM integration passed; successor build not performed",
+  "completed_utc": "2026-12-20T11:43:23.915998+00:00",
+  "package": "libcurl3t64-gnutls 8.14.1-2+deb13u7+plainnvr2 amd64",
+  "package_sha256": "3ac54b915144e1773026a748d20dfc75c1f85ba6387621a259b3e3f30e3e473a",
+  "installed_library_sha256": "affc3fc1808eb51ab019689aa0040b72f38795fc6d37f567b8821bd988676746",
+  "only_runtime_package_changed": true,
+  "ordinary_check_count": 20,
+  "rauc_status": "passed; service maps new runtime",
+  "cfitsio": "ordinary local valid primary HDU open/type/close passed; actual process mapped new curl runtime",
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "before_completed_recordings": 606,
+  "after_completed_recordings": 610,
+  "recent_segments": 13,
+  "backend_http": 200,
+  "sandboxed_renderer_count": 3,
+  "old_deleted_curl_mappings": 0,
+  "backend_or_kiosk_restarted": false,
+  "normal_kiosk_preserved": true,
+  "raw_receipts": [
+    {
+      "file": "after.json",
+      "sha256": "56e4a1cb0b91e2ceb7fa037ce29b9ce951c2aa09500829c6aad9d4d06de3a9c2"
+    },
+    {
+      "file": "before.json",
+      "sha256": "f49e005151c968b4a4afb99f3281d62a2c3a90e43bd9e8c190f564fead7c139e"
+    },
+    {
+      "file": "finish.log",
+      "sha256": "d8c222cd1616bb5fa3f74b7897e8f9afb4c1eb5c2d7e1d701053a0d0fdd080b8"
+    },
+    {
+      "file": "install.log",
+      "sha256": "f5a11db2342e04e5a22b7813a349213b44fe4c7741ec384c435dcee7e897256c"
+    },
+    {
+      "file": "ordinary-client",
+      "sha256": "5678296550ee312f3607421a91d193e0a3fd444f4b4163c4926e59b15b6e665f"
+    },
+    {
+      "file": "ordinary-fixtures.py",
+      "sha256": "147ce827522e13b357cef0b170cf0452b5216b84a8fdeaf874bf3fa47e23781f"
+    },
+    {
+      "file": "ordinary-protocol-client",
+      "sha256": "011c1a3a25d2d8f250fdabadb985d8ff28dfc515c465863e9d65e2ba6ddfadfa"
+    },
+    {
+      "file": "ordinary-protocol-fixtures.py",
+      "sha256": "0a079b9ef355eb9a9676f9bccd8232e45215b286e21aa50677f6ff88f73b77f9"
+    },
+    {
+      "file": "packages-after.txt",
+      "sha256": "13de4576130e5e19a9476133bd120b55b722e103b81e45383a1ea5b798ddf145"
+    },
+    {
+      "file": "packages-before.txt",
+      "sha256": "711733d5933931f1785563675dd426e088b78c02215cda4a74c1dbc810986eca"
+    },
+    {
+      "file": "preserve.py",
+      "sha256": "00fd21c23e77be080ef99d87dba1de73dd24481101518199e610f95ddfc562ec"
+    },
+    {
+      "file": "rauc-status.json",
+      "sha256": "99d6578a3fd25d1fd10bde80bbb959a4f29e5e3f79420e7767774b14fbe0664f"
+    },
+    {
+      "file": "rauc-status.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limitations": [
+    "Live disposable R26-based qualification environment, not a newly built release artifact",
+    "No end-to-end remote RAUC install or changed boot-slot test in this component pass",
+    "No HTTP/2 proxy transfer fixture; production source reviewed separately",
+    "CFITSIO local valid input only, not acceptance of its separate HTTPS fallback",
+    "No physical camera, fault/security reproduction, production change or risk acceptance",
+    "Active OS package lock unchanged; protected release gates remain"
+  ],
+  "subsequent_pin_integration": {
+    "package_only": "libcurl3t64-gnutls",
+    "version": "8.14.1-2+deb13u7+plainnvr2",
+    "sha256": "3ac54b915144e1773026a748d20dfc75c1f85ba6387621a259b3e3f30e3e473a",
+    "generic_stage_offline_pass": true,
+    "receipt_sha256": "e149676effe7fd01aad4280f2478426511f49bd3e06bfff6daf1e65d1de90d04",
+    "scope": "one-row projection and real artifact; successor-wide pool verification still pending"
+  }
+}

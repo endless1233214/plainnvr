@@ -1,0 +1,67 @@
+{
+  "baseline": "2.1.11-1+deb13u2",
+  "corrections": [
+    "CVE-2026-44943",
+    "CVE-2026-18724"
+  ],
+  "patch_sha256": "2c77d0a7c03f64b4f1578dbdc8639524e12e56eafa7bf5b664633ebfe4ce5f9e",
+  "upstream": [
+    {
+      "upstream_commit": "668ca1df9c9a1e9bdd5c999ae1d67c9c8909237e",
+      "provider_verified": true,
+      "patch_sha256": "8d0fc4abd6ec882abaec5fcaa3be6c033e658a75e362b481b75ba33ec548278f",
+      "files": [
+        "usr/discovery.c",
+        "usr/initiator.h",
+        "usr/initiator_common.c",
+        "usr/iscsiadm.c",
+        "usr/iscsistart.c"
+      ],
+      "apply": "patching file usr/discovery.c\npatching file usr/initiator.h\nHunk #2 succeeded at 412 (offset -1 lines).\npatching file usr/initiator_common.c\npatching file usr/iscsiadm.c\npatching file usr/iscsistart.c\n"
+    },
+    {
+      "upstream_commit": "0bdc1ab6718215e67a4acff1e711fc8c6693cff4",
+      "provider_verified": true,
+      "patch_sha256": "9cea4f6e4c7e863296dfb5cbae25a981a9aba4840c8b3a06e9e37abe8e32d565",
+      "files": [
+        "usr/idbm.c"
+      ],
+      "apply": "patching file usr/idbm.c\nHunk #1 succeeded at 1243 (offset -5 lines).\nHunk #2 succeeded at 1275 (offset -5 lines).\n"
+    }
+  ],
+  "postimages": [
+    {
+      "path": "usr/discovery.c",
+      "sha256": "bcb86a1228d66a06c6c2fa431639792f1f4f435f9aee1790446c7db02e740781",
+      "matches_maintained_2_1_13": false
+    },
+    {
+      "path": "usr/idbm.c",
+      "sha256": "05237ec02addec6243a579253e9d48b9abd6e2e8f95e7dd6d9de63b8a469f4a6",
+      "matches_maintained_2_1_13": false
+    },
+    {
+      "path": "usr/initiator.h",
+      "sha256": "42f8dff22a597d19efb9daddb4ce1c7ba94a82fb45098d215cda21aeb38819d1",
+      "matches_maintained_2_1_13": false
+    },
+    {
+      "path": "usr/initiator_common.c",
+      "sha256": "2d1b9578b5883e3c767be0dbd443ebe9f44813013fda115100fddccab8587b6e",
+      "matches_maintained_2_1_13": false
+    },
+    {
+      "path": "usr/iscsiadm.c",
+      "sha256": "122ddadba435b01b332bfa0ffd9f4cacfae23f46e957431b2e3b739b9ad5b946",
+      "matches_maintained_2_1_13": false
+    },
+    {
+      "path": "usr/iscsistart.c",
+      "sha256": "a55e6a468abb39a3edcc30636664832c2f1abdc80d9cef9c0158855f75cbf72e",
+      "matches_maintained_2_1_13": false
+    }
+  ],
+  "status": "production-only composition, no build or tests yet",
+  "scope": "No iscsiuio component is shipped. Maintained forky udeb requires libc2.43 and libcrypto3.6.4, so cannot be substituted into current installer.",
+  "maintained_typing_followup": "const unsigned char pointer/cast matches maintained2.1.13; independently requested before compilation"
+}

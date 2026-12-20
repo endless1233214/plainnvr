@@ -1,0 +1,169 @@
+--- a/usr/discovery.c
++++ b/usr/discovery.c
+@@ -137,7 +137,9 @@
+ 	uint32_t status;
+ 	int rc;
+ 
++
+ 	isns_config.ic_security = 0;
++
+ 	source = isns_source_create_iscsi(iname);
+ 	if (!source)
+ 		return ISCSI_ERR_NOMEM;
+@@ -215,6 +217,11 @@
+ 			continue;
+ 		}
+ 
++		if (!iqn_name_valid(pg_tgt)) {
++			log_error("iSNS discovery Target Name invalid: ignoring it");
++			continue;
++		}
++
+ 		if (!isns_object_get_ipaddr(obj, ISNS_TAG_PG_PORTAL_IP_ADDR,
+ 					    &in_addr)) {
+ 			log_debug(1, "Missing addr");
+@@ -292,6 +299,11 @@
+ 
+ 	log_debug(1, "trying to %s %s with iSNS server.",
+ 		  op_reg ? "register" : "deregister", iname);
++
++	if (!iqn_name_valid(iname)) {
++		log_error("iSNS initiatorname invalid: ignoring it");
++		return ISCSI_ERR_INVAL;
++	}
+ 
+ 	source = isns_source_create_iscsi(iname);
+ 	if (!source)
+@@ -612,6 +624,12 @@
+ 		log_error("TargetName %s too long, ignoring", name);
+ 		return 0;
+ 	}
++
++	if (!iqn_name_valid(name)) {
++		log_error("Discovery TargetName invalid, ignoring");
++		return 0;
++	}
++
+ 	text = name + length;
+ 
+ 	/* skip NULs after the name */
+--- a/usr/idbm.c
++++ b/usr/idbm.c
+@@ -1243,7 +1243,12 @@
+ 		/* parse name */
+ 		i=0; nl = line; *name = 0;
+ 		while (*nl && !isspace(c = *nl) && *nl != '=') {
+-			*(name+i) = *nl; i++; nl++;
++			if (i >= NAME_MAXVAL - 1) {
++				log_warning("Config file line %d key too long.",
++					    line_number);
++				break;
++			}
++			name[i++] = *nl++;
+ 		}
+ 		if (!*nl) {
+ 			log_warning("Config file line %d does not have value",
+@@ -1270,7 +1275,12 @@
+ 		/* parse value */
+ 		i=0; *value = 0;
+ 		while (*nl) {
+-			*(value+i) = *nl; i++; nl++;
++			if (i >= VALUE_MAXVAL - 1) {
++				log_warning("Config file line %d value too long.",
++					    line_number);
++				break;
++			}
++			value[i++] = *nl++;
+ 		}
+ 		*(value+i) = 0;
+ 
+--- a/usr/initiator.h
++++ b/usr/initiator.h
+@@ -21,6 +21,7 @@
+ #define INITIATOR_H
+ 
+ #include <stdint.h>
++#include <stdbool.h>
+ #include <net/if.h>
+ #include <sys/time.h>
+ 
+@@ -411,4 +412,6 @@
+ extern void iscsi_session_init_params(struct iscsi_session *session);
+ 
+ extern int session_in_use(int sid);
++
++extern bool iqn_name_valid(const char *name);
+ #endif /* INITIATOR_H */
+--- a/usr/initiator_common.c
++++ b/usr/initiator_common.c
+@@ -24,6 +24,7 @@
+ #include <stdlib.h>
+ #include <errno.h>
+ #include <dirent.h>
++#include <stdbool.h>
+ #include <libmount/libmount.h>
+ 
+ #include "iface.h"
+@@ -749,3 +750,35 @@
+ 	}
+ 	return 0;
+ }
++
++/**
++ * @brief iqn_name_valid -- return whether or not the supplied
++ * IQN name valid
++ *
++ * @details Checks for invalid characters, using RFC 3722,
++ * section 6.2, "Currently Prohibited ASCII Characters"
++ *
++ * @param name the IQN name we are checking
++ * @return true iff the whole name (string) has valid
++ * charaters
++ */
++bool
++iqn_name_valid(const char *name)
++{
++	const unsigned char *cp;
++
++	/* ensure no invalid characters */
++	for (cp = (const unsigned char *)name; *cp != '\0'; cp++)
++		if ((*cp <= '\x2c') ||
++		    (*cp == '\x2f') ||
++		    ((*cp >= '\x3b') && (*cp <= '\x40')) ||
++		    ((*cp >= '\x5b') && (*cp <= '\x60')) ||
++		    (*cp >= '\x7b')) {
++			log_debug(8, "IQN name is invalid: \"%s\" (char: '%#02x')",
++				  name, *cp);
++			return false;
++		}
++
++	log_debug(8, "IQN name has all valid characters: \"%s\"", name);
++	return true;
++}
+--- a/usr/iscsiadm.c
++++ b/usr/iscsiadm.c
+@@ -1165,6 +1165,10 @@
+ 	if (op & OP_NEW || op & OP_UPDATE) {
+ 		/* now add/update records */
+ 		list_for_each_entry(new_rec, rec_list, list) {
++			if (!iqn_name_valid(new_rec->name)) {
++				log_error("FW discovery Target Name invalid: ignoring it");
++				continue;
++			}
+ 			rc = idbm_add_node(new_rec, drec, op & OP_UPDATE);
+ 			if (rc)
+ 				log_error("Could not add/update "
+--- a/usr/iscsistart.c
++++ b/usr/iscsistart.c
+@@ -403,7 +403,10 @@
+ 		case 't':
+ 			check_str_param_len(optarg, TARGET_NAME_MAXLEN,
+ 					    "targetname");
+-			strlcpy(config_rec.name, optarg, TARGET_NAME_MAXLEN);
++			if (!iqn_name_valid(optarg))
++				log_error("iscsistart Target Name invalid: ignoring");
++			else
++				strlcpy(config_rec.name, optarg, TARGET_NAME_MAXLEN);
+ 			break;
+ 		case 'g':
+ 			config_rec.tpgt = atoi(optarg);

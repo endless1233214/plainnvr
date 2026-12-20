@@ -1,0 +1,51 @@
+{
+  "browser": "156.0.8078.159",
+  "partial": true,
+  "checks": [
+    {
+      "name": "MSE live decoding and clock progression",
+      "pass": true
+    },
+    {
+      "name": "CSP blocks injected inline script",
+      "pass": true
+    },
+    {
+      "name": "WebRTC decoded-frame progression",
+      "pass": true,
+      "initial": [
+        {
+          "bytesReceived": 7177,
+          "packetsReceived": 7,
+          "framesDecoded": 0
+        }
+      ],
+      "final": [
+        {
+          "bytesReceived": 68377,
+          "packetsReceived": 69,
+          "framesDecoded": 6
+        }
+      ]
+    },
+    {
+      "name": "Authenticated recording playback and seeking",
+      "pass": true,
+      "width": 320,
+      "duration": 11.0613,
+      "seek": 2.00722
+    },
+    {
+      "name": "Managed navigation denied https://example.invalid/",
+      "pass": true
+    },
+    {
+      "name": "Managed navigation denied file:///etc/passwd",
+      "pass": true
+    }
+  ],
+  "failure": {
+    "stage": "navigation",
+    "message": "page.bringToFront: Target page, context or browser has been closed"
+  }
+}

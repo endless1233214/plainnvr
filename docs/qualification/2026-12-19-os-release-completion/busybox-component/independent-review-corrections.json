@@ -1,0 +1,5 @@
+{
+  "dpkg": "Maintained follow-up61e244 removes pre-colon value_start read; explicit initialization0 additionally replaces self-initialization. All valid field data are assigned at colon before used.",
+  "dhcp": "Retain independent physical-header-availability check before reading declared length, and existing post-clamp complete-message check afterward. No malformed network tests performed.",
+  "scope": "Focused defensive composition corrections identified by parent independent source review; ordinary validation remains pending."
+}

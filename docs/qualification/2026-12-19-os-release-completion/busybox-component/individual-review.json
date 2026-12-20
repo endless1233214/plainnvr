@@ -1,0 +1,342 @@
+[
+  {
+    "advisory": "CVE-2018-1000500",
+    "feature": "wget certificate verification",
+    "component_state": "correction/integration hold",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: wget/TLS disabled",
+    "evidence_and_route": "OpenSSL helper verifies certificates, but internal fallback/FTPS remain. Maintained Alpine verified-TLS helper available; Debian packaging/initramfs integration not prepared.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2018-1000500"
+  },
+  {
+    "advisory": "CVE-2023-39810",
+    "feature": "cpio/archive extraction",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: CPIO/RPM/RPM2CPIO disabled; Kbuild omits get_header_cpio",
+    "evidence_and_route": "upstream9a879 + enabled FEATURE_PATH_TRAVERSAL_PROTECTION; shared source prerequisite3fb6",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-39810"
+  },
+  {
+    "advisory": "CVE-2023-42366",
+    "feature": "awk lexer",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "authenticated Debian awk.c patch",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-42366"
+  },
+  {
+    "advisory": "CVE-2024-58251",
+    "feature": "netstat output",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "reuse existing installer-only exclusion; not reinvestigated",
+    "evidence_and_route": "authenticated Debian netstat sanitization",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-58251"
+  },
+  {
+    "advisory": "CVE-2025-46394",
+    "feature": "archive listing",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "complete header_list/header_verbose_list match authenticated Debian1.38 source",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2025-46394"
+  },
+  {
+    "advisory": "CVE-2025-60876",
+    "feature": "wget URL parsing",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "reuse existing installer-only exclusion; not reinvestigated",
+    "evidence_and_route": "authenticated Debian wget correction",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2025-60876"
+  },
+  {
+    "advisory": "CVE-2026-108119",
+    "feature": "deferred archive links",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer5da201 +382008; independent technical composition review completed",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-108119"
+  },
+  {
+    "advisory": "CVE-2026-124737",
+    "feature": "TFTP custom-block fallback",
+    "component_state": "correction/integration hold",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "Applet and block-size feature enabled; no qualified maintained correction identified in inspected history. No normal appliance caller identified; operator invocation remains possible.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124737"
+  },
+  {
+    "advisory": "CVE-2026-124740",
+    "feature": "DHCPv6 requested address lifetime",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer41d60/0eba final owned-address copy ported to existing ipv6_buf",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124740"
+  },
+  {
+    "advisory": "CVE-2026-124741",
+    "feature": "DHCPv6 outgoing option bounds",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer30bfac bounds; adapted older always-RENEW signature, no new -m/rebind behavior",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124741"
+  },
+  {
+    "advisory": "CVE-2026-124742",
+    "feature": "FAT volume probe",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: VOLUMEID disabled; mount-label and findfs/blkid probe paths absent",
+    "evidence_and_route": "maintainerb7c89 division guard",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124742"
+  },
+  {
+    "advisory": "CVE-2026-124743",
+    "feature": "HFS volume probe",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: VOLUMEID disabled",
+    "evidence_and_route": "maintainerf78333 production correction; context-only prototype adaptation",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124743"
+  },
+  {
+    "advisory": "CVE-2026-124744",
+    "feature": "CPIO hardlink targets",
+    "component_state": "correction/integration hold",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: CPIO/RPM/RPM2CPIO disabled; Kbuild omits get_header_cpio",
+    "evidence_and_route": "Maintainer archive path fixes do not establish CPIO hardlink-target correction. Retain open runtime/boot/offline scope.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124744"
+  },
+  {
+    "advisory": "CVE-2026-124745",
+    "feature": "deferred archive hardlinks",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer5da201 +382008; independent technical composition review completed",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124745"
+  },
+  {
+    "advisory": "CVE-2026-124746",
+    "feature": "volume buffer boundary arithmetic",
+    "component_state": "correction/integration hold",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: VOLUMEID disabled",
+    "evidence_and_route": "Root volume probes compiled. Later small-device compatibility changes do not fix the specified arithmetic and were removed from proposed patch.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124746"
+  },
+  {
+    "advisory": "CVE-2026-124747",
+    "feature": "wget FTP resume",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "reuse existing installer-only exclusion; not reinvestigated",
+    "evidence_and_route": "Alpine3.23 maintained0045 patch bound to immutable source commit and APKBUILD hash",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-124747"
+  },
+  {
+    "advisory": "CVE-2026-26157",
+    "feature": "archive path validation",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer3fb6 with9a879 prerequisite and enabled path protection",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-26157"
+  },
+  {
+    "advisory": "CVE-2026-26158",
+    "feature": "archive link-name validation",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer3fb6 with9a879 prerequisite and enabled path protection",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-26158"
+  },
+  {
+    "advisory": "CVE-2026-29004",
+    "feature": "DHCPv6 DNS option allocation",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer42202 andd368f; both required",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-29004"
+  },
+  {
+    "advisory": "CVE-2026-38752",
+    "feature": "awk evaluation depth",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "authenticated Debian correction",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-38752"
+  },
+  {
+    "advisory": "CVE-2026-38753",
+    "feature": "awk substitution lifetime",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "authenticated Debian correction",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-38753"
+  },
+  {
+    "advisory": "CVE-2026-38754",
+    "feature": "ash expansion cleanup",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "authenticated Debian correction; only blank-line context adapted",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-38754"
+  },
+  {
+    "advisory": "CVE-2026-38755",
+    "feature": "ash function depth",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "authenticated Debian correction; only INT_ON context spelling adapted",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-38755"
+  },
+  {
+    "advisory": "CVE-2026-76014",
+    "feature": "wget timeout parsing",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "reuse existing installer-only exclusion; not reinvestigated",
+    "evidence_and_route": "scoped wget production hunk from maintainer83a40; other bundled edits excluded",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-76014"
+  },
+  {
+    "advisory": "CVE-2026-88830",
+    "feature": "TLS server ClientKeyExchange",
+    "component_state": "specified-path exclusion proposed; vendor remains open",
+    "root_installed_offline": "specified TLS server path absent; client arithmetic not assessed or declared safe",
+    "installer_gtk_text": "scoped exclusion supported: TLS disabled",
+    "evidence_and_route": "Specified server entry point absent in exact1.37 source; server implementation introduced in1.38. Scope exclusion proposed for specified server path only, not a cryptographic safety assessment.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88830"
+  },
+  {
+    "advisory": "CVE-2026-88832",
+    "feature": "ROMFS volume label",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: VOLUMEID disabled",
+    "evidence_and_route": "maintainer9073c label-bound correction",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88832"
+  },
+  {
+    "advisory": "CVE-2026-88833",
+    "feature": "DHCPv4 packet sizing",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainerfd197 prerequisite and56e9d check",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88833"
+  },
+  {
+    "advisory": "CVE-2026-88835",
+    "feature": "dpkg package-field parser",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "reuse existing installer-only exclusion; not reinvestigated",
+    "evidence_and_route": "maintainer e2c5,43a9,f5a4,7c611,21f9 narrow prerequisite chain; maintained 61e244 follow-up and explicit cursor initialization included",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88835"
+  },
+  {
+    "advisory": "CVE-2026-88838",
+    "feature": "non-root mount policy bypass",
+    "component_state": "specified-path exclusion proposed; vendor remains open",
+    "root_installed_offline": "no setuid bit/file capability; requires unchanged privilege boundary",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "Both exact shipped binaries mode0755; root binary has no file capability. No setuid privilege transition provided by shipped BusyBox; exclusion is conditional on unchanged privileges, not a source fix.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88838"
+  },
+  {
+    "advisory": "CVE-2026-88839",
+    "feature": "internal passwd/group tokenizer",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "scoped exclusion supported: USE_BB_PWD_GRP disabled; actual root binary imports glibc passwd/group APIs; installer remains affected",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainerc2dec tokenizer correction",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88839"
+  },
+  {
+    "advisory": "CVE-2026-88841",
+    "feature": "dpkg status cursor",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: DPKG disabled",
+    "evidence_and_route": "Red Hat2539987 supplies missing summary; maintainerd5cc940",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88841"
+  },
+  {
+    "advisory": "CVE-2026-88842",
+    "feature": "dpkg status preservation",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "reuse existing installer-only exclusion; not reinvestigated",
+    "evidence_and_route": "maintainerd5cc940",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88842"
+  },
+  {
+    "advisory": "CVE-2026-90954",
+    "feature": "dpkg-deb nested archive link ordering",
+    "component_state": "correction/integration hold",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "scoped exclusion supported: DPKG/DPKG_DEB disabled; exact shared ar subarchive block compiled out",
+    "evidence_and_route": "Exact source per-member link flush remains in ENABLE_DPKG||ENABLE_DPKG_DEB block. Runtime enabled; no maintained correction found in inspected history.",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-90954"
+  },
+  {
+    "advisory": "CVE-2026-92205",
+    "feature": "archive extraction links",
+    "component_state": "component backport built and ordinary compatibility qualified; successor artifact binding pending",
+    "root_installed_offline": "compiled runtime path; exact supported caller/reachability limits retained",
+    "installer_gtk_text": "present or shared enabled path; no absent-applet exclusion",
+    "evidence_and_route": "maintainer3fb6/5da201/382008 plus maintained Alpine O_NOFOLLOW guard; production composition reviewed, successor advisory binding pending",
+    "vendor_status": "open for frozen baseline; custom component backport does not change vendor status or frozen artifact",
+    "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-92205"
+  }
+]

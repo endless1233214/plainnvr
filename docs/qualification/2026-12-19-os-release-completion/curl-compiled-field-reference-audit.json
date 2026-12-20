@@ -1,0 +1,1391 @@
+{
+  "references": [
+    {
+      "backend": "build",
+      "path": "urldata.h",
+      "line": 270,
+      "text": "char *cert_type;       /* format for certificate (default: PEM) */"
+    },
+    {
+      "backend": "build",
+      "path": "urldata.h",
+      "line": 272,
+      "text": "char *key_type;        /* format for private key (default: PEM) */"
+    },
+    {
+      "backend": "build",
+      "path": "urldata.h",
+      "line": 273,
+      "text": "char *key_passwd;      /* plain text private key password */"
+    },
+    {
+      "backend": "build",
+      "path": "urldata.h",
+      "line": 277,
+      "text": "struct curl_blob *key_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "ldap.c",
+      "line": 395,
+      "text": "if((data->set.ssl.primary.cert_type) &&"
+    },
+    {
+      "backend": "build",
+      "path": "ldap.c",
+      "line": 396,
+      "text": "(!strcasecompare(data->set.ssl.primary.cert_type, \"PEM\"))) {"
+    },
+    {
+      "backend": "build",
+      "path": "vssh/libssh2.c",
+      "line": 1306,
+      "text": "sshc->passphrase = data->set.ssl.primary.key_passwd;"
+    },
+    {
+      "backend": "build",
+      "path": "vssh/libssh.c",
+      "line": 732,
+      "text": "if(sshc->pubkey && !data->set.ssl.primary.key_passwd) {"
+    },
+    {
+      "backend": "build",
+      "path": "vssh/libssh.c",
+      "line": 746,
+      "text": "data->set.ssl.primary.key_passwd, NULL,"
+    },
+    {
+      "backend": "build",
+      "path": "vssh/libssh.c",
+      "line": 759,
+      "text": "data->set.ssl.primary.key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/bearssl.c",
+      "line": 212,
+      "text": "switch(pkey->key_type) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/bearssl.c",
+      "line": 232,
+      "text": "switch(pkey->key_type) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/schannel.c",
+      "line": 600,
+      "text": "if((fInCert || blob) && (data->set.ssl.primary.cert_type) &&"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/schannel.c",
+      "line": 601,
+      "text": "(!strcasecompare(data->set.ssl.primary.cert_type, \"P12\"))) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/schannel.c",
+      "line": 651,
+      "text": "if(data->set.ssl.primary.key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/schannel.c",
+      "line": 652,
+      "text": "pwd_len = strlen(data->set.ssl.primary.key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/schannel.c",
+      "line": 658,
+      "text": "data->set.ssl.primary.key_passwd,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1124,
+      "text": "int type, const char *key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1141,
+      "text": "passwd_callback, CURL_UNCONST(key_passwd));"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1161,
+      "text": "int type, const char *key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1171,
+      "text": "CURL_UNCONST(key_passwd));"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1189,
+      "text": "const char *key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1200,
+      "text": "passwd_callback, CURL_UNCONST(key_passwd));"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1219,
+      "text": "CURL_UNCONST(key_passwd)))"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1248,
+      "text": "const char *cert_type,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1250,
+      "text": "const struct curl_blob *key_blob,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1251,
+      "text": "const char *key_type,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1252,
+      "text": "char *key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1257,
+      "text": "int file_type = ossl_do_file_type(cert_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1266,
+      "text": "if(key_passwd) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1268,
+      "text": "SSL_CTX_set_default_passwd_cb_userdata(ctx, key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1278,
+      "text": "use_certificate_chain_blob(ctx, cert_blob, key_passwd) :"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1298,
+      "text": "use_certificate_blob(ctx, cert_blob, file_type, key_passwd) :"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1483,
+      "text": "if(!PKCS12_parse(p12, key_passwd, &pri, &x509, &ca)) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1549,
+      "text": "failf(data, \"not supported file type '%s' for certificate\", cert_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1553,
+      "text": "if((!key_file) && (!key_blob)) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1555,
+      "text": "key_blob = cert_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1558,
+      "text": "file_type = ossl_do_file_type(key_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1566,
+      "text": "cert_use_result = key_blob ?"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1567,
+      "text": "use_privatekey_blob(ctx, key_blob, file_type, key_passwd) :"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1572,
+      "text": "key_type ? key_type : \"PEM\");"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 1605,
+      "text": "key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 3991,
+      "text": "const char * const ssl_cert_type = ssl_config->primary.cert_type;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 4162,
+      "text": "ssl_config->primary.key, ssl_config->primary.key_blob,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/openssl.c",
+      "line": 4163,
+      "text": "ssl_config->primary.key_type, ssl_config->primary.key_passwd))"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 69,
+      "text": "char *key_passwd;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 196,
+      "text": "Curl_safefree(peer->key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 225,
+      "text": "peer->exportable = (!peer->clientcert && !peer->key_passwd &&"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 235,
+      "text": "const char *key_passwd,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 264,
+      "text": "if(key_passwd) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 265,
+      "text": "peer->key_passwd = strdup(key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 266,
+      "text": "if(!peer->key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 460,
+      "text": "if(ssl->key_blob) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 461,
+      "text": "result = cf_ssl_peer_key_add_hash(buf, \"KEYBlob\", ssl->key_blob);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 465,
+      "text": "if(ssl->cert_type && ssl->cert_type[0]) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 468,
+      "text": "for(i = 0; !result && ssl->cert_type[i]; i++) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 469,
+      "text": "char c = Curl_raw_toupper(ssl->cert_type[i]);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 475,
+      "text": "if(ssl->key_type && ssl->key_type[0]) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 478,
+      "text": "for(i = 0; !result && ssl->key_type[i]; i++) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 479,
+      "text": "char c = Curl_raw_toupper(ssl->key_type[i]);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 676,
+      "text": "if(peer->clientcert || peer->key_passwd)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 686,
+      "text": "if(Curl_timestrcmp(peer->key_passwd, conn_config->key_passwd))"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls_scache.c",
+      "line": 817,
+      "text": "const char *kpasswd = conn_config ? conn_config->key_passwd : NULL;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/sectransp.c",
+      "line": 1144,
+      "text": "if(!ssl_config->cert_type)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/sectransp.c",
+      "line": 1147,
+      "text": "else if(!strcasecompare(ssl_config->cert_type, \"P12\")) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/sectransp.c",
+      "line": 1154,
+      "text": "ssl_config->key_passwd,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1133,
+      "text": "const struct curl_blob *key_blob = ssl_config->primary.key_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1134,
+      "text": "int file_type = wssl_do_file_type(ssl_config->primary.cert_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1162,
+      "text": "if(!key_blob && !key_file) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1163,
+      "text": "key_blob = cert_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1167,
+      "text": "file_type = wssl_do_file_type(ssl_config->primary.key_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1169,
+      "text": "rc = key_blob ?"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1170,
+      "text": "wolfSSL_CTX_use_PrivateKey_buffer(wctx->ssl_ctx, key_blob->data,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1171,
+      "text": "(long)key_blob->len, file_type) :"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1182,
+      "text": "const struct curl_blob *key_blob = ssl_config->primary.key_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1183,
+      "text": "int file_type = wssl_do_file_type(ssl_config->primary.cert_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1207,
+      "text": "if(!key_blob)"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1208,
+      "text": "key_blob = cert_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1210,
+      "text": "file_type = wssl_do_file_type(ssl_config->primary.key_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1212,
+      "text": "if(wolfSSL_CTX_use_PrivateKey_buffer(wctx->ssl_ctx, key_blob->data,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/wolfssl.c",
+      "line": 1213,
+      "text": "(long)key_blob->len,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 207,
+      "text": "blobcmp(c1->key_blob, c2->key_blob) &&"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 222,
+      "text": "strcasecompare(c1->cert_type, c2->cert_type) &&"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 224,
+      "text": "strcasecompare(c1->key_type, c2->key_type) &&"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 225,
+      "text": "!Curl_timestrcmp(c1->key_passwd, c2->key_passwd))"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 260,
+      "text": "CLONE_BLOB(key_blob);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 271,
+      "text": "CLONE_STRING(cert_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 273,
+      "text": "CLONE_STRING(key_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 274,
+      "text": "CLONE_STRING(key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 295,
+      "text": "Curl_safefree(sslc->key_blob);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 299,
+      "text": "Curl_safefree(sslc->cert_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 301,
+      "text": "Curl_safefree(sslc->key_type);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 302,
+      "text": "Curl_safefree(sslc->key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 331,
+      "text": "data->set.ssl.primary.cert_type = data->set.str[STRING_CERT_TYPE];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 333,
+      "text": "data->set.ssl.primary.key_type = data->set.str[STRING_KEY_TYPE];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 334,
+      "text": "data->set.ssl.primary.key_passwd = data->set.str[STRING_KEY_PASSWD];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 336,
+      "text": "data->set.ssl.primary.key_blob = data->set.blobs[BLOB_KEY];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 356,
+      "text": "data->set.proxy_ssl.primary.cert_type = data->set.str[STRING_CERT_TYPE_PROXY];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 358,
+      "text": "data->set.proxy_ssl.primary.key_type = data->set.str[STRING_KEY_TYPE_PROXY];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 359,
+      "text": "data->set.proxy_ssl.primary.key_passwd = data->set.str[STRING_KEY_PASSWD_PROXY];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/vtls.c",
+      "line": 361,
+      "text": "data->set.proxy_ssl.primary.key_blob = data->set.blobs[BLOB_KEY_PROXY];"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/gtls.c",
+      "line": 985,
+      "text": "if(ssl_config->primary.cert_type && strcasecompare(ssl_config->primary.cert_type, \"P12\")) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/gtls.c",
+      "line": 988,
+      "text": "ssl_config->primary.key_passwd ? ssl_config->primary.key_passwd : \"\");"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/gtls.c",
+      "line": 1008,
+      "text": "gnutls_do_file_type(ssl_config->primary.cert_type),"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/gtls.c",
+      "line": 1009,
+      "text": "ssl_config->primary.key_passwd,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/gtls.c",
+      "line": 1014,
+      "text": "ssl_config->primary.key_passwd ? \"potentially-encrypted \" : \"\","
+    },
+    {
+      "backend": "build",
+      "path": "vtls/mbedtls.c",
+      "line": 731,
+      "text": "if(ssl_config->primary.key || ssl_config->primary.key_blob) {"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/mbedtls.c",
+      "line": 736,
+      "text": "ssl_config->primary.key_passwd,"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/mbedtls.c",
+      "line": 741,
+      "text": "ssl_config->primary.key_passwd);"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/mbedtls.c",
+      "line": 759,
+      "text": "const struct curl_blob *ssl_key_blob = ssl_config->primary.key_blob;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/mbedtls.c",
+      "line": 762,
+      "text": "const char *passwd = ssl_config->primary.key_passwd;"
+    },
+    {
+      "backend": "build",
+      "path": "vtls/mbedtls.c",
+      "line": 933,
+      "text": "if(ssl_config->primary.key || ssl_config->primary.key_blob) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "urldata.h",
+      "line": 270,
+      "text": "char *cert_type;       /* format for certificate (default: PEM) */"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "urldata.h",
+      "line": 272,
+      "text": "char *key_type;        /* format for private key (default: PEM) */"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "urldata.h",
+      "line": 273,
+      "text": "char *key_passwd;      /* plain text private key password */"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "urldata.h",
+      "line": 277,
+      "text": "struct curl_blob *key_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "ldap.c",
+      "line": 395,
+      "text": "if((data->set.ssl.primary.cert_type) &&"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "ldap.c",
+      "line": 396,
+      "text": "(!strcasecompare(data->set.ssl.primary.cert_type, \"PEM\"))) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vssh/libssh2.c",
+      "line": 1306,
+      "text": "sshc->passphrase = data->set.ssl.primary.key_passwd;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vssh/libssh.c",
+      "line": 732,
+      "text": "if(sshc->pubkey && !data->set.ssl.primary.key_passwd) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vssh/libssh.c",
+      "line": 746,
+      "text": "data->set.ssl.primary.key_passwd, NULL,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vssh/libssh.c",
+      "line": 759,
+      "text": "data->set.ssl.primary.key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/bearssl.c",
+      "line": 212,
+      "text": "switch(pkey->key_type) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/bearssl.c",
+      "line": 232,
+      "text": "switch(pkey->key_type) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/schannel.c",
+      "line": 600,
+      "text": "if((fInCert || blob) && (data->set.ssl.primary.cert_type) &&"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/schannel.c",
+      "line": 601,
+      "text": "(!strcasecompare(data->set.ssl.primary.cert_type, \"P12\"))) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/schannel.c",
+      "line": 651,
+      "text": "if(data->set.ssl.primary.key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/schannel.c",
+      "line": 652,
+      "text": "pwd_len = strlen(data->set.ssl.primary.key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/schannel.c",
+      "line": 658,
+      "text": "data->set.ssl.primary.key_passwd,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1124,
+      "text": "int type, const char *key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1141,
+      "text": "passwd_callback, CURL_UNCONST(key_passwd));"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1161,
+      "text": "int type, const char *key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1171,
+      "text": "CURL_UNCONST(key_passwd));"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1189,
+      "text": "const char *key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1200,
+      "text": "passwd_callback, CURL_UNCONST(key_passwd));"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1219,
+      "text": "CURL_UNCONST(key_passwd)))"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1248,
+      "text": "const char *cert_type,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1250,
+      "text": "const struct curl_blob *key_blob,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1251,
+      "text": "const char *key_type,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1252,
+      "text": "char *key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1257,
+      "text": "int file_type = ossl_do_file_type(cert_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1266,
+      "text": "if(key_passwd) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1268,
+      "text": "SSL_CTX_set_default_passwd_cb_userdata(ctx, key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1278,
+      "text": "use_certificate_chain_blob(ctx, cert_blob, key_passwd) :"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1298,
+      "text": "use_certificate_blob(ctx, cert_blob, file_type, key_passwd) :"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1483,
+      "text": "if(!PKCS12_parse(p12, key_passwd, &pri, &x509, &ca)) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1549,
+      "text": "failf(data, \"not supported file type '%s' for certificate\", cert_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1553,
+      "text": "if((!key_file) && (!key_blob)) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1555,
+      "text": "key_blob = cert_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1558,
+      "text": "file_type = ossl_do_file_type(key_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1566,
+      "text": "cert_use_result = key_blob ?"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1567,
+      "text": "use_privatekey_blob(ctx, key_blob, file_type, key_passwd) :"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1572,
+      "text": "key_type ? key_type : \"PEM\");"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 1605,
+      "text": "key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 3991,
+      "text": "const char * const ssl_cert_type = ssl_config->primary.cert_type;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 4162,
+      "text": "ssl_config->primary.key, ssl_config->primary.key_blob,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/openssl.c",
+      "line": 4163,
+      "text": "ssl_config->primary.key_type, ssl_config->primary.key_passwd))"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 69,
+      "text": "char *key_passwd;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 196,
+      "text": "Curl_safefree(peer->key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 225,
+      "text": "peer->exportable = (!peer->clientcert && !peer->key_passwd &&"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 235,
+      "text": "const char *key_passwd,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 264,
+      "text": "if(key_passwd) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 265,
+      "text": "peer->key_passwd = strdup(key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 266,
+      "text": "if(!peer->key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 460,
+      "text": "if(ssl->key_blob) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 461,
+      "text": "result = cf_ssl_peer_key_add_hash(buf, \"KEYBlob\", ssl->key_blob);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 465,
+      "text": "if(ssl->cert_type && ssl->cert_type[0]) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 468,
+      "text": "for(i = 0; !result && ssl->cert_type[i]; i++) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 469,
+      "text": "char c = Curl_raw_toupper(ssl->cert_type[i]);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 475,
+      "text": "if(ssl->key_type && ssl->key_type[0]) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 478,
+      "text": "for(i = 0; !result && ssl->key_type[i]; i++) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 479,
+      "text": "char c = Curl_raw_toupper(ssl->key_type[i]);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 676,
+      "text": "if(peer->clientcert || peer->key_passwd)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 686,
+      "text": "if(Curl_timestrcmp(peer->key_passwd, conn_config->key_passwd))"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls_scache.c",
+      "line": 817,
+      "text": "const char *kpasswd = conn_config ? conn_config->key_passwd : NULL;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/sectransp.c",
+      "line": 1144,
+      "text": "if(!ssl_config->cert_type)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/sectransp.c",
+      "line": 1147,
+      "text": "else if(!strcasecompare(ssl_config->cert_type, \"P12\")) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/sectransp.c",
+      "line": 1154,
+      "text": "ssl_config->key_passwd,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1133,
+      "text": "const struct curl_blob *key_blob = ssl_config->primary.key_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1134,
+      "text": "int file_type = wssl_do_file_type(ssl_config->primary.cert_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1162,
+      "text": "if(!key_blob && !key_file) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1163,
+      "text": "key_blob = cert_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1167,
+      "text": "file_type = wssl_do_file_type(ssl_config->primary.key_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1169,
+      "text": "rc = key_blob ?"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1170,
+      "text": "wolfSSL_CTX_use_PrivateKey_buffer(wctx->ssl_ctx, key_blob->data,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1171,
+      "text": "(long)key_blob->len, file_type) :"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1182,
+      "text": "const struct curl_blob *key_blob = ssl_config->primary.key_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1183,
+      "text": "int file_type = wssl_do_file_type(ssl_config->primary.cert_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1207,
+      "text": "if(!key_blob)"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1208,
+      "text": "key_blob = cert_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1210,
+      "text": "file_type = wssl_do_file_type(ssl_config->primary.key_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1212,
+      "text": "if(wolfSSL_CTX_use_PrivateKey_buffer(wctx->ssl_ctx, key_blob->data,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/wolfssl.c",
+      "line": 1213,
+      "text": "(long)key_blob->len,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 207,
+      "text": "blobcmp(c1->key_blob, c2->key_blob) &&"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 222,
+      "text": "strcasecompare(c1->cert_type, c2->cert_type) &&"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 224,
+      "text": "strcasecompare(c1->key_type, c2->key_type) &&"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 225,
+      "text": "!Curl_timestrcmp(c1->key_passwd, c2->key_passwd))"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 260,
+      "text": "CLONE_BLOB(key_blob);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 271,
+      "text": "CLONE_STRING(cert_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 273,
+      "text": "CLONE_STRING(key_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 274,
+      "text": "CLONE_STRING(key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 295,
+      "text": "Curl_safefree(sslc->key_blob);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 299,
+      "text": "Curl_safefree(sslc->cert_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 301,
+      "text": "Curl_safefree(sslc->key_type);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 302,
+      "text": "Curl_safefree(sslc->key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 331,
+      "text": "data->set.ssl.primary.cert_type = data->set.str[STRING_CERT_TYPE];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 333,
+      "text": "data->set.ssl.primary.key_type = data->set.str[STRING_KEY_TYPE];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 334,
+      "text": "data->set.ssl.primary.key_passwd = data->set.str[STRING_KEY_PASSWD];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 336,
+      "text": "data->set.ssl.primary.key_blob = data->set.blobs[BLOB_KEY];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 356,
+      "text": "data->set.proxy_ssl.primary.cert_type = data->set.str[STRING_CERT_TYPE_PROXY];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 358,
+      "text": "data->set.proxy_ssl.primary.key_type = data->set.str[STRING_KEY_TYPE_PROXY];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 359,
+      "text": "data->set.proxy_ssl.primary.key_passwd = data->set.str[STRING_KEY_PASSWD_PROXY];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/vtls.c",
+      "line": 361,
+      "text": "data->set.proxy_ssl.primary.key_blob = data->set.blobs[BLOB_KEY_PROXY];"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/gtls.c",
+      "line": 985,
+      "text": "if(ssl_config->primary.cert_type && strcasecompare(ssl_config->primary.cert_type, \"P12\")) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/gtls.c",
+      "line": 988,
+      "text": "ssl_config->primary.key_passwd ? ssl_config->primary.key_passwd : \"\");"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/gtls.c",
+      "line": 1008,
+      "text": "gnutls_do_file_type(ssl_config->primary.cert_type),"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/gtls.c",
+      "line": 1009,
+      "text": "ssl_config->primary.key_passwd,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/gtls.c",
+      "line": 1014,
+      "text": "ssl_config->primary.key_passwd ? \"potentially-encrypted \" : \"\","
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/mbedtls.c",
+      "line": 731,
+      "text": "if(ssl_config->primary.key || ssl_config->primary.key_blob) {"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/mbedtls.c",
+      "line": 736,
+      "text": "ssl_config->primary.key_passwd,"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/mbedtls.c",
+      "line": 741,
+      "text": "ssl_config->primary.key_passwd);"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/mbedtls.c",
+      "line": 759,
+      "text": "const struct curl_blob *ssl_key_blob = ssl_config->primary.key_blob;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/mbedtls.c",
+      "line": 762,
+      "text": "const char *passwd = ssl_config->primary.key_passwd;"
+    },
+    {
+      "backend": "build-gnutls",
+      "path": "vtls/mbedtls.c",
+      "line": 933,
+      "text": "if(ssl_config->primary.key || ssl_config->primary.key_blob) {"
+    }
+  ],
+  "obsolete_active_direct_references": [],
+  "unqualified_disabled_Apple_backend_references": [
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build/lib/vtls/sectransp.c",
+      "line": 1125,
+      "text": "if(ssl_config->key) {"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build/lib/vtls/sectransp.c",
+      "line": 1144,
+      "text": "if(!ssl_config->cert_type)"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build/lib/vtls/sectransp.c",
+      "line": 1147,
+      "text": "else if(!strcasecompare(ssl_config->cert_type, \"P12\")) {"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build/lib/vtls/sectransp.c",
+      "line": 1154,
+      "text": "ssl_config->key_passwd,"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build-gnutls/lib/vtls/sectransp.c",
+      "line": 1125,
+      "text": "if(ssl_config->key) {"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build-gnutls/lib/vtls/sectransp.c",
+      "line": 1144,
+      "text": "if(!ssl_config->cert_type)"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build-gnutls/lib/vtls/sectransp.c",
+      "line": 1147,
+      "text": "else if(!strcasecompare(ssl_config->cert_type, \"P12\")) {"
+    },
+    {
+      "path": "/mnt/plainnvr-chromium159-build/curl-maintenance-eight-build/work/tmp/tmp.7Pu5G525iD/source/debian/build-gnutls/lib/vtls/sectransp.c",
+      "line": 1154,
+      "text": "ssl_config->key_passwd,"
+    }
+  ]
+}

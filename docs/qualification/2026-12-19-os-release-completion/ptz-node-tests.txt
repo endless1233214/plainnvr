@@ -1,0 +1,22 @@
+✔ release sends Stop immediately while movement response is pending (3.6193ms)
+✔ release before lease response never sends movement (0.2044ms)
+✔ selection mutation cannot redirect movement or Stop (0.2632ms)
+✔ failed renewal cancels and reports without automatic movement retry (0.2836ms)
+✔ response latency does not add another full renewal delay (0.1784ms)
+✔ redesigned shell has distinct primary views (1.4461ms)
+✔ index keeps every DOM id used by the existing app controller (0.767ms)
+✔ index does not contain duplicate ids (0.1674ms)
+✔ camera stream credentials are masked by default (0.1997ms)
+✔ multi-camera live wall and camera picker are present (0.4673ms)
+✔ refresh reloads status without disconnecting unchanged live players (0.5268ms)
+✔ idle but available relays are not mislabeled as recovering (0.1495ms)
+✔ frontend scripts parse as JavaScript (1.1462ms)
+✔ ui controller is loaded after the existing app controller (0.1808ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.677

@@ -1,0 +1,104 @@
+[
+  {
+    "suite": "trixie",
+    "version": "1:1.37.0-6",
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "sources_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+    "valid_until": null,
+    "signature_verified": true,
+    "source_record": {
+      "Package": "busybox",
+      "Binary": "busybox, busybox-static, busybox-udeb, busybox-syslogd, udhcpc, udhcpd",
+      "Version": "1:1.37.0-6",
+      "Maintainer": "Debian Install System Team <debian-boot@lists.debian.org>",
+      "Uploaders": "Chris Boot <bootc@debian.org>, Christoph Biedl <debian.axhn@manchmal.in-ulm.de>, Michael Tokarev <mjt@tls.msk.ru>,",
+      "Build-Depends": "debhelper-compat (= 13), zip <!nocheck>",
+      "Architecture": "any all",
+      "Standards-Version": "4.6.2",
+      "Format": "3.0 (quilt)",
+      "Files": "\n 6c5d39bf208c4841c2a9e1dfb63eec46 2279 busybox_1.37.0-6.dsc\n 865b68ab41b923d9cdbebf3f2c8b04ec 2565764 busybox_1.37.0.orig.tar.bz2\n 6f2ddd678ec8467bd3151ea6afb59245 65032 busybox_1.37.0-6.debian.tar.xz",
+      "Vcs-Browser": "https://salsa.debian.org/installer-team/busybox",
+      "Vcs-Git": "https://salsa.debian.org/installer-team/busybox.git",
+      "Checksums-Sha256": "\n 3ba2c096eef0c391f744f093edbe0df7b21ab118652487cc076818e92cb57e8e 2279 busybox_1.37.0-6.dsc\n 3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4 2565764 busybox_1.37.0.orig.tar.bz2\n 10b2cd64b41c26ae134e1cd6135b68575bbe79356c20985f35e32f32a1746c34 65032 busybox_1.37.0-6.debian.tar.xz",
+      "Homepage": "http://www.busybox.net",
+      "Package-List": "\n busybox deb utils optional arch=any\n busybox-static deb shells optional arch=any\n busybox-syslogd deb utils optional arch=all\n busybox-udeb udeb debian-installer optional arch=any\n udhcpc deb net optional arch=all\n udhcpd deb net optional arch=all",
+      "Directory": "pool/main/b/busybox",
+      "Priority": "source",
+      "Section": "utils"
+    },
+    "files": [
+      {
+        "file": "busybox_1.37.0-6.dsc",
+        "sha256": "3ba2c096eef0c391f744f093edbe0df7b21ab118652487cc076818e92cb57e8e",
+        "size": 2279,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0-6.dsc"
+      },
+      {
+        "file": "busybox_1.37.0.orig.tar.bz2",
+        "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+        "size": 2565764,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0.orig.tar.bz2"
+      },
+      {
+        "file": "busybox_1.37.0-6.debian.tar.xz",
+        "sha256": "10b2cd64b41c26ae134e1cd6135b68575bbe79356c20985f35e32f32a1746c34",
+        "size": 65032,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0-6.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "suite": "forky",
+    "version": "1:1.38.0-3",
+    "inrelease_sha256": "40ae4eece3e016a0b62b21c180af9aacd378cc8498a3bf807ab8f7346bb8f864",
+    "sources_sha256": "926b16d88818e3a8fb1899b7ba8bad93c6de732d6a829bc859adbb6ee05511fb",
+    "valid_until": "Sun, 27 Dec 2026 08:14:04 UTC",
+    "signature_verified": true,
+    "source_record": {
+      "Package": "busybox",
+      "Binary": "busybox, busybox-static, busybox-udeb, busybox-syslogd, udhcpc, udhcpd",
+      "Version": "1:1.38.0-3",
+      "Maintainer": "Debian Install System Team <debian-boot@lists.debian.org>",
+      "Uploaders": "Chris Boot <bootc@debian.org>, Christoph Biedl <debian.axhn@manchmal.in-ulm.de>, Michael Tokarev <mjt@tls.msk.ru>,",
+      "Build-Depends": "debhelper-compat (= 13), zip <!nocheck>",
+      "Architecture": "any all",
+      "Standards-Version": "4.7.4",
+      "Format": "3.0 (quilt)",
+      "Files": "\n 8daef02510b1aab0538bedbd2ac16818 2529 busybox_1.38.0-3.dsc\n 2a76df79da776a165bf85257403c97bc 2695723 busybox_1.38.0.orig.tar.bz2\n 10550c8523d66769aa17f6a0e22d35a1 121 busybox_1.38.0.orig.tar.bz2.asc\n 0cd800b73a8a0b09dfc59b9d1331383a 66644 busybox_1.38.0-3.debian.tar.xz",
+      "Vcs-Browser": "https://salsa.debian.org/installer-team/busybox",
+      "Vcs-Git": "https://salsa.debian.org/installer-team/busybox.git",
+      "Checksums-Sha256": "\n 7c3b52b1dd3792b57681b26adfdaefab77de25f1d453e8ffb78187624a3bc57c 2529 busybox_1.38.0-3.dsc\n 34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2 2695723 busybox_1.38.0.orig.tar.bz2\n a496ee9653bc7faa0fd159f171b257bb6df612018fd8e50be83d956c16107a5b 121 busybox_1.38.0.orig.tar.bz2.asc\n 9493090e7456abb7707a356ab71a810065b555fdeddc6f71d4dd1dc09ebc342f 66644 busybox_1.38.0-3.debian.tar.xz",
+      "Homepage": "http://www.busybox.net",
+      "Package-List": "\n busybox deb utils optional arch=any\n busybox-static deb shells optional arch=any\n busybox-syslogd deb utils optional arch=all\n busybox-udeb udeb debian-installer optional arch=any\n udhcpc deb net optional arch=all\n udhcpd deb net optional arch=all",
+      "Directory": "pool/main/b/busybox",
+      "Priority": "optional",
+      "Section": "utils"
+    },
+    "files": [
+      {
+        "file": "busybox_1.38.0-3.dsc",
+        "sha256": "7c3b52b1dd3792b57681b26adfdaefab77de25f1d453e8ffb78187624a3bc57c",
+        "size": 2529,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.38.0-3.dsc"
+      },
+      {
+        "file": "busybox_1.38.0.orig.tar.bz2",
+        "sha256": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+        "size": 2695723,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.38.0.orig.tar.bz2"
+      },
+      {
+        "file": "busybox_1.38.0.orig.tar.bz2.asc",
+        "sha256": "a496ee9653bc7faa0fd159f171b257bb6df612018fd8e50be83d956c16107a5b",
+        "size": 121,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.38.0.orig.tar.bz2.asc"
+      },
+      {
+        "file": "busybox_1.38.0-3.debian.tar.xz",
+        "sha256": "9493090e7456abb7707a356ab71a810065b555fdeddc6f71d4dd1dc09ebc342f",
+        "size": 66644,
+        "url": "https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.38.0-3.debian.tar.xz"
+      }
+    ]
+  }
+]

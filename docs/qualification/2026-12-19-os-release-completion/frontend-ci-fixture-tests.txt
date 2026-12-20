@@ -1,0 +1,30 @@
+✔ a stream that freezes after playing reconnects its viewer (8.1998ms)
+✔ healthy playback keeps the same connection (3.6685ms)
+✔ user pause and background tabs do not trigger recovery loops (3.6014ms)
+✔ startup gets a grace period, then retries if no media arrives (2.2842ms)
+✔ MSE queue overflow reconnects without throwing or dropping random bytes (5.1792ms)
+✔ release sends Stop immediately while movement response is pending (6.7237ms)
+✔ release before lease response never sends movement (0.5879ms)
+✔ selection mutation cannot redirect movement or Stop (2.8842ms)
+✔ failed renewal cancels and reports without automatic movement retry (0.4801ms)
+✔ response latency does not add another full renewal delay (0.3987ms)
+✔ failed Stop remains bound after selection changes and only explicit retry clears it (0.7395ms)
+✔ retry in flight blocks new movement and duplicate Stop retry (0.425ms)
+✔ late Stop failure cancels a newer local hold on the same camera (11.5633ms)
+✔ redesigned shell has distinct primary views (2.4728ms)
+✔ index keeps every DOM id used by the existing app controller (1.7177ms)
+✔ index does not contain duplicate ids (0.2792ms)
+✔ camera stream credentials are masked by default (0.2329ms)
+✔ multi-camera live wall and camera picker are present (0.2525ms)
+✔ refresh reloads status without disconnecting unchanged live players (2.7558ms)
+✔ idle but available relays are not mislabeled as recovering (0.4126ms)
+✔ frontend scripts parse as JavaScript (1.7018ms)
+✔ ui controller is loaded after the existing app controller (0.1757ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 272.5081

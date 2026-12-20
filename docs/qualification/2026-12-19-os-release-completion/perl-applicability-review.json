@@ -1,0 +1,71 @@
+{
+  "package": "Debian Perl 5.40.1-6+deb13u1",
+  "reviewed_baseline_findings": 12,
+  "scope": "Frozen root/installed package/helper/module source inspection. No Perl runtime mutation or package build. No malformed inputs or vulnerability reproduction.",
+  "status": "Individual supported-path exclusions are conditional and retain custom/admin scope. Not a package-wide security clearance.",
+  "correction_intake": "HTTPS commits linked by Debian tracker; separate YAML source authenticated through signed Debian sid index. Fuzz-zero source compatibility is not independent approval or runtime qualification.",
+  "evidence": [
+    {
+      "file": "current-vendor.json",
+      "sha256": "471fcbccacca5adbba1d07edd0b5a203e150a5263132b4060265c585c1ed42e7"
+    },
+    {
+      "file": "source-intake.json",
+      "sha256": "2e21998a7b9186d91b04be95f3575648ee93c58b8fc775a6fb9a80fbc36784a0"
+    },
+    {
+      "file": "runtime-config.txt",
+      "sha256": "ed65a555d72dc4a9e1e366df218c43e5bde69516850af644daa31ccff81f32af"
+    },
+    {
+      "file": "exact-components.json",
+      "sha256": "771ab1757d544d92e3a775761ea5a33372dc580e2378c05a783c2e53ed1d0313"
+    },
+    {
+      "file": "perl-module-references.json",
+      "sha256": "196db6f88c67d2e5af02c9b7c9ee857f3dc4dd6ca09361a1d176fc5f8537458d"
+    },
+    {
+      "file": "perl-boundary-callers.json",
+      "sha256": "b4d4a65f6170f225b74d030fb1b46f6e399ea4b305ce643dc20e5220dd2d0c86"
+    },
+    {
+      "file": "perl-reverse-package-dependencies.json",
+      "sha256": "9f5ca8302b147f55f9b02ad874ae9dab4dbcac5fadbb0e6beb03b0d2469bfe3e"
+    },
+    {
+      "file": "perl-corrections/intake.json",
+      "sha256": "7e695763645b35cf8f4f416cfdb44d4fd664070e9de6dcdd93cd2ff09e0bb4d0"
+    },
+    {
+      "file": "perl-corrections/exact-u1-compatibility.json",
+      "sha256": "de9fb9653accc3671ba14a8d82e7daba0459fbfd8f0084e29cd043b577a55018"
+    },
+    {
+      "file": "perl-corrections/yaml/intake.json",
+      "sha256": "3b7f46ae600c1c2378d307881d3852c6832a9f462d23e33c5ae13be5ee59e40a"
+    },
+    {
+      "file": "perl-corrections/regmatch-source-users.json",
+      "sha256": "4ac666488a53c1eb64674a5b0b3356bb9e008b4e7794c55d19151605fb9a4b3e"
+    },
+    {
+      "file": "perl-corrections/archive-tar-maintained-history.json",
+      "sha256": "e89aef5666a7379985fac3dfcc6d903b187e1545ed52668f9fe5410f5a03ad4b"
+    },
+    {
+      "file": "perl-corrections/adaptation-review.json",
+      "sha256": "d3fef29f2d3c63ae39cccffb1880c7dc00113ef5bdd564fbd0bfe103f3dd4bb3"
+    },
+    {
+      "file": "perl-corrections/consolidated-review.json",
+      "sha256": "5919d056f5068617995f9b684d1889dafbe6713f160a70888f2dda648850a411"
+    }
+  ],
+  "limitations": [
+    "Static text scan includes documentation; reviewed classifications distinguish actual callers.",
+    "No blanket exemption based on absence of a Perl service; shipped optional tools and custom scripts remain explicit.",
+    "Perl debugger/custom embedder and changed preserved environments are not exhaustively inspected.",
+    "Original patch compatibility fails older Archive::Tar globals and Pod::Text Color/documentation context. Exact production adaptations are prepared separately; no failed partial patch changed the exact source."
+  ]
+}

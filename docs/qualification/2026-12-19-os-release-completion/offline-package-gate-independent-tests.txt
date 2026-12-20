@@ -1,0 +1,15 @@
+test_changed_payload_with_valid_metadata_is_rejected (test_security_packages.OfflineSecurityPackages.test_changed_payload_with_valid_metadata_is_rejected) ... ok
+test_duplicate_in_another_pool_subdirectory_is_rejected (test_security_packages.OfflineSecurityPackages.test_duplicate_in_another_pool_subdirectory_is_rejected) ... ok
+test_duplicate_lock_entry_is_rejected (test_security_packages.OfflineSecurityPackages.test_duplicate_lock_entry_is_rejected) ... ok
+test_missing_package_is_rejected (test_security_packages.OfflineSecurityPackages.test_missing_package_is_rejected) ... ok
+test_old_extra_package_is_rejected_and_not_deleted (test_security_packages.OfflineSecurityPackages.test_old_extra_package_is_rejected_and_not_deleted) ... ok
+test_renamed_duplicate_cannot_evade_metadata_scan (test_security_packages.OfflineSecurityPackages.test_renamed_duplicate_cannot_evade_metadata_scan) ... ok
+test_udeb_in_deb_pool_is_rejected (test_security_packages.OfflineSecurityPackages.test_udeb_in_deb_pool_is_rejected) ... ok
+test_valid_amd64_all_and_udeb_with_epoch (test_security_packages.OfflineSecurityPackages.test_valid_amd64_all_and_udeb_with_epoch) ... ok
+test_wrong_architecture_is_rejected (test_security_packages.OfflineSecurityPackages.test_wrong_architecture_is_rejected) ... ok
+test_wrong_metadata_package_name_is_rejected (test_security_packages.OfflineSecurityPackages.test_wrong_metadata_package_name_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.808s
+
+OK

@@ -1,0 +1,10 @@
+/mnt/d/PlainNVR-024-release-completion-2026-12-19/alsa-packages/libasound2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+/mnt/d/PlainNVR-024-release-completion-2026-12-19/alsa-packages/libasound2-data_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+/mnt/d/PlainNVR-024-release-completion-2026-12-19/alsa-packages/libasound2-udeb_1.2.14-1+deb13u1+plainnvr1_amd64.udeb: OK
+libasound2-udeb 1.2.14-1+deb13u1+plainnvr1
+Expected libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 in text initrd
+Expected libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 in text initrd
+libasound2-udeb 1.2.14-1+deb13u1+plainnvr1
+Expected libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 in gtk initrd
+Expected libasound2-udeb 1.2.14-1+deb13u1+plainnvr1 in gtk initrd
+ALSA staging: exact deb/udeb identities pass; old and missing packages rejected in both installer profiles.

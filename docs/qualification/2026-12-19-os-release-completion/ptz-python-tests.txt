@@ -1,0 +1,8 @@
+.............WARNING:root:PTZ Stop failed for camera one; further movement is held
+....................................................
+----------------------------------------------------------------------
+Ran 65 tests in 2.620s
+
+OK
+127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+Created PlainNVR admin user from NVR_AUTH_USERNAME/NVR_AUTH_PASSWORD: bootstrap-admin

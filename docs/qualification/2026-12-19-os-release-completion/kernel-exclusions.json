@@ -1,0 +1,123 @@
+[
+  {
+    "advisory": "CVE-2025-71315",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_DRM_VKMS",
+    "source_makefile": "drivers/gpu/drm/vkms/Makefile",
+    "source_makefile_sha256": "3ec777a65df0a86fd1c1de0249d2ef42b4139f11cbb219632a47b7005e13a4ed",
+    "controlling_rules": [
+      "obj-$(CONFIG_DRM_VKMS) += vkms.o"
+    ],
+    "module_basename": "vkms",
+    "module_matches": [],
+    "cna_sha256": "a8935cf7341c363db4e3cf6e7b49ecf538c9db8a17fb3e30e4c0752f81c62c11"
+  },
+  {
+    "advisory": "CVE-2026-139550",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_FBNIC",
+    "source_makefile": "drivers/net/ethernet/meta/fbnic/Makefile",
+    "source_makefile_sha256": "67b28afbcb5fd8e19c52a83fc65b6d462abefef2e1203ba9de6fffa0f2c136e3",
+    "controlling_rules": [
+      "obj-$(CONFIG_FBNIC) += fbnic.o"
+    ],
+    "module_basename": "fbnic",
+    "module_matches": [],
+    "cna_sha256": "b7643a4e7905e0f56a189342ab1e25c6807344d4f2c003a756b96d6f95d3837d"
+  },
+  {
+    "advisory": "CVE-2026-72454",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_I3C",
+    "source_makefile": "drivers/i3c/Makefile",
+    "source_makefile_sha256": "6414c7976dcaa57be712b8e6ecf75c6dbecfa1836f522799584237831d8f87b7",
+    "controlling_rules": [
+      "obj-$(CONFIG_I3C)\t\t+= i3c.o",
+      "obj-$(CONFIG_I3C)\t\t+= master/"
+    ],
+    "module_basename": "mipi-i3c-hci",
+    "module_matches": [],
+    "cna_sha256": "b39e09ef5555818855368a796e63f0eec3b9431b944d24a73290a18dfcf3dad5"
+  },
+  {
+    "advisory": "CVE-2026-92493",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_X86_AMD_PSTATE_UT",
+    "source_makefile": "drivers/cpufreq/Makefile",
+    "source_makefile_sha256": "42d2bfbe6a2f940052edb658d70599e7b41d3a5bcc6e9bb69603d5e0e7deb56f",
+    "controlling_rules": [
+      "obj-$(CONFIG_X86_AMD_PSTATE_UT)\t\t+= amd-pstate-ut.o"
+    ],
+    "module_basename": "amd-pstate-ut",
+    "module_matches": [],
+    "cna_sha256": "a222fbe7f97c1bd8d6259c293009fd9e26f14d4bb1a257b1b5da20c79157a305"
+  },
+  {
+    "advisory": "CVE-2026-98277",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_FBNIC",
+    "source_makefile": "drivers/net/ethernet/meta/fbnic/Makefile",
+    "source_makefile_sha256": "67b28afbcb5fd8e19c52a83fc65b6d462abefef2e1203ba9de6fffa0f2c136e3",
+    "controlling_rules": [
+      "obj-$(CONFIG_FBNIC) += fbnic.o"
+    ],
+    "module_basename": "fbnic",
+    "module_matches": [],
+    "cna_sha256": "e20337aea81360be6681d40d812b3a742bade8fac199455ad3955d0968055b79"
+  },
+  {
+    "advisory": "CVE-2026-98304",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_BCMGENET",
+    "source_makefile": "drivers/net/ethernet/broadcom/genet/Makefile",
+    "source_makefile_sha256": "e140205f553914f2be4aadb8e4a0ad7e3a2ebd06ebf3078585fb400cdcf998fb",
+    "controlling_rules": [
+      "obj-$(CONFIG_BCMGENET) += genet.o"
+    ],
+    "module_basename": "genet",
+    "module_matches": [],
+    "cna_sha256": "6610aee6b2cbefacf875fe12d1e155c32b190ba63cf130adda2f3d662b81dffb"
+  },
+  {
+    "advisory": "CVE-2026-98616",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_FBNIC",
+    "source_makefile": "drivers/net/ethernet/meta/fbnic/Makefile",
+    "source_makefile_sha256": "67b28afbcb5fd8e19c52a83fc65b6d462abefef2e1203ba9de6fffa0f2c136e3",
+    "controlling_rules": [
+      "obj-$(CONFIG_FBNIC) += fbnic.o"
+    ],
+    "module_basename": "fbnic",
+    "module_matches": [],
+    "cna_sha256": "76f3979c5ef2e2b07e4d62f1545d6e767c4c20b8c2b5cd17e052aa5449101df5"
+  },
+  {
+    "advisory": "CVE-2026-99447",
+    "disposition": "excluded: controlling kernel option disabled",
+    "kernel": "6.12.122+deb13-amd64",
+    "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+    "symbol": "CONFIG_SPI_PCI1XXXX",
+    "source_makefile": "drivers/spi/Makefile",
+    "source_makefile_sha256": "2fd50d13a063106e025a1d10bc52aaea21a14d107effc7702fdeada31238c2e3",
+    "controlling_rules": [
+      "obj-$(CONFIG_SPI_PCI1XXXX)\t\t+= spi-pci1xxxx.o"
+    ],
+    "module_basename": "spi-pci1xxxx",
+    "module_matches": [],
+    "cna_sha256": "10b5d41618f1ace992b33da5d9fffea0d3488353598eef4350866454af4454e9"
+  }
+]

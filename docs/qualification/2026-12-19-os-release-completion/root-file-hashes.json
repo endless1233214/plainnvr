@@ -1,0 +1,9 @@
+{
+  "etc/nsswitch.conf": "eec30745bade42a3f3f792e4d4192e57d2bcfe8e472433b1de426fe39a39cddb",
+  "usr/bin/sudo": "50d54256a2a8b26e93c3ffaca0599a74ac04679e3d78637e8ac8c6f885f2fe3b",
+  "usr/bin/vim.tiny": "9adfd18f3e6c3c7e9742258f9042432f1b87c8990c86610a94a9a08c03a77453",
+  "usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715",
+  "etc/sudoers": "76d0f5775326cea72600a8d590342ca1173403e5bee040fbfc9bded896492c98",
+  "etc/sudoers.d/plainnvr-admin": "71e6b57b0fb6be3821da8ee78fa204b431ba7b08d1c33b9337f9008475f08ac8",
+  "etc/sudoers.d/zfs": "ee024ad9f76901bd6557dc66e93881ff5e2da5a62449fe4cfe6b02d657e23a62"
+}

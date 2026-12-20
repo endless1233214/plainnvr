@@ -1,0 +1,6184 @@
+[
+  {
+    "path": "usr/bin/libnetcfg",
+    "sha256": "78bab79d103416b08a51e070bf599101a897f3753ff729bd3bafd4068f5b2564",
+    "matches": [
+      {
+        "line": 566,
+        "text": "By default Net::FTP assumes that it only needs to use a firewall if it"
+      },
+      {
+        "line": 670,
+        "text": "To allow Net::FTP to be tested I will need a hostname. This host"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/dpkg-gensymbols",
+    "sha256": "2a7cbc5ff261e22282da62ff54b293e40c6aeccd1f89faace7f40ac6d443d6b6",
+    "matches": [
+      {
+        "line": 300,
+        "text": "require File::Temp;"
+      },
+      {
+        "line": 306,
+        "text": "my $before = File::Temp->new(TEMPLATE => 'dpkg-gensymbolsXXXXXX');"
+      },
+      {
+        "line": 307,
+        "text": "my $after = File::Temp->new(TEMPLATE => 'dpkg-gensymbolsXXXXXX');"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/ptar",
+    "sha256": "126fc379885309b476100e1150430256ab892c5b5650741af17478984a389758",
+    "matches": [
+      {
+        "line": 11,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 26,
+        "text": "local $Archive::Tar::DEBUG                  = 1 if $opts->{d};"
+      },
+      {
+        "line": 29,
+        "text": "local $Archive::Tar::INSECURE_EXTRACT_MODE  = 1 if $opts->{I};"
+      },
+      {
+        "line": 39,
+        "text": "my $tar         = Archive::Tar->new();"
+      },
+      {
+        "line": 63,
+        "text": "my $tar = Archive::Tar->new;"
+      },
+      {
+        "line": 81,
+        "text": "my $iter = Archive::Tar->iter( $file );"
+      },
+      {
+        "line": 106,
+        "text": "Archive::Tar to extract, create and list tar archives."
+      },
+      {
+        "line": 130,
+        "text": "L<tar(1)>, L<Archive::Tar>."
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/podchecker",
+    "sha256": "3fb5209d8caaf69cadcd04c685390d9b43d1ae33ac8a363f2a10d8a193279588",
+    "matches": [
+      {
+        "line": 90,
+        "text": "Based on code for B<Pod::Text::pod2text(1)> written by"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/h2xs",
+    "sha256": "7292e1d2b1bcef2a1b05ce8bae00b2651e5f115b5aff07272b1fafbdad9e723f",
+    "matches": [
+      {
+        "line": 482,
+        "text": "use File::Path;"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/pod2text",
+    "sha256": "e0372745722b8d7eeb3ce932606493381c936886e754913d25578cadfce29a13",
+    "matches": [
+      {
+        "line": 7,
+        "text": "# The driver script for Pod::Text, Pod::Text::Termcap, and Pod::Text::Color,"
+      },
+      {
+        "line": 17,
+        "text": "use Pod::Text ();"
+      },
+      {
+        "line": 39,
+        "text": "# Parse our options.  Use the same names as Pod::Text for simplicity."
+      },
+      {
+        "line": 50,
+        "text": "my $formatter = 'Pod::Text';"
+      },
+      {
+        "line": 52,
+        "text": "$formatter = 'Pod::Text::Color';"
+      },
+      {
+        "line": 55,
+        "text": "require Pod::Text::Color;"
+      },
+      {
+        "line": 57,
+        "text": "$formatter = 'Pod::Text::Termcap';"
+      },
+      {
+        "line": 58,
+        "text": "require Pod::Text::Termcap;"
+      },
+      {
+        "line": 60,
+        "text": "$formatter = 'Pod::Text::Overstrike';"
+      },
+      {
+        "line": 61,
+        "text": "require Pod::Text::Overstrike;"
+      },
+      {
+        "line": 111,
+        "text": "B<pod2text> is a wrapper script around the L<Pod::Text> and its subclasses."
+      },
+      {
+        "line": 125,
+        "text": "B<-e> option to explicitly set the output encoding and L<Pod::Text/Encoding>"
+      },
+      {
+        "line": 310,
+        "text": "If B<pod2text> fails with errors, see L<Pod::Text> and L<Pod::Simple> for"
+      },
+      {
+        "line": 361,
+        "text": "L<Encode::Supported>, L<Pod::Text>, L<Pod::Text::Color>,"
+      },
+      {
+        "line": 362,
+        "text": "L<Pod::Text::Overstrike>, L<Pod::Text::Termcap>, L<Pod::Simple>, L<perlpod(1)>"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/perlthanks",
+    "sha256": "15a1903f5509a2e2e91e80680e306c0104b86cdb02f97a2f47d6f4942fe79b0a",
+    "matches": [
+      {
+        "line": 29,
+        "text": "eval { require File::Temp; };"
+      },
+      {
+        "line": 963,
+        "text": "my ($fh, $filename) = File::Temp::tempfile(UNLINK => 1);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/ptardiff",
+    "sha256": "1d7d45bd4f48409a479886e6cfb6e3e8093fea89b10ce906d399484d92a86cc0",
+    "matches": [
+      {
+        "line": 9,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 23,
+        "text": "my $tar  = Archive::Tar->new( $arch )   or die \"Couldn't read '$arch': $!\";"
+      },
+      {
+        "line": 52,
+        "text": "against an unextracted one, using the perl module Archive::Tar."
+      },
+      {
+        "line": 79,
+        "text": "Archive::Tar"
+      },
+      {
+        "line": 93,
+        "text": "against an unextracted one, using the perl module Archive::Tar."
+      },
+      {
+        "line": 119,
+        "text": "tar(1), L<Archive::Tar>."
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/deb-systemd-helper",
+    "sha256": "a895d5f077651960b6ca4ed9c53f8b36eae422ae170f61c972d0c6579e9f8732",
+    "matches": [
+      {
+        "line": 90,
+        "text": "use File::Path qw(make_path); # in core since Perl 5.001"
+      },
+      {
+        "line": 92,
+        "text": "use File::Temp qw(tempfile); # in core since Perl 5.6.1"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/ptargrep",
+    "sha256": "0bca747354107929ecefbab2a8128923763bfa622124e20a1194c7f8a914a20f",
+    "matches": [
+      {
+        "line": 16,
+        "text": "use Archive::Tar qw();"
+      },
+      {
+        "line": 17,
+        "text": "use File::Path   qw(mkpath);"
+      },
+      {
+        "line": 64,
+        "text": "my $next = Archive::Tar->iter($filename);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/pod2usage",
+    "sha256": "6405327f3f8660ed89c068b760f61ffb9bd180e2997e9ba881be00f6989c6da3",
+    "matches": [
+      {
+        "line": 78,
+        "text": "Which text formatter to use. Default is L<Pod::Text>, or for very old"
+      },
+      {
+        "line": 80,
+        "text": "L<Pod::Text::Termcap>."
+      },
+      {
+        "line": 91,
+        "text": "output is then formatted with L<Pod::Text> only - unless a specific"
+      },
+      {
+        "line": 107,
+        "text": "L<Pod::Usage>, L<pod2text>, L<Pod::Text>, L<Pod::Text::Termcap>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/h2ph",
+    "sha256": "6155aab4351f31b7fd32b2bce5b53622e18461cb626c409d1de19896d8d22a0e",
+    "matches": [
+      {
+        "line": 10,
+        "text": "use File::Path qw(mkpath);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/dpkg-buildpackage",
+    "sha256": "8429473b2e622ba9d844223b45f70571393275863b2cf4eb5d3f8961709279d8",
+    "matches": [
+      {
+        "line": 26,
+        "text": "use File::Path qw(remove_tree);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/instmodsh",
+    "sha256": "724aba7a26b1ba4f83af264e7bb31334aee0b56897b41d09c9dfd0b3389d6965",
+    "matches": [
+      {
+        "line": 122,
+        "text": "elsif( eval { require Archive::Tar } ) {"
+      },
+      {
+        "line": 123,
+        "text": "Archive::Tar->create_archive($file, 0, $Inst->files($module));"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/dpkg-name",
+    "sha256": "1205e34adb111cc41028355d96beefc705f5ef0ed0a3a46a137d8e30c0c74211",
+    "matches": [
+      {
+        "line": 26,
+        "text": "use File::Path qw(make_path);"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/dpkg-genbuildinfo",
+    "sha256": "097e38bfd17841c234eb43c2078d3c6c7f2dd5aaf8efecfa467ad9d516816eab",
+    "matches": [
+      {
+        "line": 31,
+        "text": "use File::Temp;"
+      },
+      {
+        "line": 284,
+        "text": "my $tmpfh = File::Temp->new();"
+      }
+    ]
+  },
+  {
+    "path": "usr/bin/perlbug",
+    "sha256": "15a1903f5509a2e2e91e80680e306c0104b86cdb02f97a2f47d6f4942fe79b0a",
+    "matches": [
+      {
+        "line": 29,
+        "text": "eval { require File::Temp; };"
+      },
+      {
+        "line": 963,
+        "text": "my ($fh, $filename) = File::Temp::tempfile(UNLINK => 1);"
+      }
+    ]
+  },
+  {
+    "path": "usr/sbin/deluser",
+    "sha256": "d07d4bb2315039c459f96f7c1db2d5feea8321a36b13c7b84db3cc64b4ac8190",
+    "matches": [
+      {
+        "line": 54,
+        "text": "require File::Temp;"
+      },
+      {
+        "line": 395,
+        "text": "my $filesfile = File::Temp->new(TEMPLATE=>\"deluser.XXXXX\", DIR=>\"/tmp\");"
+      }
+    ]
+  },
+  {
+    "path": "usr/sbin/dpkg-preconfigure",
+    "sha256": "39577985ac160864db65d2efe65e411941010fd3facb5c6e07e9c5da26998fea",
+    "matches": [
+      {
+        "line": 11,
+        "text": "use File::Path qw(make_path remove_tree);"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl-base/POSIX.pm",
+    "sha256": "0eec971d9bd4686f3ea975090e48de9db0ce39afc73263caf20e952fc40a772b",
+    "matches": [
+      {
+        "line": 102,
+        "text": "tmpnam      => 'use File::Temp',"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl-base/Getopt/Long.pm",
+    "sha256": "34033762fbde71bb6571320ae5a539eeccd12cbc73fcd18dbc2fd28a0146554d",
+    "matches": [
+      {
+        "line": 670,
+        "text": "# get confused (e.g., Archive::Tar). Well,"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl-base/File/Path.pm",
+    "sha256": "5ed8eb2a8f5f1c3d40caec1f3104174880f8c653f87daa9927facaaa8e0cc9e5",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package File::Path;"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl-base/File/Temp.pm",
+    "sha256": "1603c39f407ac8e20943852f7f9be6d30195d209a048477e62fcaecfd08688be",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package File::Temp; # git description: v0.2310-3-gc7148fe"
+      },
+      {
+        "line": 33,
+        "text": "#pod C<File::Temp::unlink0> fails then the C<stat> comparison should be"
+      },
+      {
+        "line": 48,
+        "text": "#pod   use File::Temp qw/ tempfile tempdir /;"
+      },
+      {
+        "line": 64,
+        "text": "#pod   require File::Temp;"
+      },
+      {
+        "line": 65,
+        "text": "#pod   use File::Temp ();"
+      },
+      {
+        "line": 66,
+        "text": "#pod   use File::Temp qw/ :seekable /;"
+      },
+      {
+        "line": 68,
+        "text": "#pod   $fh = File::Temp->new();"
+      },
+      {
+        "line": 71,
+        "text": "#pod   $fh = File::Temp->new(TEMPLATE => $template);"
+      },
+      {
+        "line": 74,
+        "text": "#pod   $tmp = File::Temp->new( UNLINK => 0, SUFFIX => '.dat' );"
+      },
+      {
+        "line": 79,
+        "text": "#pod   $dir = File::Temp->newdir(); # CLEANUP => 1 by default"
+      },
+      {
+        "line": 86,
+        "text": "#pod   use File::Temp qw/ :mktemp  /;"
+      },
+      {
+        "line": 97,
+        "text": "#pod   use File::Temp qw/ :POSIX /;"
+      },
+      {
+        "line": 106,
+        "text": "#pod   $unopened_file = File::Temp::tempnam( $dir, $pfx );"
+      },
+      {
+        "line": 110,
+        "text": "#pod C<File::Temp> can be used to create and open temporary files in a safe"
+      },
+      {
+        "line": 112,
+        "text": "#pod interface.  The File::Temp constructor or the tempfile() function can"
+      },
+      {
+        "line": 149,
+        "text": "use File::Path 2.06 qw/ rmtree /;"
+      },
+      {
+        "line": 356,
+        "text": "carp \"File::Temp::_gettemp: template must not be a reference\";"
+      },
+      {
+        "line": 363,
+        "text": "carp \"File::Temp::_gettemp: Must have even number of options\";"
+      },
+      {
+        "line": 470,
+        "text": "if (File::Temp->safe_level == MEDIUM) {"
+      },
+      {
+        "line": 476,
+        "text": "} elsif (File::Temp->safe_level == HIGH) {"
+      },
+      {
+        "line": 684,
+        "text": "if ($info[4] > File::Temp->top_system_uid() && $info[4] != $>) {"
+      },
+      {
+        "line": 687,
+        "text": "File::Temp->top_system_uid());"
+      },
+      {
+        "line": 1017,
+        "text": "#pod C<File::Temp>. Using the OO interface a temporary file can be created"
+      },
+      {
+        "line": 1022,
+        "text": "#pod C<File::Temp> object. The object itself acts as a filehandle.  The object"
+      },
+      {
+        "line": 1042,
+        "text": "#pod   my $tmp = File::Temp->new();"
+      },
+      {
+        "line": 1055,
+        "text": "#pod  $tmp = File::Temp->new( TEMPLATE => 'tempXXXXX',"
+      },
+      {
+        "line": 1109,
+        "text": "#pod   $dir = File::Temp->newdir();"
+      },
+      {
+        "line": 1116,
+        "text": "#pod   $dir = File::Temp->newdir( $template, %options );"
+      },
+      {
+        "line": 1147,
+        "text": "}, \"File::Temp::Dir\";"
+      },
+      {
+        "line": 1356,
+        "text": "#pod EXLOCK will be false. Former C<File::Temp> versions set EXLOCK to"
+      },
+      {
+        "line": 1384,
+        "text": "if ( @_ && $_[0] eq 'File::Temp' ) {"
+      },
+      {
+        "line": 1620,
+        "text": "#pod the rmtree() function from the L<File::Path|File::Path> module."
+      },
+      {
+        "line": 1633,
+        "text": "if ( @_ && $_[0] eq 'File::Temp' ) {"
+      },
+      {
+        "line": 2028,
+        "text": "#pod   $filename = File::Temp::tempnam( $dir, $prefix );"
+      },
+      {
+        "line": 2317,
+        "text": "#pod   File::Temp::cleanup();"
+      },
+      {
+        "line": 2373,
+        "text": "#pod   File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 2394,
+        "text": "#pod   $newlevel = File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 2396,
+        "text": "#pod       if $newlevel != File::Temp::HIGH;"
+      },
+      {
+        "line": 2439,
+        "text": "#pod   File::Temp->top_system_uid(10);"
+      },
+      {
+        "line": 2440,
+        "text": "#pod   my $topid = File::Temp->top_system_uid;"
+      },
+      {
+        "line": 2471,
+        "text": "#pod   $File::Temp::KEEP_ALL = 1;"
+      },
+      {
+        "line": 2484,
+        "text": "#pod   $File::Temp::DEBUG = 1;"
+      },
+      {
+        "line": 2524,
+        "text": "#pod In some cases files created by File::Temp are removed from within an"
+      },
+      {
+        "line": 2526,
+        "text": "#pod (unless C<POSIX::_exit()> is used by the child) File::Temp takes care"
+      },
+      {
+        "line": 2541,
+        "text": "#pod destruction), then you will get a warning from File::Path::rmtree()."
+      },
+      {
+        "line": 2547,
+        "text": "#pod given by L<File::Spec::tmpdir> isn't writable, File::Temp will attempt"
+      },
+      {
+        "line": 2553,
+        "text": "#pod The file returned by File::Temp will have been opened in binary mode"
+      },
+      {
+        "line": 2557,
+        "text": "#pod Note that you can modify the encoding of a file opened by File::Temp"
+      },
+      {
+        "line": 2575,
+        "text": "#pod L<POSIX/tmpnam>, L<POSIX/tmpfile>, L<File::Spec>, L<File::Path>"
+      },
+      {
+        "line": 2580,
+        "text": "#pod See L<File::Tempdir> for an alternative object-oriented wrapper for"
+      },
+      {
+        "line": 2586,
+        "text": "File::Temp::Dir;"
+      },
+      {
+        "line": 2590,
+        "text": "use File::Path qw/ rmtree /;"
+      },
+      {
+        "line": 2593,
+        "text": "'0+' => \\&File::Temp::NUMIFY,"
+      },
+      {
+        "line": 2597,
+        "text": "# created by File::Temp->newdir"
+      },
+      {
+        "line": 2599,
+        "text": "# ostensibly the same method interface as File::Temp but without"
+      },
+      {
+        "line": 2626,
+        "text": "$$ == $self->{LAUNCHPID} && !$File::Temp::KEEP_ALL) {"
+      },
+      {
+        "line": 2632,
+        "text": "eval { rmtree($self->{REALNAME}, $File::Temp::DEBUG, 0); };"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl/5.40.1/SDBM_File.pm",
+    "sha256": "fc98533454a39da702e7c66b5ee1d1cce98a32fb62983d42cc3b75ba062f2c65",
+    "matches": [
+      {
+        "line": 65,
+        "text": "extensions, perhaps for example two files from L<File::Temp>."
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl/5.40.1/POSIX.pod",
+    "sha256": "d2cf1df8a161bcc1efda5edb52dd085b778e1e86cf7f6fd1df4c65851fbd7c74",
+    "matches": [
+      {
+        "line": 2137,
+        "text": "Not implemented.  Use method C<IO::File::new_tmpfile()> instead, or see L<File::Temp>."
+      },
+      {
+        "line": 2143,
+        "text": "is no longer available since Perl v5.26; instead use L<File::Temp>."
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl/5.40.1/POSIX.pm",
+    "sha256": "0eec971d9bd4686f3ea975090e48de9db0ce39afc73263caf20e952fc40a772b",
+    "matches": [
+      {
+        "line": 102,
+        "text": "tmpnam      => 'use File::Temp',"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl/5.40.1/Compress/Raw/Zlib.pm",
+    "sha256": "51c7dbbdef0fb4a0696f3282600aa681d661f793f24202992922d3733b7ef842",
+    "matches": [
+      {
+        "line": 1532,
+        "text": "If the C<Archive::Tar> module is installed and either the C<uncompress> or"
+      },
+      {
+        "line": 1540,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 1543,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 1550,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 1553,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 1561,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 1565,
+        "text": "my $tar = Archive::Tar->new();"
+      },
+      {
+        "line": 1611,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/perl/5.40.1/Compress/Raw/Bzip2.pm",
+    "sha256": "6a9ba5db514b3b95a6dc8c9474659c3961c3be2005128ca156d02d3678a54f8d",
+    "matches": [
+      {
+        "line": 370,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/OpenPGP/Backend/GnuPG.pm",
+    "sha256": "c70bf2542b777a4357ad0696d6dc8bcbf8db25dd766477795d7dc00ca2c45522",
+    "matches": [
+      {
+        "line": 38,
+        "text": "use File::Temp;"
+      },
+      {
+        "line": 126,
+        "text": "my $gpg_home = File::Temp->newdir('dpkg-gpg-verify.XXXXXXXX', TMPDIR => 1);"
+      },
+      {
+        "line": 141,
+        "text": "my $certring = File::Temp->new(UNLINK => 1, SUFFIX => '.pgp');"
+      },
+      {
+        "line": 186,
+        "text": "my $signdir = File::Temp->newdir('dpkg-sign.XXXXXXXX', TMPDIR => 1);"
+      },
+      {
+        "line": 226,
+        "text": "my $gpg_home = File::Temp->newdir('dpkg-sign.XXXXXXXX', TMPDIR => 1);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/OpenPGP/Backend/Sequoia.pm",
+    "sha256": "0e0e5a9864ad98a3697e757119fe8bd3c26c613bf9ea7493579c6049ffb09602",
+    "matches": [
+      {
+        "line": 37,
+        "text": "use File::Temp;"
+      },
+      {
+        "line": 149,
+        "text": "$tmpdir = File::Temp->newdir("
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Package.pm",
+    "sha256": "b74e658dacecfe650e954dd9552ed833b372a5c8e0a8ba8a26a1c47ae1f69759",
+    "matches": [
+      {
+        "line": 46,
+        "text": "use File::Temp;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/BinaryFiles.pm",
+    "sha256": "0cbae1bc8a0c8f8880108e45ccafee98b873108d8bd2b30dad4f2b91ae4eabc6",
+    "matches": [
+      {
+        "line": 38,
+        "text": "use File::Path qw(make_path);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Archive.pm",
+    "sha256": "3b770d5f6ceb036cd34e754890c0ba059facfb7e9944c3d2fdf9496e0a3e386c",
+    "matches": [
+      {
+        "line": 38,
+        "text": "use File::Temp qw(tempdir);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Quilt.pm",
+    "sha256": "8c68b642ca826d38385b7a8c513864be5f7020e0decdd39aebb7c1f1d5f8ee84",
+    "matches": [
+      {
+        "line": 39,
+        "text": "use File::Path qw(make_path);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Patch.pm",
+    "sha256": "9f9f0fc3922456f104cc9e5e41a7ed4fedcba2d2bf1b1e36559ec2082bfb7e7b",
+    "matches": [
+      {
+        "line": 40,
+        "text": "use File::Path qw(make_path);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Package/V2.pm",
+    "sha256": "8805a63b4927f8fe18a314d8d62f9301064f82fabe48312e303663712196a28a",
+    "matches": [
+      {
+        "line": 39,
+        "text": "use File::Temp qw(tempfile tempdir);"
+      },
+      {
+        "line": 40,
+        "text": "use File::Path qw(make_path);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Package/V1.pm",
+    "sha256": "baba9e9434a138a37ebeb2c870c87d463236369b413f80ea0e4f51e176c45a75",
+    "matches": [
+      {
+        "line": 39,
+        "text": "use File::Temp qw(tempfile);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Package/V3/Bzr.pm",
+    "sha256": "d8623316a8fa09a167d31bdf4012c190cb31df4ebb2a842cfdd4ff47bdb6b640",
+    "matches": [
+      {
+        "line": 42,
+        "text": "use File::Temp qw(tempdir);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Package/V3/Native.pm",
+    "sha256": "52737df825a52bc45dd089c78fd06a0026d16d3b046b6d4b4b1c48acf0d83ac5",
+    "matches": [
+      {
+        "line": 38,
+        "text": "use File::Temp qw(tempfile);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Dpkg/Source/Package/V3/Git.pm",
+    "sha256": "cd36f5bfc50359fdf6f5679198df7a4ae93535d32baeda91105953c9250fe921",
+    "matches": [
+      {
+        "line": 39,
+        "text": "use File::Temp qw(tempdir);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl5/Debconf/TmpFile.pm",
+    "sha256": "d21f028a596779cf454bdc8acc7e2f3803e01acf034750c53ff6ea7023949067",
+    "matches": [
+      {
+        "line": 10,
+        "text": "use File::Temp;"
+      },
+      {
+        "line": 18,
+        "text": "($fh, $filename) = File::Temp::tempfile(SUFFIX => $ext);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/perl5db.pl",
+    "sha256": "62af3423aacae6e9cb65d6dadd5ffffe57272f2f0add9922052472ee37d24ef7",
+    "matches": [
+      {
+        "line": 6917,
+        "text": "eval { require File::Path } or return;"
+      },
+      {
+        "line": 6919,
+        "text": "File::Path::mkpath(File::Basename::dirname($histfile));"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/AutoSplit.pm",
+    "sha256": "87c24fe374c2d2c0e6c673684dce91a9900a274502f574b935e7f4f89489dcfb",
+    "matches": [
+      {
+        "line": 6,
+        "text": "use File::Path qw(mkpath);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/if.pm",
+    "sha256": "dfff7584be2f2233878a1435ad469c3aa1b35ba8ef7dbb0bd3b83c73d46377cf",
+    "matches": [
+      {
+        "line": 99,
+        "text": "L<Module::Load::Conditional> provides a number of functions you can use to"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN.pm",
+    "sha256": "46def695726005a547f672a2fde41e3c5ad2d1b7db5b8079b57e1afd26ac2018",
+    "matches": [
+      {
+        "line": 54,
+        "text": "use File::Path ();"
+      },
+      {
+        "line": 808,
+        "text": "eval { File::Path::mkpath($dotcpan);};"
+      },
+      {
+        "line": 817,
+        "text": "eval { File::Path::mkpath($symlinkcpan); };"
+      },
+      {
+        "line": 1104,
+        "text": "'Net::FTP' => ["
+      },
+      {
+        "line": 1109,
+        "text": "for (\"Net::FTP cannot handle http proxy\") {"
+      },
+      {
+        "line": 1115,
+        "text": "sub {require Net::FTP},"
+      },
+      {
+        "line": 1161,
+        "text": "'Archive::Tar' => ["
+      },
+      {
+        "line": 1162,
+        "text": "sub {require Archive::Tar;"
+      },
+      {
+        "line": 1164,
+        "text": "unless (CPAN::Version->vge(Archive::Tar::->VERSION, $demand)) {"
+      },
+      {
+        "line": 1165,
+        "text": "my $atv = Archive::Tar->VERSION;"
+      },
+      {
+        "line": 1166,
+        "text": "for (\"You have Archive::Tar $atv, but $demand or later is recommended. Please upgrade.\\n\") {"
+      },
+      {
+        "line": 1169,
+        "text": "# Archive::Tar to upgrade"
+      },
+      {
+        "line": 1175,
+        "text": "'File::Temp' => ["
+      },
+      {
+        "line": 1180,
+        "text": "sub {require File::Temp;"
+      },
+      {
+        "line": 1181,
+        "text": "unless (CPAN::Version->vge(File::Temp::->VERSION,0.16)) {"
+      },
+      {
+        "line": 1182,
+        "text": "for (\"Will not use File::Temp, need 0.16\\n\") {"
+      },
+      {
+        "line": 1265,
+        "text": "} elsif ($mod eq \"Net::FTP\") {"
+      },
+      {
+        "line": 1267,
+        "text": "Please, install Net::FTP as soon as possible. CPAN.pm installs it for you"
+      },
+      {
+        "line": 1271,
+        "text": "}) unless $Have_warned->{\"Net::FTP\"}++;"
+      },
+      {
+        "line": 1557,
+        "text": "capabilities and knows how to use LWP, HTTP::Tiny, Net::FTP and certain"
+      },
+      {
+        "line": 2262,
+        "text": "Archive::Tar; by setting this variable to true"
+      },
+      {
+        "line": 2921,
+        "text": "for $mod (qw(Net::FTP Digest::SHA Data::Dumper)) {"
+      },
+      {
+        "line": 3475,
+        "text": "this module. Otherwise Net::FTP is strongly recommended. LWP may be"
+      },
+      {
+        "line": 3479,
+        "text": "If you have neither Net::FTP nor LWP, there is a fallback mechanism"
+      },
+      {
+        "line": 3662,
+        "text": "in general a good idea as it influences both Net::FTP and LWP based"
+      },
+      {
+        "line": 3664,
+        "text": "shell with this environment variable set. For Net::FTP alone, one can"
+      },
+      {
+        "line": 3728,
+        "text": "need Net::FTP."
+      },
+      {
+        "line": 4009,
+        "text": "The random characters are provided by File::Temp and ensure that each"
+      },
+      {
+        "line": 4058,
+        "text": "compatible with ancient perls and that File::Temp is listed as a"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Test.pm",
+    "sha256": "8da7d115d60b42265b6bfba1d68c85e3ae4f27d243567a93c6b4f5655cda2231",
+    "matches": [
+      {
+        "line": 529,
+        "text": "require File::Temp;"
+      },
+      {
+        "line": 530,
+        "text": "my($got_fh, $got_filename) = File::Temp::tempfile(\"test-got-XXXXX\");"
+      },
+      {
+        "line": 531,
+        "text": "my($exp_fh, $exp_filename) = File::Temp::tempfile(\"test-exp-XXXXX\");"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/MakeMaker.pm",
+    "sha256": "2408d3316e65abb54931f0cfc6761b2678fb47bc86e399fe0d3a87b25214cff0",
+    "matches": [
+      {
+        "line": 13,
+        "text": "use File::Path;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/CBuilder.pm",
+    "sha256": "36166dd698098823f7dd6c975d3feda771e6511f6c43f4a4126af6f36ba2e9c2",
+    "matches": [
+      {
+        "line": 4,
+        "text": "use File::Path ();"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/Miniperl.pm",
+    "sha256": "ac88a3ee2e962b9a266173dae5e1b289b32a6eddf23b4dfbbdc798933902ea47",
+    "matches": [
+      {
+        "line": 10,
+        "text": "# blead will run this with miniperl, hence we can't use autodie or File::Temp"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/Manifest.pm",
+    "sha256": "3965790ce66b325fad188be14ad752721bddbf89886d4d635552e057d0c4d709",
+    "matches": [
+      {
+        "line": 537,
+        "text": "require File::Path;"
+      },
+      {
+        "line": 541,
+        "text": "File::Path::mkpath([ $target ],! $Quiet,$Is_VMS ? undef : 0755);"
+      },
+      {
+        "line": 547,
+        "text": "File::Path::mkpath([\"$target/$dir\"],! $Quiet,$Is_VMS ? undef : 0755);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/Install.pm",
+    "sha256": "714a6e152b7aec8e54a84467215d58d9cd58bf9e9e6f05b5037a8c19c70f11cb",
+    "matches": [
+      {
+        "line": 9,
+        "text": "use File::Path;"
+      },
+      {
+        "line": 447,
+        "text": "Wrapper around File::Path::mkpath() to handle errors."
+      },
+      {
+        "line": 470,
+        "text": "@created = File::Path::mkpath($dir,$show);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/Command.pm",
+    "sha256": "18d322aa901fd512e3b485098594fc417574fd07efd1a8f44900682b4baf5214",
+    "matches": [
+      {
+        "line": 133,
+        "text": "require File::Path;"
+      },
+      {
+        "line": 134,
+        "text": "File::Path::rmtree([grep -e $_,@ARGV],0,0);"
+      },
+      {
+        "line": 298,
+        "text": "require File::Path;"
+      },
+      {
+        "line": 299,
+        "text": "File::Path::mkpath([@ARGV],0,0777);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/CBuilder/Base.pm",
+    "sha256": "22c5c1bbc229937aff24076ce8b8fbba54343425837cb786f9f47d8c102567cf",
+    "matches": [
+      {
+        "line": 10,
+        "text": "use File::Temp qw(tempfile);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/ExtUtils/MakeMaker/FAQ.pod",
+    "sha256": "3c78551bfd89c6dd9126aad82b59a943ecfe3de8cad1e1f90b1ed235c8fb3dbd",
+    "matches": [
+      {
+        "line": 383,
+        "text": "We recommend ptar from Archive::Tar not older than 1.66 with '-C' option."
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Getopt/Long.pm",
+    "sha256": "aa835b315b6d96506317f528c6b9e45762325833b1e6ee19d675667462309ab1",
+    "matches": [
+      {
+        "line": 670,
+        "text": "# get confused (e.g., Archive::Tar). Well,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/TAP/Harness.pm",
+    "sha256": "dd073c98bdd01aae5188c632c3c72d5ab17212ef1a2388ad54daa27f825ad379",
+    "matches": [
+      {
+        "line": 8,
+        "text": "use File::Path;"
+      },
+      {
+        "line": 332,
+        "text": "parallel. If no rules are declared and L<CPAN::Meta::YAML> is available,"
+      },
+      {
+        "line": 493,
+        "text": "if ( ! eval { require CPAN::Meta::YAML; 1} ) {"
+      },
+      {
+        "line": 494,
+        "text": "warn \"CPAN::Meta::YAML required to process $rulesfile\" ;"
+      },
+      {
+        "line": 501,
+        "text": "my $yaml = CPAN::Meta::YAML->read_string($yaml_text)"
+      },
+      {
+        "line": 502,
+        "text": "or die CPAN::Meta::YAML->errstr;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/TAP/Formatter/Console/ParallelSession.pm",
+    "sha256": "ee4bf5bcafd047d9aced2f0dd981b4a05ed2251bd549d84e8efe1102707cdee8",
+    "matches": [
+      {
+        "line": 6,
+        "text": "use File::Path;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Compress/Zlib.pm",
+    "sha256": "61e98c9484b481063cd937b8000b2a9cf33bf7a358a314d15f5e38441226e1a9",
+    "matches": [
+      {
+        "line": 1483,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/File/Path.pm",
+    "sha256": "a1aa35a2f08a57e1b2684733c32e435cadbcac7be6652b0a5a528a6a122211aa",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package File::Path;"
+      },
+      {
+        "line": 632,
+        "text": "File::Path - Create or remove directory trees"
+      },
+      {
+        "line": 640,
+        "text": "use File::Path qw(make_path remove_tree);"
+      },
+      {
+        "line": 934,
+        "text": "C<File::Path> blindly exports C<mkpath> and C<rmtree> into the"
+      },
+      {
+        "line": 939,
+        "text": "use File::Path 'rmtree';"
+      },
+      {
+        "line": 944,
+        "text": "use File::Path 'remove_tree';"
+      },
+      {
+        "line": 952,
+        "text": "use File::Path qw(remove_tree rmtree);"
+      },
+      {
+        "line": 967,
+        "text": "There were race conditions in the 1.x implementations of File::Path's"
+      },
+      {
+        "line": 1176,
+        "text": "made available directly in C<File::Path>."
+      },
+      {
+        "line": 1191,
+        "text": "The following describes F<File::Path> limitations and how to report bugs."
+      },
+      {
+        "line": 1195,
+        "text": "F<File::Path> C<rmtree> and C<remove_tree> will not work with"
+      },
+      {
+        "line": 1201,
+        "text": "F<File::Path::Tiny> module for functionality similar to F<File::Path> but which does"
+      },
+      {
+        "line": 1206,
+        "text": "F<File::Path> is not responsible for triggering the automounts, mirror mounts,"
+      },
+      {
+        "line": 1209,
+        "text": "F<File::Path> to perform operations, it is strongly suggested you assure"
+      },
+      {
+        "line": 1249,
+        "text": "Contributors to File::Path, in alphabetical order by first name."
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/File/Fetch.pm",
+    "sha256": "4f5af5cdf655573630144a3206aa668f7aff45bf1374498b2ff2652b614a288f",
+    "matches": [
+      {
+        "line": 5,
+        "text": "use File::Temp;"
+      },
+      {
+        "line": 14,
+        "text": "use File::Path                  qw[mkpath];"
+      },
+      {
+        "line": 15,
+        "text": "use File::Temp                  qw[tempdir];"
+      },
+      {
+        "line": 17,
+        "text": "use Module::Load::Conditional   qw[can_load];"
+      },
+      {
+        "line": 52,
+        "text": "local $Module::Load::Conditional::VERBOSE   = 0;"
+      },
+      {
+        "line": 53,
+        "text": "local $Module::Load::Conditional::VERBOSE   = 0;"
+      },
+      {
+        "line": 577,
+        "text": "local $Module::Load::Conditional::FORCE_SAFE_INC = 1;"
+      },
+      {
+        "line": 636,
+        "text": "local $Module::Load::Conditional::FORCE_SAFE_INC = 1;"
+      },
+      {
+        "line": 677,
+        "text": "local $Module::Load::Conditional::FORCE_SAFE_INC = 1;"
+      },
+      {
+        "line": 759,
+        "text": "local $Module::Load::Conditional::FORCE_SAFE_INC = 1;"
+      },
+      {
+        "line": 829,
+        "text": "### Net::FTP fetching"
+      },
+      {
+        "line": 841,
+        "text": "my $use_list = { 'Net::FTP' => 0 };"
+      },
+      {
+        "line": 844,
+        "text": "local $Module::Load::Conditional::FORCE_SAFE_INC = 1;"
+      },
+      {
+        "line": 854,
+        "text": "unless( $ftp = Net::FTP->new( @options ) ) {"
+      },
+      {
+        "line": 958,
+        "text": "my $fh = File::Temp->new;"
+      },
+      {
+        "line": 1532,
+        "text": "ftp     => LWP, Net::FTP, wget, curl, lftp, fetch, ncftp, ftp"
+      },
+      {
+        "line": 1625,
+        "text": "To disallow the use of, for example, C<LWP> and C<Net::FTP>, you could"
+      },
+      {
+        "line": 1653,
+        "text": "Net::FTP    => netftp"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/File/Temp.pm",
+    "sha256": "6d8149ddd738ccf19b694f5d8efb6ba5d85a943b6ee4de7a96c1991f3ac089c1",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package File::Temp; # git description: v0.2310-3-gc7148fe"
+      },
+      {
+        "line": 33,
+        "text": "#pod C<File::Temp::unlink0> fails then the C<stat> comparison should be"
+      },
+      {
+        "line": 48,
+        "text": "#pod   use File::Temp qw/ tempfile tempdir /;"
+      },
+      {
+        "line": 64,
+        "text": "#pod   require File::Temp;"
+      },
+      {
+        "line": 65,
+        "text": "#pod   use File::Temp ();"
+      },
+      {
+        "line": 66,
+        "text": "#pod   use File::Temp qw/ :seekable /;"
+      },
+      {
+        "line": 68,
+        "text": "#pod   $fh = File::Temp->new();"
+      },
+      {
+        "line": 71,
+        "text": "#pod   $fh = File::Temp->new(TEMPLATE => $template);"
+      },
+      {
+        "line": 74,
+        "text": "#pod   $tmp = File::Temp->new( UNLINK => 0, SUFFIX => '.dat' );"
+      },
+      {
+        "line": 79,
+        "text": "#pod   $dir = File::Temp->newdir(); # CLEANUP => 1 by default"
+      },
+      {
+        "line": 86,
+        "text": "#pod   use File::Temp qw/ :mktemp  /;"
+      },
+      {
+        "line": 97,
+        "text": "#pod   use File::Temp qw/ :POSIX /;"
+      },
+      {
+        "line": 106,
+        "text": "#pod   $unopened_file = File::Temp::tempnam( $dir, $pfx );"
+      },
+      {
+        "line": 110,
+        "text": "#pod C<File::Temp> can be used to create and open temporary files in a safe"
+      },
+      {
+        "line": 112,
+        "text": "#pod interface.  The File::Temp constructor or the tempfile() function can"
+      },
+      {
+        "line": 149,
+        "text": "use File::Path 2.06 qw/ rmtree /;"
+      },
+      {
+        "line": 356,
+        "text": "carp \"File::Temp::_gettemp: template must not be a reference\";"
+      },
+      {
+        "line": 363,
+        "text": "carp \"File::Temp::_gettemp: Must have even number of options\";"
+      },
+      {
+        "line": 471,
+        "text": "if (File::Temp->safe_level == MEDIUM) {"
+      },
+      {
+        "line": 477,
+        "text": "} elsif (File::Temp->safe_level == HIGH) {"
+      },
+      {
+        "line": 686,
+        "text": "if ($info[4] > File::Temp->top_system_uid() && $info[4] != $>) {"
+      },
+      {
+        "line": 689,
+        "text": "File::Temp->top_system_uid());"
+      },
+      {
+        "line": 1023,
+        "text": "#pod C<File::Temp>. Using the OO interface a temporary file can be created"
+      },
+      {
+        "line": 1028,
+        "text": "#pod C<File::Temp> object. The object itself acts as a filehandle.  The object"
+      },
+      {
+        "line": 1048,
+        "text": "#pod   my $tmp = File::Temp->new();"
+      },
+      {
+        "line": 1061,
+        "text": "#pod  $tmp = File::Temp->new( TEMPLATE => 'tempXXXXX',"
+      },
+      {
+        "line": 1115,
+        "text": "#pod   $dir = File::Temp->newdir();"
+      },
+      {
+        "line": 1122,
+        "text": "#pod   $dir = File::Temp->newdir( $template, %options );"
+      },
+      {
+        "line": 1153,
+        "text": "}, \"File::Temp::Dir\";"
+      },
+      {
+        "line": 1362,
+        "text": "#pod EXLOCK will be false. Former C<File::Temp> versions set EXLOCK to"
+      },
+      {
+        "line": 1390,
+        "text": "if ( @_ && $_[0] eq 'File::Temp' ) {"
+      },
+      {
+        "line": 1627,
+        "text": "#pod the rmtree() function from the L<File::Path|File::Path> module."
+      },
+      {
+        "line": 1640,
+        "text": "if ( @_ && $_[0] eq 'File::Temp' ) {"
+      },
+      {
+        "line": 2039,
+        "text": "#pod   $filename = File::Temp::tempnam( $dir, $prefix );"
+      },
+      {
+        "line": 2328,
+        "text": "#pod   File::Temp::cleanup();"
+      },
+      {
+        "line": 2384,
+        "text": "#pod   File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 2405,
+        "text": "#pod   $newlevel = File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 2407,
+        "text": "#pod       if $newlevel != File::Temp::HIGH;"
+      },
+      {
+        "line": 2450,
+        "text": "#pod   File::Temp->top_system_uid(10);"
+      },
+      {
+        "line": 2451,
+        "text": "#pod   my $topid = File::Temp->top_system_uid;"
+      },
+      {
+        "line": 2482,
+        "text": "#pod   $File::Temp::KEEP_ALL = 1;"
+      },
+      {
+        "line": 2495,
+        "text": "#pod   $File::Temp::DEBUG = 1;"
+      },
+      {
+        "line": 2535,
+        "text": "#pod In some cases files created by File::Temp are removed from within an"
+      },
+      {
+        "line": 2537,
+        "text": "#pod (unless C<POSIX::_exit()> is used by the child) File::Temp takes care"
+      },
+      {
+        "line": 2552,
+        "text": "#pod destruction), then you will get a warning from File::Path::rmtree()."
+      },
+      {
+        "line": 2558,
+        "text": "#pod given by L<File::Spec::tmpdir> isn't writable, File::Temp will attempt"
+      },
+      {
+        "line": 2564,
+        "text": "#pod The file returned by File::Temp will have been opened in binary mode"
+      },
+      {
+        "line": 2568,
+        "text": "#pod Note that you can modify the encoding of a file opened by File::Temp"
+      },
+      {
+        "line": 2586,
+        "text": "#pod L<POSIX/tmpnam>, L<POSIX/tmpfile>, L<File::Spec>, L<File::Path>"
+      },
+      {
+        "line": 2591,
+        "text": "#pod See L<File::Tempdir> for an alternative object-oriented wrapper for"
+      },
+      {
+        "line": 2597,
+        "text": "File::Temp::Dir;"
+      },
+      {
+        "line": 2601,
+        "text": "use File::Path qw/ rmtree /;"
+      },
+      {
+        "line": 2604,
+        "text": "'0+' => \\&File::Temp::NUMIFY,"
+      },
+      {
+        "line": 2608,
+        "text": "# created by File::Temp->newdir"
+      },
+      {
+        "line": 2610,
+        "text": "# ostensibly the same method interface as File::Temp but without"
+      },
+      {
+        "line": 2637,
+        "text": "$$ == $self->{LAUNCHPID} && !$File::Temp::KEEP_ALL) {"
+      },
+      {
+        "line": 2643,
+        "text": "eval { rmtree($self->{REALNAME}, $File::Temp::DEBUG, 0); };"
+      },
+      {
+        "line": 2662,
+        "text": "File::Temp - return name and handle of a temporary file safely"
+      },
+      {
+        "line": 2670,
+        "text": "use File::Temp qw/ tempfile tempdir /;"
+      },
+      {
+        "line": 2686,
+        "text": "require File::Temp;"
+      },
+      {
+        "line": 2687,
+        "text": "use File::Temp ();"
+      },
+      {
+        "line": 2688,
+        "text": "use File::Temp qw/ :seekable /;"
+      },
+      {
+        "line": 2690,
+        "text": "$fh = File::Temp->new();"
+      },
+      {
+        "line": 2693,
+        "text": "$fh = File::Temp->new(TEMPLATE => $template);"
+      },
+      {
+        "line": 2696,
+        "text": "$tmp = File::Temp->new( UNLINK => 0, SUFFIX => '.dat' );"
+      },
+      {
+        "line": 2701,
+        "text": "$dir = File::Temp->newdir(); # CLEANUP => 1 by default"
+      },
+      {
+        "line": 2708,
+        "text": "use File::Temp qw/ :mktemp  /;"
+      },
+      {
+        "line": 2719,
+        "text": "use File::Temp qw/ :POSIX /;"
+      },
+      {
+        "line": 2728,
+        "text": "$unopened_file = File::Temp::tempnam( $dir, $pfx );"
+      },
+      {
+        "line": 2732,
+        "text": "C<File::Temp> can be used to create and open temporary files in a safe"
+      },
+      {
+        "line": 2734,
+        "text": "interface.  The File::Temp constructor or the tempfile() function can"
+      },
+      {
+        "line": 2788,
+        "text": "C<File::Temp::unlink0> fails then the C<stat> comparison should be"
+      },
+      {
+        "line": 2804,
+        "text": "C<File::Temp>. Using the OO interface a temporary file can be created"
+      },
+      {
+        "line": 2809,
+        "text": "C<File::Temp> object. The object itself acts as a filehandle.  The object"
+      },
+      {
+        "line": 2829,
+        "text": "my $tmp = File::Temp->new();"
+      },
+      {
+        "line": 2842,
+        "text": "$tmp = File::Temp->new( TEMPLATE => 'tempXXXXX',"
+      },
+      {
+        "line": 2858,
+        "text": "$dir = File::Temp->newdir();"
+      },
+      {
+        "line": 2865,
+        "text": "$dir = File::Temp->newdir( $template, %options );"
+      },
+      {
+        "line": 3017,
+        "text": "EXLOCK will be false. Former C<File::Temp> versions set EXLOCK to"
+      },
+      {
+        "line": 3097,
+        "text": "the rmtree() function from the L<File::Path|File::Path> module."
+      },
+      {
+        "line": 3257,
+        "text": "$filename = File::Temp::tempnam( $dir, $prefix );"
+      },
+      {
+        "line": 3390,
+        "text": "File::Temp::cleanup();"
+      },
+      {
+        "line": 3446,
+        "text": "File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 3467,
+        "text": "$newlevel = File::Temp->safe_level( File::Temp::HIGH );"
+      },
+      {
+        "line": 3469,
+        "text": "if $newlevel != File::Temp::HIGH;"
+      },
+      {
+        "line": 3486,
+        "text": "File::Temp->top_system_uid(10);"
+      },
+      {
+        "line": 3487,
+        "text": "my $topid = File::Temp->top_system_uid;"
+      },
+      {
+        "line": 3501,
+        "text": "$File::Temp::KEEP_ALL = 1;"
+      },
+      {
+        "line": 3514,
+        "text": "$File::Temp::DEBUG = 1;"
+      },
+      {
+        "line": 3554,
+        "text": "In some cases files created by File::Temp are removed from within an"
+      },
+      {
+        "line": 3556,
+        "text": "(unless C<POSIX::_exit()> is used by the child) File::Temp takes care"
+      },
+      {
+        "line": 3571,
+        "text": "destruction), then you will get a warning from File::Path::rmtree()."
+      },
+      {
+        "line": 3577,
+        "text": "given by L<File::Spec::tmpdir> isn't writable, File::Temp will attempt"
+      },
+      {
+        "line": 3583,
+        "text": "The file returned by File::Temp will have been opened in binary mode"
+      },
+      {
+        "line": 3587,
+        "text": "Note that you can modify the encoding of a file opened by File::Temp"
+      },
+      {
+        "line": 3605,
+        "text": "L<POSIX/tmpnam>, L<POSIX/tmpfile>, L<File::Spec>, L<File::Path>"
+      },
+      {
+        "line": 3610,
+        "text": "See L<File::Tempdir> for an alternative object-oriented wrapper for"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/libnetFAQ.pod",
+    "sha256": "0ce5fc034571c0ce5c3a9d28d7a182ed2979d80d2fb7d19258b1f27d3d428ffc",
+    "matches": [
+      {
+        "line": 77,
+        "text": "=head1 Using Net::FTP"
+      },
+      {
+        "line": 87,
+        "text": "use Net::FTP;"
+      },
+      {
+        "line": 89,
+        "text": "# for debugging: $ftp = Net::FTP->new('site','Debug',10);"
+      },
+      {
+        "line": 92,
+        "text": "$ftp = Net::FTP->new('target_site.somewhere.xxx');"
+      },
+      {
+        "line": 119,
+        "text": "To transfer files without <LF><CR> translation Net::FTP provides"
+      },
+      {
+        "line": 148,
+        "text": "$ftp = Net::FTP->new($host, Debug => 1);"
+      },
+      {
+        "line": 154,
+        "text": "Net::FTP=GLOB(0x82196d8)>>> CWD /"
+      },
+      {
+        "line": 155,
+        "text": "Net::FTP=GLOB(0x82196d8)<<< 250 CWD command successful."
+      },
+      {
+        "line": 162,
+        "text": "To use Net::FTP, or any other module in the libnet distribution,"
+      },
+      {
+        "line": 168,
+        "text": "Net::FTP implements the most popular ftp proxy firewall approach. The scheme"
+      },
+      {
+        "line": 173,
+        "text": "still use Net::FTP to traverse these firewalls, but a more manual approach"
+      },
+      {
+        "line": 176,
+        "text": "$ftp = Net::FTP->new($firewall) or die $@;"
+      },
+      {
+        "line": 185,
+        "text": "If you pass a port number to Net::FTP then it assumes this is the port"
+      },
+      {
+        "line": 186,
+        "text": "number of the final destination. By default Net::FTP will always try"
+      },
+      {
+        "line": 189,
+        "text": "Net::FTP uses IO::Socket to open the connection and IO::Socket allows"
+      },
+      {
+        "line": 205,
+        "text": "Net::FTP, like several other packages in libnet, inherits from Net::Cmd, so"
+      },
+      {
+        "line": 206,
+        "text": "all the methods described in Net::Cmd are also available on Net::FTP"
+      },
+      {
+        "line": 209,
+        "text": "=head2 Why does Net::FTP not implement mput and mget methods"
+      },
+      {
+        "line": 269,
+        "text": "use Net::FTP;"
+      },
+      {
+        "line": 271,
+        "text": "my $ftp = new Net::FTP($host, Debug => 1);"
+      },
+      {
+        "line": 277,
+        "text": "Net::FTP: Net::FTP(2.22)"
+      },
+      {
+        "line": 278,
+        "text": "Net::FTP:   Exporter"
+      },
+      {
+        "line": 279,
+        "text": "Net::FTP:   Net::Cmd(2.0801)"
+      },
+      {
+        "line": 280,
+        "text": "Net::FTP:   IO::Socket::INET"
+      },
+      {
+        "line": 281,
+        "text": "Net::FTP:     IO::Socket(1.1603)"
+      },
+      {
+        "line": 282,
+        "text": "Net::FTP:       IO::Handle(1.1504)"
+      },
+      {
+        "line": 284,
+        "text": "Net::FTP=GLOB(0x8152974)<<< 220 imagine FTP server (Version wu-2.4(5) Tue Jul 29 11:17:18 CDT 1997) ready."
+      },
+      {
+        "line": 285,
+        "text": "Net::FTP=GLOB(0x8152974)>>> user gbarr"
+      },
+      {
+        "line": 286,
+        "text": "Net::FTP=GLOB(0x8152974)<<< 331 Password required for gbarr."
+      },
+      {
+        "line": 287,
+        "text": "Net::FTP=GLOB(0x8152974)>>> PASS ...."
+      },
+      {
+        "line": 288,
+        "text": "Net::FTP=GLOB(0x8152974)<<< 230 User gbarr logged in.  Access restrictions apply."
+      },
+      {
+        "line": 289,
+        "text": "Net::FTP=GLOB(0x8152974)>>> QUIT"
+      },
+      {
+        "line": 290,
+        "text": "Net::FTP=GLOB(0x8152974)<<< 221 Goodbye."
+      },
+      {
+        "line": 292,
+        "text": "The first few lines tell you the modules that Net::FTP uses and their versions,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP.pm",
+    "sha256": "4b70eeb34165be8064ced669aceb26dceaa64fa8b8fb1aef6b18d45b4d7f4857",
+    "matches": [
+      {
+        "line": 1,
+        "text": "# Net::FTP.pm"
+      },
+      {
+        "line": 11,
+        "text": "package Net::FTP;"
+      },
+      {
+        "line": 999,
+        "text": "carp \"Use of Net::FTP::lsl deprecated, use 'dir'\""
+      },
+      {
+        "line": 1006,
+        "text": "carp \"Use of Net::FTP::authorise deprecated, use 'authorize'\""
+      },
+      {
+        "line": 1038,
+        "text": "my $pkg = \"Net::FTP::\" . $ftp->type;"
+      },
+      {
+        "line": 1095,
+        "text": "require Net::FTP::A;"
+      },
+      {
+        "line": 1096,
+        "text": "bless $data, \"Net::FTP::A\";    # Force ASCII mode"
+      },
+      {
+        "line": 1403,
+        "text": "Net::FTP - FTP Client class"
+      },
+      {
+        "line": 1407,
+        "text": "use Net::FTP;"
+      },
+      {
+        "line": 1409,
+        "text": "$ftp = Net::FTP->new(\"some.host.name\", Debug => 0)"
+      },
+      {
+        "line": 1425,
+        "text": "C<Net::FTP> is a class implementing a simple FTP client in Perl as"
+      },
+      {
+        "line": 1433,
+        "text": "The Net::FTP class is a subclass of Net::Cmd and (depending on avaibility) of"
+      },
+      {
+        "line": 1473,
+        "text": "This is the constructor for a new Net::FTP object. C<$host> is the"
+      },
+      {
+        "line": 1499,
+        "text": "B<BlockSize> - This is the block size that Net::FTP will use when doing"
+      },
+      {
+        "line": 1557,
+        "text": "C<Net::FTP> inherits from C<Net::Cmd> so methods defined in C<Net::Cmd> may"
+      },
+      {
+        "line": 1566,
+        "text": "no arguments are given then the C<Net::FTP> uses the C<Net::Netrc>"
+      },
+      {
+        "line": 1659,
+        "text": "Set the byte offset at which to begin the next data transfer. Net::FTP simply"
+      },
+      {
+        "line": 1798,
+        "text": "reference to a C<Net::FTP::dataconn> based object."
+      },
+      {
+        "line": 1880,
+        "text": "server with the C<Net::FTP> object for the non-passive server passed as an"
+      },
+      {
+        "line": 1899,
+        "text": "Send a command, that Net::FTP does not directly support, to the remote"
+      },
+      {
+        "line": 1919,
+        "text": "Some of the methods defined in C<Net::FTP> return an object which will"
+      },
+      {
+        "line": 1920,
+        "text": "be derived from the C<Net::FTP::dataconn> class. See L<Net::FTP::dataconn> for"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/Config.pm",
+    "sha256": "ba858fb36950cf67a40945a59958795054bfac1224726de3b6de592c4772c5e1",
+    "matches": [
+      {
+        "line": 219,
+        "text": "sequence of commands that Net::FTP will use"
+      },
+      {
+        "line": 297,
+        "text": "one of these you can force C<Net::FTP> to always transfer in passive"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP/I.pm",
+    "sha256": "a4ba3500717544407e030c16b53a4fd62ef2d9dd61e3322321b76d009f348d17",
+    "matches": [
+      {
+        "line": 5,
+        "text": "package Net::FTP::I;"
+      },
+      {
+        "line": 13,
+        "text": "use Net::FTP::dataconn;"
+      },
+      {
+        "line": 15,
+        "text": "our @ISA     = qw(Net::FTP::dataconn);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP/L.pm",
+    "sha256": "1a173272b3a715c9747cd7589f5458cbd2703231c01183ac9dc28460b8e89fd5",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Net::FTP::L;"
+      },
+      {
+        "line": 8,
+        "text": "use Net::FTP::I;"
+      },
+      {
+        "line": 10,
+        "text": "our @ISA = qw(Net::FTP::I);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP/E.pm",
+    "sha256": "fb1acf8f6c3dcd99e15b7c0c0a98a076bca9f9ea611603d9f0a3e068bdd90421",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Net::FTP::E;"
+      },
+      {
+        "line": 8,
+        "text": "use Net::FTP::I;"
+      },
+      {
+        "line": 10,
+        "text": "our @ISA = qw(Net::FTP::I);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP/dataconn.pm",
+    "sha256": "cae4c645c62228e79e7e3af658566f56cf019dfc0a0611983f75ebc3e4e0ce4b",
+    "matches": [
+      {
+        "line": 5,
+        "text": "package Net::FTP::dataconn;"
+      },
+      {
+        "line": 18,
+        "text": "$Net::FTP::IOCLASS or die \"please load Net::FTP before Net::FTP::dataconn\";"
+      },
+      {
+        "line": 19,
+        "text": "our @ISA = $Net::FTP::IOCLASS;"
+      },
+      {
+        "line": 138,
+        "text": "Net::FTP::dataconn - FTP Client data connection class"
+      },
+      {
+        "line": 158,
+        "text": "Some of the methods defined in C<Net::FTP> return an object which will"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Net/FTP/A.pm",
+    "sha256": "9c42f01beae05666351d6c0080a8a377a8f32cec3367b6625be292f0e48144b7",
+    "matches": [
+      {
+        "line": 5,
+        "text": "package Net::FTP::A;"
+      },
+      {
+        "line": 13,
+        "text": "use Net::FTP::dataconn;"
+      },
+      {
+        "line": 15,
+        "text": "our @ISA     = qw(Net::FTP::dataconn);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Man.pm",
+    "sha256": "3995aecb936caa54c1129c1d34575940223329954b18c44e81c3c75194a76c31",
+    "matches": [
+      {
+        "line": 520,
+        "text": "# Barrie Slaymaker.  This largely duplicates similar code in Pod::Text."
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Text.pm",
+    "sha256": "c7e60f1ce20c93130cc26e8d8591c0e82aeff9e1bb172e14a91717ca7ff394e6",
+    "matches": [
+      {
+        "line": 3,
+        "text": "# This module converts POD to formatted text.  It replaces the old Pod::Text"
+      },
+      {
+        "line": 15,
+        "text": "package Pod::Text;"
+      },
+      {
+        "line": 394,
+        "text": "# returns the length of the text.  For basic Pod::Text, it does nothing."
+      },
+      {
+        "line": 643,
+        "text": "# Traditionally, Pod::Text has not quoted Perl variables, functions,"
+      },
+      {
+        "line": 695,
+        "text": "# The old Pod::Text module did everything in a pod2text() function.  This"
+      },
+      {
+        "line": 701,
+        "text": "# module.  But the old Pod::Text module supported passing flags to its"
+      },
+      {
+        "line": 714,
+        "text": "my $parser = Pod::Text->new (@args);"
+      },
+      {
+        "line": 823,
+        "text": "Pod::Text - Convert POD data to formatted text"
+      },
+      {
+        "line": 827,
+        "text": "use Pod::Text;"
+      },
+      {
+        "line": 828,
+        "text": "my $parser = Pod::Text->new (sentence => 1, width => 78);"
+      },
+      {
+        "line": 838,
+        "text": "Pod::Text is a module that can convert documentation in the POD format (the"
+      },
+      {
+        "line": 845,
+        "text": "Pod::Text uses the following logic to choose an output encoding, in order:"
+      },
+      {
+        "line": 879,
+        "text": "One caveat: Pod::Text has to commit to an output encoding the first time it"
+      },
+      {
+        "line": 884,
+        "text": "ideally Pod::Text would follow rule 3 and output the entire document as ISO"
+      },
+      {
+        "line": 908,
+        "text": "Create a new Pod::Text object.  ARGS should be a list of key/value pairs,"
+      },
+      {
+        "line": 910,
+        "text": "the version of Pod::Text in which that option was added with its current"
+      },
+      {
+        "line": 961,
+        "text": "[5.01] By default, Pod::Text applies some default formatting rules based on"
+      },
+      {
+        "line": 1035,
+        "text": "[3.00] If set to a true value, Pod::Text will assume that each sentence ends"
+      },
+      {
+        "line": 1064,
+        "text": "As a derived class from Pod::Simple, Pod::Text supports the same methods and"
+      },
+      {
+        "line": 1066,
+        "text": "the most-frequently-used methods and the ones added by Pod::Text."
+      },
+      {
+        "line": 1124,
+        "text": "Pod::Text exports one function for backward compatibility with older versions."
+      },
+      {
+        "line": 1137,
+        "text": "Pod::Text constructor.  This enables alternative formatting."
+      },
+      {
+        "line": 1140,
+        "text": "Pod::Text constructor with the number C<NNN> as its argument.  This sets the"
+      },
+      {
+        "line": 1154,
+        "text": "messages indicate a bug in Pod::Text; you should never see them."
+      },
+      {
+        "line": 1158,
+        "text": "(F) Pod::Text was invoked via the compatibility mode pod2text() interface"
+      },
+      {
+        "line": 1180,
+        "text": "Pod::Text 2.03 (based on L<Pod::Parser>) was the first version of this module"
+      },
+      {
+        "line": 1182,
+        "text": "Pod::Text module, with a different API."
+      },
+      {
+        "line": 1184,
+        "text": "The current API based on L<Pod::Simple> was added in Pod::Text 3.00."
+      },
+      {
+        "line": 1185,
+        "text": "Pod::Text 3.01 was included in Perl 5.9.3, the first version of Perl to"
+      },
+      {
+        "line": 1188,
+        "text": "backward compatibility in Pod::Text 3.07, included in Perl 5.9.4."
+      },
+      {
+        "line": 1190,
+        "text": "Pod::Text 3.12, included in Perl 5.10.1, first implemented the current"
+      },
+      {
+        "line": 1195,
+        "text": "Support for anchor text in LZ<><> links of type URL was added in Pod::Text"
+      },
+      {
+        "line": 1199,
+        "text": "file handle of C<STDOUT> if one was not already set as of Pod::Text 3.18,"
+      },
+      {
+        "line": 1202,
+        "text": "Pod::Text 4.00, included in Perl 5.23.7, aligned the module version and the"
+      },
+      {
+        "line": 1207,
+        "text": "Pod::Text 4.09, included in Perl 5.25.7, fixed a serious bug on EBCDIC"
+      },
+      {
+        "line": 1211,
+        "text": "Pod::Text 5.00 now defaults, on non-EBCDIC systems, to UTF-8 encoding if it"
+      },
+      {
+        "line": 1220,
+        "text": "Russ Allbery <rra@cpan.org>, based I<very> heavily on the original Pod::Text"
+      },
+      {
+        "line": 1237,
+        "text": "L<Pod::Text::Termcap>, L<perlpod(1)>, L<pod2text(1)>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Perldoc.pm",
+    "sha256": "b4fb5f7d7479c01e2c789a6b500281f261aab6e8888398c75a837affa70ecd2f",
+    "matches": [
+      {
+        "line": 838,
+        "text": "require File::Temp;"
+      },
+      {
+        "line": 841,
+        "text": "my ($fh, $filename) = File::Temp::tempfile(UNLINK => 1);"
+      },
+      {
+        "line": 1897,
+        "text": "require File::Temp;"
+      },
+      {
+        "line": 1898,
+        "text": "return File::Temp::tempfile(UNLINK => 1);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Usage.pm",
+    "sha256": "975114b4d7f03bdcf09608e2c23575d3dfa1d80522922421fa369db23a146d23",
+    "matches": [
+      {
+        "line": 26,
+        "text": "$Pod::Usage::Formatter ||= 'Pod::Text';"
+      },
+      {
+        "line": 200,
+        "text": "# pass through options to Pod::Text"
+      },
+      {
+        "line": 282,
+        "text": "# Override Pod::Text->seq_i to return just \"arg\", not \"*arg*\"."
+      },
+      {
+        "line": 284,
+        "text": "# Override Pod::Text->cmd_i to return just \"arg\", not \"*arg*\"."
+      },
+      {
+        "line": 289,
+        "text": "return $self->SUPER::cmd_i(@_) if $self->isa('Pod::Text::Termcap');"
+      },
+      {
+        "line": 293,
+        "text": "# This overrides the Pod::Text method to do something very akin to what"
+      },
+      {
+        "line": 295,
+        "text": "# Note that the below is very, very specific to Pod::Text and Pod::Simple."
+      },
+      {
+        "line": 478,
+        "text": "L<Pod::Text> is used for the formatting. For better readability, the"
+      },
+      {
+        "line": 549,
+        "text": "(L<Pod::Text>) to output the POD."
+      },
+      {
+        "line": 575,
+        "text": "The default text formatter is L<Pod::Text>. The base class for Pod::Usage can"
+      },
+      {
+        "line": 579,
+        "text": "BEGIN { $Pod::Usage::Formatter = 'Pod::Text::Termcap'; }"
+      },
+      {
+        "line": 905,
+        "text": "Based on code for B<Pod::Text::pod2text()> written by"
+      },
+      {
+        "line": 925,
+        "text": "L<Pod::Text> which in turn depends on L<Pod::Simple>."
+      },
+      {
+        "line": 928,
+        "text": "L<Pod::Text>, L<Pod::Text::Termcap>, L<Pod::Simple>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Checker.pm",
+    "sha256": "f8a8867078e498f68b4d68c1894d36d7227dcdbc0553fde3167ac6ff38e0f46e",
+    "matches": [
+      {
+        "line": 1204,
+        "text": "Based on code for B<Pod::Text::pod2text()> written by"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Perldoc/ToTerm.pm",
+    "sha256": "fc0cb361c3b492fcc24d60f4841ce360d16824a89a19633f151917f24f30b89d",
+    "matches": [
+      {
+        "line": 14,
+        "text": "use Pod::Text::Termcap ();"
+      },
+      {
+        "line": 107,
+        "text": "and print \"About to call new Pod::Text::Termcap \","
+      },
+      {
+        "line": 108,
+        "text": "$Pod::Text::VERSION ? \"(v$Pod::Text::Termcap::VERSION) \" : '',"
+      },
+      {
+        "line": 113,
+        "text": "Pod::Text::Termcap->new(@options)->parse_from_file(@_);"
+      },
+      {
+        "line": 129,
+        "text": "Pod::Text as a formatter class."
+      },
+      {
+        "line": 132,
+        "text": "L<Pod::Text>: alt, indent, loose, quotes, sentence, width"
+      },
+      {
+        "line": 153,
+        "text": "L<Pod::Text>, L<Pod::Text::Termcap>, L<Pod::Perldoc>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Perldoc/ToText.pm",
+    "sha256": "0f354b5a92e851a34c3777b505ea04445b8c543c77c90acbf4ac9b91b8243134",
+    "matches": [
+      {
+        "line": 14,
+        "text": "use Pod::Text ();"
+      },
+      {
+        "line": 36,
+        "text": "and print \"About to call new Pod::Text \","
+      },
+      {
+        "line": 37,
+        "text": "$Pod::Text::VERSION ? \"(v$Pod::Text::VERSION) \" : '',"
+      },
+      {
+        "line": 42,
+        "text": "Pod::Text->new(@options)->parse_from_file(@_);"
+      },
+      {
+        "line": 58,
+        "text": "Pod::Text as a formatter class."
+      },
+      {
+        "line": 61,
+        "text": "L<Pod::Text>: alt, indent, loose, quotes, sentence, width"
+      },
+      {
+        "line": 74,
+        "text": "L<Pod::Text>, L<Pod::Perldoc>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Perldoc/ToANSI.pm",
+    "sha256": "262ad0f43a3527b0421189f063b17cc7a385045bb4d2bc98ddb0b71ffa9b6af7",
+    "matches": [
+      {
+        "line": 13,
+        "text": "use Pod::Text::Color ();"
+      },
+      {
+        "line": 35,
+        "text": "and print \"About to call new Pod::Text::Color \","
+      },
+      {
+        "line": 36,
+        "text": "$Pod::Text::VERSION ? \"(v$Pod::Text::VERSION) \" : '',"
+      },
+      {
+        "line": 41,
+        "text": "Pod::Text::Color->new(@options)->parse_from_file(@_);"
+      },
+      {
+        "line": 57,
+        "text": "Pod::Text as a formatter class."
+      },
+      {
+        "line": 60,
+        "text": "L<Pod::Text>: alt, indent, loose, quotes, sentence, width"
+      },
+      {
+        "line": 73,
+        "text": "L<Pod::Text>, L<Pod::Text::Color>, L<Pod::Perldoc>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Simple/Text.pm",
+    "sha256": "863d632ec051c71cd6c10a224dd2f99043ea85206f187f723c10747d52786c5e",
+    "matches": [
+      {
+        "line": 141,
+        "text": "L<Pod::Simple>, L<Pod::Simple::TextContent>, L<Pod::Text>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Text/Color.pm",
+    "sha256": "12b1cece6bd943d64040aa03f5151b7334aef179acc35b2f777a409273ef999b",
+    "matches": [
+      {
+        "line": 13,
+        "text": "package Pod::Text::Color;"
+      },
+      {
+        "line": 19,
+        "text": "use Pod::Text ();"
+      },
+      {
+        "line": 22,
+        "text": "our @ISA = qw(Pod::Text);"
+      },
+      {
+        "line": 148,
+        "text": "Pod::Text::Color - Convert POD data to formatted color ASCII text"
+      },
+      {
+        "line": 152,
+        "text": "use Pod::Text::Color;"
+      },
+      {
+        "line": 153,
+        "text": "my $parser = Pod::Text::Color->new (sentence => 0, width => 78);"
+      },
+      {
+        "line": 163,
+        "text": "Pod::Text::Color is a simple subclass of Pod::Text that highlights output"
+      },
+      {
+        "line": 165,
+        "text": "ways functions like Pod::Text.  See L<Pod::Text> for details and available"
+      },
+      {
+        "line": 173,
+        "text": "Pod::Text::Color 0.05 (based on L<Pod::Parser>) was the first version of this"
+      },
+      {
+        "line": 176,
+        "text": "The current API based on L<Pod::Simple> was added in Pod::Text::Color 2.00."
+      },
+      {
+        "line": 177,
+        "text": "Pod::Text::Color 2.01 was included in Perl 5.9.3, the first version of Perl to"
+      },
+      {
+        "line": 181,
+        "text": "Pod::Text::Color 4.11, included in Perl 5.29.1."
+      },
+      {
+        "line": 183,
+        "text": "This module inherits its API and most behavior from Pod::Text, so the details"
+      },
+      {
+        "line": 184,
+        "text": "in L<Pod::Text/COMPATIBILITY> also apply.  Pod::Text and Pod::Text::Color have"
+      },
+      {
+        "line": 202,
+        "text": "L<Pod::Text>, L<Pod::Simple>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Text/Overstrike.pm",
+    "sha256": "0f0e072fb5edfadfdb3b2828a479769cfbd928f66fbc663a9e8366c5546fa044",
+    "matches": [
+      {
+        "line": 11,
+        "text": "# and because both Pod::Text::Color and Pod::Text::Termcap are not device"
+      },
+      {
+        "line": 20,
+        "text": "package Pod::Text::Overstrike;"
+      },
+      {
+        "line": 26,
+        "text": "use Pod::Text ();"
+      },
+      {
+        "line": 28,
+        "text": "our @ISA = qw(Pod::Text);"
+      },
+      {
+        "line": 141,
+        "text": "Pod::Text::Overstrike - Convert POD data to formatted overstrike text"
+      },
+      {
+        "line": 145,
+        "text": "use Pod::Text::Overstrike;"
+      },
+      {
+        "line": 146,
+        "text": "my $parser = Pod::Text::Overstrike->new (sentence => 0, width => 78);"
+      },
+      {
+        "line": 156,
+        "text": "Pod::Text::Overstrike is a simple subclass of Pod::Text that highlights"
+      },
+      {
+        "line": 168,
+        "text": "Apart from the overstrike, it in all ways functions like Pod::Text.  See"
+      },
+      {
+        "line": 169,
+        "text": "L<Pod::Text> for details and available options."
+      },
+      {
+        "line": 179,
+        "text": "Pod::Text::Overstrike 1.01 (based on L<Pod::Parser>) was the first version of"
+      },
+      {
+        "line": 182,
+        "text": "The current API based on L<Pod::Simple> was added in Pod::Text::Overstrike"
+      },
+      {
+        "line": 186,
+        "text": "Pod::Text::Overstrike 2.04, included in Perl 5.11.5."
+      },
+      {
+        "line": 188,
+        "text": "This module inherits its API and most behavior from Pod::Text, so the details"
+      },
+      {
+        "line": 189,
+        "text": "in L<Pod::Text/COMPATIBILITY> also apply.  Pod::Text and Pod::Text::Overstrike"
+      },
+      {
+        "line": 209,
+        "text": "L<Pod::Text>, L<Pod::Simple>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Pod/Text/Termcap.pm",
+    "sha256": "e6d42e97919355656dc5c4829df9f7dac6a59b1cf25101425cdffdcafa58e850",
+    "matches": [
+      {
+        "line": 3,
+        "text": "# This is a simple subclass of Pod::Text that overrides a few key methods to"
+      },
+      {
+        "line": 13,
+        "text": "package Pod::Text::Termcap;"
+      },
+      {
+        "line": 19,
+        "text": "use Pod::Text ();"
+      },
+      {
+        "line": 23,
+        "text": "our @ISA = qw(Pod::Text);"
+      },
+      {
+        "line": 60,
+        "text": "# Figure out the terminal width before calling the Pod::Text constructor,"
+      },
+      {
+        "line": 61,
+        "text": "# since it will otherwise force 76 characters.  Pod::Text::Termcap has"
+      },
+      {
+        "line": 63,
+        "text": "# the other Pod::Text classes have used 76.  This is weirdly inconsistent,"
+      },
+      {
+        "line": 70,
+        "text": "# Initialize Pod::Text."
+      },
+      {
+        "line": 150,
+        "text": "# If we were unable to find any termcap sequences, use Pod::Text wrapping."
+      },
+      {
+        "line": 210,
+        "text": "Pod::Text::Termcap - Convert POD data to ASCII text with format escapes"
+      },
+      {
+        "line": 214,
+        "text": "use Pod::Text::Termcap;"
+      },
+      {
+        "line": 215,
+        "text": "my $parser = Pod::Text::Termcap->new (sentence => 0, width => 78);"
+      },
+      {
+        "line": 225,
+        "text": "Pod::Text::Termcap is a simple subclass of Pod::Text that highlights output"
+      },
+      {
+        "line": 227,
+        "text": "Apart from the format codes, it in all ways functions like Pod::Text.  See"
+      },
+      {
+        "line": 228,
+        "text": "L<Pod::Text> for details and available options."
+      },
+      {
+        "line": 234,
+        "text": "resulting in the same output as Pod::Text."
+      },
+      {
+        "line": 238,
+        "text": "Pod::Text::Termcap 0.04 (based on L<Pod::Parser>) was the first version of"
+      },
+      {
+        "line": 241,
+        "text": "The current API based on L<Pod::Simple> was added in Pod::Text::Termcap 2.00."
+      },
+      {
+        "line": 242,
+        "text": "Pod::Text::Termcap 2.01 was included in Perl 5.9.3, the first version of Perl"
+      },
+      {
+        "line": 246,
+        "text": "Pod::Text::Termcap 4.11, included in Perl 5.29.1."
+      },
+      {
+        "line": 248,
+        "text": "Pod::Text::Termcap 4.13 stopped setting the TERMPATH environment variable"
+      },
+      {
+        "line": 254,
+        "text": "This module inherits its API and most behavior from Pod::Text, so the details"
+      },
+      {
+        "line": 255,
+        "text": "in L<Pod::Text/COMPATIBILITY> also apply.  Pod::Text and Pod::Text::Termcap"
+      },
+      {
+        "line": 273,
+        "text": "L<Pod::Text>, L<Pod::Simple>, L<Term::Cap>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/Load.pm",
+    "sha256": "8731cef095ccbb156e458140e58d4af64498aaa04604c643c7b7a929a80f292f",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Module::Load;"
+      },
+      {
+        "line": 55,
+        "text": "eval \"package $dst;Module::Load::load('$src', qw/@exp/);\";"
+      },
+      {
+        "line": 62,
+        "text": "eval \"package $dst;Module::Load::autoload('$src', qw/@exp/);\";"
+      },
+      {
+        "line": 85,
+        "text": "### This addresses #41883: Module::Load cannot import"
+      },
+      {
+        "line": 148,
+        "text": "Module::Load - runtime require of both modules and files"
+      },
+      {
+        "line": 152,
+        "text": "use Module::Load;"
+      },
+      {
+        "line": 175,
+        "text": "C<Module::Load> eliminates the need to know whether you are trying"
+      },
+      {
+        "line": 189,
+        "text": "C<Module::Load> eliminates the need for this overhead and will"
+      },
+      {
+        "line": 194,
+        "text": "C<Module::Load> imports the two functions - C<load> and C<autoload>"
+      },
+      {
+        "line": 229,
+        "text": "use Module::Load 'load_remote';"
+      },
+      {
+        "line": 245,
+        "text": "use Module::Load 'autoload_remote';"
+      },
+      {
+        "line": 298,
+        "text": "use Module::Load;"
+      },
+      {
+        "line": 301,
+        "text": "use Module::Load 'autoload';"
+      },
+      {
+        "line": 304,
+        "text": "use Module::Load qw/autoload autoload_remote/;"
+      },
+      {
+        "line": 310,
+        "text": "use Module::Load 'all'; # imports load, autoload, load_remote, autoload_remote"
+      },
+      {
+        "line": 316,
+        "text": "use Module::Load '';"
+      },
+      {
+        "line": 318,
+        "text": "use Module::Load 'none';"
+      },
+      {
+        "line": 320,
+        "text": "use Module::Load undef;"
+      },
+      {
+        "line": 332,
+        "text": "C<Module::Load> cannot do implicit imports, only explicit imports."
+      },
+      {
+        "line": 352,
+        "text": "L<Module::Loader> is a module for finding and loading modules"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/Loaded.pm",
+    "sha256": "8326e0917eae2dff06194b8be90764dd8ab6f60267bbd2faef4b3fb47a645edb",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Module::Loaded;"
+      },
+      {
+        "line": 15,
+        "text": "Module::Loaded - mark modules as loaded or unloaded"
+      },
+      {
+        "line": 19,
+        "text": "use Module::Loaded;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/CoreList.pod",
+    "sha256": "6fb6e0a97b3c918af1a2d135afd29e1c7c532042ecd988aa05a1c38313b54331",
+    "matches": [
+      {
+        "line": 83,
+        "text": "a module (I<e.g.,> 'File::Path') shipped with that version of perl and a value"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/CoreList.pm",
+    "sha256": "f5cebdb8f71597575d5a906120d5850c8386bc934e73dc99b87a4583f1cf99e5",
+    "matches": [
+      {
+        "line": 505,
+        "text": "'File::Path'            => undef,"
+      },
+      {
+        "line": 528,
+        "text": "'File::Path'            => '1.01',"
+      },
+      {
+        "line": 538,
+        "text": "'Pod::Text'             => undef,"
+      },
+      {
+        "line": 635,
+        "text": "'File::Path'            => '1.04',"
+      },
+      {
+        "line": 657,
+        "text": "'Pod::Text'             => '1.0203',"
+      },
+      {
+        "line": 710,
+        "text": "'File::Path'            => '1.0402',"
+      },
+      {
+        "line": 725,
+        "text": "'Pod::Text'             => '1.0204',"
+      },
+      {
+        "line": 775,
+        "text": "'File::Path'            => '1.0401',"
+      },
+      {
+        "line": 785,
+        "text": "'Pod::Text'             => '1.0203',"
+      },
+      {
+        "line": 893,
+        "text": "'File::Path'            => '1.0403',"
+      },
+      {
+        "line": 925,
+        "text": "'Pod::Text'             => '2.03',"
+      },
+      {
+        "line": 926,
+        "text": "'Pod::Text::Color'      => '0.05',"
+      },
+      {
+        "line": 927,
+        "text": "'Pod::Text::Termcap'    => '0.04',"
+      },
+      {
+        "line": 990,
+        "text": "'File::Path'            => '1.0404',"
+      },
+      {
+        "line": 999,
+        "text": "'File::Temp'            => '0.12',"
+      },
+      {
+        "line": 1018,
+        "text": "'Pod::Text'             => '2.08',"
+      },
+      {
+        "line": 1019,
+        "text": "'Pod::Text::Color'      => '0.06',"
+      },
+      {
+        "line": 1020,
+        "text": "'Pod::Text::Overstrike' => '1.01',"
+      },
+      {
+        "line": 1021,
+        "text": "'Pod::Text::Termcap'    => '1',"
+      },
+      {
+        "line": 1078,
+        "text": "'File::Temp'            => '0.14',"
+      },
+      {
+        "line": 1200,
+        "text": "'File::Path'            => '1.05',"
+      },
+      {
+        "line": 1209,
+        "text": "'File::Temp'            => '0.13',"
+      },
+      {
+        "line": 1263,
+        "text": "'Net::FTP'              => '2.64',"
+      },
+      {
+        "line": 1264,
+        "text": "'Net::FTP::A'           => '1.15',"
+      },
+      {
+        "line": 1265,
+        "text": "'Net::FTP::E'           => '0.01',"
+      },
+      {
+        "line": 1266,
+        "text": "'Net::FTP::I'           => '1.12',"
+      },
+      {
+        "line": 1267,
+        "text": "'Net::FTP::L'           => '0.01',"
+      },
+      {
+        "line": 1268,
+        "text": "'Net::FTP::dataconn'    => '0.10',"
+      },
+      {
+        "line": 1295,
+        "text": "'Pod::Text'             => '2.18',"
+      },
+      {
+        "line": 1296,
+        "text": "'Pod::Text::Color'      => '1.03',"
+      },
+      {
+        "line": 1297,
+        "text": "'Pod::Text::Overstrike' => '1.08',"
+      },
+      {
+        "line": 1298,
+        "text": "'Pod::Text::Termcap'    => '1.09',"
+      },
+      {
+        "line": 1465,
+        "text": "'Net::FTP'              => '2.65',"
+      },
+      {
+        "line": 1466,
+        "text": "'Net::FTP::dataconn'    => '0.11',"
+      },
+      {
+        "line": 1475,
+        "text": "'Pod::Text'             => '2.19',"
+      },
+      {
+        "line": 1608,
+        "text": "'File::Path'            => '1.06',"
+      },
+      {
+        "line": 1618,
+        "text": "'File::Temp'            => '0.14',"
+      },
+      {
+        "line": 1662,
+        "text": "'Net::FTP'              => '2.71',"
+      },
+      {
+        "line": 1663,
+        "text": "'Net::FTP::A'           => '1.16',"
+      },
+      {
+        "line": 1703,
+        "text": "'Pod::Text'             => '2.21',"
+      },
+      {
+        "line": 1704,
+        "text": "'Pod::Text::Color'      => '1.04',"
+      },
+      {
+        "line": 1705,
+        "text": "'Pod::Text::Overstrike' => '1.1',"
+      },
+      {
+        "line": 1706,
+        "text": "'Pod::Text::Termcap'    => '1.11',"
+      },
+      {
+        "line": 1784,
+        "text": "'Net::FTP'              => '2.72',"
+      },
+      {
+        "line": 1955,
+        "text": "'Net::FTP'              => '2.75',"
+      },
+      {
+        "line": 2063,
+        "text": "'File::Path'            => '1.07',"
+      },
+      {
+        "line": 2065,
+        "text": "'File::Temp'            => '0.16',"
+      },
+      {
+        "line": 2183,
+        "text": "'File::Path'            => '1.08',"
+      },
+      {
+        "line": 2406,
+        "text": "'File::Path'            => '2.07_02',"
+      },
+      {
+        "line": 2416,
+        "text": "'File::Temp'            => '0.20',"
+      },
+      {
+        "line": 2457,
+        "text": "'Net::FTP'              => '2.77',"
+      },
+      {
+        "line": 2458,
+        "text": "'Net::FTP::A'           => '1.18',"
+      },
+      {
+        "line": 2670,
+        "text": "'File::Path'            => '1.06',"
+      },
+      {
+        "line": 2720,
+        "text": "'Archive::Tar'          => '1.26_01',"
+      },
+      {
+        "line": 2721,
+        "text": "'Archive::Tar::Constant'=> '0.02',"
+      },
+      {
+        "line": 2722,
+        "text": "'Archive::Tar::File'    => '0.02',"
+      },
+      {
+        "line": 2801,
+        "text": "'File::Temp'            => '0.16_01',"
+      },
+      {
+        "line": 2849,
+        "text": "'Pod::Text'             => '3.01',"
+      },
+      {
+        "line": 2850,
+        "text": "'Pod::Text::Color'      => '2.01',"
+      },
+      {
+        "line": 2851,
+        "text": "'Pod::Text::Overstrike' => '2',"
+      },
+      {
+        "line": 2852,
+        "text": "'Pod::Text::Termcap'    => '2.01',"
+      },
+      {
+        "line": 2877,
+        "text": "'Archive::Tar'          => '1.30_01',"
+      },
+      {
+        "line": 3006,
+        "text": "'Module::Load'          => '0.10',"
+      },
+      {
+        "line": 3007,
+        "text": "'Module::Loaded'        => '0.01',"
+      },
+      {
+        "line": 3011,
+        "text": "'Pod::Text'             => '3.07',"
+      },
+      {
+        "line": 3012,
+        "text": "'Pod::Text::Color'      => '2.03',"
+      },
+      {
+        "line": 3013,
+        "text": "'Pod::Text::Termcap'    => '2.03',"
+      },
+      {
+        "line": 3077,
+        "text": "'Archive::Tar'          => '1.32',"
+      },
+      {
+        "line": 3203,
+        "text": "'File::Path'            => '2.01',"
+      },
+      {
+        "line": 3207,
+        "text": "'File::Temp'            => '0.18',"
+      },
+      {
+        "line": 3253,
+        "text": "'Module::Load::Conditional'=> '0.16',"
+      },
+      {
+        "line": 3260,
+        "text": "'Net::FTP'              => '2.77',"
+      },
+      {
+        "line": 3261,
+        "text": "'Net::FTP::A'           => '1.18',"
+      },
+      {
+        "line": 3280,
+        "text": "'Pod::Text'             => '3.08',"
+      },
+      {
+        "line": 3369,
+        "text": "'Archive::Tar'          => '1.38',"
+      },
+      {
+        "line": 3446,
+        "text": "'File::Path'            => '2.04',"
+      },
+      {
+        "line": 3514,
+        "text": "'Module::Load'          => '0.12',"
+      },
+      {
+        "line": 3515,
+        "text": "'Module::Load::Conditional'=> '0.22',"
+      },
+      {
+        "line": 3564,
+        "text": "'Archive::Tar'          => '1.52',"
+      },
+      {
+        "line": 3711,
+        "text": "'File::Path'            => '2.07_03',"
+      },
+      {
+        "line": 3721,
+        "text": "'File::Temp'            => '0.22',"
+      },
+      {
+        "line": 3812,
+        "text": "'Module::Load'          => '0.16',"
+      },
+      {
+        "line": 3813,
+        "text": "'Module::Load::Conditional'=> '0.30',"
+      },
+      {
+        "line": 3814,
+        "text": "'Module::Loaded'        => '0.02',"
+      },
+      {
+        "line": 3844,
+        "text": "'Pod::Text'             => '3.13',"
+      },
+      {
+        "line": 3845,
+        "text": "'Pod::Text::Color'      => '2.05',"
+      },
+      {
+        "line": 3846,
+        "text": "'Pod::Text::Overstrike' => '2.03',"
+      },
+      {
+        "line": 3847,
+        "text": "'Pod::Text::Termcap'    => '2.05',"
+      },
+      {
+        "line": 3977,
+        "text": "'Archive::Tar'          => '1.54',"
+      },
+      {
+        "line": 4069,
+        "text": "'Module::Loaded'        => '0.06',"
+      },
+      {
+        "line": 4126,
+        "text": "'File::Path'            => '2.08',"
+      },
+      {
+        "line": 4248,
+        "text": "'Module::Load::Conditional'=> '0.34',"
+      },
+      {
+        "line": 4307,
+        "text": "'File::Path'            => '2.08_01',"
+      },
+      {
+        "line": 4473,
+        "text": "'Pod::Text'             => '3.14',"
+      },
+      {
+        "line": 4474,
+        "text": "'Pod::Text::Color'      => '2.06',"
+      },
+      {
+        "line": 4475,
+        "text": "'Pod::Text::Overstrike' => '2.04',"
+      },
+      {
+        "line": 4476,
+        "text": "'Pod::Text::Termcap'    => '2.06',"
+      },
+      {
+        "line": 4551,
+        "text": "'Module::Load::Conditional'=> '0.38',"
+      },
+      {
+        "line": 4641,
+        "text": "'Module::Load::Conditional'=> '0.38',"
+      },
+      {
+        "line": 4703,
+        "text": "'Archive::Tar'          => '1.64',"
+      },
+      {
+        "line": 4704,
+        "text": "'Archive::Tar::Constant'=> '1.64',"
+      },
+      {
+        "line": 4705,
+        "text": "'Archive::Tar::File'    => '1.64',"
+      },
+      {
+        "line": 4800,
+        "text": "'Module::Load'          => '0.18',"
+      },
+      {
+        "line": 4880,
+        "text": "'Archive::Tar'          => '1.68',"
+      },
+      {
+        "line": 4881,
+        "text": "'Archive::Tar::Constant'=> '1.68',"
+      },
+      {
+        "line": 4882,
+        "text": "'Archive::Tar::File'    => '1.68',"
+      },
+      {
+        "line": 5118,
+        "text": "'Pod::Text'             => '3.15',"
+      },
+      {
+        "line": 5146,
+        "text": "'Archive::Tar'          => '1.72',"
+      },
+      {
+        "line": 5147,
+        "text": "'Archive::Tar::Constant'=> '1.72',"
+      },
+      {
+        "line": 5148,
+        "text": "'Archive::Tar::File'    => '1.72',"
+      },
+      {
+        "line": 5244,
+        "text": "'Archive::Tar'          => '1.74',"
+      },
+      {
+        "line": 5245,
+        "text": "'Archive::Tar::Constant'=> '1.74',"
+      },
+      {
+        "line": 5246,
+        "text": "'Archive::Tar::File'    => '1.74',"
+      },
+      {
+        "line": 5349,
+        "text": "'Archive::Tar'          => '1.76',"
+      },
+      {
+        "line": 5350,
+        "text": "'Archive::Tar::Constant'=> '1.76',"
+      },
+      {
+        "line": 5351,
+        "text": "'Archive::Tar::File'    => '1.76',"
+      },
+      {
+        "line": 5364,
+        "text": "'CPAN::Meta::YAML'      => '0.003',"
+      },
+      {
+        "line": 5438,
+        "text": "'Module::Load::Conditional'=> '0.40',"
+      },
+      {
+        "line": 5550,
+        "text": "'Module::Load::Conditional'=> '0.44',"
+      },
+      {
+        "line": 6198,
+        "text": "'Module::Load'          => '0.20',"
+      },
+      {
+        "line": 6222,
+        "text": "'Archive::Tar'          => '1.78',"
+      },
+      {
+        "line": 6223,
+        "text": "'Archive::Tar::Constant'=> '1.78',"
+      },
+      {
+        "line": 6224,
+        "text": "'Archive::Tar::File'    => '1.78',"
+      },
+      {
+        "line": 6236,
+        "text": "'CPAN::Meta::YAML'      => '0.004',"
+      },
+      {
+        "line": 6283,
+        "text": "'Module::Load::Conditional'=> '0.46',"
+      },
+      {
+        "line": 6337,
+        "text": "'Archive::Tar'          => '1.80',"
+      },
+      {
+        "line": 6338,
+        "text": "'Archive::Tar::Constant'=> '1.80',"
+      },
+      {
+        "line": 6339,
+        "text": "'Archive::Tar::File'    => '1.80',"
+      },
+      {
+        "line": 6374,
+        "text": "'Module::Load'          => '0.22',"
+      },
+      {
+        "line": 6489,
+        "text": "'Archive::Tar'          => '1.82',"
+      },
+      {
+        "line": 6490,
+        "text": "'Archive::Tar::Constant'=> '1.82',"
+      },
+      {
+        "line": 6491,
+        "text": "'Archive::Tar::File'    => '1.82',"
+      },
+      {
+        "line": 6496,
+        "text": "'CPAN::Meta::YAML'      => '0.005',"
+      },
+      {
+        "line": 6579,
+        "text": "'Module::Loaded'        => '0.08',"
+      },
+      {
+        "line": 6716,
+        "text": "'CPAN::Meta::YAML'      => '0.007',"
+      },
+      {
+        "line": 7030,
+        "text": "'Archive::Tar'          => '1.88',"
+      },
+      {
+        "line": 7031,
+        "text": "'Archive::Tar::Constant'=> '1.88',"
+      },
+      {
+        "line": 7032,
+        "text": "'Archive::Tar::File'    => '1.88',"
+      },
+      {
+        "line": 7043,
+        "text": "'CPAN::Meta::YAML'      => '0.008',"
+      },
+      {
+        "line": 7162,
+        "text": "'Module::Load::Conditional'=> '0.50',"
+      },
+      {
+        "line": 7171,
+        "text": "'Pod::Text'             => '3.16',"
+      },
+      {
+        "line": 7389,
+        "text": "'Module::Load::Conditional'=> '0.54',"
+      },
+      {
+        "line": 7441,
+        "text": "'Archive::Tar'          => '1.90',"
+      },
+      {
+        "line": 7442,
+        "text": "'Archive::Tar::Constant'=> '1.90',"
+      },
+      {
+        "line": 7443,
+        "text": "'Archive::Tar::File'    => '1.90',"
+      },
+      {
+        "line": 7777,
+        "text": "'File::Path'            => '2.09',"
+      },
+      {
+        "line": 7825,
+        "text": "'Pod::Text'             => '3.17',"
+      },
+      {
+        "line": 7826,
+        "text": "'Pod::Text::Color'      => '2.07',"
+      },
+      {
+        "line": 7827,
+        "text": "'Pod::Text::Overstrike' => '2.05',"
+      },
+      {
+        "line": 7828,
+        "text": "'Pod::Text::Termcap'    => '2.07',"
+      },
+      {
+        "line": 7917,
+        "text": "'File::Temp'            => '0.22_90',"
+      },
+      {
+        "line": 7928,
+        "text": "'Module::Load'          => '0.24',"
+      },
+      {
+        "line": 8057,
+        "text": "'File::Temp'            => '0.23',"
+      },
+      {
+        "line": 8358,
+        "text": "'Archive::Tar'          => '1.92',"
+      },
+      {
+        "line": 8359,
+        "text": "'Archive::Tar::Constant'=> '1.92',"
+      },
+      {
+        "line": 8360,
+        "text": "'Archive::Tar::File'    => '1.92',"
+      },
+      {
+        "line": 8432,
+        "text": "'File::Temp'            => '0.2301',"
+      },
+      {
+        "line": 8839,
+        "text": "'Net::FTP'              => '2.78',"
+      },
+      {
+        "line": 8840,
+        "text": "'Net::FTP::dataconn'    => '0.12',"
+      },
+      {
+        "line": 9006,
+        "text": "'Module::Load::Conditional'=> '0.58',"
+      },
+      {
+        "line": 9060,
+        "text": "'CPAN::Meta::YAML'      => '0.010',"
+      },
+      {
+        "line": 9102,
+        "text": "'File::Temp'            => '0.2304',"
+      },
+      {
+        "line": 9117,
+        "text": "'Pod::Text'             => '3.18',"
+      },
+      {
+        "line": 9118,
+        "text": "'Pod::Text::Termcap'    => '2.08',"
+      },
+      {
+        "line": 9194,
+        "text": "'Archive::Tar'          => '1.96',"
+      },
+      {
+        "line": 9195,
+        "text": "'Archive::Tar::Constant'=> '1.96',"
+      },
+      {
+        "line": 9196,
+        "text": "'Archive::Tar::File'    => '1.96',"
+      },
+      {
+        "line": 9559,
+        "text": "'Module::Load'          => '0.28',"
+      },
+      {
+        "line": 9560,
+        "text": "'Module::Load::Conditional'=> '0.60',"
+      },
+      {
+        "line": 9562,
+        "text": "'Net::FTP::A'           => '1.19',"
+      },
+      {
+        "line": 9604,
+        "text": "'CPAN::Meta::YAML'      => '0.011',"
+      },
+      {
+        "line": 9751,
+        "text": "'Module::Load'          => '0.30',"
+      },
+      {
+        "line": 9752,
+        "text": "'Module::Load::Conditional'=> '0.62',"
+      },
+      {
+        "line": 9754,
+        "text": "'Net::FTP'              => '2.79',"
+      },
+      {
+        "line": 9806,
+        "text": "'CPAN::Meta::YAML'      => '0.012',"
+      },
+      {
+        "line": 9892,
+        "text": "'Module::Load'          => '0.32',"
+      },
+      {
+        "line": 10061,
+        "text": "'Archive::Tar'          => '2.00',"
+      },
+      {
+        "line": 10062,
+        "text": "'Archive::Tar::Constant'=> '2.00',"
+      },
+      {
+        "line": 10063,
+        "text": "'Archive::Tar::File'    => '2.00',"
+      },
+      {
+        "line": 10379,
+        "text": "'Archive::Tar'          => '2.02',"
+      },
+      {
+        "line": 10380,
+        "text": "'Archive::Tar::Constant'=> '2.02',"
+      },
+      {
+        "line": 10381,
+        "text": "'Archive::Tar::File'    => '2.02',"
+      },
+      {
+        "line": 10628,
+        "text": "'Net::FTP'              => '3.02',"
+      },
+      {
+        "line": 10629,
+        "text": "'Net::FTP::A'           => '3.02',"
+      },
+      {
+        "line": 10630,
+        "text": "'Net::FTP::E'           => '3.02',"
+      },
+      {
+        "line": 10631,
+        "text": "'Net::FTP::I'           => '3.02',"
+      },
+      {
+        "line": 10632,
+        "text": "'Net::FTP::L'           => '3.02',"
+      },
+      {
+        "line": 10633,
+        "text": "'Net::FTP::dataconn'    => '3.02',"
+      },
+      {
+        "line": 10837,
+        "text": "'Archive::Tar'          => '2.04',"
+      },
+      {
+        "line": 10838,
+        "text": "'Archive::Tar::Constant'=> '2.04',"
+      },
+      {
+        "line": 10839,
+        "text": "'Archive::Tar::File'    => '2.04',"
+      },
+      {
+        "line": 10976,
+        "text": "'Net::FTP'              => '3.04',"
+      },
+      {
+        "line": 10977,
+        "text": "'Net::FTP::A'           => '3.04',"
+      },
+      {
+        "line": 10978,
+        "text": "'Net::FTP::E'           => '3.04',"
+      },
+      {
+        "line": 10979,
+        "text": "'Net::FTP::I'           => '3.04',"
+      },
+      {
+        "line": 10980,
+        "text": "'Net::FTP::L'           => '3.04',"
+      },
+      {
+        "line": 10981,
+        "text": "'Net::FTP::dataconn'    => '3.04',"
+      },
+      {
+        "line": 11089,
+        "text": "'Module::Load::Conditional'=> '0.64',"
+      },
+      {
+        "line": 11094,
+        "text": "'Net::FTP'              => '3.05',"
+      },
+      {
+        "line": 11095,
+        "text": "'Net::FTP::A'           => '3.05',"
+      },
+      {
+        "line": 11096,
+        "text": "'Net::FTP::E'           => '3.05',"
+      },
+      {
+        "line": 11097,
+        "text": "'Net::FTP::I'           => '3.05',"
+      },
+      {
+        "line": 11098,
+        "text": "'Net::FTP::L'           => '3.05',"
+      },
+      {
+        "line": 11099,
+        "text": "'Net::FTP::dataconn'    => '3.05',"
+      },
+      {
+        "line": 11612,
+        "text": "'CPAN::Meta::YAML'      => '0.016',"
+      },
+      {
+        "line": 11673,
+        "text": "'Net::FTP'              => '3.06',"
+      },
+      {
+        "line": 11674,
+        "text": "'Net::FTP::A'           => '3.06',"
+      },
+      {
+        "line": 11675,
+        "text": "'Net::FTP::E'           => '3.06',"
+      },
+      {
+        "line": 11676,
+        "text": "'Net::FTP::I'           => '3.06',"
+      },
+      {
+        "line": 11677,
+        "text": "'Net::FTP::L'           => '3.06',"
+      },
+      {
+        "line": 11678,
+        "text": "'Net::FTP::dataconn'    => '3.06',"
+      },
+      {
+        "line": 11748,
+        "text": "'File::Path'            => '2.11',"
+      },
+      {
+        "line": 11758,
+        "text": "'Net::FTP'              => '3.07',"
+      },
+      {
+        "line": 11759,
+        "text": "'Net::FTP::A'           => '3.07',"
+      },
+      {
+        "line": 11760,
+        "text": "'Net::FTP::E'           => '3.07',"
+      },
+      {
+        "line": 11761,
+        "text": "'Net::FTP::I'           => '3.07',"
+      },
+      {
+        "line": 11762,
+        "text": "'Net::FTP::L'           => '3.07',"
+      },
+      {
+        "line": 11763,
+        "text": "'Net::FTP::dataconn'    => '3.07',"
+      },
+      {
+        "line": 11807,
+        "text": "'CPAN::Meta::YAML'      => '0.017',"
+      },
+      {
+        "line": 12007,
+        "text": "'File::Path'            => '2.12',"
+      },
+      {
+        "line": 12172,
+        "text": "'CPAN::Meta::YAML'      => '0.018',"
+      },
+      {
+        "line": 12289,
+        "text": "'Net::FTP'              => '3.08',"
+      },
+      {
+        "line": 12290,
+        "text": "'Net::FTP::A'           => '3.08',"
+      },
+      {
+        "line": 12291,
+        "text": "'Net::FTP::E'           => '3.08',"
+      },
+      {
+        "line": 12292,
+        "text": "'Net::FTP::I'           => '3.08',"
+      },
+      {
+        "line": 12293,
+        "text": "'Net::FTP::L'           => '3.08',"
+      },
+      {
+        "line": 12294,
+        "text": "'Net::FTP::dataconn'    => '3.08',"
+      },
+      {
+        "line": 12302,
+        "text": "'Pod::Text'             => '4.04',"
+      },
+      {
+        "line": 12303,
+        "text": "'Pod::Text::Color'      => '4.04',"
+      },
+      {
+        "line": 12304,
+        "text": "'Pod::Text::Overstrike' => '4.04',"
+      },
+      {
+        "line": 12305,
+        "text": "'Pod::Text::Termcap'    => '4.04',"
+      },
+      {
+        "line": 12437,
+        "text": "'Pod::Text'             => '4.06',"
+      },
+      {
+        "line": 12438,
+        "text": "'Pod::Text::Color'      => '4.06',"
+      },
+      {
+        "line": 12439,
+        "text": "'Pod::Text::Overstrike' => '4.06',"
+      },
+      {
+        "line": 12440,
+        "text": "'Pod::Text::Termcap'    => '4.06',"
+      },
+      {
+        "line": 12524,
+        "text": "'File::Path'            => '2.12_01',"
+      },
+      {
+        "line": 12534,
+        "text": "'Pod::Text'             => '4.07',"
+      },
+      {
+        "line": 12535,
+        "text": "'Pod::Text::Color'      => '4.07',"
+      },
+      {
+        "line": 12536,
+        "text": "'Pod::Text::Overstrike' => '4.07',"
+      },
+      {
+        "line": 12537,
+        "text": "'Pod::Text::Termcap'    => '4.07',"
+      },
+      {
+        "line": 12563,
+        "text": "'Archive::Tar'          => '2.08',"
+      },
+      {
+        "line": 12564,
+        "text": "'Archive::Tar::Constant'=> '2.08',"
+      },
+      {
+        "line": 12565,
+        "text": "'Archive::Tar::File'    => '2.08',"
+      },
+      {
+        "line": 12871,
+        "text": "'Net::FTP'              => '3.09',"
+      },
+      {
+        "line": 12872,
+        "text": "'Net::FTP::A'           => '3.09',"
+      },
+      {
+        "line": 12873,
+        "text": "'Net::FTP::E'           => '3.09',"
+      },
+      {
+        "line": 12874,
+        "text": "'Net::FTP::I'           => '3.09',"
+      },
+      {
+        "line": 12875,
+        "text": "'Net::FTP::L'           => '3.09',"
+      },
+      {
+        "line": 12876,
+        "text": "'Net::FTP::dataconn'    => '3.09',"
+      },
+      {
+        "line": 12954,
+        "text": "'Archive::Tar'          => '2.10',"
+      },
+      {
+        "line": 12955,
+        "text": "'Archive::Tar::Constant'=> '2.10',"
+      },
+      {
+        "line": 12956,
+        "text": "'Archive::Tar::File'    => '2.10',"
+      },
+      {
+        "line": 13062,
+        "text": "'Module::Load::Conditional'=> '0.68',"
+      },
+      {
+        "line": 13068,
+        "text": "'Net::FTP'              => '3.10',"
+      },
+      {
+        "line": 13069,
+        "text": "'Net::FTP::A'           => '3.10',"
+      },
+      {
+        "line": 13070,
+        "text": "'Net::FTP::E'           => '3.10',"
+      },
+      {
+        "line": 13071,
+        "text": "'Net::FTP::I'           => '3.10',"
+      },
+      {
+        "line": 13072,
+        "text": "'Net::FTP::L'           => '3.10',"
+      },
+      {
+        "line": 13073,
+        "text": "'Net::FTP::dataconn'    => '3.10',"
+      },
+      {
+        "line": 13295,
+        "text": "'Archive::Tar'          => '2.14',"
+      },
+      {
+        "line": 13296,
+        "text": "'Archive::Tar::Constant'=> '2.14',"
+      },
+      {
+        "line": 13297,
+        "text": "'Archive::Tar::File'    => '2.14',"
+      },
+      {
+        "line": 13318,
+        "text": "'Pod::Text'             => '4.08',"
+      },
+      {
+        "line": 13319,
+        "text": "'Pod::Text::Color'      => '4.08',"
+      },
+      {
+        "line": 13320,
+        "text": "'Pod::Text::Overstrike' => '4.08',"
+      },
+      {
+        "line": 13321,
+        "text": "'Pod::Text::Termcap'    => '4.08',"
+      },
+      {
+        "line": 13384,
+        "text": "'Archive::Tar'          => '2.18',"
+      },
+      {
+        "line": 13385,
+        "text": "'Archive::Tar::Constant'=> '2.18',"
+      },
+      {
+        "line": 13386,
+        "text": "'Archive::Tar::File'    => '2.18',"
+      },
+      {
+        "line": 13423,
+        "text": "'Pod::Text'             => '4.09',"
+      },
+      {
+        "line": 13424,
+        "text": "'Pod::Text::Color'      => '4.09',"
+      },
+      {
+        "line": 13425,
+        "text": "'Pod::Text::Overstrike' => '4.09',"
+      },
+      {
+        "line": 13426,
+        "text": "'Pod::Text::Termcap'    => '4.09',"
+      },
+      {
+        "line": 13498,
+        "text": "'Archive::Tar'          => '2.24',"
+      },
+      {
+        "line": 13499,
+        "text": "'Archive::Tar::Constant'=> '2.24',"
+      },
+      {
+        "line": 13500,
+        "text": "'Archive::Tar::File'    => '2.24',"
+      },
+      {
+        "line": 13655,
+        "text": "'Archive::Tar'          => '2.04_01',"
+      },
+      {
+        "line": 13656,
+        "text": "'Archive::Tar::Constant'=> '2.04_01',"
+      },
+      {
+        "line": 13657,
+        "text": "'Archive::Tar::File'    => '2.04_01',"
+      },
+      {
+        "line": 13745,
+        "text": "'Net::FTP'              => '3.05_01',"
+      },
+      {
+        "line": 13746,
+        "text": "'Net::FTP::A'           => '3.05_01',"
+      },
+      {
+        "line": 13747,
+        "text": "'Net::FTP::E'           => '3.05_01',"
+      },
+      {
+        "line": 13748,
+        "text": "'Net::FTP::I'           => '3.05_01',"
+      },
+      {
+        "line": 13749,
+        "text": "'Net::FTP::L'           => '3.05_01',"
+      },
+      {
+        "line": 13750,
+        "text": "'Net::FTP::dataconn'    => '3.05_01',"
+      },
+      {
+        "line": 13823,
+        "text": "'Archive::Tar'          => '2.04_01',"
+      },
+      {
+        "line": 13824,
+        "text": "'Archive::Tar::Constant'=> '2.04_01',"
+      },
+      {
+        "line": 13825,
+        "text": "'Archive::Tar::File'    => '2.04_01',"
+      },
+      {
+        "line": 13915,
+        "text": "'Net::FTP'              => '3.08_01',"
+      },
+      {
+        "line": 13916,
+        "text": "'Net::FTP::A'           => '3.08_01',"
+      },
+      {
+        "line": 13917,
+        "text": "'Net::FTP::E'           => '3.08_01',"
+      },
+      {
+        "line": 13918,
+        "text": "'Net::FTP::I'           => '3.08_01',"
+      },
+      {
+        "line": 13919,
+        "text": "'Net::FTP::L'           => '3.08_01',"
+      },
+      {
+        "line": 13920,
+        "text": "'Net::FTP::dataconn'    => '3.08_01',"
+      },
+      {
+        "line": 14242,
+        "text": "'Archive::Tar'          => '2.26',"
+      },
+      {
+        "line": 14243,
+        "text": "'Archive::Tar::Constant'=> '2.26',"
+      },
+      {
+        "line": 14244,
+        "text": "'Archive::Tar::File'    => '2.26',"
+      },
+      {
+        "line": 14283,
+        "text": "'File::Path'            => '2.14',"
+      },
+      {
+        "line": 14581,
+        "text": "'File::Path'            => '2.15',"
+      },
+      {
+        "line": 14764,
+        "text": "'Net::FTP'              => '3.11',"
+      },
+      {
+        "line": 14765,
+        "text": "'Net::FTP::A'           => '3.11',"
+      },
+      {
+        "line": 14766,
+        "text": "'Net::FTP::E'           => '3.11',"
+      },
+      {
+        "line": 14767,
+        "text": "'Net::FTP::I'           => '3.11',"
+      },
+      {
+        "line": 14768,
+        "text": "'Net::FTP::L'           => '3.11',"
+      },
+      {
+        "line": 14769,
+        "text": "'Net::FTP::dataconn'    => '3.11',"
+      },
+      {
+        "line": 15095,
+        "text": "'Pod::Text'             => '4.10',"
+      },
+      {
+        "line": 15096,
+        "text": "'Pod::Text::Color'      => '4.10',"
+      },
+      {
+        "line": 15097,
+        "text": "'Pod::Text::Overstrike' => '4.10',"
+      },
+      {
+        "line": 15098,
+        "text": "'Pod::Text::Termcap'    => '4.10',"
+      },
+      {
+        "line": 15529,
+        "text": "'Archive::Tar'          => '2.30',"
+      },
+      {
+        "line": 15530,
+        "text": "'Archive::Tar::Constant'=> '2.30',"
+      },
+      {
+        "line": 15531,
+        "text": "'Archive::Tar::File'    => '2.30',"
+      },
+      {
+        "line": 15571,
+        "text": "'File::Temp'            => '0.2308',"
+      },
+      {
+        "line": 15638,
+        "text": "'Pod::Text'             => '4.11',"
+      },
+      {
+        "line": 15639,
+        "text": "'Pod::Text::Color'      => '4.11',"
+      },
+      {
+        "line": 15640,
+        "text": "'Pod::Text::Overstrike' => '4.11',"
+      },
+      {
+        "line": 15641,
+        "text": "'Pod::Text::Termcap'    => '4.11',"
+      },
+      {
+        "line": 15811,
+        "text": "'Archive::Tar'          => '2.32',"
+      },
+      {
+        "line": 15812,
+        "text": "'Archive::Tar::Constant'=> '2.32',"
+      },
+      {
+        "line": 15813,
+        "text": "'Archive::Tar::File'    => '2.32',"
+      },
+      {
+        "line": 15818,
+        "text": "'File::Path'            => '2.16',"
+      },
+      {
+        "line": 15934,
+        "text": "'Archive::Tar'          => '2.24_01',"
+      },
+      {
+        "line": 16066,
+        "text": "'File::Temp'            => '0.2309',"
+      },
+      {
+        "line": 16204,
+        "text": "'Module::Load'          => '0.34',"
+      },
+      {
+        "line": 16531,
+        "text": "'Pod::Text'             => '4.12',"
+      },
+      {
+        "line": 16532,
+        "text": "'Pod::Text::Color'      => '4.12',"
+      },
+      {
+        "line": 16533,
+        "text": "'Pod::Text::Overstrike' => '4.12',"
+      },
+      {
+        "line": 16534,
+        "text": "'Pod::Text::Termcap'    => '4.12',"
+      },
+      {
+        "line": 16978,
+        "text": "'Module::Load::Conditional'=> '0.70',"
+      },
+      {
+        "line": 17280,
+        "text": "'Pod::Text'             => '4.14',"
+      },
+      {
+        "line": 17281,
+        "text": "'Pod::Text::Color'      => '4.14',"
+      },
+      {
+        "line": 17282,
+        "text": "'Pod::Text::Overstrike' => '4.14',"
+      },
+      {
+        "line": 17283,
+        "text": "'Pod::Text::Termcap'    => '4.14',"
+      },
+      {
+        "line": 17366,
+        "text": "'Archive::Tar'          => '2.36',"
+      },
+      {
+        "line": 17367,
+        "text": "'Archive::Tar::Constant'=> '2.36',"
+      },
+      {
+        "line": 17368,
+        "text": "'Archive::Tar::File'    => '2.36',"
+      },
+      {
+        "line": 17611,
+        "text": "'File::Path'            => '2.17',"
+      },
+      {
+        "line": 17651,
+        "text": "'Archive::Tar'          => '2.38',"
+      },
+      {
+        "line": 17652,
+        "text": "'Archive::Tar::Constant'=> '2.38',"
+      },
+      {
+        "line": 17653,
+        "text": "'Archive::Tar::File'    => '2.38',"
+      },
+      {
+        "line": 17695,
+        "text": "'Module::Load::Conditional'=> '0.74',"
+      },
+      {
+        "line": 17829,
+        "text": "'File::Temp'            => '0.2311',"
+      },
+      {
+        "line": 17838,
+        "text": "'Module::Load'          => '0.36',"
+      },
+      {
+        "line": 18022,
+        "text": "'File::Path'            => '2.18',"
+      },
+      {
+        "line": 18184,
+        "text": "'Net::FTP'              => '3.12',"
+      },
+      {
+        "line": 18185,
+        "text": "'Net::FTP::A'           => '3.12',"
+      },
+      {
+        "line": 18186,
+        "text": "'Net::FTP::E'           => '3.12',"
+      },
+      {
+        "line": 18187,
+        "text": "'Net::FTP::I'           => '3.12',"
+      },
+      {
+        "line": 18188,
+        "text": "'Net::FTP::L'           => '3.12',"
+      },
+      {
+        "line": 18189,
+        "text": "'Net::FTP::dataconn'    => '3.12',"
+      },
+      {
+        "line": 18336,
+        "text": "'Net::FTP'              => '3.13',"
+      },
+      {
+        "line": 18337,
+        "text": "'Net::FTP::A'           => '3.13',"
+      },
+      {
+        "line": 18338,
+        "text": "'Net::FTP::E'           => '3.13',"
+      },
+      {
+        "line": 18339,
+        "text": "'Net::FTP::I'           => '3.13',"
+      },
+      {
+        "line": 18340,
+        "text": "'Net::FTP::L'           => '3.13',"
+      },
+      {
+        "line": 18341,
+        "text": "'Net::FTP::dataconn'    => '3.13',"
+      },
+      {
+        "line": 18807,
+        "text": "'Archive::Tar'          => '2.40',"
+      },
+      {
+        "line": 18808,
+        "text": "'Archive::Tar::Constant'=> '2.40',"
+      },
+      {
+        "line": 18809,
+        "text": "'Archive::Tar::File'    => '2.40',"
+      },
+      {
+        "line": 19379,
+        "text": "'Net::FTP'              => '3.14',"
+      },
+      {
+        "line": 19380,
+        "text": "'Net::FTP::A'           => '3.14',"
+      },
+      {
+        "line": 19381,
+        "text": "'Net::FTP::E'           => '3.14',"
+      },
+      {
+        "line": 19382,
+        "text": "'Net::FTP::I'           => '3.14',"
+      },
+      {
+        "line": 19383,
+        "text": "'Net::FTP::L'           => '3.14',"
+      },
+      {
+        "line": 19384,
+        "text": "'Net::FTP::dataconn'    => '3.14',"
+      },
+      {
+        "line": 19914,
+        "text": "'Pod::Text'             => '5.00',"
+      },
+      {
+        "line": 19915,
+        "text": "'Pod::Text::Color'      => '5.00',"
+      },
+      {
+        "line": 19916,
+        "text": "'Pod::Text::Overstrike' => '5.00',"
+      },
+      {
+        "line": 19917,
+        "text": "'Pod::Text::Termcap'    => '5.00',"
+      },
+      {
+        "line": 19978,
+        "text": "'Pod::Text'             => '5.01',"
+      },
+      {
+        "line": 19979,
+        "text": "'Pod::Text::Color'      => '5.01',"
+      },
+      {
+        "line": 19980,
+        "text": "'Pod::Text::Overstrike' => '5.01',"
+      },
+      {
+        "line": 19981,
+        "text": "'Pod::Text::Termcap'    => '5.01',"
+      },
+      {
+        "line": 20150,
+        "text": "'Net::FTP'              => '3.15',"
+      },
+      {
+        "line": 20151,
+        "text": "'Net::FTP::A'           => '3.15',"
+      },
+      {
+        "line": 20152,
+        "text": "'Net::FTP::E'           => '3.15',"
+      },
+      {
+        "line": 20153,
+        "text": "'Net::FTP::I'           => '3.15',"
+      },
+      {
+        "line": 20154,
+        "text": "'Net::FTP::L'           => '3.15',"
+      },
+      {
+        "line": 20155,
+        "text": "'Net::FTP::dataconn'    => '3.15',"
+      },
+      {
+        "line": 21147,
+        "text": "'Archive::Tar'          => '3.02_001',"
+      },
+      {
+        "line": 21148,
+        "text": "'Archive::Tar::Constant'=> '3.02_001',"
+      },
+      {
+        "line": 21149,
+        "text": "'Archive::Tar::File'    => '3.02_001',"
+      },
+      {
+        "line": 21406,
+        "text": "'Pod::Text'             => '5.01_01',"
+      },
+      {
+        "line": 21407,
+        "text": "'Pod::Text::Color'      => '5.01_01',"
+      },
+      {
+        "line": 21408,
+        "text": "'Pod::Text::Overstrike' => '5.01_01',"
+      },
+      {
+        "line": 21409,
+        "text": "'Pod::Text::Termcap'    => '5.01_01',"
+      },
+      {
+        "line": 21626,
+        "text": "'Pod::Text'             => '5.01_02',"
+      },
+      {
+        "line": 21627,
+        "text": "'Pod::Text::Color'      => '5.01_02',"
+      },
+      {
+        "line": 21628,
+        "text": "'Pod::Text::Overstrike' => '5.01_02',"
+      },
+      {
+        "line": 21629,
+        "text": "'Pod::Text::Termcap'    => '5.01_02',"
+      },
+      {
+        "line": 21831,
+        "text": "'Pod::Text'             => 'v6.0.2',"
+      },
+      {
+        "line": 21832,
+        "text": "'Pod::Text::Color'      => 'v6.0.2',"
+      },
+      {
+        "line": 21833,
+        "text": "'Pod::Text::Overstrike' => 'v6.0.2',"
+      },
+      {
+        "line": 21834,
+        "text": "'Pod::Text::Termcap'    => 'v6.0.2',"
+      },
+      {
+        "line": 22487,
+        "text": "'CPAN::Meta::YAML'      => '0.020',"
+      },
+      {
+        "line": 24103,
+        "text": "'Archive::Tar'          => 'cpan',"
+      },
+      {
+        "line": 24104,
+        "text": "'Archive::Tar::Constant'=> 'cpan',"
+      },
+      {
+        "line": 24105,
+        "text": "'Archive::Tar::File'    => 'cpan',"
+      },
+      {
+        "line": 24142,
+        "text": "'CPAN::Meta::YAML'      => 'cpan',"
+      },
+      {
+        "line": 24232,
+        "text": "'File::Path'            => 'cpan',"
+      },
+      {
+        "line": 24233,
+        "text": "'File::Temp'            => 'cpan',"
+      },
+      {
+        "line": 24292,
+        "text": "'Module::Load'          => 'cpan',"
+      },
+      {
+        "line": 24293,
+        "text": "'Module::Load::Conditional'=> 'cpan',"
+      },
+      {
+        "line": 24294,
+        "text": "'Module::Loaded'        => 'cpan',"
+      },
+      {
+        "line": 24300,
+        "text": "'Net::FTP'              => 'cpan',"
+      },
+      {
+        "line": 24301,
+        "text": "'Net::FTP::A'           => 'cpan',"
+      },
+      {
+        "line": 24302,
+        "text": "'Net::FTP::E'           => 'cpan',"
+      },
+      {
+        "line": 24303,
+        "text": "'Net::FTP::I'           => 'cpan',"
+      },
+      {
+        "line": 24304,
+        "text": "'Net::FTP::L'           => 'cpan',"
+      },
+      {
+        "line": 24305,
+        "text": "'Net::FTP::dataconn'    => 'cpan',"
+      },
+      {
+        "line": 24361,
+        "text": "'Pod::Text'             => 'cpan',"
+      },
+      {
+        "line": 24362,
+        "text": "'Pod::Text::Color'      => 'cpan',"
+      },
+      {
+        "line": 24363,
+        "text": "'Pod::Text::Overstrike' => 'cpan',"
+      },
+      {
+        "line": 24364,
+        "text": "'Pod::Text::Termcap'    => 'cpan',"
+      },
+      {
+        "line": 24665,
+        "text": "'Archive::Tar'          => undef,"
+      },
+      {
+        "line": 24666,
+        "text": "'Archive::Tar::Constant'=> undef,"
+      },
+      {
+        "line": 24667,
+        "text": "'Archive::Tar::File'    => undef,"
+      },
+      {
+        "line": 24702,
+        "text": "'CPAN::Meta::YAML'      => 'https://github.com/Perl-Toolchain-Gang/YAML-Tiny/issues',"
+      },
+      {
+        "line": 24792,
+        "text": "'File::Path'            => undef,"
+      },
+      {
+        "line": 24793,
+        "text": "'File::Temp'            => 'https://rt.cpan.org/Public/Dist/Display.html?Name=File-Temp',"
+      },
+      {
+        "line": 24852,
+        "text": "'Module::Load'          => undef,"
+      },
+      {
+        "line": 24853,
+        "text": "'Module::Load::Conditional'=> undef,"
+      },
+      {
+        "line": 24854,
+        "text": "'Module::Loaded'        => undef,"
+      },
+      {
+        "line": 24860,
+        "text": "'Net::FTP'              => undef,"
+      },
+      {
+        "line": 24861,
+        "text": "'Net::FTP::A'           => undef,"
+      },
+      {
+        "line": 24862,
+        "text": "'Net::FTP::E'           => undef,"
+      },
+      {
+        "line": 24863,
+        "text": "'Net::FTP::I'           => undef,"
+      },
+      {
+        "line": 24864,
+        "text": "'Net::FTP::L'           => undef,"
+      },
+      {
+        "line": 24865,
+        "text": "'Net::FTP::dataconn'    => undef,"
+      },
+      {
+        "line": 24921,
+        "text": "'Pod::Text'             => 'https://github.com/rra/podlators/issues',"
+      },
+      {
+        "line": 24922,
+        "text": "'Pod::Text::Color'      => 'https://github.com/rra/podlators/issues',"
+      },
+      {
+        "line": 24923,
+        "text": "'Pod::Text::Overstrike' => 'https://github.com/rra/podlators/issues',"
+      },
+      {
+        "line": 24924,
+        "text": "'Pod::Text::Termcap'    => 'https://github.com/rra/podlators/issues',"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Module/Load/Conditional.pm",
+    "sha256": "55be3ff9eb74208af63a82851e5978486aa70e2cd71379817e519ebce0ffabb3",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Module::Load::Conditional;"
+      },
+      {
+        "line": 5,
+        "text": "use Module::Load qw/load autoload_remote/;"
+      },
+      {
+        "line": 38,
+        "text": "Module::Load::Conditional - Looking up module information / loading at runtime"
+      },
+      {
+        "line": 42,
+        "text": "use Module::Load::Conditional qw[can_load check_install requires];"
+      },
+      {
+        "line": 69,
+        "text": "$Module::Load::Conditional::CHECK_INC_HASH = 1;"
+      },
+      {
+        "line": 72,
+        "text": "undef $Module::Load::Conditional::CACHE;"
+      },
+      {
+        "line": 74,
+        "text": "### don't have Module::Load::Conditional issue warnings --"
+      },
+      {
+        "line": 76,
+        "text": "$Module::Load::Conditional::VERBOSE = 0;"
+      },
+      {
+        "line": 79,
+        "text": "my $err = $Module::Load::Conditional::ERROR;"
+      },
+      {
+        "line": 84,
+        "text": "Module::Load::Conditional provides simple ways to query and possibly load any of"
+      },
+      {
+        "line": 111,
+        "text": "to $Module::Load::Conditional::VERBOSE"
+      },
+      {
+        "line": 134,
+        "text": "C<$Module::Load::Conditional::FIND_VERSION> was set to true."
+      },
+      {
+        "line": 145,
+        "text": "See also C<$Module::Load::Conditional::DEPRECATED>, which affects"
+      },
+      {
+        "line": 345,
+        "text": "from Module::Load under the hood."
+      },
+      {
+        "line": 361,
+        "text": "The default is to use the value of $Module::Load::Conditional::VERBOSE."
+      },
+      {
+        "line": 374,
+        "text": "See the C<autoload> function and the C<autoload_remote> function from L<Module::Load> for details."
+      },
+      {
+        "line": 546,
+        "text": "The behaviour of Module::Load::Conditional can be altered by changing the"
+      },
+      {
+        "line": 549,
+        "text": "=head2 $Module::Load::Conditional::VERBOSE"
+      },
+      {
+        "line": 551,
+        "text": "This controls whether Module::Load::Conditional will issue warnings and"
+      },
+      {
+        "line": 553,
+        "text": "to 0, Module::Load::Conditional will not output any warnings."
+      },
+      {
+        "line": 556,
+        "text": "=head2 $Module::Load::Conditional::FIND_VERSION"
+      },
+      {
+        "line": 558,
+        "text": "This controls whether Module::Load::Conditional will try to parse"
+      },
+      {
+        "line": 562,
+        "text": "then that version comparisons are not possible, and Module::Load::Conditional"
+      },
+      {
+        "line": 569,
+        "text": "=head2 $Module::Load::Conditional::CHECK_INC_HASH"
+      },
+      {
+        "line": 571,
+        "text": "This controls whether C<Module::Load::Conditional> checks your"
+      },
+      {
+        "line": 580,
+        "text": "=head2 $Module::Load::Conditional::FORCE_SAFE_INC"
+      },
+      {
+        "line": 582,
+        "text": "This controls whether C<Module::Load::Conditional> sanitises C<@INC>"
+      },
+      {
+        "line": 586,
+        "text": "=head2 $Module::Load::Conditional::CACHE"
+      },
+      {
+        "line": 592,
+        "text": "=head2 $Module::Load::Conditional::ERROR"
+      },
+      {
+        "line": 598,
+        "text": "=head2 $Module::Load::Conditional::DEPRECATED"
+      },
+      {
+        "line": 600,
+        "text": "This controls whether C<Module::Load::Conditional> checks if"
+      },
+      {
+        "line": 609,
+        "text": "C<Module::Load>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/FirstTime.pm",
+    "sha256": "5e19775efb596ebc0f852b90a124150c0f2c11a286d2d1c16f0c75973b870d99",
+    "matches": [
+      {
+        "line": 9,
+        "text": "use File::Path ();"
+      },
+      {
+        "line": 596,
+        "text": "Archive::Tar; by setting this variable to true the external tar"
+      },
+      {
+        "line": 600,
+        "text": "Use the external tar program instead of Archive::Tar?"
+      },
+      {
+        "line": 1729,
+        "text": "eval { File::Path::mkpath($ans); }; # dies if it can't"
+      },
+      {
+        "line": 1821,
+        "text": "File::Path::mkpath(File::Basename::dirname($mby));"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Tarzip.pm",
+    "sha256": "fe7a523f58b79e3c2d6db01de51a73e0ad4a666fa53a95a7d48c1d37cbe3f8e6",
+    "matches": [
+      {
+        "line": 266,
+        "text": "$CPAN::META->has_usable(\"Archive::Tar\")"
+      },
+      {
+        "line": 288,
+        "text": "a recent Archive::Tar instead;"
+      },
+      {
+        "line": 296,
+        "text": "if ($CPAN::META->has_usable(\"Archive::Tar\")) {"
+      },
+      {
+        "line": 297,
+        "text": "$foundAT = sprintf \"'%s'\", \"Archive::Tar::\"->VERSION;"
+      },
+      {
+        "line": 312,
+        "text": "modules Archive::Tar and Compress::Zlib installed."
+      },
+      {
+        "line": 316,
+        "text": "For Archive::Tar I found $foundAT, for Compress::Zlib $foundCZ;"
+      },
+      {
+        "line": 373,
+        "text": "unless ($CPAN::META->has_usable(\"Archive::Tar\")) {"
+      },
+      {
+        "line": 374,
+        "text": "$CPAN::Frontend->mydie(\"Archive::Tar not installed, please install it to continue\");"
+      },
+      {
+        "line": 378,
+        "text": "local $Archive::Tar::CHMOD = 1;"
+      },
+      {
+        "line": 379,
+        "text": "local $Archive::Tar::SAME_PERMISSIONS = 0;"
+      },
+      {
+        "line": 381,
+        "text": "local $Archive::Tar::CHOWN = 0;"
+      },
+      {
+        "line": 382,
+        "text": "my $tar = Archive::Tar->new($file,1);"
+      },
+      {
+        "line": 387,
+        "text": "# it revealed a bug in Archive::Tar. Code is only here to hunt"
+      },
+      {
+        "line": 414,
+        "text": "$CPAN::Frontend->mydie(\"Could not untar with Archive::Tar.\");"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/CacheMgr.pm",
+    "sha256": "ad42d5bf390265b596d521bc99eb96f3fd7e8ea01161d0e29ee3a9fe5a3a5f74",
+    "matches": [
+      {
+        "line": 161,
+        "text": "File::Path::rmtree($dir);"
+      },
+      {
+        "line": 206,
+        "text": "File::Path::mkpath($self->{ID});"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Bundle.pm",
+    "sha256": "47ab7088f37fdeb167c49dfd818794d945848a8282981746cfb2bd8922b8341c",
+    "matches": [
+      {
+        "line": 113,
+        "text": "File::Path::mkpath(File::Basename::dirname($to));"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Shell.pm",
+    "sha256": "a3293de51876d0df59f9b5000bdcc008fcdaa879dd11bc21ce25137b5dd5e392",
+    "matches": [
+      {
+        "line": 1237,
+        "text": "File::Path::mkpath($todir);"
+      },
+      {
+        "line": 1453,
+        "text": "if ($CPAN::META->has_usable(\"File::Temp\")) {"
+      },
+      {
+        "line": 1455,
+        "text": "= File::Temp->new("
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/FTP.pm",
+    "sha256": "d1dfaa4943befc8ddaa33b25f6a014f560eef78eaf159eb3fb047b341d844804",
+    "matches": [
+      {
+        "line": 9,
+        "text": "use File::Path qw(mkpath);"
+      },
+      {
+        "line": 254,
+        "text": "my $ftp = Net::FTP->new($host);"
+      },
+      {
+        "line": 256,
+        "text": "$CPAN::Frontend->mywarn(\"  Could not connect to host '$host' with Net::FTP\\n\");"
+      },
+      {
+        "line": 856,
+        "text": "# Net::FTP can still succeed where LWP fails. So we do not"
+      },
+      {
+        "line": 857,
+        "text": "# skip Net::FTP anymore when LWP is available."
+      },
+      {
+        "line": 905,
+        "text": "if ($CPAN::META->has_usable('Net::FTP')) {"
+      },
+      {
+        "line": 907,
+        "text": "$CPAN::Frontend->myprint(\"Fetching with Net::FTP:\\n$url\\n\");"
+      },
+      {
+        "line": 916,
+        "text": "$CPAN::Frontend->myprint(\"Fetching with Net::FTP\\n$url.gz\\n\");"
+      },
+      {
+        "line": 929,
+        "text": "CPAN->debug(\"Net::FTP does not count as usable atm\") if $CPAN::DEBUG;"
+      },
+      {
+        "line": 950,
+        "text": "# Came back if Net::FTP couldn't establish connection (or"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Distribution.pm",
+    "sha256": "03d53a54018920b2832bcfc689e70c0d8fde524e84005a77d82694dad85b002c",
+    "matches": [
+      {
+        "line": 8,
+        "text": "use File::Path ();"
+      },
+      {
+        "line": 501,
+        "text": "File::Path::rmtree(\"tmp-$$\");"
+      },
+      {
+        "line": 617,
+        "text": "File::Path::rmtree(\"tmp-$$\");"
+      },
+      {
+        "line": 1546,
+        "text": "if ($CPAN::META->has_usable(\"File::Temp\")) {"
+      },
+      {
+        "line": 1547,
+        "text": "$tempdir = File::Temp::tempdir(\"CHECKSUMS-XXXX\", CLEANUP => 1, DIR => \"/tmp\" );"
+      },
+      {
+        "line": 1550,
+        "text": "File::Path::mkpath($tempdir);"
+      },
+      {
+        "line": 1563,
+        "text": "File::Path::rmtree($tempdir);"
+      },
+      {
+        "line": 2530,
+        "text": "eval { File::Path::mkpath($prefs_dir); };"
+      },
+      {
+        "line": 4315,
+        "text": "File::Path::rmtree($self->{build_dir});"
+      },
+      {
+        "line": 4624,
+        "text": "if ($CPAN::META->has_usable(\"File::Temp\")) {"
+      },
+      {
+        "line": 4625,
+        "text": "$fh = File::Temp->new("
+      },
+      {
+        "line": 4684,
+        "text": "if ($CPAN::META->has_usable(\"File::Temp\")) {"
+      },
+      {
+        "line": 4685,
+        "text": "$fh = File::Temp->new("
+      },
+      {
+        "line": 4837,
+        "text": "unless ($CPAN::META->has_usable(\"File::Temp\")) {"
+      },
+      {
+        "line": 4838,
+        "text": "$CPAN::Frontend->mydie(\"File::Temp not installed; cannot continue\");"
+      },
+      {
+        "line": 4879,
+        "text": "my $fh = File::Temp->new("
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta.pm",
+    "sha256": "f8c49980b9bc7ae9adee796f551d44be667af0b87e9d48f7f50861aaadd7fa82",
+    "matches": [
+      {
+        "line": 14,
+        "text": "#pod     use Module::Load;"
+      },
+      {
+        "line": 390,
+        "text": "#pod is serialized to YAML.  CPAN::Meta::YAML is the default YAML backend.  You may"
+      },
+      {
+        "line": 661,
+        "text": "use Module::Load;"
+      },
+      {
+        "line": 782,
+        "text": "is serialized to YAML.  CPAN::Meta::YAML is the default YAML backend.  You may"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/HandleConfig.pm",
+    "sha256": "6c8b160cbd8bd1bd55f811976b3307178cfeeffd778e12a3284480ead66a68e3",
+    "matches": [
+      {
+        "line": 4,
+        "text": "use File::Path ();"
+      },
+      {
+        "line": 620,
+        "text": "File::Path::mkpath($configpmdir) unless -d $configpmdir;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta/Spec.pm",
+    "sha256": "749a5b9a43d01ee0f7ab505910a6c505880e5c8875a6a6f41d9648aab0c5502a",
+    "matches": [
+      {
+        "line": 59,
+        "text": "'Archive::Tar' => '1.00',"
+      },
+      {
+        "line": 641,
+        "text": "'Archive::Tar'  => '0',"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta/YAML.pm",
+    "sha256": "83d5ffa35df03913b2a518e38883502e6b5b8126b92a9ca1a2d47849ff570a2e",
+    "matches": [
+      {
+        "line": 4,
+        "text": "package CPAN::Meta::YAML; # git description: v1.68-2-gcc5324e"
+      },
+      {
+        "line": 8,
+        "text": "$CPAN::Meta::YAML::VERSION = '0.018';"
+      },
+      {
+        "line": 12,
+        "text": "# The CPAN::Meta::YAML API."
+      },
+      {
+        "line": 26,
+        "text": "return CPAN::Meta::YAML->new(@_)->_dump_string;"
+      },
+      {
+        "line": 33,
+        "text": "my $self = CPAN::Meta::YAML->_load_string(@_);"
+      },
+      {
+        "line": 51,
+        "text": "return CPAN::Meta::YAML->new(@_)->_dump_file($file);"
+      },
+      {
+        "line": 56,
+        "text": "my $self = CPAN::Meta::YAML->_load_file($file);"
+      },
+      {
+        "line": 69,
+        "text": "# Create an empty CPAN::Meta::YAML object"
+      },
+      {
+        "line": 75,
+        "text": "# \"API\" of CPAN::Meta::YAML.  I'd support deprecating it, but Adam suggested"
+      },
+      {
+        "line": 88,
+        "text": "# this is a legacy quirk to CPAN::Meta::YAML it's ok, but I'd prefer not"
+      },
+      {
+        "line": 136,
+        "text": "# CPAN::Meta::YAML or not. Probably yes."
+      },
+      {
+        "line": 160,
+        "text": "# CPAN::Meta::YAML Implementation."
+      },
+      {
+        "line": 274,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify the line '$lines[0]'\";"
+      },
+      {
+        "line": 294,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify the line '$lines[0]'\";"
+      },
+      {
+        "line": 347,
+        "text": "die \\\"CPAN::Meta::YAML does not support a feature in line '$string'\";"
+      },
+      {
+        "line": 354,
+        "text": "die \\\"CPAN::Meta::YAML found illegal characters in plain scalar: '$string'\""
+      },
+      {
+        "line": 362,
+        "text": "die \\\"CPAN::Meta::YAML failed to find multi-line scalar content\" unless @$lines;"
+      },
+      {
+        "line": 368,
+        "text": "die \\\"CPAN::Meta::YAML found bad indenting in line '$lines->[0]'\";"
+      },
+      {
+        "line": 402,
+        "text": "die \\\"CPAN::Meta::YAML found bad indenting in line '$lines->[0]'\";"
+      },
+      {
+        "line": 438,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify line '$lines->[0]'\";"
+      },
+      {
+        "line": 459,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify line '$lines->[0]'\";"
+      },
+      {
+        "line": 484,
+        "text": "die \\\"CPAN::Meta::YAML found bad indenting in line '$lines->[0]'\";"
+      },
+      {
+        "line": 508,
+        "text": "die \\\"CPAN::Meta::YAML does not support a feature in line '$lines->[0]'\";"
+      },
+      {
+        "line": 511,
+        "text": "die \\\"CPAN::Meta::YAML failed to classify line '$lines->[0]'\";"
+      },
+      {
+        "line": 515,
+        "text": "warn \"CPAN::Meta::YAML found a duplicate key '$key' in line '$lines->[0]'\";"
+      },
+      {
+        "line": 695,
+        "text": "die \\\"CPAN::Meta::YAML does not support circular references\";"
+      },
+      {
+        "line": 724,
+        "text": "die \\\"CPAN::Meta::YAML does not support $type references\";"
+      },
+      {
+        "line": 734,
+        "text": "die \\\"CPAN::Meta::YAML does not support circular references\";"
+      },
+      {
+        "line": 764,
+        "text": "die \\\"CPAN::Meta::YAML does not support $type references\";"
+      },
+      {
+        "line": 791,
+        "text": "Carp::carp( \"CPAN::Meta::YAML->errstr and \\$CPAN::Meta::YAML::errstr is deprecated\" )"
+      },
+      {
+        "line": 806,
+        "text": "# XXX-INGY Is flock CPAN::Meta::YAML's responsibility?"
+      },
+      {
+        "line": 856,
+        "text": "delete $CPAN::Meta::YAML::{refaddr};"
+      },
+      {
+        "line": 877,
+        "text": "CPAN::Meta::YAML - Read and write a subset of YAML for CPAN Meta files"
+      },
+      {
+        "line": 885,
+        "text": "use CPAN::Meta::YAML;"
+      },
+      {
+        "line": 890,
+        "text": "$yaml = CPAN::Meta::YAML->read_string($yaml_text)"
+      },
+      {
+        "line": 891,
+        "text": "or die CPAN::Meta::YAML->errstr;"
+      },
+      {
+        "line": 898,
+        "text": "or die CPAN::Meta::YAML->errstr;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta/History/Meta_1_2.pod",
+    "sha256": "e36a2c1ba3fbba53c0410cf700dcb656ccc1cac9725d2a93408ae0b095ac37ab",
+    "matches": [
+      {
+        "line": 52,
+        "text": "File::Path: 0"
+      },
+      {
+        "line": 57,
+        "text": "Archive::Tar: 1.00"
+      },
+      {
+        "line": 60,
+        "text": "Pod::Text: 0"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta/History/Meta_1_4.pod",
+    "sha256": "6b457c1b37931aee93231c7e195b49a30bfe2fd6b209a83b6800a0673ab5a528",
+    "matches": [
+      {
+        "line": 52,
+        "text": "File::Path: 0"
+      },
+      {
+        "line": 57,
+        "text": "Archive::Tar: 1.00"
+      },
+      {
+        "line": 60,
+        "text": "Pod::Text: 0"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Meta/History/Meta_1_3.pod",
+    "sha256": "a9e9089c51a682a3a5bd28f3d4a12e6d356b8a6af2c43e54d6b08ca9f6659bbf",
+    "matches": [
+      {
+        "line": 52,
+        "text": "File::Path: 0"
+      },
+      {
+        "line": 57,
+        "text": "Archive::Tar: 1.00"
+      },
+      {
+        "line": 60,
+        "text": "Pod::Text: 0"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/CPAN/Plugin/Specfile.pm",
+    "sha256": "c4e668b7a1e99e136df109b1245e5dae2d67cce1b023deda04c097b0ab551b74",
+    "matches": [
+      {
+        "line": 58,
+        "text": "use File::Path;"
+      },
+      {
+        "line": 254,
+        "text": "File::Path::mkpath($target_dir);"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IPC/Cmd.pm",
+    "sha256": "e9f22c60fa41ed8392e8a5b56cf0d0cfb9e1749cd9d92d72ac9ff2c63a924f58",
+    "matches": [
+      {
+        "line": 61,
+        "text": "use Module::Load::Conditional   qw[can_load];"
+      },
+      {
+        "line": 64,
+        "text": "local $Module::Load::Conditional::FORCE_SAFE_INC = 1;"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Archive/Tar.pm",
+    "sha256": "b46ebbba5898fa4d050d610aaf79e6a90e90b4f8d44689c3d9e361145d14a704",
+    "matches": [
+      {
+        "line": 7,
+        "text": "package Archive::Tar;"
+      },
+      {
+        "line": 16,
+        "text": "use File::Path          ();"
+      },
+      {
+        "line": 18,
+        "text": "use Archive::Tar::File;"
+      },
+      {
+        "line": 19,
+        "text": "use Archive::Tar::Constant;"
+      },
+      {
+        "line": 60,
+        "text": "Archive::Tar - module for manipulations of tar archives"
+      },
+      {
+        "line": 64,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 65,
+        "text": "my $tar = Archive::Tar->new;"
+      },
+      {
+        "line": 85,
+        "text": "Archive::Tar provides an object oriented mechanism for handling tar"
+      },
+      {
+        "line": 89,
+        "text": "Archive::Tar will also support compressed or gzipped tar files."
+      },
+      {
+        "line": 91,
+        "text": "An object of class Archive::Tar represents a .tar(.gz) archive full"
+      },
+      {
+        "line": 96,
+        "text": "=head2 Archive::Tar->new( [$file, $compressed] )"
+      },
+      {
+        "line": 149,
+        "text": "backwards compatibility. Archive::Tar now looks at the file"
+      },
+      {
+        "line": 153,
+        "text": "Archive::Tar will warn if you try to pass a bzip2 / xz compressed file and the"
+      },
+      {
+        "line": 182,
+        "text": "my $iter = Archive::Tar->iter( $file,  1, {md5 => 1} );"
+      },
+      {
+        "line": 192,
+        "text": "straight to disk. This means no C<Archive::Tar::File> objects are"
+      },
+      {
+        "line": 197,
+        "text": "All files are stored internally as C<Archive::Tar::File> objects."
+      },
+      {
+        "line": 198,
+        "text": "Please consult the L<Archive::Tar::File> documentation for details."
+      },
+      {
+        "line": 201,
+        "text": "C<Archive::Tar::File> objects in list context."
+      },
+      {
+        "line": 419,
+        "text": "unless( $entry = Archive::Tar::File->new(   chunk => $chunk,"
+      },
+      {
+        "line": 642,
+        "text": "if( UNIVERSAL::isa( $file, 'Archive::Tar::File' ) ) {"
+      },
+      {
+        "line": 847,
+        "text": "eval { File::Path::mkpath( $dir, 0, 0777 ) };"
+      },
+      {
+        "line": 1114,
+        "text": "return $file if UNIVERSAL::isa( $file, 'Archive::Tar::File' );"
+      },
+      {
+        "line": 1124,
+        "text": "if($Archive::Tar::RESOLVE_SYMLINK!~/none/){"
+      },
+      {
+        "line": 1132,
+        "text": "if($Archive::Tar::RESOLVE_SYMLINK=~/speed/ && @$iterargs==3){"
+      },
+      {
+        "line": 1135,
+        "text": "my $archive = Archive::Tar->new;"
+      },
+      {
+        "line": 1146,
+        "text": "my $next = Archive::Tar->iter( @$iterargs );"
+      },
+      {
+        "line": 1163,
+        "text": "Returns the C<Archive::Tar::File> objects matching the filenames"
+      },
+      {
+        "line": 1164,
+        "text": "provided. If no filename list was passed, all C<Archive::Tar::File>"
+      },
+      {
+        "line": 1167,
+        "text": "Please refer to the C<Archive::Tar::File> documentation on how to"
+      },
+      {
+        "line": 1274,
+        "text": "from the in-memory archive. Returns a list of C<Archive::Tar::File>"
+      },
+      {
+        "line": 1412,
+        "text": "my $longlink = Archive::Tar::File->new("
+      },
+      {
+        "line": 1437,
+        "text": "my $link_ok =  $clone->is_symlink && $Archive::Tar::FOLLOW_SYMLINK;"
+      },
+      {
+        "line": 1503,
+        "text": "### no it's not -- Archive::Tar::File->_new_from_file will take care of"
+      },
+      {
+        "line": 1553,
+        "text": "So tar archives created on MacOS with B<Archive::Tar> can be read"
+      },
+      {
+        "line": 1560,
+        "text": "Instead of a filename, you can also pass it an existing C<Archive::Tar::File>"
+      },
+      {
+        "line": 1564,
+        "text": "Returns a list of C<Archive::Tar::File> objects that were just added."
+      },
+      {
+        "line": 1575,
+        "text": "### you passed an Archive::Tar::File object"
+      },
+      {
+        "line": 1578,
+        "text": "if( UNIVERSAL::isa( $file,'Archive::Tar::File' ) ) {"
+      },
+      {
+        "line": 1594,
+        "text": "my $obj = Archive::Tar::File->new( file => $file );"
+      },
+      {
+        "line": 1621,
+        "text": "Archive::Tar::Constant:"
+      },
+      {
+        "line": 1656,
+        "text": "Returns the C<Archive::Tar::File> object that was just added, or"
+      },
+      {
+        "line": 1665,
+        "text": "my $obj = Archive::Tar::File->new( data => $file, $data, $opt );"
+      },
+      {
+        "line": 1683,
+        "text": "C<$Archive::Tar::error> although it is much recommended you use the"
+      },
+      {
+        "line": 1701,
+        "text": "### set Archive::Tar::WARN to 0 to disable printing"
+      },
+      {
+        "line": 1722,
+        "text": "C<Archive::Tar> needs to know the current directory, and it will run"
+      },
+      {
+        "line": 1725,
+        "text": "C<Archive::Tar> will use the speed optimization described below"
+      },
+      {
+        "line": 1728,
+        "text": "Since C<Archive::Tar> doesn't change the current directory internally"
+      },
+      {
+        "line": 1739,
+        "text": "C<Archive::Tar> will use the current directory setting from then on"
+      },
+      {
+        "line": 1746,
+        "text": "and C<Archive::Tar> will call C<Cwd::cwd()> internally again."
+      },
+      {
+        "line": 1748,
+        "text": "If you're using C<Archive::Tar>'s C<extract()> method, C<setcwd()> will"
+      },
+      {
+        "line": 1762,
+        "text": "=head2 Archive::Tar->create_archive($file, $compressed, @filelist)"
+      },
+      {
+        "line": 1774,
+        "text": "Archive::Tar->create_archive( 'out.tgz', COMPRESS_GZIP, @filelist );"
+      },
+      {
+        "line": 1777,
+        "text": "Archive::Tar->create_archive( 'out.tbz', COMPRESS_BZIP, @filelist );"
+      },
+      {
+        "line": 1780,
+        "text": "Archive::Tar->create_archive( 'out.txz', COMPRESS_XZ, @filelist );"
+      },
+      {
+        "line": 1817,
+        "text": "=head2 Archive::Tar->iter( $filename, [ $compressed, {opt => $val} ] )"
+      },
+      {
+        "line": 1822,
+        "text": "C<Archive::Tar::File> objects. The iterator function returns the"
+      },
+      {
+        "line": 1830,
+        "text": "my $next = Archive::Tar->iter( \"example.tar.gz\", 1, {filter => qr/\\.pm$/} );"
+      },
+      {
+        "line": 1866,
+        "text": "if($Archive::Tar::RESOLVE_SYMLINK!~/none/){"
+      },
+      {
+        "line": 1889,
+        "text": "=head2 Archive::Tar->list_archive($file, $compressed, [\\@properties])"
+      },
+      {
+        "line": 1901,
+        "text": "See C<Archive::Tar::File> for details about supported properties."
+      },
+      {
+        "line": 1920,
+        "text": "=head2 Archive::Tar->extract_archive($file, $compressed)"
+      },
+      {
+        "line": 1944,
+        "text": "=head2 $bool = Archive::Tar->has_io_string"
+      },
+      {
+        "line": 1958,
+        "text": "=head2 $bool = Archive::Tar->has_perlio"
+      },
+      {
+        "line": 1974,
+        "text": "=head2 $bool = Archive::Tar->has_zlib_support"
+      },
+      {
+        "line": 1976,
+        "text": "Returns true if C<Archive::Tar> can extract C<zlib> compressed archives"
+      },
+      {
+        "line": 1982,
+        "text": "=head2 $bool = Archive::Tar->has_bzip2_support"
+      },
+      {
+        "line": 1984,
+        "text": "Returns true if C<Archive::Tar> can extract C<bzip2> compressed archives"
+      },
+      {
+        "line": 1990,
+        "text": "=head2 $bool = Archive::Tar->has_xz_support"
+      },
+      {
+        "line": 1992,
+        "text": "Returns true if C<Archive::Tar> can extract C<xz> compressed archives"
+      },
+      {
+        "line": 1998,
+        "text": "=head2 Archive::Tar->can_handle_compressed_files"
+      },
+      {
+        "line": 2000,
+        "text": "A simple checking routine, which will return true if C<Archive::Tar>"
+      },
+      {
+        "line": 2004,
+        "text": "You can use this as a shortcut to determine whether C<Archive::Tar>"
+      },
+      {
+        "line": 2049,
+        "text": "=head2 $Archive::Tar::FOLLOW_SYMLINK"
+      },
+      {
+        "line": 2051,
+        "text": "Set this variable to C<1> to make C<Archive::Tar> effectively make a"
+      },
+      {
+        "line": 2061,
+        "text": "=head2 $Archive::Tar::CHOWN"
+      },
+      {
+        "line": 2063,
+        "text": "By default, C<Archive::Tar> will try to C<chown> your files if it is"
+      },
+      {
+        "line": 2070,
+        "text": "=head2 $Archive::Tar::CHMOD"
+      },
+      {
+        "line": 2072,
+        "text": "By default, C<Archive::Tar> will try to C<chmod> your files to"
+      },
+      {
+        "line": 2079,
+        "text": "=head2 $Archive::Tar::SAME_PERMISSIONS"
+      },
+      {
+        "line": 2081,
+        "text": "When, C<$Archive::Tar::CHMOD> is enabled, this setting controls whether"
+      },
+      {
+        "line": 2088,
+        "text": "=head2 $Archive::Tar::DO_NOT_USE_PREFIX"
+      },
+      {
+        "line": 2090,
+        "text": "By default, C<Archive::Tar> will try to put paths that are over"
+      },
+      {
+        "line": 2095,
+        "text": "variable to a true value, and C<Archive::Tar> will use an alternate"
+      },
+      {
+        "line": 2105,
+        "text": "=head2 $Archive::Tar::DEBUG"
+      },
+      {
+        "line": 2115,
+        "text": "=head2 $Archive::Tar::WARN"
+      },
+      {
+        "line": 2123,
+        "text": "=head2 $Archive::Tar::error"
+      },
+      {
+        "line": 2133,
+        "text": "C<Archive::Tar> now have separate error strings."
+      },
+      {
+        "line": 2135,
+        "text": "=head2 $Archive::Tar::INSECURE_EXTRACT_MODE"
+      },
+      {
+        "line": 2137,
+        "text": "This variable indicates whether C<Archive::Tar> should allow"
+      },
+      {
+        "line": 2152,
+        "text": "=head2 $Archive::Tar::HAS_PERLIO"
+      },
+      {
+        "line": 2165,
+        "text": "=head2 $Archive::Tar::HAS_IO_STRING"
+      },
+      {
+        "line": 2178,
+        "text": "=head2 $Archive::Tar::ZERO_PAD_NUMBERS"
+      },
+      {
+        "line": 2187,
+        "text": "You can tune the behaviour by setting the $Archive::Tar::RESOLVE_SYMLINK variable,"
+      },
+      {
+        "line": 2188,
+        "text": "or $ENV{PERL5_AT_RESOLVE_SYMLINK} before loading the module Archive::Tar."
+      },
+      {
+        "line": 2213,
+        "text": "=head2 $Archive::Tar::EXTRACT_BLOCK_SIZE"
+      },
+      {
+        "line": 2227,
+        "text": "=item What's the minimum perl version required to run Archive::Tar?"
+      },
+      {
+        "line": 2231,
+        "text": "=item Isn't Archive::Tar slow?"
+      },
+      {
+        "line": 2237,
+        "text": "=item Isn't Archive::Tar heavier on memory than /bin/tar?"
+      },
+      {
+        "line": 2279,
+        "text": "By default, C<Archive::Tar> is in a completely POSIX-compatible"
+      },
+      {
+        "line": 2285,
+        "text": "C<$Archive::Tar::DO_NOT_USE_PREFIX> variable to C<true>. See the"
+      },
+      {
+        "line": 2290,
+        "text": "the C<$Archive::Tar::DO_NOT_USE_PREFIX> variable to C<true>."
+      },
+      {
+        "line": 2297,
+        "text": "You can do this by filtering a list of C<Archive::Tar::File> objects"
+      },
+      {
+        "line": 2306,
+        "text": "Consult the C<Archive::Tar::File> documentation on how to use these"
+      },
+      {
+        "line": 2311,
+        "text": "The C<Archive::Tar> module can optionally use C<Compress::Zlib> (via"
+      },
+      {
+        "line": 2315,
+        "text": "accesses by C<Archive::Tar>."
+      },
+      {
+        "line": 2318,
+        "text": "one of these workarounds to read C<.tar.Z> files from C<Archive::Tar>"
+      },
+      {
+        "line": 2322,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 2325,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 2330,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 2333,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 2339,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 2343,
+        "text": "my $tar = Archive::Tar->new();"
+      },
+      {
+        "line": 2350,
+        "text": "C<Archive::Tar> uses byte semantics for any files it reads from or writes"
+      },
+      {
+        "line": 2367,
+        "text": "the C<:utf8> line discipline wasn't set by C<Archive::Tar>, so Perl"
+      },
+      {
+        "line": 2381,
+        "text": "tarball. Using C<get_content()> on the C<Archive::Tar::File> object"
+      },
+      {
+        "line": 2395,
+        "text": "There is no easy way to provide this functionality in C<Archive::Tar>,"
+      },
+      {
+        "line": 2404,
+        "text": "This sometimes leads to warning messages from C<Archive::Tar>."
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Archive/Tar/File.pm",
+    "sha256": "a65acb350797e1eb90f545486f8873ff6a229dc6d192ba84c3db1ece540660d2",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Archive::Tar::File;"
+      },
+      {
+        "line": 10,
+        "text": "use Archive::Tar::Constant;"
+      },
+      {
+        "line": 13,
+        "text": "#@ISA        = qw[Archive::Tar];"
+      },
+      {
+        "line": 59,
+        "text": "Archive::Tar::File - a subclass for in-memory extracted file from Archive::Tar"
+      },
+      {
+        "line": 74,
+        "text": "Archive::Tar::File provides a neat little object layer for in-memory"
+      },
+      {
+        "line": 75,
+        "text": "extracted files. It's mostly used internally in Archive::Tar to tidy"
+      },
+      {
+        "line": 117,
+        "text": "Archive::Tar's documentation"
+      },
+      {
+        "line": 159,
+        "text": "=head2 Archive::Tar::File->new( file => $path )"
+      },
+      {
+        "line": 161,
+        "text": "Returns a new Archive::Tar::File object from an existing file."
+      },
+      {
+        "line": 165,
+        "text": "=head2 Archive::Tar::File->new( data => $path, $data, $opt )"
+      },
+      {
+        "line": 167,
+        "text": "Returns a new Archive::Tar::File object from data."
+      },
+      {
+        "line": 176,
+        "text": "=head2 Archive::Tar::File->new( chunk => $chunk )"
+      },
+      {
+        "line": 178,
+        "text": "Returns a new Archive::Tar::File object from a raw 512-byte tar"
+      },
+      {
+        "line": 459,
+        "text": "See C<< Archive::Tar->extract_file >> for details."
+      },
+      {
+        "line": 471,
+        "text": "require Archive::Tar;"
+      },
+      {
+        "line": 472,
+        "text": "return Archive::Tar->_extract_file( $self, @_ );"
+      },
+      {
+        "line": 497,
+        "text": "Done by Archive::Tar internally when reading the tar file:"
+      },
+      {
+        "line": 650,
+        "text": "To quickly check the type of a C<Archive::Tar::File> object, you can"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Archive/Tar/Constant.pm",
+    "sha256": "daf4ee248e2b72d2f3b7dafe97bf2107461707e31d2bd8bffa67c92079411b05",
+    "matches": [
+      {
+        "line": 1,
+        "text": "package Archive::Tar::Constant;"
+      },
+      {
+        "line": 17,
+        "text": "@EXPORT = Archive::Tar::Constant->_list_consts( __PACKAGE__ );"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/RawInflate.pm",
+    "sha256": "48ae4f57cf06c27b9332f4545099ac67de3a300b0b606bfa31963f7a27e33169",
+    "matches": [
+      {
+        "line": 1095,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 1097,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 1112,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/AnyInflate.pm",
+    "sha256": "aa666fa54e207042be912bb79d8f83cd89e17e8d68da7687c86141b4f7c73e80",
+    "matches": [
+      {
+        "line": 971,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 973,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 988,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/Base.pm",
+    "sha256": "116b37c55a2e8d2fb2a969755ca9e0c484b0a03b0f5ee33db01ceb86cbaa4dab",
+    "matches": [
+      {
+        "line": 66,
+        "text": "# An example is Net::FTP"
+      },
+      {
+        "line": 1557,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/Gunzip.pm",
+    "sha256": "c556714a3e5713d15e71c52bdb419b4b0880dc82e46a35a3885aa6008d1b1ad5",
+    "matches": [
+      {
+        "line": 1095,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 1097,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 1112,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/Inflate.pm",
+    "sha256": "6a1f7b122c880b8376bcfb8206209accdbec020ab162c5360508b2e4caf5eacd",
+    "matches": [
+      {
+        "line": 967,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 969,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 984,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/Bunzip2.pm",
+    "sha256": "c1c18149ee98dbe28e6d2553f9d4753cb772ab3fd6bc6f4b9c6e4819259c0b10",
+    "matches": [
+      {
+        "line": 891,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 893,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 908,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/AnyUncompress.pm",
+    "sha256": "435134546c62451f3946b60820bca80f262f1e934fda2caae8a20603b7b3e436",
+    "matches": [
+      {
+        "line": 1080,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Uncompress/Unzip.pm",
+    "sha256": "c30491b477e44e3044dccdeb5f63f28d1b5d5743c0bff7dc85d6df33e7694284",
+    "matches": [
+      {
+        "line": 1981,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 1983,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 1998,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/Gzip.pm",
+    "sha256": "789ccbc7c54952e0bd46eda2d0ba65c21c4b202b2e04f3754ee16674f66a1c1c",
+    "matches": [
+      {
+        "line": 1284,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 1286,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 1301,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/Base.pm",
+    "sha256": "f6f7ea193e3f4ea4ea0501af3095d13922e08449e4f9f03b0d4bf334e330d4b7",
+    "matches": [
+      {
+        "line": 1041,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/RawDeflate.pm",
+    "sha256": "e311538a8b547bb268ed07683f4b549785b8f8c6aeeff0a1bbadf5a34cd17945",
+    "matches": [
+      {
+        "line": 1027,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 1029,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 1044,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/Deflate.pm",
+    "sha256": "e0f4a121ad5e013677382ce19770b6abd212b50f406b631e8c42fabca726e3b5",
+    "matches": [
+      {
+        "line": 909,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 911,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 926,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/FAQ.pod",
+    "sha256": "7b8c4b3e3b221e4f741ee17ea6078541bb1eb2a2d32a4aeef328bee2a63116ad",
+    "matches": [
+      {
+        "line": 45,
+        "text": "The C<Archive::Tar> module can optionally use C<Compress::Zlib> (via the"
+      },
+      {
+        "line": 49,
+        "text": "accessed by C<Archive::Tar>."
+      },
+      {
+        "line": 52,
+        "text": "of these workarounds to read C<.tar.Z> files from C<Archive::Tar>"
+      },
+      {
+        "line": 58,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 61,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 68,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 71,
+        "text": "my $tar = Archive::Tar->new(*F);"
+      },
+      {
+        "line": 79,
+        "text": "use Archive::Tar;"
+      },
+      {
+        "line": 83,
+        "text": "my $tar = Archive::Tar->new();"
+      },
+      {
+        "line": 457,
+        "text": "=head2 Compressed files and Net::FTP"
+      },
+      {
+        "line": 459,
+        "text": "The C<Net::FTP> module provides two low-level methods called C<stor> and"
+      },
+      {
+        "line": 468,
+        "text": "use Net::FTP;"
+      },
+      {
+        "line": 471,
+        "text": "my $ftp = Net::FTP->new( ... )"
+      },
+      {
+        "line": 479,
+        "text": "use Net::FTP;"
+      },
+      {
+        "line": 672,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/Bzip2.pm",
+    "sha256": "2156fd287f64b113faf739c07466b5d46c61ac5824cafa89a1cb7806dba94843",
+    "matches": [
+      {
+        "line": 847,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 849,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 864,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/IO/Compress/Zip.pm",
+    "sha256": "1b12d2f43c88b70f6994c472eb982bc80fa51d90bedc7d201ba54d0e1cc5be06",
+    "matches": [
+      {
+        "line": 2242,
+        "text": "=head2 Working with Net::FTP"
+      },
+      {
+        "line": 2244,
+        "text": "See L<IO::Compress::FAQ|IO::Compress::FAQ/\"Compressed files and Net::FTP\">"
+      },
+      {
+        "line": 2259,
+        "text": "L<Archive::Tar|Archive::Tar>,"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Parse/CPAN/Meta.pm",
+    "sha256": "53ab5a7774ec89794c6ca646829ea06a01e5f7d433314f814bedc4b1a5bb6a66",
+    "matches": [
+      {
+        "line": 64,
+        "text": "_can_load( 'CPAN::Meta::YAML', 0.011 )"
+      },
+      {
+        "line": 65,
+        "text": "or croak \"CPAN::Meta::YAML 0.011 is not available\\n\";"
+      },
+      {
+        "line": 66,
+        "text": "return \"CPAN::Meta::YAML\";"
+      },
+      {
+        "line": 152,
+        "text": "require CPAN::Meta::YAML;"
+      },
+      {
+        "line": 153,
+        "text": "my $object = eval { CPAN::Meta::YAML::Load(shift) };"
+      },
+      {
+        "line": 201,
+        "text": "L<JSON::PP> and/or L<CPAN::Meta::YAML>."
+      },
+      {
+        "line": 339,
+        "text": "By default, L<CPAN::Meta::YAML> will be used for deserializing YAML data. If"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Test2/V0.pm",
+    "sha256": "edc75c9ac4d2a49c8139ab11b822d9a681acd56eb61d75b5f1d609acd794ee4e",
+    "matches": [
+      {
+        "line": 269,
+        "text": "L<File::Temp> which will end up attempting the same \"random\" filenames for"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Test2/Manual/Testing/Migrating.pm",
+    "sha256": "f28cf85cea3ce1e799f92a6d565b2de596b9cdca8b58aa929f7fb206c4ceefc6",
+    "matches": [
+      {
+        "line": 121,
+        "text": "When srand is on (default) it can cause problems with things like L<File::Temp>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Test2/IPC/Driver/Files.pm",
+    "sha256": "49c067eaf38afbd9613ec2ae9c18b96fca64822b4cadfccd3f8dc9d95d39ef17",
+    "matches": [
+      {
+        "line": 12,
+        "text": "use File::Temp();"
+      },
+      {
+        "line": 25,
+        "text": "my $tmpdir = File::Temp::tempdir("
+      },
+      {
+        "line": 465,
+        "text": "follow template specifications from L<File::Temp>."
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Test2/Tools/GenTemp.pm",
+    "sha256": "c6ccbca518bfd71ab956bb56abdb793ced18dbc8ed37604416148b03a9bab9aa",
+    "matches": [
+      {
+        "line": 8,
+        "text": "use File::Temp qw/tempdir/;"
+      },
+      {
+        "line": 90,
+        "text": "C<File::Temp::tempdir()>, you may pass arguments to tempdir using the"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/Test2/Plugin/SRand.pm",
+    "sha256": "d7ad4af8c16ab018ad6d17f8b9cf464fe47e40e6e374f2038d9157e27c23988b",
+    "matches": [
+      {
+        "line": 133,
+        "text": "When srand is on (default) it can cause problems with things like L<File::Temp>"
+      }
+    ]
+  },
+  {
+    "path": "usr/share/perl/5.40.1/App/Cpan.pm",
+    "sha256": "038168784c1de53432195b90b6ccc7e1140ef751b226285eb5217ac78d63455c",
+    "matches": [
+      {
+        "line": 909,
+        "text": "Stolen from File::Path::Expand"
+      }
+    ]
+  }
+]

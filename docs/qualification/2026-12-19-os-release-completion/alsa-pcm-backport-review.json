@@ -1,0 +1,23 @@
+{
+  "status": "prepared source-only local adaptation; independent review and compilation outstanding",
+  "patch_sha256": "b112a65bf091a79733c0aaaea06c2235b4a3ef3247ac3de9ddbaaf9c769715a3",
+  "files": {
+    "src/pcm/pcm_route.c": {
+      "before": "bb4582c7fcb58f95359307b56a0aa86cfacd50a9a15ee660776a1de37cf7fdc6",
+      "after": "cb01e8f37501c781e255488156c4ed1a252af8740d7395303661b5cf96c2346f"
+    },
+    "src/pcm/pcm_multi.c": {
+      "before": "69a6c4dbf5f863b3cb994d0ba31d1ef3baf1bd54bfe91ec632b7e45c7e43cb31",
+      "after": "5acaee5ccd7b34430377f1906fb878a87ee708a6536908ba55f7d31608d83655"
+    }
+  },
+  "adaptation": "Combine Debian-authenticated route part1 and multi part2+part5. Preserve older whitespace and omit only rejected cosmetic brace-removal hunk; all corrective hunks retained. Do not include broader new exported relative-path API parts3/4.",
+  "upstream_patches": {
+    "0005-CVE-2026-96675_part1.patch": "0f8aaaab0798069e51c383bdaec657989d1fa17464b4de47792bba4654197140",
+    "0006-CVE-2026-96675_part2.patch": "4fd9496ce56e039ae8360aab56710deed9db23ccd896d184c561ea070e8397dd",
+    "0007-CVE-2026-96675_part3.patch": "486716e12ed4d6de5414acbc9bf47dad80e9f89f67b4628fbf91559d4491e89a",
+    "0008-CVE-2026-96675_part4.patch": "59877b739e7b297f37e961f48d92ab8e8e20b61f047d49952c6c07d09cb5b38e",
+    "0009-CVE-2026-96675_part5.patch": "c10bbc59f56881887ad07c7c01f0f786fa022b2ba83b5cb4e83f848e8a5db931"
+  },
+  "apply_log": "patching file src/pcm/pcm_route.c\npatching file src/pcm/pcm_multi.c\n"
+}

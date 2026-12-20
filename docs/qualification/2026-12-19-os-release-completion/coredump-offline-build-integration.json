@@ -1,0 +1,50 @@
+{
+  "returncode": 0,
+  "host_sysctls_unchanged": true,
+  "frozen_metadata_unchanged": true,
+  "scratch_root": "/mnt/plainnvr-chromium159-build/collector-offline-fc6pd31m",
+  "scope": "Private mount namespace overlay; read-only frozen lower; no process core or privileged credential test; no official keys/services/production",
+  "log_sha256": "bd835e48af2227f04c6c3716458bbb212b230c6b206541b6b643e13e219f05e5",
+  "collector_status": "install ok installed\t257.13-1~deb13u1",
+  "policy_sha256": "ceeb956db1f3584ab9ea25c62511700887db96d3867831ddb835d0c71a2f651b",
+  "live_build": {
+    "version": "1:20250505+deb13u1",
+    "source": "Copied read-only from preserved pnvr26-isobuilder; no container start or package changes.",
+    "scripts": {
+      "build": "79d5b86f0c16b2ff060f8a8669eea214412dda481692d751c65d23480fc4717e",
+      "chroot": "abd9f5fae349d4e9a56300899861e12f891cdfb7abf44c5a4a203d6ea0ca8dd4",
+      "chroot_archives": "ec430b43463d06183c22cf982969b9f2bbbfbe85eea8da1295faa9b1843b9415",
+      "chroot_prep": "98ccba668f5f69edd19aa28604d4d9e467554b3dc49b5a2ec99d452cd0530513",
+      "binary": "386136aab20e27cf9b87dfa605c1d729b031a840334349f044a83cc5d1bcab50",
+      "binary_chroot": "aeabd4229122630ebdf5a9b3a91817ba28d2f07758a83dfd61c7d5106f6df8ac",
+      "binary_rootfs": "e6498a5c69ea21660005854ee37c6a5634a9a8448ed5e32a308b647318e2f12b",
+      "binary_manifest": "e8d31853ead3b8b01c975e48776811909455233bc9187999242b268b5c5f5bb2",
+      "installer": "9fc5b0e50b3a4030ef69260d5a088e3097a8e0f732b7c50d54a675aa81fdf81c",
+      "source": "c4ea4653b851acb56cef5cd0089ff475ffc481afabf5829d1023729a1be5c9fd"
+    },
+    "builder_status_sha256": "cf484a895965b384653d1e2c8dfb7a042f052ff8db1ebad27736fa8d361e0ac9",
+    "review": "All five original phases bootstrap/chroot/installer/binary/source retained. chroot installs .pref.chroot at its basename then normally removes it during deconfiguration. Integration tolerates absence or verifies/removes exact retained bytes. Collector appended to install manifest and live/file manifests regenerated because binary_manifest copies them. Binary copies completed target into chroot/chroot, then prepares outer build root and binary tools; target package-install/chroot hooks are not rerun. No complete ISO build performed."
+  },
+  "source_sha256": {
+    "appliance/debian/prepare-coredump.py": "cc2bca23a3f343664f3036d67db768c2172ce91660f0d98a805d33a52528990e",
+    "appliance/debian/install-coredump-offline.py": "6d62373ad73117ebce84db3cefc251bc4f0937957b0df27c9e4a9893de964550",
+    "appliance/debian/check-no-cores.py": "6e468dc5d4d1075e08b6de27b06a2dca765f611bd71c6b941b53bb31b8c835d5",
+    "appliance/coredump/30-plainnvr-core-limits.conf": "a044db1fb342f761858413be7672bc90684658296a57077739cf83ad4e9082b8",
+    "appliance/coredump/30-plainnvr-core-pam-limits.conf": "0cdfe27d089ec992ed88ece18d0999a41280747716d2ddbe299b86d9f47533ed",
+    "appliance/coredump/30-plainnvr-coredump-service.conf": "41c97fc3e10887904158ad4338d583131590a3b15ac5e8616b618623c731525d",
+    "appliance/coredump/30-plainnvr-coredump-socket.conf": "6a7f8d48057cc01679c0c9db3c733cd937bc09cc694d1d67cda14e28e3dd118c",
+    "appliance/coredump/30-plainnvr-coredump.conf": "8f33a3aa180a8879e8ff965aa337ad68d7c7d06637136bdf32d61337cfe789c9",
+    "appliance/coredump/50-coredump.conf": "ce80fb502fe5940194649b33639fed7225b6ef62841ae9e7b9e1231fd3ac64c7",
+    "appliance/coredump/plainnvr-coredump.slice": "4741a580d37a7b1f6f3400a575239814d5b0b59630394728715a305977344413",
+    "appliance/tests/test_coredump_policy.py": "2e2f37059b1062e7ccf64d782d051b04551828cf18d0268b2ac680c73aca84b1",
+    "appliance/tests/test_coredump_artifacts.py": "4418e2d56ba92a132f67f105758719406db97b3d9b47f058af40f1d1f4912d86",
+    "appliance/installer/build-iso.sh": "8ec4550fe1538e2f53a535e8e7342bf0359140d5f121d4928e5cb02dfa0991eb",
+    "appliance/update/build-bundle.sh": "11122900dc134adb35b90954683b4d09ad1d09d5e89bf17ced98f22530ebf1b7"
+  },
+  "staging_tests": {
+    "passed": 23,
+    "receipt_sha256": "e8918bde1066f1f05635b2e559a7f828f5cae5f5781b6abd360adac7b37fdeca"
+  },
+  "shell_syntax": "both changed shell entrypoints passed bash -n",
+  "integration": "Source wired; exact successor ISO/RAUC creation, boot, upgrade and rollback remain pending. Component mitigation is not a kernel-fix or risk-acceptance claim."
+}

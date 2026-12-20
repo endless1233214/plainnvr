@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "file": "fts5.c",
+      "sha256": "8a3135026a9e69f039ca6cc59f338fa113c63537f75a80da89bff3742bf9fe35",
+      "bytes": 823755,
+      "all_corrective_markers": true
+    }
+  ],
+  "debian_mode": "--disable-amalgamation runtime with generated fts5.c; sqlite3.c inspected when generated for tools",
+  "limitations": "Marker/source-generation check is additional evidence, not a security test or replacement for source review and binary qualification.",
+  "provenance": "RECONSTRUCTED from locked source/postimages and original generator commands after post-build verifier dependency failure; not retained original build output or independently matched original generated hash",
+  "original_build_evidence": "Original source postimages passed before compilation; original log records mkfts5c and fts5.o compilation. Runtime package compatibility checked separately."
+}

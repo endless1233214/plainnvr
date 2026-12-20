@@ -1,0 +1,77 @@
+{
+  "chromium_library_mappings": [
+    {
+      "pid": 9194,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9227,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9228,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9230,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9252,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9257,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9259,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9294,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9305,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9554,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9585,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    },
+    {
+      "pid": 9593,
+      "libraries": [
+        "/usr/lib/x86_64-linux-gnu/libasound.so.2.0.0"
+      ]
+    }
+  ],
+  "library_sha256": "38b0a87fd926415020c79e01c73af1df0447bef0ea008945c18a598a7fc01b76"
+}

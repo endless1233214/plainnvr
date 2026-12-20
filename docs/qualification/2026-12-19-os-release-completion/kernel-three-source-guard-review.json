@@ -1,0 +1,144 @@
+{
+  "scope": "Individual exact-source applicability review, not vendor status alteration or release clearance. Frozen artifacts unchanged.",
+  "findings": [
+    {
+      "advisory": "CVE-2014-9892",
+      "disposition": "excluded reported source condition",
+      "reason": "Timestamp output is initialized before its driver callback and user copy. Both newer 32/64-bit outputs are initialized in 7.3.9. The reported uninitialized timestamp condition is absent.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "sound/core/compress_offload.c",
+          "sha256": "45a2e9f8a57161e354727e4b024937659abc3720ce5b8e99dbd830f8197e65e9",
+          "function": "snd_compr_tstamp",
+          "function_sha256": "00755ec4e8263db6812580a4c1e2c82ec50ccf52c66e3ee09c22f3d859add623",
+          "source_condition_check": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "sound/core/compress_offload.c",
+          "sha256": "70ec2cae791cd1685dddc1509dc49ddde01b0964bbf9936b66fe3e3de17f891c",
+          "function": "snd_compr_tstamp",
+          "function_sha256": "18491a8dbf8c84428b4a0b0a89200ba7f4cda9e47c70d8ee5e5f062964242666",
+          "source_condition_check": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2014-9892.html",
+        "sha256": "4e7d02a3d0300d7f9fe49f12a168380f2062ec6a72fda7e0463039c9af6a76ce"
+      }
+    },
+    {
+      "advisory": "CVE-2019-16231",
+      "disposition": "excluded reported source condition",
+      "reason": "Both workqueue allocation results are checked. Failure returns ENOMEM through cleanup before further initialization; second failure destroys the already allocated first queue.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "drivers/net/fjes/fjes_main.c",
+          "sha256": "f9acda73a4412cb1edc6c06fa8855863167103384df911448e63400ee8fffd50",
+          "function": "fjes_probe",
+          "function_sha256": "8bf7f1facf52b9116ef5a3f2e23e2f7f06c5a6663346734d35dac002f739acee",
+          "source_condition_check": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "drivers/net/fjes/fjes_main.c",
+          "sha256": "8bf17cb206c14592782c85254b9a7fd8adc1e9af70ad53825c0247f40dd85139",
+          "function": "fjes_probe",
+          "function_sha256": "ab9397a42f27827e02e140188540612c7f6eb65e7613f1ffddd34fe91eaf5f4f",
+          "source_condition_check": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-16231.html",
+        "sha256": "1e16fd3b340d4c76f62335b6bd91a3b416f2523428b82d73d35095678c6b633b"
+      }
+    },
+    {
+      "advisory": "CVE-2019-16233",
+      "disposition": "excluded reported source condition",
+      "reason": "The workqueue allocation result is checked and failure sets ENOMEM and goes to probe_failed before adapter initialization. The reported unchecked-allocation condition is absent.",
+      "evidence": [
+        {
+          "source_version": "6.12.122-1",
+          "path": "drivers/scsi/qla2xxx/qla_os.c",
+          "sha256": "3d4eeccd7959beca28117837d77cb65eea7a52dc69deab6315155226a2f06e2a",
+          "function": "qla2x00_probe_one",
+          "function_sha256": "2eac9b2241b4c78b9aa270339d7704c243dacafdc6cacb6c7b15f4f768c7ce37",
+          "source_condition_check": true
+        },
+        {
+          "source_version": "7.3.9-1",
+          "path": "drivers/scsi/qla2xxx/qla_os.c",
+          "sha256": "2ff15eef4185ea19ec52199b1b5dd83dea1ccc37e5d778e7af295e208d8c9caa",
+          "function": "qla2x00_probe_one",
+          "function_sha256": "dc681c38e87744434203e89cfca14c9dafe95d38c9da449b20515e9dc3e9b072",
+          "source_condition_check": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-16233.html",
+        "sha256": "e89304bf9addd808c7957c31657495482ec8abba01e86af083904c96d0102837"
+      }
+    }
+  ],
+  "new_source_binding": {
+    "files": [
+      {
+        "file": "drivers/clk/sunxi/Kconfig",
+        "sha256": "26d0f9a3467132d786d4b7256f7f2659c080fb064959bf9b45d8be08f781b4a4"
+      },
+      {
+        "file": "drivers/clk/sunxi/Makefile",
+        "sha256": "535e796586ef5fc317f6bd00c422017262f4f70b1fe05a98ab5cdce93b589b4a"
+      },
+      {
+        "file": "drivers/clk/sunxi/clk-sunxi.c",
+        "sha256": "af8312eca69ef20591b531e443c507eca5d699e20a7ca83f7eb05a4e493058bb"
+      },
+      {
+        "file": "drivers/gpu/drm/drm_edid_load.c",
+        "sha256": "abd5dbad7c2fe225d89e28da00f09d1e477b10646de5873bf5f8bd1b167a45b4"
+      },
+      {
+        "file": "drivers/net/fjes/fjes_main.c",
+        "sha256": "8bf17cb206c14592782c85254b9a7fd8adc1e9af70ad53825c0247f40dd85139"
+      },
+      {
+        "file": "drivers/scsi/qla2xxx/qla_os.c",
+        "sha256": "2ff15eef4185ea19ec52199b1b5dd83dea1ccc37e5d778e7af295e208d8c9caa"
+      },
+      {
+        "file": "drivers/tty/Kconfig",
+        "sha256": "ca71d34e3363d0907e8456d874d1cd4487b99498f9e966e73f1593639156f3d0"
+      },
+      {
+        "file": "drivers/tty/Makefile",
+        "sha256": "0b936e3b6e6ee89e94231a3ede210db8f0ed13acdacd4e0a7a2e7582ac42bd97"
+      },
+      {
+        "file": "drivers/tty/vcc.c",
+        "sha256": "1b08b35e4c685ff0cdf337938a9420e601d81d6d058e2859fe653f5f08e46ab1"
+      },
+      {
+        "file": "net/ethtool/ioctl.c",
+        "sha256": "db803990ef25b3b1fbbd12a161a309e01f01b7c75c565b751a0bcc5ffb83034f"
+      },
+      {
+        "file": "net/ipv4/ip_sockglue.c",
+        "sha256": "984c7679729424ca9890f16a1af13d84f0586a2daa588c29704e9d6f6ebeeb87"
+      },
+      {
+        "file": "net/ipv6/ipv6_sockglue.c",
+        "sha256": "aa2aa50249482d8281c6ad071f16a32e6780a179c042be8965118d0a35d0a0e9"
+      },
+      {
+        "file": "sound/core/compress_offload.c",
+        "sha256": "70ec2cae791cd1685dddc1509dc49ddde01b0964bbf9936b66fe3e3de17f891c"
+      }
+    ],
+    "debian_patch_matches": []
+  },
+  "limits": "No allocation-failure, exploit, hardware or fault tests. Vendor open/needed/ignored metadata remains preserved. Future root and installer bytes still require artifact binding."
+}

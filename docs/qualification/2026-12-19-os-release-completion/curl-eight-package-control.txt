@@ -1,0 +1,37 @@
+ new Debian package, version 2.0.
+ size 385396 bytes: control archive=2036 bytes.
+    1589 bytes,    30 lines      control
+     408 bytes,     5 lines      md5sums
+      48 bytes,     1 lines      shlibs
+    3884 bytes,    99 lines      symbols
+      68 bytes,     2 lines      triggers
+ Package: libcurl3t64-gnutls
+ Source: curl
+ Version: 8.14.1-2+deb13u7+plainnvr2
+ Architecture: amd64
+ Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+ Installed-Size: 997
+ Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.38), libgnutls30t64 (>= 3.8.6), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnettle8t64, libnghttp2-14 (>= 1.50.0), libnghttp3-9 (>= 0.15.0), libngtcp2-16 (>= 1.1.0), libngtcp2-crypto-gnutls8 (>= 1.1.0), libpsl5t64 (>= 0.16.0), librtmp1 (>= 2.3), libssh2-1t64 (>= 1.11.1), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+ Recommends: ca-certificates
+ Breaks: libcurl3-gnutls (<< 8.14.1-2+deb13u7+plainnvr2)
+ Replaces: libcurl3-gnutls
+ Provides: libcurl3-gnutls (= 8.14.1-2+deb13u7+plainnvr2)
+ Section: libs
+ Priority: optional
+ Multi-Arch: same
+ Homepage: https://curl.se/
+ Description: easy-to-use client-side URL transfer library (GnuTLS flavour)
+  libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+  FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+  RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+  .
+  libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+  form based upload, proxies, cookies, user+password authentication (Basic,
+  Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+  and more!
+  .
+  libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+  fast, thoroughly documented and is already used by many known, big and
+  successful companies and numerous applications.
+  .
+  SSL support is provided by GnuTLS.

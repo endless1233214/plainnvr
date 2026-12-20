@@ -1,0 +1,4 @@
+8f33a3aa180a8879e8ff965aa337ad68d7c7d06637136bdf32d61337cfe789c9  /usr/lib/systemd/coredump.conf.d/30-plainnvr.conf
+ce80fb502fe5940194649b33639fed7225b6ef62841ae9e7b9e1231fd3ac64c7  /usr/lib/sysctl.d/50-coredump.conf
+ceeb956db1f3584ab9ea25c62511700887db96d3867831ddb835d0c71a2f651b  /usr/lib/plainnvr/coredump-policy.json
+0cdfe27d089ec992ed88ece18d0999a41280747716d2ddbe299b86d9f47533ed  /etc/security/limits.d/30-plainnvr-coredump.conf

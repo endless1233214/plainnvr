@@ -1,0 +1,104 @@
+{
+  "package": "libsqlite3-0",
+  "version": "3.46.1-7+deb13u2",
+  "binary_sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715",
+  "fts5_enabled": true,
+  "feature_evidence": "Reused revision25 probe, binaryhash matches revision26",
+  "hashes": {
+    "consumers.txt": "9426bc885bf431723d85a1eb88af683810ad7bee61fffb17872b58c78f75ba9a",
+    "indirect.txt": "9e18d635f0f52644a683ca0e8e427a09577544e2623679eb7d62e7e0967623fb",
+    "source-intake.json": "31b363dd9f4a917425cd6b2ffbf695a6d0af80ec00461217426d02d5940f02f6",
+    "source/util-linux/util-linux-2.41.5/liblastlog2/src/lastlog2.c": "1d0fb005fa63ae171e364a1472554aec78d5a2b03a37ee2ce9061facca337ee6",
+    "source/wtmpdb/thkukuk-wtmpdb-edb8638/lib/sqlite.c": "4e3400240d0e19f67345bea4be44277b36551c670fced2ea776d8ecf79c8a564",
+    "source/wtmpdb/debian/patches/handle-empty-file-reading.patch": "ef7e8adcf3cc1f7e3d078d0ae117a307d0c028ad9f6bc9213cb393734d91841f",
+    "source/wtmpdb/debian/patches/db-in-var-log.patch": "9cc2fe54f25847a18db663c205a97e526e4a4e4dcaded0a9067daea897a6096e",
+    "source/nss/nss-3.110/nss/lib/softoken/sdb.c": "81cb0ce3e0ac905bc91c00e88177a7f130187e0f1a75918021f4204087df7b07"
+  },
+  "source_intake": {
+    "sources_sha256": "bf5985d42584fc9c4459e0413bd78c40ee9683021f0e8bfb2423567711dd1766",
+    "files": [
+      {
+        "package": "nss",
+        "file": "nss_3.110-1+deb13u5.dsc",
+        "sha256": "8697f210395a33ee009fc58e5461bde5e9b5dc0f901e75ae347b9ca4dc0126bd",
+        "bytes": 2350
+      },
+      {
+        "package": "nss",
+        "file": "nss_3.110.orig.tar.gz",
+        "sha256": "9cd610c40422a07771b9b45166be2d052ea2f00b605a7928129e1f2071b3ae27",
+        "bytes": 76616684
+      },
+      {
+        "package": "nss",
+        "file": "nss_3.110-1+deb13u5.debian.tar.xz",
+        "sha256": "b63e18073944139dca9210c6124c02d42306780fd6fa10a8b854cdc2583b6a36",
+        "bytes": 30336
+      },
+      {
+        "package": "util-linux",
+        "file": "util-linux_2.41.5-0+deb13u1.dsc",
+        "sha256": "43e9b2cbebd10fdc598c4ad10217c8202c28de53af6eafc892c8e9b5cbf3a3a5",
+        "bytes": 4988
+      },
+      {
+        "package": "util-linux",
+        "file": "util-linux_2.41.5.orig.tar.xz",
+        "sha256": "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728",
+        "bytes": 9474992
+      },
+      {
+        "package": "util-linux",
+        "file": "util-linux_2.41.5-0+deb13u1.debian.tar.xz",
+        "sha256": "5b327ccd22f0f4ed28a389870aa51d04ecedb8693e52a1d122850f2b3188cbf6",
+        "bytes": 107604
+      },
+      {
+        "package": "wtmpdb",
+        "file": "wtmpdb_0.73.0-3+deb13u1.dsc",
+        "sha256": "fee4cb945c1ca7ab4fae769bc0545bbb93e3dd2b3725a3a129b5d38dabbfd036",
+        "bytes": 2342
+      },
+      {
+        "package": "wtmpdb",
+        "file": "wtmpdb_0.73.0.orig.tar.gz",
+        "sha256": "6d77454bf196e07fa3b43c1b4346ce608af147c22486889d61bc1c74fc1a8f5e",
+        "bytes": 41082
+      },
+      {
+        "package": "wtmpdb",
+        "file": "wtmpdb_0.73.0-3+deb13u1.debian.tar.xz",
+        "sha256": "becebb935a760c8cd5cc24113e6a8133fbac685ecbdc649f34470cb98d86a728",
+        "bytes": 13084
+      }
+    ]
+  },
+  "findings": [
+    {
+      "advisory": "CVE-2026-154739",
+      "normal_managed_schema": "required FTS operations absent from reviewed callers",
+      "os_wide": "hold for restored database/profile provenance and final consumer rebinding",
+      "fixed": false
+    },
+    {
+      "advisory": "CVE-2026-154740",
+      "normal_managed_schema": "required FTS operations absent from reviewed callers",
+      "os_wide": "hold for restored database/profile provenance and final consumer rebinding",
+      "fixed": false
+    },
+    {
+      "advisory": "CVE-2026-154741",
+      "normal_managed_schema": "required FTS operations absent from reviewed callers",
+      "os_wide": "hold for restored database/profile provenance and final consumer rebinding",
+      "fixed": false
+    },
+    {
+      "advisory": "CVE-2026-154742",
+      "normal_managed_schema": "required FTS operations absent from reviewed callers",
+      "os_wide": "hold for restored database/profile provenance and final consumer rebinding",
+      "fixed": false
+    }
+  ],
+  "owner_acceptance": false,
+  "runtime_changes": false
+}

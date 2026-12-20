@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var viewModel: PlainNVRViewModel
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -13,6 +14,27 @@ struct ContentView: View {
         }
         .task {
             viewModel.restoreSavedSession()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { viewModel.cancelPTZ() }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !viewModel.failedPTZStops.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("PTZ Stop needs attention").font(.headline)
+                    Text("Retry stops movement on the named camera, including movement from another client.")
+                        .font(.caption)
+                    ForEach(viewModel.failedPTZStops) { failure in
+                        Button("Retry Stop: \(failure.cameraName) · \(failure.serverLabel)") {
+                            Task { await viewModel.retryFailedPTZStop(id: failure.id) }
+                        }
+                        .disabled(viewModel.retryingPTZStops.contains(failure.id))
+                    }
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.regularMaterial)
+            }
         }
         .alert(
             "PlainNVR",
@@ -487,7 +509,7 @@ struct PTZPressButton: View {
     var overlayStyle = false
 
     @State private var isPressed = false
-    @State private var startTask: Task<Void, Never>?
+    @GestureState private var contactActive = false
 
     var body: some View {
         Image(systemName: systemName)
@@ -506,29 +528,34 @@ struct PTZPressButton: View {
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($contactActive) { _, active, _ in active = true }
                     .onChanged { _ in
                         guard !isPressed else { return }
                         isPressed = true
                         if continuous {
-                            startTask = Task {
-                                await viewModel.beginPTZ(action: action)
-                            }
+                            viewModel.beginPTZ(action: action)
                         }
                     }
                     .onEnded { _ in
-                        let pendingStart = startTask
                         isPressed = false
-                        startTask = nil
                         if continuous {
-                            Task {
-                                await pendingStart?.value
-                                await viewModel.stopPTZ()
-                            }
+                            viewModel.cancelPTZ()
                         } else {
                             Task { await viewModel.sendPTZ(action: action) }
                         }
                     }
             )
+            .onChange(of: contactActive) { _, active in
+                // GestureState resets even when SwiftUI cancels without onEnded.
+                if !active {
+                    isPressed = false
+                    if continuous { viewModel.cancelPTZ() }
+                }
+            }
+            .onDisappear {
+                isPressed = false
+                viewModel.cancelPTZ()
+            }
             .accessibilityLabel(label)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction {

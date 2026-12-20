@@ -1,0 +1,128 @@
+{
+  "installed_source_packages": [
+    "libc-bin\t2.41-12+deb13u6\tglibc",
+    "libc-dev-bin\t2.41-12+deb13u6\tglibc",
+    "libc-l10n\t2.41-12+deb13u6\tglibc",
+    "libc6:amd64\t2.41-12+deb13u6\tglibc",
+    "libc6-dev:amd64\t2.41-12+deb13u6\tglibc",
+    "libperl5.40:amd64\t5.40.1-6+deb13u1\tperl",
+    "locales\t2.41-12+deb13u6\tglibc",
+    "perl\t5.40.1-6+deb13u1\tperl",
+    "perl-base\t5.40.1-6+deb13u1\tperl",
+    "perl-modules-5.40\t5.40.1-6+deb13u1\tperl"
+  ],
+  "files": [
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    {
+      "path": "usr/bin/perl",
+      "sha256": "b85210f03baeb859ee20b1324e59497f27f319eda9e2d3d1ecd163a79d884a7d",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    {
+      "path": "etc/default/locale",
+      "sha256": "89dd29db91ea608d72b5b4d3d3f5816cc2d3c1dd730741dc41b20ce12f1c2b3b",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "etc/locale.gen",
+      "sha256": "7d239f8d2a45adaa6e5f19aa80da5ddf3a8bb22ac7cfeb4d52df13c9cff58b44",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "etc/environment",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "etc/resolv.conf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/i18n/charmaps/CP1255.gz",
+      "sha256": "1544a337234c89761154fafae3f979177111ce69020b524b4b77eea3db068d0d",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/i18n/charmaps/CP1258.gz",
+      "sha256": "c480cbb08059b5a7285d3f19057181bad10f44ca87e769ddbed2ae5029f86cdb",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/File/Path.pm",
+      "sha256": "a1aa35a2f08a57e1b2684733c32e435cadbcac7be6652b0a5a528a6a122211aa",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/File/Temp.pm",
+      "sha256": "6d8149ddd738ccf19b694f5d8efb6ba5d85a943b6ee4de7a96c1991f3ac089c1",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/Module/Load.pm",
+      "sha256": "8731cef095ccbb156e458140e58d4af64498aaa04604c643c7b7a929a80f292f",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/CPAN/Meta/YAML.pm",
+      "sha256": "83d5ffa35df03913b2a518e38883502e6b5b8126b92a9ca1a2d47849ff570a2e",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/Net/FTP.pm",
+      "sha256": "4b70eeb34165be8064ced669aceb26dceaa64fa8b8fb1aef6b18d45b4d7f4857",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/Pod/Text.pm",
+      "sha256": "c7e60f1ce20c93130cc26e8d8591c0e82aeff9e1bb172e14a91717ca7ff394e6",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "usr/share/perl/5.40.1/Archive/Tar.pm",
+      "sha256": "b46ebbba5898fa4d050d610aaf79e6a90e90b4f8d44689c3d9e361145d14a704",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    }
+  ]
+}

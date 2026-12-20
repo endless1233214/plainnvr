@@ -1,0 +1,215 @@
+{
+  "status": "Prepared for technical review only; package extracted, not installed; configuration unqualified",
+  "intake": {
+    "retrieved_utc": "2026-12-20T11:36:03.076605+00:00",
+    "repository": "https://deb.debian.org/debian/dists/trixie/",
+    "source": "existing authenticated APT metadata from isolated ZFS builder; no source-list/package installation changes",
+    "signature_exit": 0,
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+    "packages_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+    "packages_size": 56634892,
+    "package": {
+      "Package": "systemd-coredump",
+      "Source": "systemd",
+      "Version": "257.13-1~deb13u1",
+      "Installed-Size": "262",
+      "Maintainer": "Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>",
+      "Architecture": "amd64",
+      "Replaces": "core-dump-handler",
+      "Provides": "core-dump-handler",
+      "Depends": "libc6 (>= 2.36), libsystemd-shared (= 257.13-1~deb13u1), systemd",
+      "Conflicts": "core-dump-handler",
+      "Description": "tools for storing and retrieving coredumps",
+      "Multi-Arch": "foreign",
+      "Homepage": "https://systemd.io",
+      "Description-md5": "149b22bdf2366b7d731957d1b710e54f",
+      "Section": "admin",
+      "Priority": "optional",
+      "Filename": "pool/main/s/systemd/systemd-coredump_257.13-1~deb13u1_amd64.deb",
+      "Size": "118280",
+      "MD5sum": "a7d06e34955bfe4a33c8c5d19fe4a03e",
+      "SHA256": "37cbea4723c82a9a23f9984ed09319d0ace48eee8e8bde4b9c556d91c1cfaed6"
+    },
+    "package_sha256": "37cbea4723c82a9a23f9984ed09319d0ace48eee8e8bde4b9c556d91c1cfaed6",
+    "matching_existing_runtime": "systemd and libsystemd-shared257.13-1~deb13u1 already installed in frozenR26",
+    "scope": "Downloaded and extracted only; no postinst, sysctl, service or candidate change."
+  },
+  "dependency_simulation": {
+    "command": [
+      "apt-get",
+      "-s",
+      "--no-remove",
+      "--no-install-recommends",
+      "-o",
+      "Dir::State::status=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/status",
+      "-o",
+      "Dir::State::lists=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/lists",
+      "-o",
+      "Dir::Etc::sourcelist=/dev/null",
+      "-o",
+      "Dir::Etc::sourceparts=-",
+      "-o",
+      "Dir::Etc::preferences=/dev/null",
+      "-o",
+      "Dir::Etc::preferencesparts=-",
+      "-o",
+      "Dir::Cache::pkgcache=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/pkgcache.bin",
+      "-o",
+      "Dir::Cache::srcpkgcache=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/srcpkgcache.bin",
+      "-o",
+      "Dir::Cache::archives=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/archives",
+      "-o",
+      "Debug::NoLocking=1",
+      "install",
+      "/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/systemd-coredump_257.13-1~deb13u1_amd64.deb"
+    ],
+    "exit_code": 0,
+    "changes": [
+      "Inst systemd-coredump (257.13-1~deb13u1 local-deb [amd64])"
+    ],
+    "status_sha256": "c871abfd1792d21c418e4733e59ad909d3c85d26789a66f1ef4ca657f3052162",
+    "log_sha256": "0c6f376986d552360d6dcf85669201dc1eda2b588a7377585b2c65a4ca2d5500",
+    "scope": "Local authenticated .deb dependency simulation against copied frozen dpkg status; no repositories, package installs or active apt configuration changes."
+  },
+  "collector_advisories": {
+    "scope": "Vendor metadata for newly introduced collector package; no cryptographic-record analysis",
+    "snapshot_sha256": "e4304d2bd6a198495954cc5b50d97a39ec17dca34aa269822ea3e8497ba2d73e",
+    "findings": [
+      {
+        "advisory": "CVE-2022-4415",
+        "description": "A vulnerability was found in systemd. This security flaw can cause a local information leak due to systemd-coredump not respecting the fs.suid_dumpable kernel setting.",
+        "trixie": {
+          "status": "resolved",
+          "repositories": {
+            "trixie": "257.13-1~deb13u1"
+          },
+          "fixed_version": "252.4-1",
+          "urgency": "not yet assigned"
+        },
+        "reference": "https://security-tracker.debian.org/tracker/CVE-2022-4415"
+      },
+      {
+        "advisory": "CVE-2022-45873",
+        "description": "systemd 250 and 251 allows local users to achieve a systemd-coredump deadlock by triggering a crash that has a long backtrace. This occurs in parse_elf_object in shared/elf-util.c. The exploitation methodology is to crash a binary calling the same function recursively, and put it in a deeply nested directory to make its backtrace large enough to cause the deadlock. This must be done 16 times when MaxConnections=16 is set for the systemd/units/systemd-coredump.socket file.",
+        "trixie": {
+          "status": "resolved",
+          "repositories": {
+            "trixie": "257.13-1~deb13u1"
+          },
+          "fixed_version": "252-1",
+          "urgency": "not yet assigned"
+        },
+        "reference": "https://security-tracker.debian.org/tracker/CVE-2022-45873"
+      },
+      {
+        "advisory": "CVE-2025-4598",
+        "description": "A vulnerability was found in systemd-coredump. This flaw allows an attacker to force a SUID process to crash and replace it with a non-SUID binary to access the original's privileged process coredump, allowing the attacker to read sensitive data, such as /etc/shadow content, loaded by the original process.  A SUID binary or process has a special type of permission, which allows the process to run with the file owner's permissions, regardless of the user executing the binary. This allows the process to access more restricted data than unprivileged users or processes would be able to. An attacker can leverage this flaw by forcing a SUID process to crash and force the Linux kernel to recycle the process PID before systemd-coredump can analyze the /proc/pid/auxv file. If the attacker wins the race condition, they gain access to the original's SUID process coredump file. They can read sensitive content loaded into memory by the original binary, affecting data confidentiality.",
+        "trixie": {
+          "status": "resolved",
+          "repositories": {
+            "trixie": "257.13-1~deb13u1"
+          },
+          "fixed_version": "257.6-1",
+          "urgency": "not yet assigned"
+        },
+        "reference": "https://security-tracker.debian.org/tracker/CVE-2025-4598"
+      }
+    ],
+    "limits": "Individual vendor fixed-version metadata is not collector behavior qualification; other systemd findings remain separately tracked."
+  },
+  "proposal_files": [
+    {
+      "file": "proposal/30-plainnvr-core-limits.conf",
+      "sha256": "2e1473393fdd8bec9903842bc17bb27a429f5b07beb8974fc0f3ba42ae41211f"
+    },
+    {
+      "file": "proposal/30-plainnvr-core-pam-limits.conf",
+      "sha256": "0cdfe27d089ec992ed88ece18d0999a41280747716d2ddbe299b86d9f47533ed"
+    },
+    {
+      "file": "proposal/30-plainnvr-coredump-service.conf",
+      "sha256": "41c97fc3e10887904158ad4338d583131590a3b15ac5e8616b618623c731525d"
+    },
+    {
+      "file": "proposal/30-plainnvr-coredump-socket.conf",
+      "sha256": "6a7f8d48057cc01679c0c9db3c733cd937bc09cc694d1d67cda14e28e3dd118c"
+    },
+    {
+      "file": "proposal/30-plainnvr-coredump.conf",
+      "sha256": "8f33a3aa180a8879e8ff965aa337ad68d7c7d06637136bdf32d61337cfe789c9"
+    },
+    {
+      "file": "proposal/50-coredump.conf",
+      "sha256": "ce80fb502fe5940194649b33639fed7225b6ef62841ae9e7b9e1231fd3ac64c7"
+    },
+    {
+      "file": "proposal/plainnvr-coredump.slice",
+      "sha256": "4741a580d37a7b1f6f3400a575239814d5b0b59630394728715a305977344413"
+    }
+  ],
+  "package_files": [
+    {
+      "file": "control/postinst",
+      "sha256": "f38ac73e48b3c326814c3bfd6789638374b7a41f61e40d83976d55824cbc916e"
+    },
+    {
+      "file": "root/usr/lib/sysctl.d/50-coredump.conf",
+      "sha256": "ccb6adcdb63bfef29fb44fd458507bd1964ec1e32ba6d93ae549de12f21e7739"
+    },
+    {
+      "file": "root/usr/lib/systemd/system/systemd-coredump@.service",
+      "sha256": "effe6d8ce14b1b9c90791309f2e419908fbeffdee98a3897389a332ec04bdde4"
+    },
+    {
+      "file": "root/usr/lib/systemd/system/systemd-coredump.socket",
+      "sha256": "b846270ae456d306c34f1818d26cb9768f2df9b2e22b88a343ebccbcb6037aa3"
+    },
+    {
+      "file": "root/usr/lib/systemd/systemd-coredump",
+      "sha256": "c3fa0db5e15b1b11b75b49db0d0ecfeba7b821bac7df04e632689c5de1145510"
+    },
+    {
+      "file": "root/usr/bin/coredumpctl",
+      "sha256": "e563db7d41fb4deecf0dd0e3fa11f97e2ec0d10004c141d2e1484f3d8d26f1cd"
+    }
+  ],
+  "application_inputs": [
+    {
+      "file": "appliance/support/diagnostics.py",
+      "sha256": "8bd9c198e6dfb996a838edfd1225972cb5c1617acb49515d2ca2b95769551e75"
+    },
+    {
+      "file": "appliance/support/recovery.py",
+      "sha256": "cb80f58015d182e56f11d0abbc3f7de1747ff268ad30708ee7e3ebb24b3b578a"
+    },
+    {
+      "file": "appliance/update/slots.py",
+      "sha256": "ad4b1fc9d318fbc45ca7c481c6f227d7190a4aef92ba6b2eda326c53ccd9499e"
+    },
+    {
+      "file": "appliance/update/build-bundle.sh",
+      "sha256": "be53cb65e23c06e4a2fd40e18afba462e8d4951235252dd50d4a947510bf6da7"
+    }
+  ],
+  "existing_runtime": [
+    "systemd257.13-1~deb13u1",
+    "libsystemd-shared257.13-1~deb13u1",
+    "libdw1t640.192-4",
+    "libelf1t640.192-4",
+    "liblz4-11.10.0-4"
+  ],
+  "core_sysctls_receipt": {
+    "path": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/xz-vm/kernel-readonly-sysctls.txt",
+    "sha256": "003762948207b302f1a8815f9269bfa296fe98bcb0f2b41e7ec242e5238f265c"
+  },
+  "remaining": [
+    "Technical review of declared local diversion and exact vendor-file preservation",
+    "Exact systemd config validation",
+    "Ordinary synthetic unprivileged collection and recording continuity",
+    "No package default may transiently change fs.suid_dumpable from0 during configuration",
+    "Artifact exclusion/cleanliness gate for collected raw cores",
+    "Owner override conflict handling and package update reopening condition"
+  ],
+  "limits": "No vulnerability/privilege reproduction, no kernel sysctl change, no package scripts executed, no candidate modification. Core diagnostic limits and vendor support remain unqualified proposals."
+}

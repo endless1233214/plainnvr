@@ -1,0 +1,31 @@
+libasound2-data_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+libasound2-dev_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-doc_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+libasound2-plugin-smixer-dbgsym_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-plugin-smixer_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2t64-dbgsym_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libatopology-dev_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libatopology2t64-dbgsym_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libatopology2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-udeb_1.2.14-1+deb13u1+plainnvr1_amd64.udeb: OK
+alsa-lib_1.2.14-1+deb13u1+plainnvr1_amd64.buildinfo: OK
+alsa-lib_1.2.14-1+deb13u1+plainnvr1_amd64.changes: OK
+Package: libasound2t64
+Version: 1.2.14-1+deb13u1+plainnvr1
+Architecture: amd64
+Package: libasound2-data
+Version: 1.2.14-1+deb13u1+plainnvr1
+Architecture: all
+Package: libasound2-udeb
+Version: 1.2.14-1+deb13u1+plainnvr1
+Architecture: amd64
+libasound2t64_1.2.14-1+deb13u1+plainnvr1_amd64.deb: OK
+libasound2-data_1.2.14-1+deb13u1+plainnvr1_all.deb: OK
+Reading package lists...
+Building dependency tree...
+Reading state information...
+You might want to run 'apt --fix-broken install' to correct these.
+The following packages have unmet dependencies:
+ libasound2t64 : Depends: libasound2-data (>= 1.2.14-1+deb13u1+plainnvr1) but 1.2.14-1+deb13u1 is installed
+E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).

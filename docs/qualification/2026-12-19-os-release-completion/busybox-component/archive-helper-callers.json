@@ -1,0 +1,52 @@
+[
+  {
+    "file": "archival/tar.c",
+    "line": 478,
+    "text": "header_name = skip_unsafe_prefix(fileName);"
+  },
+  {
+    "file": "archival/unzip.c",
+    "line": 863,
+    "text": "strip_unsafe_prefix(dst_fn);"
+  },
+  {
+    "file": "include/bb_archive.h",
+    "line": 205,
+    "text": "const char *skip_unsafe_prefix(const char *str) FAST_FUNC;"
+  },
+  {
+    "file": "include/bb_archive.h",
+    "line": 206,
+    "text": "void strip_unsafe_prefix(char *str) FAST_FUNC;"
+  },
+  {
+    "file": "archival/libarchive/get_header_tar.c",
+    "line": 457,
+    "text": "strip_unsafe_prefix(file_header->name);"
+  },
+  {
+    "file": "archival/libarchive/get_header_tar.c",
+    "line": 464,
+    "text": "strip_unsafe_prefix(file_header->link_target);"
+  },
+  {
+    "file": "archival/libarchive/data_extract_all.c",
+    "line": 70,
+    "text": "dst_name = (char *)skip_unsafe_prefix(dst_name);"
+  },
+  {
+    "file": "archival/libarchive/unsafe_prefix.c",
+    "line": 8,
+    "text": "const char* FAST_FUNC skip_unsafe_prefix(const char *str)"
+  },
+  {
+    "file": "archival/libarchive/unsafe_prefix.c",
+    "line": 62,
+    "text": "void FAST_FUNC strip_unsafe_prefix(char *str)"
+  },
+  {
+    "file": "archival/libarchive/unsafe_prefix.c",
+    "line": 64,
+    "text": "overlapping_strcpy(str, skip_unsafe_prefix(str));"
+  }
+]

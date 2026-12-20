@@ -1,0 +1,124 @@
+{
+  "observed_at": "2026-12-20T11:13:13.512777+00:00",
+  "pr": 83,
+  "source_commit": "63f91fee8e222aebf493b57d491338b11885b381",
+  "main": {
+    "sha": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+    "protected": true
+  },
+  "runs": [
+    {
+      "id": 50615951320,
+      "head_sha": "63f91fee8e222aebf493b57d491338b11885b381",
+      "head_branch": "work/os-024-r25",
+      "event": "pull_request",
+      "path": ".github/workflows/os-ci.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/endless1233214/plainnvr/actions/runs/50615951320"
+    },
+    {
+      "id": 50615951385,
+      "head_sha": "63f91fee8e222aebf493b57d491338b11885b381",
+      "head_branch": "work/os-024-r25",
+      "event": "pull_request",
+      "path": ".github/workflows/release-controls-ci.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/endless1233214/plainnvr/actions/runs/50615951385"
+    },
+    {
+      "id": 50615951298,
+      "head_sha": "63f91fee8e222aebf493b57d491338b11885b381",
+      "head_branch": "work/os-024-r25",
+      "event": "pull_request",
+      "path": ".github/workflows/docker-qualification-ci.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/endless1233214/plainnvr/actions/runs/50615951298"
+    },
+    {
+      "id": 50615951290,
+      "head_sha": "63f91fee8e222aebf493b57d491338b11885b381",
+      "head_branch": "work/os-024-r25",
+      "event": "pull_request",
+      "path": ".github/workflows/ios-simulator-qualification.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/endless1233214/plainnvr/actions/runs/50615951290"
+    },
+    {
+      "id": 50615946311,
+      "head_sha": "63f91fee8e222aebf493b57d491338b11885b381",
+      "head_branch": "refs/pull/83/head",
+      "event": "dynamic",
+      "path": "dynamic/github-code-scanning/codeql",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/endless1233214/plainnvr/actions/runs/50615946311"
+    }
+  ],
+  "environments": {
+    "plainnvr-os-official-signing": {
+      "review_rules": [
+        {
+          "type": "required_reviewers",
+          "prevent_self_review": false,
+          "reviewers": [
+            {
+              "type": "User",
+              "login": "endless1233214"
+            }
+          ]
+        },
+        {
+          "type": "branch_policy",
+          "prevent_self_review": null,
+          "reviewers": []
+        }
+      ],
+      "branch_policies": [
+        {
+          "name": "main",
+          "type": "branch"
+        }
+      ]
+    },
+    "plainnvr-os-publication": {
+      "review_rules": [
+        {
+          "type": "required_reviewers",
+          "prevent_self_review": false,
+          "reviewers": [
+            {
+              "type": "User",
+              "login": "endless1233214"
+            }
+          ]
+        },
+        {
+          "type": "branch_policy",
+          "prevent_self_review": null,
+          "reviewers": []
+        }
+      ],
+      "branch_policies": [
+        {
+          "name": "main",
+          "type": "branch"
+        }
+      ]
+    }
+  },
+  "legacy_workflow": {
+    "id": 375550697,
+    "path": ".github/workflows/os-release.yml",
+    "state": "disabled_manually"
+  },
+  "assessment": "read-only metadata and source inspection; no protected qualification or approval claimed"
+}

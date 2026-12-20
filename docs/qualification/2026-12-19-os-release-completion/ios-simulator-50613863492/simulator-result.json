@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "passed": true,
+  "scope": "unsigned simulator compile/install/launch only",
+  "official_signing": false,
+  "production_access": false,
+  "physical_camera_qualified": false
+}

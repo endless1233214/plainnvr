@@ -1,0 +1,267 @@
+{
+  "results": [
+    {
+      "variant": "deb",
+      "case": "binary identity",
+      "pass": true,
+      "package_sha256": "d6df31e0248442202a1a2362c3f07c67f640038dd58888fbc4c17a01815d44b7",
+      "binary_sha256": "aeba7c838f4f7e0f555c8a0c24253accf5fbdc690b499bf6def668ea122f8852",
+      "applet_count": 271
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary ash functions and field splitting",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary awk substitution and bounded calls",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary tar ordinary",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary tar symlink-directory",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary tar hardlink-to-symlink",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "documented hardlink destination symlink-directory refusal",
+      "pass": true,
+      "returncode": 1
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary archive listing",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary cpio files and internal links",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary loopback HTTP download and timeout option",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary loopback FTP download",
+      "pass": true,
+      "commands": [
+        "USER",
+        "PASS",
+        "TYPE",
+        "SIZE",
+        "EPSV",
+        "RETR"
+      ]
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary loopback FTP resume",
+      "pass": true,
+      "commands": [
+        "USER",
+        "PASS",
+        "TYPE",
+        "SIZE",
+        "EPSV",
+        "REST",
+        "RETR"
+      ]
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary FAT label probe",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary ROMFS label probe",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary dpkg install and two-package removal preserves third",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "udhcpc help only; no network execution",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "udhcpc6 help only; no network execution",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "binary identity",
+      "pass": true,
+      "package_sha256": "b84f14b42a08944716708ec25f82471c65380f55fe94590abb8030b7bddfd463",
+      "binary_sha256": "27b37848be9bed6a116cbffe976872f1deba55ebb8ce059e57a4e0b3e184e20a",
+      "applet_count": 115
+    },
+    {
+      "variant": "udeb",
+      "case": "ordinary ash functions and field splitting",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "ordinary awk substitution and bounded calls",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "ordinary tar ordinary",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "ordinary tar symlink-directory",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "ordinary tar hardlink-to-symlink",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "documented hardlink destination symlink-directory refusal",
+      "pass": true,
+      "returncode": 1
+    },
+    {
+      "variant": "udeb",
+      "case": "ordinary archive listing",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "udhcpc help only; no network execution",
+      "pass": true
+    },
+    {
+      "variant": "udeb",
+      "case": "udhcpc6 help only; no network execution",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "binary identity",
+      "pass": true,
+      "package_sha256": "48a824c57a6f617331649a2570fad6e65020ef7dcf760b6d94e28adc3ab299ae",
+      "binary_sha256": "123592314abc3363d80b1d646a224c63ef00c836cdbb43b5456154161c90eab9",
+      "applet_count": 272
+    },
+    {
+      "variant": "static",
+      "case": "ordinary ash functions and field splitting",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary awk substitution and bounded calls",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary tar ordinary",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary tar symlink-directory",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary tar hardlink-to-symlink",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "documented hardlink destination symlink-directory refusal",
+      "pass": true,
+      "returncode": 1
+    },
+    {
+      "variant": "static",
+      "case": "ordinary archive listing",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary cpio files and internal links",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary loopback HTTP download and timeout option",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "ordinary loopback FTP download",
+      "pass": true,
+      "commands": [
+        "USER",
+        "PASS",
+        "TYPE",
+        "SIZE",
+        "EPSV",
+        "RETR"
+      ]
+    },
+    {
+      "variant": "static",
+      "case": "ordinary loopback FTP resume",
+      "pass": true,
+      "commands": [
+        "USER",
+        "PASS",
+        "TYPE",
+        "SIZE",
+        "EPSV",
+        "REST",
+        "RETR"
+      ]
+    },
+    {
+      "variant": "static",
+      "case": "ordinary dpkg install and two-package removal preserves third",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "udhcpc help only; no network execution",
+      "pass": true
+    },
+    {
+      "variant": "static",
+      "case": "udhcpc6 help only; no network execution",
+      "pass": true
+    }
+  ],
+  "complete": true,
+  "all_passed": true,
+  "limits": [
+    "No vulnerability reproductions, malformed inputs or stress",
+    "DHCP client compilation/help only; no wire handshake claim",
+    "No TFTP/TLS fallback/CPIO-target/volume-overflow/dpkg-deb-link finding clearance"
+  ]
+}

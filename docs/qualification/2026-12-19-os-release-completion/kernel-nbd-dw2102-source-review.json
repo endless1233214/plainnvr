@@ -1,0 +1,55 @@
+{
+  "findings": [
+    {
+      "advisory": "CVE-2019-16089",
+      "disposition": "excluded reported source condition",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "path": "drivers/block/nbd.c",
+          "sha256": "2fe9127f7a160ac05326ff139b6b92b1af5e1c51c0cb746d639ffe4864b22bbc",
+          "reviewed_region_sha256": "9ef4633bb6d3cbed3c49356c919d4c7530001c782b8dbf0a798c4e4b339f2d45",
+          "observation": "The reported nesting allocation is checked; NULL frees reply and exits with EMSGSIZE before nla_nest_end."
+        },
+        {
+          "version": "7.3.9-1",
+          "path": "drivers/block/nbd.c",
+          "sha256": "e29c4d9f10ca25d6a9c14ab2be89828b7afd0c837cbfe048a3929d8148e6a96a",
+          "reviewed_region_sha256": "9ef4633bb6d3cbed3c49356c919d4c7530001c782b8dbf0a798c4e4b339f2d45",
+          "observation": "The reported nesting allocation is checked; NULL frees reply and exits with EMSGSIZE before nla_nest_end."
+        }
+      ],
+      "vendor_status": "Open/needed preserved; exact source evidence differs from stale branch-level screen",
+      "reference": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-16089.html"
+    },
+    {
+      "advisory": "CVE-2019-15213",
+      "disposition": "maintained corrective source present",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "path": "drivers/media/usb/dvb-usb/dw2102.c",
+          "sha256": "bb4eb98a98fa4bad5a16221e8a3f57d41a71a4a6b3dc9d90f8cd17b9c6ad7c62",
+          "reviewed_region_sha256": "7981975286f270c56774e494d4b37fbcfb30d95d7febc00cebe865f7c335cf85",
+          "observation": "All 11 probe property arguments refer to static declarations; no probe allocation/free remains. s421 descriptor count is2. This matches the later maintained589a9f0 lifetime correction, addressing the kernel-team concern about the earlier6cf9723 patch."
+        },
+        {
+          "version": "7.3.9-1",
+          "path": "drivers/media/usb/dvb-usb/dw2102.c",
+          "sha256": "8ea3118b679b49ae0a50ddb250f33d37cfea091ae6808d9cf368e6d319c42fbc",
+          "reviewed_region_sha256": "7981975286f270c56774e494d4b37fbcfb30d95d7febc00cebe865f7c335cf85",
+          "observation": "All 11 probe property arguments refer to static declarations; no probe allocation/free remains. s421 descriptor count is2. This matches the later maintained589a9f0 lifetime correction, addressing the kernel-team concern about the earlier6cf9723 patch."
+        }
+      ],
+      "vendor_status": "Open/needed preserved; exact source evidence differs from stale branch-level screen",
+      "reference": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-15213.html"
+    }
+  ],
+  "dw2102_correction": {
+    "url": "https://github.com/torvalds/linux/commit/589a9f0eb799f77de2c09583bf5bad221fa5d685.patch",
+    "sha256": "ab2fc5ca46d85ad0d0fdd3d357ac70c81edffa296c5f3186ca56f73a3d7043d1",
+    "upstream_commit": "589a9f0eb799f77de2c09583bf5bad221fa5d685",
+    "stable_reference": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/stable-queue/+/refs/tags/v6.12.41/releases/5.16.3/media-dw2102-fix-use-after-free.patch"
+  },
+  "limits": "Source/ordinary ownership review only. No malformed netlink/USB, fault or exploit tests. Do not claim the earlier incomplete5.2.3 fix alone resolved15213. No alert dismissal, vendor-record edit, candidate change or release approval."
+}

@@ -1,0 +1,74 @@
+{
+  "status": "both object compiles passed; initial SMB fixture lacked unchanged fs/nls header, then passed without source edits",
+  "jobs": 1,
+  "scratch_directory": "/mnt/plainnvr-chromium159-build/plainnvr-kernel-power-smb-components-20261220",
+  "evidence_directory": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/backports-more",
+  "intake": [
+    {
+      "file": "99380-stable.html",
+      "sha256": "830d95cadff36ec1ddc39d255444e05633022d582596390ceca1bdb2854dee51"
+    },
+    {
+      "file": "99381-6.18.patch",
+      "sha256": "36502885ae96feac22c561b444ae85aa5ecbdd2814104a4bde9833b581e6e727"
+    },
+    {
+      "file": "CVE-2026-99215.patch",
+      "sha256": "029cc1dd0c7248139efd2c147cd3d46aebdab2979d025ace7ecb511ae3f7db5a"
+    },
+    {
+      "file": "prepare-more.py",
+      "sha256": "37593f1ca1f8895174737c4a4ff97aafc7db38014a52e4fc9f1abc9adc274e34"
+    },
+    {
+      "file": "compile-more.sh",
+      "sha256": "d7cf7bc3c033312318206dca5c16d474feae7d954d6119c7897e398a5c65913e"
+    },
+    {
+      "file": "resume-smb-compile.sh",
+      "sha256": "11a9e82da9822f5a3336dd4f537f52cd68762cdab67f3bcb023e142d2aac93bf"
+    }
+  ],
+  "logs": [
+    {
+      "file": "compile.log",
+      "sha256": "786800dcf5595caef849e0e6c39fd6c3ade09f588c80f1501996d8bfba5da25c"
+    },
+    {
+      "file": "compile-resume.log",
+      "sha256": "d41bb936180dc63cd181c139300734031f342509ca5e46bdacaa9bf07d46d49e"
+    },
+    {
+      "file": "object-hashes.sha256",
+      "sha256": "8dacf77302e0adc1eda1230258027d748dea137b0a10d444eccf80c7a83910a5"
+    },
+    {
+      "file": "postimages.sha256",
+      "sha256": "2e0fd953acdf2f00802f30ff189f256553dc824d7e4a8f2a14e2c9cb843ba5ce"
+    },
+    {
+      "file": "unchanged-inputs.sha256",
+      "sha256": "31becff8b135f6c23ea4fbf830e5b8012fb34e1fb4fa49b21c3161276cc511ca"
+    },
+    {
+      "file": "result.txt",
+      "sha256": "92c3449a62765573b48aec50d1016ac116a8813243e2477565c4a71f807d01ae"
+    }
+  ],
+  "objects": [
+    {
+      "file": "drivers/power/supply/power_supply_core.o",
+      "sha256": "f4ab74bfb28804e0de4a2427b3f3585a6a2dc0a0adb494775e08984a994b15fb",
+      "bytes": 356936,
+      "module_define": false,
+      "command_sha256": "16ae8dda18477505e21b6ac6ce6c6e015ce3f997695555081d6bcdc14516dad5"
+    },
+    {
+      "file": "fs/smb/client/cifssmb.o",
+      "sha256": "745af309c22a707f308e518af3935c0738315b29b41a588d8e7a198e167ef79b",
+      "bytes": 1505688,
+      "module_define": true,
+      "command_sha256": "6a104241b934fb2a98ffbce13d05ec9c8e28c51e0b151a46217e3250547f5f86"
+    }
+  ]
+}

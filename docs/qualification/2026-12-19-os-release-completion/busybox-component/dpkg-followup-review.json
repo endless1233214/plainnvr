@@ -1,0 +1,8 @@
+{
+  "commit": "61e244e5ee8ba054e8d89def585fb99eb751f4e2",
+  "url": "https://github.com/vda-linux/busybox_mirror/commit/61e244e5ee8ba054e8d89def585fb99eb751f4e2.patch",
+  "download_sha256": "ca5d1aad255d841d51dc0d383de71cc3e01148f3190bdb9d011f513a56fa020e",
+  "production_sha256": "ef557c9e66b5ef4b8750102629722a04d4c31813946164110ef77371a0e05c22",
+  "applies": true,
+  "reason": "Independent review found indeterminate value_start read before colon in imported intermediate parser; maintained immediate follow-up removes that pre-colon read."
+}

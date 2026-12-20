@@ -1,0 +1,4 @@
+69fc0fe8b2d5c166e024a89375692cf88e88371ba1614bbaab65a2224548a20a  src/liblzma/common/stream_encoder_mt.c
+ae7552d7a3812bcf3a0c8589ab0fbdfbd82389fe65ab4c509a54cf28483e27df  src/liblzma/lz/lz_encoder.h
+fa5ab7e7774f56149b910253ba402dc29d2c6a82c81f14210b9b417978e30987  src/liblzma/lzma/lzma2_encoder.c
+51a90ed5fcf57823cd4bfd7fd3fd15cfccf8a5dc81e7c5645aba1b6d7255c074  src/liblzma/simple/x86.c

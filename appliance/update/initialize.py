@@ -9,6 +9,12 @@ import tempfile
 from pathlib import Path
 from common import run, save, device_ref
 from slots import configure_root, copy_kernel, grub_config
+import vendor_efi as _vendor_efi
+from vendor_efi import vendor_efi_images
+
+
+def install_vendor_efi(destination, images, register=False):
+    return _vendor_efi.install_vendor_efi(destination, images, register=register, run=run)
 
 
 def grub_bootstrap(uuid):
@@ -85,6 +91,7 @@ def prepare_esp(disk):
 def initialize():
     root_b = Path('/mnt/plainnvr-slot-b')
     if Path('/etc/plainnvr/ab.json').exists(): raise RuntimeError('A/B layout already initialized.')
+    efi_images = vendor_efi_images()
     for path in ('/', '/var/lib/plainnvr', str(root_b)):
         if run('findmnt', '-nro', 'FSTYPE', '--mountpoint', path) != 'ext4':
             raise RuntimeError('The A/B installer requires two ext4 roots and an ext4 data filesystem.')
@@ -159,14 +166,11 @@ def initialize():
         run('mount', esp, destination)
         try:
             run('grub-install', '--target=i386-pc', '--boot-directory=' + str(destination), '--recheck', disk)
-            run('grub-install', '--target=x86_64-efi', '--efi-directory=' + str(destination),
-                '--boot-directory=' + str(destination), '--removable', '--no-nvram', '--force')
             # Some UEFI firmware does not scan the removable fallback path on
             # internal drives. Register the primary SSD as an explicit boot
             # choice when the installer itself was booted in UEFI mode.
-            if index == 0 and Path('/sys/firmware/efi/efivars').is_dir():
-                run('grub-install', '--target=x86_64-efi', '--efi-directory=' + str(destination),
-                    '--boot-directory=' + str(destination), '--bootloader-id=PlainNVR', '--force')
+            install_vendor_efi(destination, efi_images,
+                register=index == 0 and Path('/sys/firmware/efi/efivars').is_dir())
             copy_kernel('/', 'A', destination); copy_kernel(root_b, 'B', destination)
             (destination / 'grub/grub.cfg').write_text(grub_config(config))
             bootstrap = destination / 'boot/grub/grub.cfg'

@@ -1,0 +1,291 @@
+{
+  "scope": "Exact collector caller assessment; no global library fix/approval. Five absent CLI components and two collector-specific exclusions with residual other-consumer holds.",
+  "source_intake": {
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "sources_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+    "sources": [
+      {
+        "source": "elfutils",
+        "version": "0.192-4",
+        "files": [
+          {
+            "file": "elfutils_0.192-4.dsc",
+            "sha256": "37d101658c45a25afc15d2053a1378df2381dadbb368e262ede2cea79241779f",
+            "size": 3314
+          },
+          {
+            "file": "elfutils_0.192.orig.tar.bz2",
+            "sha256": "616099beae24aba11f9b63d86ca6cc8d566d968b802391334c91df54eab416b4",
+            "size": 11913897
+          },
+          {
+            "file": "elfutils_0.192-4.debian.tar.xz",
+            "sha256": "a18efee3ae99ea25e10a0b8c4b731a28dee685361ae89ea8136e9065c86c8942",
+            "size": 44456
+          }
+        ],
+        "tree": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/collector-source/elfutils/exact"
+      },
+      {
+        "source": "systemd",
+        "version": "257.13-1~deb13u1",
+        "files": [
+          {
+            "file": "systemd_257.13-1~deb13u1.dsc",
+            "sha256": "1b3405d671a82d1e20c9d99f52d4336aafe8543b28d04e91b7f1f586d3a667c7",
+            "size": 8696
+          },
+          {
+            "file": "systemd_257.13.orig.tar.gz",
+            "sha256": "1eb7d5f9ff8a426ff880a3cded9ce819613ba8003ac5ddde9eca162f14ddabe7",
+            "size": 16543653
+          },
+          {
+            "file": "systemd_257.13-1~deb13u1.debian.tar.xz",
+            "sha256": "9c6e435d613b996efcdb3b7dd9a4cebaa745333a3f64dc722f3fad646f1fdc1a",
+            "size": 183128
+          }
+        ],
+        "tree": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/collector-source/systemd/exact"
+      }
+    ],
+    "scope": "Authenticated existing source index reused; new exact source material extracted only; no package install/build, vulnerable-input tests or service operations."
+  },
+  "source_file_sha256": {
+    "systemd/src/shared/elf-util.c": "e11bab9a07725cc399243eb781d59f3df3e6ed0b78fff380e3d60bee3155c8ad",
+    "systemd/src/coredump/coredump.c": "080da545cc21cd26ddb777db15c703ca39c2e482780540ee8656ce02a647e599",
+    "elfutils/src/Makefile.am": "d371d495ec390ea56314e1b5764dafda83365d57af06efaa001fb2771ef3f39f",
+    "elfutils/src/readelf.c": "23a3e7e41c15e6ab9e3051838ca9ce826ab3c9fe72cd81a1d9260c9ab8f2a320",
+    "elfutils/src/strip.c": "f39a97d6c664c925942233e4d308a3d92803566f0144e3bcb44919ee88f13872",
+    "elfutils/libdw/dwarf_getabbrev.c": "6cb0cbfd83550710d07ef5156d8f95b0de410f6197185abb870e8e22a8efbd73",
+    "elfutils/libdw/dwarf_offabbrev.c": "c5d28ba1bd67ef52beb7c3657722f7b9e4d1b0930610466c63836bda5a827ba7",
+    "elfutils/libdw/dwarf_tag.c": "c88e60fec2fdc98b727cf26332deb8b4ec66557844436d51d3c733b82631e8d0",
+    "elfutils/libelf/elf_strptr.c": "46d09d06f8d677e137eff5a0f76799b622c4d1cd4cace0941907103f47f9c70e",
+    "elfutils/libelf/elf_getdata.c": "c713f155a3c96fc7b3ac3f6a96ec7b6a046a016ba01447574c6515cdcaaa9340",
+    "elfutils/libdwelf/dwelf_elf_begin.c": "7d1fdd04bedd27b40d2221d1a5111c139dfd4ee2c17d1b91dc469e0938160d8f",
+    "elfutils/libdwfl/open.c": "dcbb6a811c60a9886448f979d0eabaae5450c5eb86e940f71a739c3cbad01a2a",
+    "elfutils/debian/patches/series": "488e61a5302a665efe0b0c8e5e027195088116dd3be7be0aec0e8bcd59ce3b4d"
+  },
+  "source_callsite_inventory": {
+    "libdw/dwarf_getabbrev.c": [
+      {
+        "line": 40,
+        "source": "__libdw_getabbrev (Dwarf *dbg, struct Dwarf_CU *cu, Dwarf_Off offset,"
+      },
+      {
+        "line": 186,
+        "source": "return __libdw_getabbrev (dbg, cu, abbrev_offset + offset, lengthp, NULL);"
+      }
+    ],
+    "libdw/dwarf_offabbrev.c": [
+      {
+        "line": 38,
+        "source": "dwarf_offabbrev (Dwarf *dbg, Dwarf_Off offset, size_t *lengthp,"
+      },
+      {
+        "line": 44,
+        "source": "Dwarf_Abbrev *abbrev = __libdw_getabbrev (dbg, NULL, offset, lengthp,"
+      }
+    ],
+    "libdw/dwarf_tag.c": [
+      {
+        "line": 56,
+        "source": "abb = __libdw_getabbrev (cu->dbg, cu, cu->last_abbrev_offset, &length,"
+      }
+    ]
+  },
+  "read_only_vm": {
+    "qemu": true,
+    "files": [
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libdw.so.1",
+        "resolved": "/usr/lib/x86_64-linux-gnu/libdw-0.192.so",
+        "sha256": "47b1ae7f0347f6a248e49bfbe2f6ede871a0e88cfb79710b68d2b4bad03e9413",
+        "size": 762392,
+        "dwarf_offabbrev_string": true,
+        "elf_newscn_string": false,
+        "elf_newdata_string": false
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libelf.so.1",
+        "resolved": "/usr/lib/x86_64-linux-gnu/libelf-0.192.so",
+        "sha256": "9750ae785e2718a570c42b3f757eb263a3ba8abf057945e84f749f6ae5a896c5",
+        "size": 117352,
+        "dwarf_offabbrev_string": false,
+        "elf_newscn_string": true,
+        "elf_newdata_string": true
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-257.so",
+        "resolved": "/usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-257.so",
+        "sha256": "9f6f06ff4883d23eee5e628c625878e8bc7f60613e945e04ead7793ae969f37c",
+        "size": 4451744,
+        "dwarf_offabbrev_string": false,
+        "elf_newscn_string": false,
+        "elf_newdata_string": false
+      },
+      {
+        "path": "/usr/lib/systemd/systemd-coredump",
+        "resolved": "/usr/lib/systemd/systemd-coredump",
+        "sha256": "c3fa0db5e15b1b11b75b49db0d0ecfeba7b821bac7df04e632689c5de1145510",
+        "size": 68024,
+        "dwarf_offabbrev_string": false,
+        "elf_newscn_string": false,
+        "elf_newdata_string": false
+      }
+    ],
+    "package_status": "libdw1t64:amd64\t0.192-4\tinstall ok installed\nlibelf1t64:amd64\t0.192-4\tinstall ok installed\nlibsystemd-shared:amd64\t257.13-1~deb13u1\tinstall ok installed\nsystemd-coredump\t257.13-1~deb13u1\tinstall ok installed\n",
+    "absent_eu_readelf": true,
+    "absent_eu_strip": true,
+    "scope": "Read-only hashes/inventory. No new dump, parser inputs, service changes or package install."
+  },
+  "vendor_status_preserved": {
+    "CVE-2024-25260": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    },
+    "CVE-2025-1365": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    },
+    "CVE-2025-1371": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    },
+    "CVE-2025-1372": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    },
+    "CVE-2025-1377": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    },
+    "CVE-2025-1352": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    },
+    "CVE-2025-1376": {
+      "status": "open",
+      "repositories": {
+        "trixie": "0.192-4"
+      },
+      "urgency": "unimportant"
+    }
+  },
+  "maintained_production_patch_reviews": [
+    {
+      "advisory": "CVE-2025-1352",
+      "url": "https://raw.githubusercontent.com/openembedded/openembedded-core/kirkstone/meta/recipes-devtools/elfutils/files/CVE-2025-1352.patch",
+      "sha256": "0681cbb622666a05418fc298a7c7f8dfa81feccba8bc00610ca4c9cd2f1a67f0",
+      "paths": [
+        "diff --git a/libdw/dwarf_getabbrev.c b/libdw/dwarf_getabbrev.c",
+        "diff --git a/libdw/dwarf_offabbrev.c b/libdw/dwarf_offabbrev.c",
+        "diff --git a/libdw/dwarf_tag.c b/libdw/dwarf_tag.c",
+        "diff --git a/libdw/libdw.h b/libdw/libdw.h",
+        "diff --git a/libdw/libdwP.h b/libdw/libdwP.h"
+      ],
+      "header": "From 2636426a091bd6c6f7f02e49ab20d4cdc6bfc753 Mon Sep 17 00:00:00 2001\nFrom: Mark Wielaard <mark@klomp.org>\nDate: Sat, 8 Feb 2025 20:00:12 +0100\nSubject: [PATCH] libdw: Simplify __libdw_getabbrev and fix dwarf_offabbrev\n issue\n\n__libdw_getabbrev could crash on reading a bad abbrev by trying to\ndeallocate memory it didn't allocate itself. This could happen because\ndwarf_offabbrev would supply its own memory when calling\n__libdw_getabbrev. No other caller did this.\n\nSimplify the __libdw_getabbrev common code by not taking external\nmemory to put the abbrev result in (this would also not work correctly\nif the abbrev was already cached). And make dwarf_offabbrev explicitly\ncopy the result (if there was no error or end of abbrev).\n\n     * libdw/dwarf_getabbrev.c (__libdw_getabbrev): Don't take\n     Dwarf_Abbrev result argument. Always just allocate abb when\n     abbrev not found in cache.\n     (dwarf_getabbrev): Don't pass NULL as last argument to\n     __libdw_getabbrev.\n    * libdw/dwarf_tag.c (__libdw_findabbrev): Likewise.\n    * libdw/dwarf_offabbrev.c (dwarf_offabbrev): Likewise. And copy\n    abbrev into abbrevp on success.\n    * libdw/libdw.h (dwarf_offabbrev): Document return values.\n    * libdw/libdwP.h (__libdw_getabbrev): Don't take Dwarf_Abbrev\n    result argument.\n\nhttps://sourceware.org/bugzilla/show_bug.cgi?id=32650\n\nSigned-off-by: Mark Wielaard <mark@klomp.org>\n\nUpstream-Status: Backport [https://sourceware.org/git/?p=elfutils.git;a=commitdiff;h=2636426a091bd6c6f7f02e49ab20d4cdc6bfc753]\nCVE: CVE-2025-1352\nSigned-off-by: Hitendra Prajapati <hprajapati@mvista.com>\n---\n libdw/dwarf_getabbrev.c | 12 ++++--------\n libdw/dwarf_offabbrev.c | 10 +++++++---\n libdw/dwarf_tag.c       |  3 +--\n libdw/libdw.h           |  4 +++-\n libdw/libdwP.h          |  3 +--\n 5 files changed, 16 insertions(+), 16 deletions(-)\n\n"
+    },
+    {
+      "advisory": "CVE-2025-1376",
+      "url": "https://raw.githubusercontent.com/openembedded/openembedded-core/kirkstone/meta/recipes-devtools/elfutils/files/CVE-2025-1376.patch",
+      "sha256": "ef696ecd12d30938d929e32fc6265a20f55937eb7edb9fe415040106a3297d7d",
+      "paths": [
+        "diff --git a/libelf/elf_strptr.c b/libelf/elf_strptr.c"
+      ],
+      "header": "From b16f441cca0a4841050e3215a9f120a6d8aea918 Mon Sep 17 00:00:00 2001\nFrom: Mark Wielaard <mark@klomp.org>\nDate: Thu, 13 Feb 2025 00:02:32 +0100\nSubject: [PATCH] libelf: Handle elf_strptr on section without any data\n\nIn the unlikely situation that elf_strptr was called on a section with\nsh_size already set, but that doesn't have any data yet we could crash\ntrying to verify the string to return.\n\nThis could happen for example when a new section was created with\nelf_newscn, but no data having been added yet.\n\n        * libelf/elf_strptr.c (elf_strptr): Check strscn->rawdata_base\n        is not NULL.\n\nhttps://sourceware.org/bugzilla/show_bug.cgi?id=32672\n\nSigned-off-by: Mark Wielaard <mark@klomp.org>\n\nCVE: CVE-2025-1376\n\nUpstream-Status: Backport [https://sourceware.org/git/?p=elfutils.git;a=commit;h=b16f441cca0a4841050e3215a9f120a6d8aea918]\n\nSigned-off-by: Soumya Sambu <soumya.sambu@windriver.com>\n---\n libelf/elf_strptr.c | 10 +++++++---\n 1 file changed, 7 insertions(+), 3 deletions(-)\n\n"
+    },
+    {
+      "advisory": "CVE-2025-1377",
+      "url": "https://raw.githubusercontent.com/openembedded/openembedded-core/kirkstone/meta/recipes-devtools/elfutils/files/CVE-2025-1377.patch",
+      "sha256": "5b4f5e822f38897383a187bdf2c7c77d125d3d8c86f40e9ded0237bc4c525b71",
+      "paths": [
+        "diff --git a/src/strip.c b/src/strip.c"
+      ],
+      "header": "From fbf1df9ca286de3323ae541973b08449f8d03aba Mon Sep 17 00:00:00 2001\nFrom: Mark Wielaard <mark@klomp.org>\nDate: Thu, 13 Feb 2025 14:59:34 +0100\nSubject: [PATCH] strip: Verify symbol table is a real symbol table\n\nWe didn't check the symbol table referenced from the relocation table\nwas a real symbol table. This could cause a crash if that section\nhappened to be an SHT_NOBITS section without any data. Fix this by\nadding an explicit check.\n\n       * src/strip.c (INTERNAL_ERROR_MSG): New macro that takes a\n       message string to display.\n       (INTERNAL_ERROR): Use INTERNAL_ERROR_MSG with elf_errmsg (-1).\n       (remove_debug_relocations): Check the sh_link referenced\n       section is real and isn't a SHT_NOBITS section.\n\nhttps://sourceware.org/bugzilla/show_bug.cgi?id=32673\n\nSigned-off-by: Mark Wielaard <mark@klomp.org>\n\nCVE: CVE-2025-1377\n\nUpstream-Status: Backport [https://sourceware.org/git/?p=elfutils.git;a=commit;h=fbf1df9ca286de3323ae541973b08449f8d03aba]\n\nSigned-off-by: Soumya Sambu <soumya.sambu@windriver.com>\n---\n src/strip.c | 13 ++++++++++---\n 1 file changed, 10 insertions(+), 3 deletions(-)\n\n"
+    }
+  ],
+  "ordinary_functional_evidence": {
+    "receipt_sha256": "9d31512caade4ec4bf0fe6204c9b851d6abc0a7d7e1189f92c0849606aae8fb3",
+    "reuse": "Previously qualified nobody ordinary-process termination produced a stack trace. Same exact libdw/libelf/shared and collector bytes now measured read-only; no repeated dump, crafted input or privilege-transition test.",
+    "contains_stack_trace": true
+  },
+  "isolation_facts": "Exact systemd source drops to dumping user before parse_elf_object; parser forks with separate mount/user namespaces. Unit retains NNP, read-only system, no network; bounds previously qualified. Isolation is not treated as a vulnerability correction.",
+  "individual_rows": [
+    {
+      "advisory": "CVE-2024-25260",
+      "scope": "root/installed; newly enabled collector",
+      "disposition": "affected CLI component excluded",
+      "basis": "handle_verdef belongs to src/readelf.c or src/strip.c executable targets, not shipped library target. Exact frozen and current QEMU inventory lack eu-readelf/eu-strip. Collector does not add or execute those utilities.",
+      "remaining": "Reopen if developer utilities are added; not a blanket elfutils library fix.",
+      "evidence": "elfutils-collector-review.json; https://security-tracker.debian.org/tracker/CVE-2024-25260"
+    },
+    {
+      "advisory": "CVE-2025-1365",
+      "scope": "root/installed; newly enabled collector",
+      "disposition": "affected CLI component excluded",
+      "basis": "process_symtab belongs to src/readelf.c or src/strip.c executable targets, not shipped library target. Exact frozen and current QEMU inventory lack eu-readelf/eu-strip. Collector does not add or execute those utilities.",
+      "remaining": "Reopen if developer utilities are added; not a blanket elfutils library fix.",
+      "evidence": "elfutils-collector-review.json; https://security-tracker.debian.org/tracker/CVE-2025-1365"
+    },
+    {
+      "advisory": "CVE-2025-1371",
+      "scope": "root/installed; newly enabled collector",
+      "disposition": "affected CLI component excluded",
+      "basis": "handle_dynamic_symtab belongs to src/readelf.c or src/strip.c executable targets, not shipped library target. Exact frozen and current QEMU inventory lack eu-readelf/eu-strip. Collector does not add or execute those utilities.",
+      "remaining": "Reopen if developer utilities are added; not a blanket elfutils library fix.",
+      "evidence": "elfutils-collector-review.json; https://security-tracker.debian.org/tracker/CVE-2025-1371"
+    },
+    {
+      "advisory": "CVE-2025-1372",
+      "scope": "root/installed; newly enabled collector",
+      "disposition": "affected CLI component excluded",
+      "basis": "dump_data_section / print_string_section belongs to src/readelf.c or src/strip.c executable targets, not shipped library target. Exact frozen and current QEMU inventory lack eu-readelf/eu-strip. Collector does not add or execute those utilities.",
+      "remaining": "Reopen if developer utilities are added; not a blanket elfutils library fix.",
+      "evidence": "elfutils-collector-review.json; https://security-tracker.debian.org/tracker/CVE-2025-1372"
+    },
+    {
+      "advisory": "CVE-2025-1377",
+      "scope": "root/installed; newly enabled collector",
+      "disposition": "affected CLI component excluded",
+      "basis": "strip remove_debug_relocations belongs to src/readelf.c or src/strip.c executable targets, not shipped library target. Exact frozen and current QEMU inventory lack eu-readelf/eu-strip. Collector does not add or execute those utilities.",
+      "remaining": "Reopen if developer utilities are added; not a blanket elfutils library fix.",
+      "evidence": "elfutils-collector-review.json; https://security-tracker.debian.org/tracker/CVE-2025-1377"
+    },
+    {
+      "advisory": "CVE-2025-1352",
+      "scope": "newly enabled collector only",
+      "disposition": "collector caller excluded; other/custom library callers unresolved",
+      "basis": "Maintained production correction identifies external abbreviation result storage supplied by dwarf_offabbrev. Exact collector dlsym/source does not call that API. Its dwarf_tag helper calls __libdw_getabbrev with NULL result storage; no libdwfl/libdwelf caller of dwarf_offabbrev found. Exact libraries retain the uncorrected public API.",
+      "remaining": "Other native or custom consumers of dwarf_offabbrev require separate assessment or a maintained correction; do not call library fixed.",
+      "evidence": "elfutils-collector-review.json; maintained OpenEmbedded production patch attributed to upstream2636426a"
+    },
+    {
+      "advisory": "CVE-2025-1376",
+      "scope": "newly enabled collector only",
+      "disposition": "collector caller excluded; other/custom library callers unresolved",
+      "basis": "Maintained production correction covers missing raw data for a newly created string section. Exact collector opens ELF_C_READ_MMAP and does not call elf_newscn/elf_newdata; reviewed libdwfl/libdwelf helpers do not create sections. elf_strptr requires SHT_STRTAB and a nonzero in-range size; the ordinary file-backed raw-data helper returns failure on invalid mapping, allocation or read, rather than successful NULL data. Exact library retains the uncorrected creation API path.",
+      "remaining": "Other ELF-editing/native/custom consumers require separate assessment or a maintained correction. This is not arbitrary-input parser safety or a library-fixed claim.",
+      "evidence": "elfutils-collector-review.json; maintained OpenEmbedded production patch attributed to upstreamb16f441c"
+    }
+  ],
+  "remaining": "Exact successor inventory/functional binding; other native/custom library consumers for1352/1376. No cryptographic journal analysis, no malformed-input tests, package rebuild, risk acceptance or alert dismissal."
+}

@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "completed_recordings_before": 739,
+  "completed_recordings_after": 746,
+  "recent_segments": 13,
+  "privacy": "Raw configuration, database-row and credential-derived hashes remain private; only boolean preservation checks and counts are public."
+}

@@ -1,0 +1,136 @@
+[
+  {
+    "path": "networking/tftp.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=networking/tftp.c&since=2025-01-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "8eea53bb7a62d4a35b5aacef7e8ad2ba8dd17994",
+        "date": "2026-11-12T15:40:57Z",
+        "subject": "libbb: introduce and use xfstat_mode() and xfstat_size()"
+      },
+      {
+        "sha": "f3ca54f688d122dc2aa952b024b80a3bcaf91763",
+        "date": "2026-11-07T15:14:03Z",
+        "subject": "tftp: add commented-out code with non-ISREG check"
+      },
+      {
+        "sha": "b67f7b7d14ac98ca84491718d364b955d21a9cd5",
+        "date": "2026-11-06T19:33:51Z",
+        "subject": "tftpd: make DIR argiment work for non-root too, strip leading /"
+      },
+      {
+        "sha": "70222477436ac02a4afa0559e665ad38bbf8699a",
+        "date": "2026-11-06T18:01:51Z",
+        "subject": "tftp(d): code shrink by not having two copies of option value"
+      },
+      {
+        "sha": "1d363c609f1404dce02e743912f2ec3f1ae23891",
+        "date": "2026-11-06T17:09:10Z",
+        "subject": "tftpd: code shrink"
+      },
+      {
+        "sha": "11edcd9eb0589f40ab23f4a29fedd0308e89c7e1",
+        "date": "2026-11-06T15:56:02Z",
+        "subject": "tftpd: comment tweak"
+      },
+      {
+        "sha": "1a80c25d30703614d013e27a4790e5cf8339fba8",
+        "date": "2026-11-06T15:43:33Z",
+        "subject": "tftpd: increase minimum supported block size to approx. 64"
+      },
+      {
+        "sha": "8650079721985e8d520ded09a8543bc7ec754a1d",
+        "date": "2026-11-06T15:18:47Z",
+        "subject": "tftpd: improve sanitization of remote strings in error messages"
+      },
+      {
+        "sha": "ca70514d85c57f40a8768eb9e88972ab464486ac",
+        "date": "2026-10-03T23:28:33Z",
+        "subject": "tftp: fix maximum allowed block size from 65564 to 65464 (location #2)"
+      },
+      {
+        "sha": "0625fac9fe5a85688f593113ff9798d73f9696fe",
+        "date": "2026-10-03T13:26:15Z",
+        "subject": "tftp: fix maximum allowed blcok size form 65564 to 65464"
+      },
+      {
+        "sha": "8f4dc3b40589107fdc84922c366bd4be4fc3e61d",
+        "date": "2026-08-31T18:03:33Z",
+        "subject": "platform.h: UNINITIALIZED_VAR() macro for suppressing gcc warnings"
+      },
+      {
+        "sha": "ee2ef17cc72e606c8d7f4e25fcc99ff8085d57d5",
+        "date": "2025-07-18T08:42:09Z",
+        "subject": "tftp: use bb_error_msg instead of info_msg for a debug message"
+      }
+    ]
+  },
+  {
+    "path": "archival/libarchive/get_header_ar.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=archival/libarchive/get_header_ar.c&since=2025-01-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "7473045ad3504db9b421427a452fd9b146346306",
+        "date": "2026-08-10T04:30:18Z",
+        "subject": "tar: fix verbose output with extract-to-stdout"
+      }
+    ]
+  },
+  {
+    "path": "archival/libarchive/get_header_cpio.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=archival/libarchive/get_header_cpio.c&since=2025-01-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "7473045ad3504db9b421427a452fd9b146346306",
+        "date": "2026-08-10T04:30:18Z",
+        "subject": "tar: fix verbose output with extract-to-stdout"
+      }
+    ]
+  },
+  {
+    "path": "util-linux/volume_id/util.c",
+    "url": "https://api.github.com/repos/vda-linux/busybox_mirror/commits?path=util-linux/volume_id/util.c&since=2025-01-01T00:00:00Z&per_page=50",
+    "commits": [
+      {
+        "sha": "f783338e5eabe206c9803b5f55a9769358bdf372",
+        "date": "2026-11-21T20:58:22Z",
+        "subject": "volume_id/hfs: robustify"
+      },
+      {
+        "sha": "290c5e7be443b6269ee37879e8c5dfccefc47c66",
+        "date": "2026-11-21T13:23:08Z",
+        "subject": "volume_id: do not discard buffer on short read"
+      },
+      {
+        "sha": "9387a70346e576d0fcc604e203381eecd58eace5",
+        "date": "2026-11-21T12:42:16Z",
+        "subject": "volume_id/ntfs: add a lot of sanity checking"
+      },
+      {
+        "sha": "13562b93512795876aa280e2ee4e2f895322c47d",
+        "date": "2026-09-24T14:20:36Z",
+        "subject": "volume_id: add FAST_FUNCs"
+      },
+      {
+        "sha": "9073c1d15c9953c6f1e39145815fc5dccfa6081c",
+        "date": "2026-09-21T03:34:19Z",
+        "subject": "volume_id/romfs: limit the maximum size of label to VOLUME_ID_LABEL_SIZE"
+      },
+      {
+        "sha": "cdcb4ce314531bfea23b844be7df28ab8c0818da",
+        "date": "2026-02-04T14:59:33Z",
+        "subject": "volume_id: improve handling of too-small (usually zero-byte or erroring) blockdevs"
+      },
+      {
+        "sha": "7310339e73d369e9636d1f44446234f58b4ca54e",
+        "date": "2026-02-04T12:30:24Z",
+        "subject": "volume_id: volume_id_get_buffer with small FSes"
+      },
+      {
+        "sha": "3e8010196325c49537fdcfddf58a1b68ae84945b",
+        "date": "2026-02-03T08:10:25Z",
+        "subject": "uuidgen: move UUID formatting to libbb"
+      }
+    ]
+  }
+]

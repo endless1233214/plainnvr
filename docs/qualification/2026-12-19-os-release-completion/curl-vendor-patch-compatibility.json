@@ -1,0 +1,79 @@
+[
+  {
+    "advisory": "CVE-2026-8926",
+    "vendor_patch_sha256": "61dfb10a1125906a2cca5fe91989ead3f8336311e5aa6824ed4f3f02b7eb08db",
+    "retained_production_sha256": "399f26b58bc44d97909cd6aa782b103369547087fbbe4753396807827e59f444",
+    "api_adapted_sha256": "196c419a666c8ee010f079313b24a06b54594dd3dbdc39b9128d76d6bbe24e9c",
+    "paths": [
+      "lib/netrc.c"
+    ],
+    "fuzz_zero_exit": 0
+  },
+  {
+    "advisory": "CVE-2026-8932",
+    "vendor_patch_sha256": "1255b801f092df28af967fb1a3e22bcf92128df0d5440c3b8623052cce2df9b2",
+    "retained_production_sha256": "4c3376779ee0211b0ee9c9dfcc69f7ad501e54e32e77fab154582cd4d9fbe352",
+    "api_adapted_sha256": "ac0fe0495a3cf559c46d7f8a08a54471182f2eba966c3442c1cd2b7d341fdd40",
+    "paths": [
+      "lib/ldap.c",
+      "lib/urldata.h",
+      "lib/vssh/libssh.c",
+      "lib/vssh/libssh2.c",
+      "lib/vtls/gtls.c",
+      "lib/vtls/mbedtls.c",
+      "lib/vtls/openssl.c",
+      "lib/vtls/rustls.c",
+      "lib/vtls/schannel.c",
+      "lib/vtls/vtls.c",
+      "lib/vtls/vtls_scache.c",
+      "lib/vtls/vtls_scache.h",
+      "lib/vtls/wolfssl.c"
+    ],
+    "fuzz_zero_exit": 1
+  },
+  {
+    "advisory": "CVE-2026-86414",
+    "vendor_patch_sha256": "92aa16af25e49b3b92480e281c3338623eead75485b8056a4ce14d2ca8263341",
+    "retained_production_sha256": "81341963ff6a1034ee139e6a14c17c527fc33b9e4a6f3ae173d6f0d95018a846",
+    "api_adapted_sha256": "81341963ff6a1034ee139e6a14c17c527fc33b9e4a6f3ae173d6f0d95018a846",
+    "paths": [
+      "lib/cf-h1-proxy.c",
+      "lib/cf-h2-proxy.c"
+    ],
+    "fuzz_zero_exit": 1
+  },
+  {
+    "advisory": "CVE-2026-94266",
+    "vendor_patch_sha256": "c320fb59b3338fcf91ef6fd30227912983eb5d5faf4161ec7b10bdc68715aa42",
+    "retained_production_sha256": "db3194f96141429cbf179f2b83ce1be0f2d005e41af1dc4263c1b9d2befdf98b",
+    "api_adapted_sha256": "1757ff8153de6d545eb20a1f32fe6ca6601d18a8a0c2889cc68c7e55eeef1c9b",
+    "paths": [
+      "lib/getinfo.c",
+      "lib/transfer.c",
+      "lib/url.c",
+      "lib/urldata.h"
+    ],
+    "fuzz_zero_exit": 1
+  },
+  {
+    "advisory": "CVE-2026-111950",
+    "vendor_patch_sha256": "ab08f0ebd121036abf34d99e703493f67a9639238846a3aea08eceeaf21b31de",
+    "retained_production_sha256": "73737ce47ed09e978917703bca6c1fa8d9bab0ebf3be40c8e104d809b375c3c3",
+    "api_adapted_sha256": "73737ce47ed09e978917703bca6c1fa8d9bab0ebf3be40c8e104d809b375c3c3",
+    "paths": [
+      "lib/vtls/vtls_scache.c",
+      "lib/vtls/vtls_scache.h"
+    ],
+    "fuzz_zero_exit": 1
+  },
+  {
+    "advisory": "CVE-2026-111954",
+    "vendor_patch_sha256": "2b9a730c5106742c740ef19424d5fffccf40eae1351084e477cdab2da59b790d",
+    "retained_production_sha256": "270836968b0eaa0a3c72a904236d6c8b742b271b17bef75d3e977c02df35ceab",
+    "api_adapted_sha256": "270836968b0eaa0a3c72a904236d6c8b742b271b17bef75d3e977c02df35ceab",
+    "paths": [
+      "lib/transfer.c"
+    ],
+    "fuzz_zero_exit": 0
+  }
+]

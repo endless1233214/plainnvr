@@ -1,0 +1,30 @@
+FWARNING:root:PTZ Stop failed for camera synthetic-loopback-only; further movement is held
+F
+======================================================================
+FAIL: test_delayed_movement_headers_do_not_delay_expiry_stop (tests.test_ptz_loopback.PtzLoopbackTests.test_delayed_movement_headers_do_not_delay_expiry_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zack\.codex\worktrees\plainnvr-os-maintenance\plainnvr\tests\test_ptz_loopback.py", line 188, in test_delayed_movement_headers_do_not_delay_expiry_stop
+    self.check_delayed_move_reply("headers")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Zack\.codex\worktrees\plainnvr-os-maintenance\plainnvr\tests\test_ptz_loopback.py", line 175, in check_delayed_move_reply
+    self.assertTrue(self.stop.wait(0.7), "Stop must not wait for delayed movement response")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Stop must not wait for delayed movement response
+
+======================================================================
+FAIL: test_slow_movement_body_does_not_extend_absolute_expiry (tests.test_ptz_loopback.PtzLoopbackTests.test_slow_movement_body_does_not_extend_absolute_expiry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zack\.codex\worktrees\plainnvr-os-maintenance\plainnvr\tests\test_ptz_loopback.py", line 191, in test_slow_movement_body_does_not_extend_absolute_expiry
+    self.check_delayed_move_reply("body")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Zack\.codex\worktrees\plainnvr-os-maintenance\plainnvr\tests\test_ptz_loopback.py", line 175, in check_delayed_move_reply
+    self.assertTrue(self.stop.wait(0.7), "Stop must not wait for delayed movement response")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Stop must not wait for delayed movement response
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.530s
+
+FAILED (failures=2)

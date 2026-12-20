@@ -1,0 +1,77 @@
+{
+  "sources_sha256": "9fab4fcbfed51f5ca6e02bd73ee71e8e58f8a3af18d3a0dd65ebb2902dc85966",
+  "sources_size": 7968554,
+  "version": "156.0.8078.159-1~deb13u1",
+  "verified_files": [
+    {
+      "name": "chromium_156.0.8078.159-1~deb13u1.dsc",
+      "sha256": "ffd8708c97ceb8871899aa11dfe322b71400e999564f80e930b96bfffdd8e563",
+      "size": 4425,
+      "reused": false
+    },
+    {
+      "name": "chromium_156.0.8078.159.orig-pre-gen.tar.xz",
+      "sha256": "ded612f277703cb9433bcfa429119e9fb8e4def29d0797c7b586fb3ee135a90f",
+      "size": 18148840,
+      "reused": true
+    },
+    {
+      "name": "chromium_156.0.8078.159.orig.tar.xz",
+      "sha256": "669e554c97fea3caa129f78bc327971594884e7d50f172d41cca39e6532ce4d6",
+      "size": 673388456,
+      "reused": true
+    },
+    {
+      "name": "chromium_156.0.8078.159-1~deb13u1.debian.tar.xz",
+      "sha256": "50680c651b327a716b9df135b41fa28bb101484a338ab5be26fc8bf67d5ea93b",
+      "size": 511128,
+      "reused": false
+    }
+  ],
+  "packaging_delta_from_authenticated_sid159": [
+    {
+      "path": "debian/changelog",
+      "sid_sha256": "6b9ec482613bf8db6a6d13ef5a2c3b46a1250902ed0719fbe1b91d43e1e3b4df",
+      "stable_sha256": "e224cc204d7162247875aee0c0c49754ee0f5477e02752d6f19adaf1cb69431e"
+    },
+    {
+      "path": "debian/control",
+      "sid_sha256": "c82b239bad0cfdeafe90567b58832379ecbe72f246ce9d4038fde891ee06a0ee",
+      "stable_sha256": "cc692819072069cf02a6fcc1ce22214f25e081d3f9921879be1c9b55633ddafc"
+    },
+    {
+      "path": "debian/patches/rust-1.85/parsing.patch",
+      "sid_sha256": null,
+      "stable_sha256": "684f0ae6a310855b4d994d983d55d7657337382ed26c3ecf8732932cb85ddbe3"
+    },
+    {
+      "path": "debian/patches/rust-1.85/rust-no-alloc-shim.patch",
+      "sid_sha256": "0a3233c1e6f6b0f4239066b076b14cdc1f927b40f10e9b008d126f0fd62a670b",
+      "stable_sha256": "d953372560f75f355cfae41787c4473e88ace9f56f442c3037a4a973c5e48776"
+    },
+    {
+      "path": "debian/patches/series",
+      "sid_sha256": "96ea179c1355d235100fefcb2ab64de5bc9c6a647c1e2d6e15d86863bd934c3e",
+      "stable_sha256": "64af46acf5e90d57459a026b1286d7fc60474f2460eee63721dd290b025e81cd"
+    },
+    {
+      "path": "debian/patches/trixie/libxml2-no-xxe.patch",
+      "sid_sha256": null,
+      "stable_sha256": "47cea210004840535c94f8edab3a2ba42b38d36ce5ed215ed14afa5ebe907571"
+    },
+    {
+      "path": "debian/patches/trixie/rust-is-multiple-of.patch",
+      "sid_sha256": null,
+      "stable_sha256": "49073afd39a161cf177a1832246479a4df2b4284b96c215fa6b5448e173dfde3"
+    },
+    {
+      "path": "debian/rules",
+      "sid_sha256": "b7018c6e44617f5ebbe351040afd4524d21925b502ec57e3a34f87537e13b016",
+      "stable_sha256": "0c75ee37129a96082e4f7649dd209d29c1cb9a75b637aa8b43b6fd52418fd730"
+    }
+  ],
+  "patch_members_identical": false,
+  "active_patch_order_identical": true,
+  "active_patch_contents_identical": true,
+  "active_sqlite_patch_targets": []
+}

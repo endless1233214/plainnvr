@@ -1,0 +1,7 @@
+...................WARNING:root:PTZ Stop failed for camera one; further movement is held
+...WARNING:root:PTZ Stop failed for camera synthetic-loopback-only; further movement is held
+.......
+----------------------------------------------------------------------
+Ran 29 tests in 4.754s
+
+OK

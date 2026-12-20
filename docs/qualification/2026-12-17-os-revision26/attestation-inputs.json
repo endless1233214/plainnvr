@@ -1,0 +1,93 @@
+{
+  "state": "Private evidence references only. No protected signature or attestation. Installer network console reused from unchanged revision 25 inputs.",
+  "stage": "sign",
+  "revision": "26",
+  "artifact_id": null,
+  "archive_sha256": null,
+  "matrix_sha256": null,
+  "import_inputs": {
+    "import_os_candidate": true,
+    "version": "0.2.4",
+    "source_commit": "bef1166b971c6efe884436effaed06125235b0eb",
+    "installer_sha256": "eb64f7226241eedf0bac6669f6a13c12b414922c5a7086f9040227ce05b83465",
+    "bundle_sha256": "28065f47c1d14c3d332fc0bc33c3fbbc85509fba8791f12c9784bd3658d27d55",
+    "test_cert_sha256": "e99d68aa1dc729d6ce5ac661b5b5f1a399284fdf6b9e8d6a0576adab2b0dd384"
+  },
+  "local_case_references": {
+    "signature-payload": {
+      "import-check.log": "1d146df917245696a6389a2ea005f64a60d12050720b0126ed469820d78457a8",
+      "final/rauc-extract.log": "eac5a81fdc05c8c3f6155a8a14b40a6ea9f751451bbea002847254a18ab9719c",
+      "vm-logs/test-signature-and-payload.log": "698b2c1cd65db9067e77d1db2bf9d201e8e317831b8656a191ad579f6848b4c1",
+      "final/root.sha256": "f8c9e82d42f0e4f43fb084b88d0db456dd52472b77f9b00ff3ae0c04f3c8a1e4"
+    },
+    "clean-uefi": {
+      "finish-check.png": "bed45a658d2a83796cbb279cbaeac249f643b9510679bd2b82e9116c5407dfe0",
+      "vm-logs/clean-check.log": "2af42fc28b023cbfd147982663f3246c799c2d393c8acb392046411d222d2409",
+      "vm-logs/clean-pair.log": "221b70effec1b14305491819a329fc1d3cbe55b49599999d2aec9785f293d43f"
+    },
+    "offline-packages": {
+      "iso-build.log": "78ba08d547fa7ff62f7450ac83f82163a46e0a37065304156229ad5cd0267408",
+      "clean-installed.tsv": "655ee91e2f34662cd95f7582b186dedb2add11e760e4000d73a97f80b81b1ca1",
+      "final/sources.tsv": "590f0ce7a226972c714a54c2d026282046014574c5cfca5428cae8608b7d35a6"
+    },
+    "graphics": {
+      "vm-logs/clean-x.log": "cdc38d551fcf88774f5b9edb3e1628db572bf15bd86001a36ad34afa63a94fbd",
+      "vm-logs/clean-verify.log": "3cd33b3fb2a8bd443a063e2d15b80f4358c3eca19af9b5eb955e6636cf382c9a",
+      "vm-logs/clean-check.log": "2af42fc28b023cbfd147982663f3246c799c2d393c8acb392046411d222d2409",
+      "finish-check.png": "bed45a658d2a83796cbb279cbaeac249f643b9510679bd2b82e9116c5407dfe0"
+    },
+    "ssh": {
+      "vm-logs/sftp.log": "00e1cd2b3644fe3e78afdfcf4b5a1b6434e6f4a5bae3b98848adb8700b65184b",
+      "vm-logs/clean-check.log": "2af42fc28b023cbfd147982663f3246c799c2d393c8acb392046411d222d2409",
+      "r25/vm-logs/network-console.log": "0828fc233e79ed84104263b580f5117d715ef594fb91a5079927a5b2206bbd42"
+    },
+    "onvif": {
+      "vm-logs/clean-onvif.log": "41a9bd4874d3482be0b8a177aea8913912c342e9f8a8bba1a1710722e85d3e2e"
+    },
+    "media": {
+      "vm-logs/clean-media.log": "25243821eca87238d6e1abbc932e4af9c87087c64af3918373cec5777babfee5",
+      "vm-logs/stream-recovery.log": "463823dbcd7ddefbe3be31c25b0bf5767bb33b799a546f14a829ad1c331e7319",
+      "vm-logs/clean-smb.log": "87c3faf5161a2f2f3860cdd0f51659625caf1242dd5efbd1bc8dcea4cac1c5fc"
+    },
+    "healthy-upgrade": {
+      "vm-logs/baseline.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5",
+      "vm-logs/trial-health.log": "7f59f3b419b757803c4804b753eddc7c98fb88a21ee3db60cbb16d9f0399579b",
+      "vm-logs/trial-check.log": "3cd33b3fb2a8bd443a063e2d15b80f4358c3eca19af9b5eb955e6636cf382c9a"
+    },
+    "manual-rollback": {
+      "vm-logs/manual-rollback.log": "edcd4fb0d0ae8277b389fdf8691bf9d0d97c19040823c12b911c415e4581befd"
+    },
+    "failed-trial-fallback": {
+      "vm-logs/failed-trial-boot.log": "97b9010563f9f03a37b377e7a6307514f099709c38f25be3db30a7c63e7cb73b",
+      "vm-logs/failed-trial-policy.log": "fbbfbcbff67aaf2a3d8c40f227b139a6af513f7e683c099eaa54c084dbf3a9ee",
+      "vm-logs/automatic-fallback.log": "2c2c9e579d21a0678b959508b3f44a15238c49e493974ba5ba3c012050276361",
+      "vm-logs/failed-trial.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5"
+    },
+    "interrupted-update": {
+      "vm-logs/before-reboot.log": "672a3db31fd82c22ebf1cd9cb2b2c1713f64bb12994fb68fc801064d36ae0b66",
+      "vm-logs/interruption-during-write.log": "fe593593fdf4f5c19e1e6d0e298160193b16e3dec0bd619fc3596566352bca2e",
+      "vm-logs/interrupted-update.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5",
+      "vm-logs/recovered-policy.log": "eb95d3f2244c1f8faa4377303cf06b95318bf2e0e6ce8080f217bd52edef5210"
+    },
+    "preservation": {
+      "vm-logs/trial-preservation.log": "c228a3f51aa8a538ef8b336676098852e48c1c976937769dd98e3b73a3ea0a86",
+      "vm-logs/manual-rollback.log": "edcd4fb0d0ae8277b389fdf8691bf9d0d97c19040823c12b911c415e4581befd",
+      "vm-logs/failed-trial.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5",
+      "vm-logs/interrupted-update.log": "7d44ec861e79d682e00ca92d3906c0fd6dd7f4d21f47d8e85575cf7cd3da0fe5"
+    },
+    "security-inventory": {
+      "vm-logs/clean-other-efi.log": "3ef095a5981c6022daa445ddaa93c97399ba967e77f7c8fa27b4a37c6951377a",
+      "vm-logs/trial-installed.tsv": "1e77f2835d7687d2734516b34247a73e8091bff0b4dfb0ed19b89c3c21a422c1",
+      "vm-logs/rollback-policy.log": "eb95d3f2244c1f8faa4377303cf06b95318bf2e0e6ce8080f217bd52edef5210",
+      "final/iso-hashes": "2d4748e3c52af596c8a4c8213cee0c837a6cce898da6c9349eaea2c70d167402",
+      "final/efi.sha256": "e81b0d41a4a143fc83ebe54422582294a33ed83a6dbc8acb3f9412490fcc6c15",
+      "final/bundle-hashes": "4d65e319d660318fed92daab647f4a142195ec3aed82b9894150061f4d2bb312",
+      "final/matches.tsv": "db303c66f9fcdd78bf0a9a4d6e6e29863676a07fc82f31c3c65ca13384b4d434",
+      "final/sources.tsv": "590f0ce7a226972c714a54c2d026282046014574c5cfca5428cae8608b7d35a6",
+      "vm-logs/esp-before.tsv": "b9d17f3875e08710646c0007aa84dd95748d2e69581f059cc12d607c9df7009f",
+      "vm-logs/esp-trial.tsv": "d4e1af73caceec694af73e68f52164893dcf24a9c9395b79e298592fe91d033c",
+      "vm-logs/esp-recovered.tsv": "98b26ba280e0aaf03a0dc0a16b9d9925c3bbba7b46a88df7ad4af2064a882461",
+      "vm-logs/esp-clean.tsv": "c10a4568606f8f851ee53ab77b341655e72c2d94c95e1a5902c91afc0d19fdfc"
+    }
+  }
+}

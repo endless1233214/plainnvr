@@ -1,0 +1,60 @@
+{
+  "package": "open-iscsi-udeb_2.1.11-1+deb13u2_amd64.udeb",
+  "package_sha256": "e2a5184c092e30a4e7ffc7b5a3944771696e538158387844f550b3d2c51a09b5",
+  "files": [
+    {
+      "path": "./etc/iscsi/iscsid.conf",
+      "sha256": "fd23a045213b28a9356ba5f0e3da4656cef38c4a4a2c70e103c0124cd4917c92",
+      "size": 15779
+    },
+    {
+      "path": "./usr/lib/finish-install.d/10open-iscsi",
+      "sha256": "d87b56696dbf8c8181c5a8e931a91c4160406cb445f41e6e7a1ff9670c55697e",
+      "size": 532
+    },
+    {
+      "path": "./usr/lib/x86_64-linux-gnu/libopeniscsiusr.so.0.2.0",
+      "sha256": "7cdbf5615c12a207ca7f490597ce35cd543f02671518d58e59e8891e6b92d76f",
+      "size": 128896
+    },
+    {
+      "path": "./usr/sbin/iscsi-iname",
+      "sha256": "1fc446d4d55337c09d197c5c6da8c031ff41d8f68ed09267ee35c3ffbfc2a2cb",
+      "size": 18376
+    },
+    {
+      "path": "./usr/sbin/iscsi-start",
+      "sha256": "95b52ca7dfcd54971f8e9ec7ce8cb8e5745d4108c2c4bb31daef683a1b92fbce",
+      "size": 1016
+    },
+    {
+      "path": "./usr/sbin/iscsi_discovery",
+      "sha256": "e861a844a5f12d45970e4652b553d31f9ba0b459b9a9f4f3ec93829899056eec",
+      "size": 5293
+    },
+    {
+      "path": "./usr/sbin/iscsiadm",
+      "sha256": "bed2189977cca5033e8a8469a502e645528ab87b26eb7baf09fa04dee3cb5ae4",
+      "size": 403576
+    },
+    {
+      "path": "./usr/sbin/iscsid",
+      "sha256": "4454e427b040f6f6b62645276d9cd8aa296d35b0ba6b9d3e4721ce6795b66db6",
+      "size": 428312
+    },
+    {
+      "path": "./usr/sbin/iscsistart",
+      "sha256": "10b4ca0a11e070be9e85ca5a72f70b16779c4274bf0214572dfe1d307daaa431",
+      "size": 383192
+    }
+  ],
+  "scopes": {
+    "gtk-installer.status": false,
+    "text-installer.status": false,
+    "offline-packages.tsv": true,
+    "debian-root-packages.tsv": false
+  },
+  "iscsiuio_absent": true,
+  "runtime_tools_absent": true,
+  "limits": "Optional installer package is shipped and can be selected; discovery/configuration paths remain in scope. Kernel iSCSI modules and live-boot wrapper are distinct components."
+}

@@ -12,9 +12,10 @@ function watchdog() {
   const document = {hidden: false, addEventListener() {}, getElementById(id) {
     return id === 'go2rtcLive' ? player : {};
   }};
-  const context = vm.createContext({document, performance: {now: () => now},
+  const context = vm.createContext({document, window: {addEventListener() {}}, performance: {now: () => now},
     setInterval(callback) { tick = callback; return 1; }, clearInterval() {},
     setTimeout() { return 2; }, clearTimeout() {}, console});
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../static/ptz-control.js'), 'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../static/app.js'), 'utf8'), context);
   vm.runInContext('Object.assign(state, {liveActive:true, liveCameraId:"cam", liveBackend:"go2rtc"}); startLiveWatchdog({id:"cam",name:"Camera"});', context);
   return {player, document, step(ms) { now = ms; tick(); }, reconnects: () => reconnects};
