@@ -1,0 +1,152 @@
+{
+  "scope": "Routine supported-update prerequisite/functional compatibility review only, not vulnerability mechanism or cryptographic analysis",
+  "package": "amd64-microcode3.20261118.1",
+  "package_sha256": "c53bd005f5cd1aa510a894e703ba0264f6c5d0d45ca13576082d1db65e947fd5",
+  "vendor_metadata": {
+    "NEWS_Debian_sha256": "b26f473ee4c174a952323d9b4991e0e2dd38ef171bcc92bef7603ab230998716",
+    "changelog_sha256": "c9051b9d8df1affe62c5f5581081ec46283067140b0a991e8bb1994bdf1dd63f"
+  },
+  "source_inputs": {
+    "new_source_files": [
+      {
+        "file": "arch/x86/include/asm/cpufeatures.h",
+        "sha256": "8bb6a56b4fc2a465b3f41babcf83ed2de3d3d717ad069f783b6e9850059b8e73"
+      },
+      {
+        "file": "arch/x86/include/asm/nospec-branch.h",
+        "sha256": "0255254e2518e9b2a013959da29adcdfa0fcd2f01d538c376a5399f031b2ecf8"
+      },
+      {
+        "file": "arch/x86/kernel/cpu/bugs.c",
+        "sha256": "f64694ee0808e0dda39ce4803652af15bded9db7b66fce28fec0621dde008297"
+      },
+      {
+        "file": "arch/x86/kernel/cpu/microcode/amd.c",
+        "sha256": "216937cd3f191fd724ac64bc7e8fd8ddffbe6de456579629dbf68c57c2ef9bf0"
+      },
+      {
+        "file": "arch/x86/kvm/x86.c",
+        "sha256": "335f58ab5589aae1dd26677c5b9b994a5a075e162ed0028e9d0c4b12705a0ad8"
+      }
+    ],
+    "loader_patch": {
+      "url": "https://github.com/torvalds/linux/commit/8d171045069c.patch",
+      "sha256": "79f790034102d4f11d6f307d4c5657c0a7dfe0605dab80ec64da1893fa002da5"
+    },
+    "reverse_checks": [
+      {
+        "version": "6.12.122-1",
+        "reverse_check_exit": 1,
+        "output": "error: patch failed: arch/x86/kernel/cpu/microcode/amd.c:186\nerror: arch/x86/kernel/cpu/microcode/amd.c: patch does not apply\n",
+        "amd_source_sha256": "73c326949325b29da5e2d616e28325a2faeb0f0d8342db053c8088190ff224e6"
+      },
+      {
+        "version": "7.3.9-1",
+        "reverse_check_exit": 1,
+        "output": "error: patch failed: arch/x86/kernel/cpu/microcode/amd.c:186\nerror: arch/x86/kernel/cpu/microcode/amd.c: patch does not apply\n",
+        "amd_source_sha256": "216937cd3f191fd724ac64bc7e8fd8ddffbe6de456579629dbf68c57c2ef9bf0"
+      }
+    ],
+    "limits": "Routine vendor-update loader compatibility and mitigation wiring presence only; no cryptographic weakness, signature bypass, timing or exploit analysis."
+  },
+  "kernels": [
+    {
+      "version": "6.12.122-1",
+      "config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+      "enabled_config": {
+        "CPU_SUP_AMD": true,
+        "MICROCODE": true,
+        "MITIGATION_TSA": true,
+        "MITIGATION_MDS": true
+      },
+      "loader_selection_helper_present": true,
+      "operational_hunks_reverse_check": [
+        {
+          "version": "6.12.122-1",
+          "hunk": 3,
+          "context": "@@ -473,6 +484,7 @@ static int verify_patch(const u8 *buf, size_t buf_size, u32 *patch_size)",
+          "sha256": "7177ace5906b607de214ef4f41e0ec162c0922a3e130d3b5c47c70b2a80607e5",
+          "reverse_check_exit": 1
+        },
+        {
+          "version": "6.12.122-1",
+          "hunk": 4,
+          "context": "@@ -512,11 +524,32 @@ static int verify_patch(const u8 *buf, size_t buf_size, u32 *patch_size)",
+          "sha256": "de02fb5d59346d01192b20ec3298e5252b5731f9eb88755a30f9e98d985c3325",
+          "reverse_check_exit": 1
+        },
+        {
+          "version": "6.12.122-1",
+          "hunk": 5,
+          "context": "@@ -585,8 +618,6 @@ static size_t parse_container(u8 *ucode, size_t size, struct cont_desc *desc)",
+          "sha256": "eab12132534d20f1ce244788e14bebf504df28add10343fc56f74105c1881f81",
+          "reverse_check_exit": 1
+        }
+      ],
+      "tsa_source_presence": {
+        "selector": true,
+        "microcode_feature_gate": true,
+        "clear_buffer_wiring": true,
+        "verw_instruction_in_common_helper": true
+      },
+      "source_hashes": {
+        "arch/x86/kernel/cpu/microcode/amd.c": "73c326949325b29da5e2d616e28325a2faeb0f0d8342db053c8088190ff224e6",
+        "arch/x86/kernel/cpu/bugs.c": "f9395637385ba86ca3b26ec561adb87569812dfdde812928e661f7a679ae457f",
+        "arch/x86/include/asm/nospec-branch.h": "782c912418304ac3f523fb05c6cfaedfdd912021f50712eead2765e546876cf7"
+      }
+    },
+    {
+      "version": "7.3.9-1",
+      "config_sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800",
+      "enabled_config": {
+        "CPU_SUP_AMD": true,
+        "MICROCODE": true,
+        "MITIGATION_TSA": true,
+        "MITIGATION_MDS": true
+      },
+      "loader_selection_helper_present": true,
+      "operational_hunks_reverse_check": [
+        {
+          "version": "7.3.9-1",
+          "hunk": 3,
+          "context": "@@ -473,6 +484,7 @@ static int verify_patch(const u8 *buf, size_t buf_size, u32 *patch_size)",
+          "sha256": "7177ace5906b607de214ef4f41e0ec162c0922a3e130d3b5c47c70b2a80607e5",
+          "reverse_check_exit": 0
+        },
+        {
+          "version": "7.3.9-1",
+          "hunk": 4,
+          "context": "@@ -512,11 +524,32 @@ static int verify_patch(const u8 *buf, size_t buf_size, u32 *patch_size)",
+          "sha256": "de02fb5d59346d01192b20ec3298e5252b5731f9eb88755a30f9e98d985c3325",
+          "reverse_check_exit": 0
+        },
+        {
+          "version": "7.3.9-1",
+          "hunk": 5,
+          "context": "@@ -585,8 +618,6 @@ static size_t parse_container(u8 *ucode, size_t size, struct cont_desc *desc)",
+          "sha256": "eab12132534d20f1ce244788e14bebf504df28add10343fc56f74105c1881f81",
+          "reverse_check_exit": 0
+        }
+      ],
+      "tsa_source_presence": {
+        "selector": true,
+        "microcode_feature_gate": true,
+        "clear_buffer_wiring": true,
+        "verw_instruction_in_common_helper": true
+      },
+      "source_hashes": {
+        "arch/x86/kernel/cpu/microcode/amd.c": "216937cd3f191fd724ac64bc7e8fd8ddffbe6de456579629dbf68c57c2ef9bf0",
+        "arch/x86/kernel/cpu/bugs.c": "f64694ee0808e0dda39ce4803652af15bded9db7b66fce28fec0621dde008297",
+        "arch/x86/include/asm/nospec-branch.h": "0255254e2518e9b2a013959da29adcdfa0fcd2f01d538c376a5399f031b2ecf8"
+      }
+    }
+  ],
+  "decision": "Both inspected sources contain the maintained loader selection helper and call, and enabled AMD microcode/TSA integration. The 6.12 reverse-patch mismatch does not establish absent support; its backport differs in surrounding code and debug logging. These source-presence checks permit further package/initramfs-only qualification. They do not establish CPU/BIOS compatibility, effective mitigation, trusted loading, or release clearance.",
+  "remaining": [
+    "Target AMD family/model/stepping and BIOS/AGESA revision are unknown and not inspected.",
+    "Newer SEV firmware requires up-to-date platform firmware; package installation cannot supply that prerequisite.",
+    "Latest microcode may not be loadable on older platform firmware; vendor fallback support does not make those systems fully corrected.",
+    "TSA support also depends on actual hardware/microcode feature reporting and runtime mitigation state; static presence does not establish effective hardware mitigation.",
+    "No microcode loading, firmware execution, key/signature tests, timing tests, vulnerability reproduction, package pin or production operation performed."
+  ]
+}

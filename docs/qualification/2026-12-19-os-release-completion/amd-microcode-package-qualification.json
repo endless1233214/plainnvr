@@ -1,0 +1,175 @@
+{
+  "package": {
+    "checked_utc": "2026-12-20T11:15:24.391720+00:00",
+    "repository": "forky/non-free-firmware",
+    "inrelease_sha256": "40ae4eece3e016a0b62b21c180af9aacd378cc8498a3bf807ab8f7346bb8f864",
+    "signature_verified": true,
+    "indexes": {
+      "non-free-firmware/binary-amd64/Packages.xz": {
+        "sha256": "f8f31fb8adc36ab12425f2dc50c7d37a20421dd952ca9e4691eda53e0ce31105",
+        "size": 11636
+      },
+      "non-free-firmware/source/Sources.xz": {
+        "sha256": "c206d8b01feed818fbb71a99dcc9fd01aae61e3351a0253d3065aab08a7cc39b",
+        "size": 8036
+      }
+    },
+    "binary": {
+      "Package": "amd64-microcode",
+      "Version": "3.20261118.1",
+      "Installed-Size": "1036",
+      "Maintainer": "Henrique de Moraes Holschuh <hmh@debian.org>",
+      "Architecture": "amd64",
+      "Recommends": "initramfs-tools (>= 0.113~) | dracut (>= 044) | tiny-initramfs, cpio",
+      "Breaks": "intel-microcode (<< 2)",
+      "Description": "Platform firmware and microcode for AMD CPUs and SoCs",
+      "Description-md5": "c5296e9fb6c0cbc6d0e238cd0cf80dc3",
+      "Section": "non-free-firmware/admin",
+      "Priority": "standard",
+      "Filename": "pool/non-free-firmware/a/amd64-microcode/amd64-microcode_3.20261118.1_amd64.deb",
+      "Size": "516744",
+      "MD5sum": "204c21eecb3813d8c41df87ff085733d",
+      "SHA256": "c53bd005f5cd1aa510a894e703ba0264f6c5d0d45ca13576082d1db65e947fd5"
+    },
+    "source": {
+      "Package": "amd64-microcode",
+      "Binary": "amd64-microcode",
+      "Version": "3.20261118.1",
+      "Maintainer": "Henrique de Moraes Holschuh <hmh@debian.org>",
+      "Uploaders": "Giacomo Catenazzi <cate@debian.org>",
+      "Build-Depends": "debhelper (>= 9)",
+      "Architecture": "i386 amd64 x32",
+      "Standards-Version": "3.9.8",
+      "Format": "3.0 (native)",
+      "Files": "\n 9ca55746c9e3328ee760e78ca359ace0 1716 amd64-microcode_3.20261118.1.dsc\n 82553e50ed152cae76a87595ee2820f2 521828 amd64-microcode_3.20261118.1.tar.xz",
+      "Vcs-Browser": "https://salsa.debian.org/hmh/amd64-microcode",
+      "Vcs-Git": "https://salsa.debian.org/hmh/amd64-microcode.git",
+      "Checksums-Sha256": "\n cc7da45c050f8ff6215eb5191a3f4ee4891bf38252de4ae520b78dbfda990e9e 1716 amd64-microcode_3.20261118.1.dsc\n c282e127af3bb4ea122c1c328003384555e2de0b925b04a7658a2e02d7d5a6ce 521828 amd64-microcode_3.20261118.1.tar.xz",
+      "Autobuild": "yes",
+      "Package-List": "\n amd64-microcode deb non-free-firmware/admin standard arch=i386,amd64,x32",
+      "Directory": "pool/non-free-firmware/a/amd64-microcode",
+      "Priority": "optional",
+      "Section": "non-free-firmware/misc"
+    },
+    "scope": "vendor update/package compatibility inspection only; no firmware execution or cryptographic weakness assessment"
+  },
+  "content_review": {
+    "package_sha256": "c53bd005f5cd1aa510a894e703ba0264f6c5d0d45ca13576082d1db65e947fd5",
+    "missing_old_firmware_paths": [],
+    "changed_existing_firmware": [
+      {
+        "path": "usr/lib/firmware/amd/amd_sev_fam17h_model3xh.sbin",
+        "old": "94c2388cfb149905b1712ae6a6d20dbbe41207474a14a56e8a0b1a34d597ac9c",
+        "new": "473153f77419b690b47f189621c26f528f4b196203e112594b2e892a8bec20ae"
+      },
+      {
+        "path": "usr/lib/firmware/amd/amd_sev_fam19h_model0xh.sbin",
+        "old": "7fd4a1503e211347f06b89cc60ddca6c186ec6fed626c628d295136a64912e70",
+        "new": "c785c0fca3d82826ab3d892e9359c26376e6a41e61407498875a884887e6530b"
+      },
+      {
+        "path": "usr/lib/firmware/amd/amd_sev_fam19h_model1xh.sbin",
+        "old": "45fc9bc9af2272ff4a33c77149d729f176049609e4fa97ef8892d1eb4101b019",
+        "new": "5e37b7515b17478e26f12f2c3003a36c9ba060d43aaa667567146b988f7165c7"
+      },
+      {
+        "path": "usr/lib/firmware/amd/amd_sev_fam17h_model0xh.sbin",
+        "old": "d7278e031e830a71d9d884c2a8ce007ab4ec4e3fe4c75c819d31d27ea53fdf67",
+        "new": "af378d344f5e8d7cba92ed75bd8040332462053343ea76a65709884a33f4600c"
+      },
+      {
+        "path": "usr/lib/firmware/amd/amd_sev_fam19h_modelaxh.sbin",
+        "old": "45fc9bc9af2272ff4a33c77149d729f176049609e4fa97ef8892d1eb4101b019",
+        "new": "3eed46bf48d3975ff5e82d089a1efa6b8075d26f8615e72b906355bc6001b6a2"
+      },
+      {
+        "path": "usr/lib/firmware/amd/amd_sev_fam1ah_model0xh.sbin",
+        "old": "5b4fcc1c377448a315a59785dc9f611999ff021d74e17bb463647d9713438ec3",
+        "new": "9c68b1213cba48c89c969f0973749b8ab5a298c38adbda81e6145593d08c933e"
+      },
+      {
+        "path": "usr/lib/firmware/amd-ucode/microcode_amd_fam19h.bin",
+        "old": "bcc4ea74dede10b2e0750780cf644ec0e3f9cfa240c0527e85a8853106c56af3",
+        "new": "c614d6db8056c5c67a9189b225124127d56990a190305bcb3927d50e132de7dd"
+      }
+    ],
+    "licenses": [
+      {
+        "path": "usr/share/doc/amd64-microcode/LICENSE.amd-sev",
+        "sha256": "7a725b16f9108bd8f8564701759b065843a114869f98c554103dda7e4339e88b",
+        "identical_existing_license": false
+      },
+      {
+        "path": "usr/share/doc/amd64-microcode/LICENSE.amd-ucode",
+        "sha256": "27907ae1d74b94fd6f1159971158ed3199e472f129ea1ff748ea13aded2a59d5",
+        "identical_existing_license": false
+      },
+      {
+        "path": "usr/share/doc/amd64-microcode/LICENSE.amd_pmf",
+        "sha256": "33c0ba2ed43918f2602cfb7274757ff62a6c743082aeeec78ad636ff74200faf",
+        "identical_existing_license": false
+      }
+    ],
+    "hook_sha256": "1adc8097bf2b562d4ed6312d5bc7ff9b3edd59c82948121398ee09b06adb2f26",
+    "existing_hook_api_add_firmware": true,
+    "limitations": "Package/file and hook compatibility only; no physical CPU/BIOS firmware execution or mitigation effectiveness claim.",
+    "copyright": {
+      "old_sha256": "a1deb855a6b6e32b81d2b140f34e2d193b5cdd5f26dd30756d79ef30fc0f2c2d",
+      "new_sha256": "a1deb855a6b6e32b81d2b140f34e2d193b5cdd5f26dd30756d79ef30fc0f2c2d",
+      "identical": true
+    },
+    "license_file_note": "Old rootfs retains the consolidated copyright/license file; separate LICENSE files are additional upstream notices in the newer package, not evidence of a changed consolidated license."
+  },
+  "vm_default": {
+    "qemu": true,
+    "package": "amd64-microcode",
+    "version": "3.20261118.1",
+    "only_package_changed": true,
+    "recorder_pid_unchanged": true,
+    "initrd": "/boot/initrd.img-6.12.122+deb13-amd64",
+    "initrd_sha256": "2d87fb2d62d3708f3774e76bbc38e77072973608193b615a0e0930b860281d67",
+    "early_amd_member_present": false,
+    "amdtee_member_count": 0,
+    "limitations": "No reboot, physical firmware load, BIOS compatibility or effective mitigation claim."
+  },
+  "vm_early_namespace": {
+    "qemu": true,
+    "scope": "actual installed hook in temporary private mount namespace; forced early mode only inside namespace",
+    "early_microcode_members": 6,
+    "early_microcode_sha256": "6a6e7caba2f4399782a43ca9fb00335a2262ecf3c3922385c7fb1315bfb61e18",
+    "amdtee_payloads": [
+      {
+        "file": "773bd96f-b83f-4d52-b12dc529b13d8543.bin",
+        "sha256": "41506e610ced6b49c27f114c2f55cd718588a1ab6c7b4f937d2fefc098a18c9b"
+      },
+      {
+        "file": "f29bb3d9-bd66-5441-afb88acc2b2b60d6.bin",
+        "sha256": "99eb8904260aaefb7126ac207fcdd904640d5d34ed48d529d706e4e36bdc57ee"
+      },
+      {
+        "file": "64ad1cf5-14ea-8947-b6ae89ec7a1b8b94.bin",
+        "sha256": "ffa41c6d58467c4a0f65aaa6b41163e45dcfc2a62b510d49102189e0fe8c9079"
+      }
+    ],
+    "temporary_initrd_sha256": "2754ed1abf378d7d33ae6f1e7dc64fccfce2541356e1d7bbb3d542a84b1828ba",
+    "default_configuration_restored": true,
+    "physical_firmware_execution": false,
+    "limitations": "No reboot, CPU-model/BIOS compatibility or effective mitigation claim."
+  },
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "preserved_completed_recordings": 492,
+  "completed_recordings_after": 497,
+  "recent_segments_after": 9,
+  "warnings": [
+    "Disposable VM lacks zstd; existing initramfs tooling selected gzip for both generated images.",
+    "Physical CPU/BIOS update compatibility and effective mitigations not tested.",
+    "Forky package is maintained Debian testing content; not a trixie-security support claim."
+  ]
+}

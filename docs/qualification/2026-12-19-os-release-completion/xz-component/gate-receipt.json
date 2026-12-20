@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "mode": "actual exact XZ deb and udeb staging plus offline uniqueness/hash/metadata",
+  "output": "liblzma5\t5.8.1-1+deb13u2+plainnvr1\tamd64\tdeb\td03cfa855990ecc2086a6fdf224982d79d22537ebc5228f029ec87b3ea6f021a\t/tmp/pnvr-xz-gates-684vklk4/binary/pool/liblzma5_5.8.1-1+deb13u2+plainnvr1_amd64.deb\nxz-utils\t5.8.1-1+deb13u2+plainnvr1\tamd64\tdeb\t5b241a31cfd50a112f29d1f74f7ac559cf621f7eb832fd5d030f050a46f39b34\t/tmp/pnvr-xz-gates-684vklk4/binary/pool/xz-utils_5.8.1-1+deb13u2+plainnvr1_amd64.deb\nliblzma5-udeb\t5.8.1-1+deb13u2+plainnvr1\tamd64\tudeb\tb475f7e2f3cf839df8209c98fb04c78e3056b887438504f2ab2ccab4e5f72f11\t/tmp/pnvr-xz-gates-684vklk4/binary/pool-udeb/liblzma5-udeb_5.8.1-1+deb13u2+plainnvr1_amd64.udeb\n",
+  "gate_sha256": "4e30f55b1f8b6cc536defec037cc1137c70589cbc89eb37105b6997f83543799",
+  "lock_sha256": "b45dc00594ee3bad7164395754b6ebd258ba2290c5062c7e9f3a092d00ba4672",
+  "tests_sha256": "077986d5a658d0f903dbb194a45b1cb3646f622f28147d0a835efa3ddc10f486"
+}

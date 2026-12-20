@@ -1,0 +1,140 @@
+{
+  "commits": [
+    {
+      "commit": "47754726e9303bdd466d084a99dbb7d18297985b",
+      "url": "https://github.com/tukaani-project/xz/commit/47754726e9303bdd466d084a99dbb7d18297985b.patch",
+      "sha256": "585e0ccf0b6a799960e411211bfe3015252aa0ebd7bc3b7ed9e8337e9969bc37",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "aeaeb79deda7262c82afc88640af992be05414ef",
+      "url": "https://github.com/tukaani-project/xz/commit/aeaeb79deda7262c82afc88640af992be05414ef.patch",
+      "sha256": "87790015e76a40b653ac661289677a20e153c650588ef0fcaeab63ec70fba808",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "2895f1cdbe50020e6ba1ae87b7d2185d5c508430",
+      "url": "https://github.com/tukaani-project/xz/commit/2895f1cdbe50020e6ba1ae87b7d2185d5c508430.patch",
+      "sha256": "448851f4a77aa969a1d9f6f0a2784e2cc00290b62c843a4def102cb34e9572a6",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "e760de811aaf0ddac117a8ef0faa82051b01fd03",
+      "url": "https://github.com/tukaani-project/xz/commit/e760de811aaf0ddac117a8ef0faa82051b01fd03.patch",
+      "sha256": "ece04d31bcf0177b594219687251a1b3c47bce62348627c45c544916f2ef8ff4",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "45a4a72e46f140ab5fd032107992b25bb64004eb",
+      "url": "https://github.com/tukaani-project/xz/commit/45a4a72e46f140ab5fd032107992b25bb64004eb.patch",
+      "sha256": "90fc1e28f01a7d40db604b07d9fd9cd52665a5d686409d210d2438bf9224a1a6",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "556cc1f70f096877e2b61991a482744054c2f8a7",
+      "url": "https://github.com/tukaani-project/xz/commit/556cc1f70f096877e2b61991a482744054c2f8a7.patch",
+      "sha256": "9543a375cc26a293b8114425d62f15b743e03823b93e96b60632b9c2653c5c19",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "279694f381f9f4d81d55d82ada73ed553196f078",
+      "url": "https://github.com/tukaani-project/xz/commit/279694f381f9f4d81d55d82ada73ed553196f078.patch",
+      "sha256": "cbef8610cba839b6d84e999fcfff00df93eb164a7d6de55d9ef04b2d84d3111c",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "61bc5a621ca7db2616970b9d999ddc789d4aa2d9",
+      "url": "https://github.com/tukaani-project/xz/commit/61bc5a621ca7db2616970b9d999ddc789d4aa2d9.patch",
+      "sha256": "fb332a2727feb6c44ec0c285a29b6dd1b5aac89d010a735c651dca5097bb53e0",
+      "files": [
+        "src/liblzma/common/stream_encoder_mt.c"
+      ],
+      "patch_output": "patching file src/liblzma/common/stream_encoder_mt.c\n"
+    },
+    {
+      "commit": "e6a3126546064b6dc45568a24385d08fd36f4ed9",
+      "url": "https://github.com/tukaani-project/xz/commit/e6a3126546064b6dc45568a24385d08fd36f4ed9.patch",
+      "sha256": "a2af08e488d71c452f2bb8248c10e16467dd18d2ddbc425967161ef6d6df0fb8",
+      "files": [
+        "src/liblzma/simple/x86.c"
+      ],
+      "patch_output": "patching file src/liblzma/simple/x86.c\n"
+    },
+    {
+      "commit": "3c3166e6abcc1b2d9a53ef53ea655759fbd2995f",
+      "url": "https://github.com/tukaani-project/xz/commit/3c3166e6abcc1b2d9a53ef53ea655759fbd2995f.patch",
+      "sha256": "7c9b5800d1780baa822b938e4b6c2f8b1f61bbc0b763a1647895b16b363d5dfa",
+      "files": [
+        "src/liblzma/simple/x86.c"
+      ],
+      "patch_output": "patching file src/liblzma/simple/x86.c\n"
+    },
+    {
+      "commit": "08c80fba1abd89a463e01a444683cfc1011ec054",
+      "url": "https://github.com/tukaani-project/xz/commit/08c80fba1abd89a463e01a444683cfc1011ec054.patch",
+      "sha256": "35dd60949c49a4622da4b00042049c497a609c12d3037a721935aa7a782bae26",
+      "files": [
+        "src/liblzma/simple/x86.c"
+      ],
+      "patch_output": "patching file src/liblzma/simple/x86.c\n"
+    },
+    {
+      "commit": "bacd4676214c80d79fa4e53bc0057c82350ae811",
+      "url": "https://github.com/tukaani-project/xz/commit/bacd4676214c80d79fa4e53bc0057c82350ae811.patch",
+      "sha256": "eb7678c7f55005bbcfe4f80639195a2a3ee1ab2a0d15c0a0e286c93b47bf89b5",
+      "files": [
+        "src/liblzma/lz/lz_encoder.h",
+        "src/liblzma/lzma/lzma2_encoder.c"
+      ],
+      "patch_output": "patching file src/liblzma/lz/lz_encoder.h\npatching file src/liblzma/lzma/lzma2_encoder.c\n"
+    }
+  ],
+  "postimages": [
+    {
+      "file": "src/liblzma/common/stream_encoder_mt.c",
+      "base_sha256": "69936e648b9c29aa808ff5fe2a78c6e79456e3bdf3c8ee8c404afa86bb130e90",
+      "patched_sha256": "69fc0fe8b2d5c166e024a89375692cf88e88371ba1614bbaab65a2224548a20a",
+      "matches_authenticated_585_source": true
+    },
+    {
+      "file": "src/liblzma/lz/lz_encoder.h",
+      "base_sha256": "c7cfbf52e688dc374a3e1b829bb345cd877dbd47154a9512eadb7e9ce46fe141",
+      "patched_sha256": "ae7552d7a3812bcf3a0c8589ab0fbdfbd82389fe65ab4c509a54cf28483e27df",
+      "matches_authenticated_585_source": true
+    },
+    {
+      "file": "src/liblzma/lzma/lzma2_encoder.c",
+      "base_sha256": "8b8cd0564d42e975270714e6e232fb749f3b98f90d06c8304fdd33e89e9d4bd4",
+      "patched_sha256": "fa5ab7e7774f56149b910253ba402dc29d2c6a82c81f14210b9b417978e30987",
+      "matches_authenticated_585_source": true
+    },
+    {
+      "file": "src/liblzma/simple/x86.c",
+      "base_sha256": "33e0c088ed9d07a2dd2f96712e7cfb9bfd091a9a287abded369d61eb469bb157",
+      "patched_sha256": "51a90ed5fcf57823cd4bfd7fd3fd15cfccf8a5dc81e7c5645aba1b6d7255c074",
+      "matches_authenticated_585_source": true
+    }
+  ],
+  "patch_sha256": "09027dc535cafd7524771c6d00165f0b2a1ecb057e5fb430c8f9e352fa5ffb78"
+}

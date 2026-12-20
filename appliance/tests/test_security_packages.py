@@ -105,5 +105,38 @@ class OfflineSecurityPackages(unittest.TestCase):
         self.assertIn('Invalid or duplicate security pin', self.verify(False).stderr)
 
 
+@unittest.skipUnless(shutil.which('sh'), 'Requires shell')
+class InstallerLzmaPin(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='plainnvr-initrd-lzma-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        lock = SCRIPT.with_suffix('.lock')
+        self.row = next(line for line in lock.read_text().splitlines()
+                        if line.startswith('liblzma5-udeb '))
+        self.version = self.row.split()[1]
+        self.lock = self.root / 'lock'
+        self.lock.write_text(self.row + '\n')
+        self.status = self.root / 'status'
+
+    def verify_profiles(self, content, success):
+        self.status.write_text(content)
+        for profile in ('text', 'gtk'):
+            with self.subTest(profile=profile):
+                result = subprocess.run(['sh', str(SCRIPT), str(self.lock),
+                                         'initrd-status', str(self.status), profile],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+
+    def test_exact_lzma_pin_is_required_in_both_profiles(self):
+        self.verify_profiles(f'Package: liblzma5-udeb\nVersion: {self.version}\n\n', True)
+
+    def test_missing_lzma_is_rejected_in_both_profiles(self):
+        self.verify_profiles('Package: unrelated\nVersion: 1\n\n', False)
+
+    def test_old_lzma_is_rejected_in_both_profiles(self):
+        self.verify_profiles('Package: liblzma5-udeb\nVersion: 5.8.1-1+deb13u2\n\n', False)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,14 @@
+{
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "old_completed_count": 525,
+  "after_completed_count": 531,
+  "recent_segments": 13,
+  "note": "Public summary omits all configuration and database-table fingerprints; exact private snapshots retained separately."
+}

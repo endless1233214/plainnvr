@@ -1,0 +1,50 @@
+[
+  {
+    "file": "xz-utils_5.8.1-1+deb13u2.dsc",
+    "sha256": "f02574465dcb7da3d5b7bdfc20ea350248c3371b0df36bb005152af80d61cdfc",
+    "size": 2562,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.1-1+deb13u2.dsc"
+  },
+  {
+    "file": "xz-utils_5.8.1.orig.tar.xz",
+    "sha256": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e",
+    "size": 1461872,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.1.orig.tar.xz"
+  },
+  {
+    "file": "xz-utils_5.8.1.orig.tar.xz.asc",
+    "sha256": "4138f4ceca1aa7fd2085fb15a23f6d495d27bca6d3c49c429a8520ea622c27ae",
+    "size": 833,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.1.orig.tar.xz.asc"
+  },
+  {
+    "file": "xz-utils_5.8.1-1+deb13u2.debian.tar.xz",
+    "sha256": "7dfcff43a8035561c4860a4893f7cf9de5e977e79a90aee4d101053e21912cb0",
+    "size": 28044,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.1-1+deb13u2.debian.tar.xz"
+  },
+  {
+    "file": "xz-utils_5.8.5-1.dsc",
+    "sha256": "906c5a23dedc8affc7ffa3a6fad827d3a7820ab18ccbfae6ed116cc5684fa8e0",
+    "size": 2549,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5-1.dsc"
+  },
+  {
+    "file": "xz-utils_5.8.5.orig.tar.xz",
+    "sha256": "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2",
+    "size": 1677716,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5.orig.tar.xz"
+  },
+  {
+    "file": "xz-utils_5.8.5.orig.tar.xz.asc",
+    "sha256": "f4090094e0c53111f13559044b724ea2d326aa60331518139bf1e6821caa09e4",
+    "size": 877,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5.orig.tar.xz.asc"
+  },
+  {
+    "file": "xz-utils_5.8.5-1.debian.tar.xz",
+    "sha256": "076daaf604a60b14bd7e1cd424ab326249d00eac46dae1798e0548ed50defccc",
+    "size": 26692,
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5-1.debian.tar.xz"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "python": "3.13.5",
+  "installed_liblzma_sha256": "01040f94d8f0fb2a07ccf21fa37e2de6211c99ffb9e57fa6ec75c5eb5beeb11c",
+  "ordinary_python_checks": [
+    "python-format-1",
+    "python-format-2",
+    "python-raw-lzma2",
+    "python-ordinary-native-bcj",
+    "python-cli-bidirectional"
+  ],
+  "runtime_api": "pass",
+  "udeb_api": "pass",
+  "installer_kmod_version_only": "pass",
+  "only_two_packages_changed": true,
+  "unrelated_runtime_hashes_unchanged": true
+}
