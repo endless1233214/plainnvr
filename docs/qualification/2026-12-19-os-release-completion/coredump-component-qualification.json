@@ -1,0 +1,335 @@
+{
+  "status": "Offline source implementation and ordinary disposable VM component qualification passed; successor integration/slot qualification pending",
+  "package_intake": {
+    "retrieved_utc": "2026-12-20T11:36:03.076605+00:00",
+    "repository": "https://deb.debian.org/debian/dists/trixie/",
+    "source": "existing authenticated APT metadata from isolated ZFS builder; no source-list/package installation changes",
+    "signature_exit": 0,
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+    "packages_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+    "packages_size": 56634892,
+    "package": {
+      "Package": "systemd-coredump",
+      "Source": "systemd",
+      "Version": "257.13-1~deb13u1",
+      "Installed-Size": "262",
+      "Maintainer": "Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>",
+      "Architecture": "amd64",
+      "Replaces": "core-dump-handler",
+      "Provides": "core-dump-handler",
+      "Depends": "libc6 (>= 2.36), libsystemd-shared (= 257.13-1~deb13u1), systemd",
+      "Conflicts": "core-dump-handler",
+      "Description": "tools for storing and retrieving coredumps",
+      "Multi-Arch": "foreign",
+      "Homepage": "https://systemd.io",
+      "Description-md5": "149b22bdf2366b7d731957d1b710e54f",
+      "Section": "admin",
+      "Priority": "optional",
+      "Filename": "pool/main/s/systemd/systemd-coredump_257.13-1~deb13u1_amd64.deb",
+      "Size": "118280",
+      "MD5sum": "a7d06e34955bfe4a33c8c5d19fe4a03e",
+      "SHA256": "37cbea4723c82a9a23f9984ed09319d0ace48eee8e8bde4b9c556d91c1cfaed6"
+    },
+    "package_sha256": "37cbea4723c82a9a23f9984ed09319d0ace48eee8e8bde4b9c556d91c1cfaed6",
+    "matching_existing_runtime": "systemd and libsystemd-shared257.13-1~deb13u1 already installed in frozenR26",
+    "scope": "Downloaded and extracted only; no postinst, sysctl, service or candidate change."
+  },
+  "authenticated_systemd_defaults": {
+    "package": {
+      "Package": "systemd",
+      "Version": "257.13-1~deb13u1",
+      "Installed-Size": "9944",
+      "Maintainer": "Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>",
+      "Architecture": "amd64",
+      "Provides": "systemd-sysusers (= 257.13-1~deb13u1), systemd-tmpfiles (= 257.13-1~deb13u1)",
+      "Depends": "libacl1 (>= 2.2.23), libapparmor1 (>= 2.13), libc6 (>= 2.41), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.3.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0), libsystemd0 (= 257.13-1~deb13u1), mount",
+      "Pre-Depends": "libc6 (>= 2.38), libsystemd-shared (= 257.13-1~deb13u1)",
+      "Recommends": "default-dbus-system-bus | dbus-system-bus, linux-sysctl-defaults, systemd-timesyncd | time-daemon, systemd-cryptsetup",
+      "Suggests": "systemd-container, systemd-homed, systemd-userdbd, systemd-boot, systemd-resolved, systemd-repart, libtss2-tcti-device0, polkitd",
+      "Conflicts": "consolekit, libpam-ck-connector, opensysusers (<< 0.7.3-4.1~), systemd-shim",
+      "Breaks": "dracut-core (<< 102-2~), less (<< 563), sicherboot (<< 0.1.6)",
+      "Description": "system and service manager",
+      "Multi-Arch": "foreign",
+      "Homepage": "https://systemd.io",
+      "Description-md5": "2728f00e9cb47f195aa39097a3afbc42",
+      "Tag": "admin::boot, implemented-in::c, interface::daemon, role::program,",
+      "Section": "admin",
+      "Priority": "important",
+      "Filename": "pool/main/s/systemd/systemd_257.13-1~deb13u1_amd64.deb",
+      "Size": "3093632",
+      "MD5sum": "ac7a446ab9400f597a25d1157c61d333",
+      "SHA256": "ee81302a1d5b7434762b6e784a572854d4b6cf6235e33e2d104ad4e1cae71ab4"
+    },
+    "authenticated_packages_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+    "same_inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "files": [
+      {
+        "file": "etc/security/limits.d/10-coredump-debian.conf",
+        "sha256": "f4ac5b01865241e90f26cfb4e483b04ff80eb231d3b9fe8ad7057b498dd8f58e",
+        "matches_frozen_file": true,
+        "content": "*               soft    core            0\nroot            soft    core            0\n*               hard    core            infinity\nroot            hard    core            infinity\n"
+      },
+      {
+        "file": "usr/lib/systemd/system.conf.d/10-coredump-debian.conf",
+        "sha256": "0600cca2c44aaca9b295d260bc15be83dbb3eada10110b6882fee2645294f4f0",
+        "matches_frozen_file": true,
+        "content": "[Manager]\nDefaultLimitCORE=0:infinity\n"
+      },
+      {
+        "file": "usr/lib/systemd/user.conf.d/10-coredump-debian.conf",
+        "sha256": "0600cca2c44aaca9b295d260bc15be83dbb3eada10110b6882fee2645294f4f0",
+        "matches_frozen_file": true,
+        "content": "[Manager]\nDefaultLimitCORE=0:infinity\n"
+      },
+      {
+        "file": "usr/lib/sysctl.d/10-coredump-debian.conf",
+        "sha256": "3d5c444546b233789f329861de2561afa8cd58340ef70aa81ca0ccbbd5a55068",
+        "matches_frozen_file": true,
+        "content": "kernel.core_pattern=core\n"
+      }
+    ],
+    "scope": "Exact unchanged Debian baseline defaults, no owner exception inferred and no installation."
+  },
+  "dependency_simulation": {
+    "command": [
+      "apt-get",
+      "-s",
+      "--no-remove",
+      "--no-install-recommends",
+      "-o",
+      "Dir::State::status=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/status",
+      "-o",
+      "Dir::State::lists=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/lists",
+      "-o",
+      "Dir::Etc::sourcelist=/dev/null",
+      "-o",
+      "Dir::Etc::sourceparts=-",
+      "-o",
+      "Dir::Etc::preferences=/dev/null",
+      "-o",
+      "Dir::Etc::preferencesparts=-",
+      "-o",
+      "Dir::Cache::pkgcache=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/pkgcache.bin",
+      "-o",
+      "Dir::Cache::srcpkgcache=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/srcpkgcache.bin",
+      "-o",
+      "Dir::Cache::archives=/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/simulation/archives",
+      "-o",
+      "Debug::NoLocking=1",
+      "install",
+      "/mnt/d/PlainNVR-024-release-completion-2026-12-19/coredump-review/systemd-coredump_257.13-1~deb13u1_amd64.deb"
+    ],
+    "exit_code": 0,
+    "changes": [
+      "Inst systemd-coredump (257.13-1~deb13u1 local-deb [amd64])"
+    ],
+    "status_sha256": "c871abfd1792d21c418e4733e59ad909d3c85d26789a66f1ef4ca657f3052162",
+    "log_sha256": "0c6f376986d552360d6dcf85669201dc1eda2b588a7377585b2c65a4ca2d5500",
+    "scope": "Local authenticated .deb dependency simulation against copied frozen dpkg status; no repositories, package installs or active apt configuration changes."
+  },
+  "stage": {
+    "qemu": true,
+    "active_runtime_unmodified": true,
+    "systemd_version": "systemd 257 (257.13-1~deb13u1)",
+    "original_manager_hard_core_limit": "infinity",
+    "original_manager_soft_core_limit": 0,
+    "original_manager_limits_sha256": "67a32e5dd8db045edd9216740c2ef6ac4160db63d726bb8f9c2d37fb18d2debc",
+    "unit_validation_exit": 0,
+    "man_page_reader_validation_disabled": "Minimal staging root has no man reader; actual packaged manuals preserved. Unit/dependency validation passed.",
+    "policy_check_passed": true,
+    "preserved_vendor_file": true
+  },
+  "ordinary_fixture": {
+    "qemu": true,
+    "ordinary_unprivileged_fixture": true,
+    "credential_transitions": false,
+    "service_result": "core-dump",
+    "collector_record_found": true,
+    "collector_uid": "65534",
+    "core_path_in_protected_directory": true,
+    "core_uid": 0,
+    "core_gid": 0,
+    "core_mode": "0o640",
+    "core_bytes": 590785,
+    "core_sha256": "e4102a43b719157a7c7c90fc49abc4471c1adbf7d25015b90fb0fc0096a591b4",
+    "core_xattr_names": [
+      "user.coredump.pid",
+      "user.coredump.uid",
+      "user.coredump.exe",
+      "user.coredump.gid",
+      "user.coredump.comm",
+      "user.coredump.rlimit",
+      "user.coredump.signal",
+      "user.coredump.hostname",
+      "user.coredump.timestamp"
+    ],
+    "coredumpctl_info_exit": 0,
+    "manager_soft_core_limit_bytes": 67108864,
+    "manager_hard_core_limit": "infinity",
+    "suid_dumpable": "0",
+    "limitations": "No privilege/credential reproduction, load stress, root-slot transition or general hard-limit guarantee. No real application core was generated.",
+    "synthetic_raw_core_removed": true,
+    "only_collector_package_added": true,
+    "package_reconfigure_passed": true,
+    "recorder_pid_unchanged": true,
+    "preservation": {
+      "configuration": true,
+      "camera_settings_users": true,
+      "schema": true,
+      "completed_recordings": true,
+      "integrity": true,
+      "new_segments": true
+    }
+  },
+  "installed_policy": {
+    "managed_files": [
+      {
+        "path": "/usr/lib/sysctl.d/50-coredump.conf",
+        "sha256": "ce80fb502fe5940194649b33639fed7225b6ef62841ae9e7b9e1231fd3ac64c7",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/usr/lib/systemd/coredump.conf.d/30-plainnvr.conf",
+        "sha256": "8f33a3aa180a8879e8ff965aa337ad68d7c7d06637136bdf32d61337cfe789c9",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/usr/lib/systemd/system/systemd-coredump@.service.d/30-plainnvr.conf",
+        "sha256": "41c97fc3e10887904158ad4338d583131590a3b15ac5e8616b618623c731525d",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/usr/lib/systemd/system/systemd-coredump.socket.d/30-plainnvr.conf",
+        "sha256": "6a7f8d48057cc01679c0c9db3c733cd937bc09cc694d1d67cda14e28e3dd118c",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/usr/lib/systemd/system/plainnvr-coredump.slice",
+        "sha256": "4741a580d37a7b1f6f3400a575239814d5b0b59630394728715a305977344413",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/usr/lib/systemd/system.conf.d/30-plainnvr-coredump.conf",
+        "sha256": "a044db1fb342f761858413be7672bc90684658296a57077739cf83ad4e9082b8",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/usr/lib/systemd/user.conf.d/30-plainnvr-coredump.conf",
+        "sha256": "a044db1fb342f761858413be7672bc90684658296a57077739cf83ad4e9082b8",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      },
+      {
+        "path": "/etc/security/limits.d/30-plainnvr-coredump.conf",
+        "sha256": "0cdfe27d089ec992ed88ece18d0999a41280747716d2ddbe299b86d9f47533ed",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0644"
+      }
+    ],
+    "metadata_and_preserved_vendor_exact": true,
+    "conflict_check_passed_after_install_and_reconfigure": true,
+    "suid_dumpable_zero": true,
+    "remaining": [
+      "No successor root/ISO/RAUC integration or slot transition",
+      "No simultaneous-crash or load-stress test",
+      "No security or credential-transition reproduction"
+    ]
+  },
+  "preservation_summary": {
+    "completed_recordings_before": 662,
+    "completed_recordings_after": 664,
+    "checks": {
+      "configuration": true,
+      "camera_settings_users": true,
+      "schema": true,
+      "completed_recordings": true,
+      "integrity": true,
+      "new_segments": true
+    }
+  },
+  "offline_regressions": {
+    "exit_code": 0,
+    "tests": 15,
+    "log_sha256": "1067c8ca0ca49edafc5c5e2f37ec3f5d5770df0f891bcbe6da32dd0347ade32b"
+  },
+  "source_files": [
+    {
+      "path": "appliance/debian/prepare-coredump.py",
+      "sha256": "cc2bca23a3f343664f3036d67db768c2172ce91660f0d98a805d33a52528990e"
+    },
+    {
+      "path": "appliance/tests/test_coredump_policy.py",
+      "sha256": "2e2f37059b1062e7ccf64d782d051b04551828cf18d0268b2ac680c73aca84b1"
+    },
+    {
+      "path": "appliance/coredump/30-plainnvr-core-limits.conf",
+      "sha256": "a044db1fb342f761858413be7672bc90684658296a57077739cf83ad4e9082b8"
+    },
+    {
+      "path": "appliance/coredump/30-plainnvr-core-pam-limits.conf",
+      "sha256": "0cdfe27d089ec992ed88ece18d0999a41280747716d2ddbe299b86d9f47533ed"
+    },
+    {
+      "path": "appliance/coredump/30-plainnvr-coredump-service.conf",
+      "sha256": "41c97fc3e10887904158ad4338d583131590a3b15ac5e8616b618623c731525d"
+    },
+    {
+      "path": "appliance/coredump/30-plainnvr-coredump-socket.conf",
+      "sha256": "6a7f8d48057cc01679c0c9db3c733cd937bc09cc694d1d67cda14e28e3dd118c"
+    },
+    {
+      "path": "appliance/coredump/30-plainnvr-coredump.conf",
+      "sha256": "8f33a3aa180a8879e8ff965aa337ad68d7c7d06637136bdf32d61337cfe789c9"
+    },
+    {
+      "path": "appliance/coredump/50-coredump.conf",
+      "sha256": "ce80fb502fe5940194649b33639fed7225b6ef62841ae9e7b9e1231fd3ac64c7"
+    },
+    {
+      "path": "appliance/coredump/plainnvr-coredump.slice",
+      "sha256": "4741a580d37a7b1f6f3400a575239814d5b0b59630394728715a305977344413"
+    }
+  ],
+  "receipt_hashes": {
+    "existing-pam-policy.txt": "b363f5ef27f43844dd618c2fea184cbefd0e892060832bbb48225c7364bcc222",
+    "fixture-unit-result.txt": "0be1cb8430eefdca24097bb25d221afe5b3ae68f9934f738717a67621daf0ac4",
+    "manager-core-limits-after.txt": "238b9fe06ea70a917276037a29abae6b0a3a9ecb08cfbd84bd5a18a861b88656",
+    "manager-core-limits-before.txt": "67a32e5dd8db045edd9216740c2ef6ac4160db63d726bb8f9c2d37fb18d2debc",
+    "package-install.txt": "8f6547f1d532e4e8b0a7f8a881a039822fbd1612a5b77b6e9766fde54885f8d0",
+    "package-reconfigure.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packages-after.txt": "6336f883e6e9e96402e9fc1dd4da95f56ffe9c3b022b2e93d97ea9635a91ec77",
+    "packages-before.txt": "acf652b798758a4ff7a24251fe5c19e70c4441ec944d4cd6d449e9b99673e68e",
+    "recorder-pid-before.txt": "8ca161c2e223d3044aef6f61a7fcbac1c0eaf241825824c18f4ca9b41aedcbd8",
+    "remote-directory.txt": "ea9a8ace78526fef2a5b5d72b10719a29934e014a05dcd6854eaac3b66bb4f98",
+    "slice-controls.txt": "574276662b28452436b0858e6ea8fd8a6303bcd277e5165082c5540b3f84c302",
+    "socket-controls.txt": "49d05f8ad4f4df2e0f61c4c3c6ab90fafba48ee86e905ad18f465041afbdf64e",
+    "synthetic-coredump-info.txt": "9d31512caade4ec4bf0fe6204c9b851d6abc0a7d7e1189f92c0849606aae8fb3",
+    "synthetic-process.txt": "4d8985228e43617ff0e4bdc32c8de640a3d25b4a21b17529bb377cfc6d517300",
+    "systemd-version.txt": "cb89b28d46275410925e53dbd5c8e73cd004ee8c9bee793e9806b4d0aa8b4466",
+    "unit-validation-man-reader-unavailable.txt": "dec95704adf2d4f163f7e02807c2e4fa9d98a3e9927fde0efb9d36bbdff63943",
+    "unit-validation.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limitations": [
+    "No new OS artifact built or frozen artifact changed",
+    "No actual credential-transition/vulnerability test, stress load or production operation",
+    "Per-file atomic replacement and idempotent staging; not an all-files filesystem transaction",
+    "CVE-2021-3864 underlying kernel behavior is not claimed fixed; candidate mitigation requires exact successor binding",
+    "No build-hook/security-lock integration yet; no official signing or risk acceptance",
+    "Raw synthetic core removed. Private baseline configuration/login hashes retained outside repository and omitted here."
+  ]
+}

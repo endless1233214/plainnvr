@@ -12,6 +12,7 @@ if [ "$#" != 4 ]; then
   exit 1
 fi
 root=$(realpath -e "$1")
+python3 "$script_dir/../debian/check-no-cores.py" "$root"
 cert=$(realpath -e "$2")
 key=$(realpath -e "$3")
 out=$(realpath -m "$4")
@@ -57,6 +58,7 @@ tar --numeric-owner --acls --xattrs --one-file-system -C "$root" \
   --exclude='./tmp/*' --exclude='./var/tmp/*' --exclude='./persist/*' \
   --exclude='./var/lib/plainnvr/*' --exclude='./var/lib/plainnvr-setup/*' \
   --exclude='./var/lib/plainnvr-control/*' --exclude='./var/log/*' \
+  --exclude='./var/lib/systemd/coredump/*' \
   --exclude='./var/cache/apt/archives/*' --exclude='./var/lib/apt/lists/*' \
   -czf "$out/content/rootfs.tar.gz" .
 tar -xOzf "$out/content/rootfs.tar.gz" ./var/lib/dpkg/status > "$out/security-inventory/status"
@@ -66,6 +68,10 @@ sh "$security/security-packages.sh" "$security/security-packages.lock" root "$ou
 sh "$security/security-packages.sh" "$security/chromium-security.lock" root "$out/security-inventory" > "$out/security-inventory/rauc-chromium-packages.txt"
 sh "$security/check-kernel-packages.sh" "$out/security-inventory" > "$out/security-inventory/rauc-kernel-packages.txt"
 tar -tzf "$out/content/rootfs.tar.gz" > "$out/security-inventory/rauc-rootfs-members.txt"
+if grep -E '^\./var/lib/systemd/coredump/.+' "$out/security-inventory/rauc-rootfs-members.txt"; then
+  echo 'Collected diagnostics found in RAUC payload.' >&2
+  exit 1
+fi
 . "$security/kernel-lock.conf"
 grep -Fx "./boot/vmlinuz-$kernel_abi" "$out/security-inventory/rauc-rootfs-members.txt"
 cat > "$out/content/manifest.raucm" <<EOF

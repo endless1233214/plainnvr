@@ -1,0 +1,209 @@
+[
+  {
+    "commit": "fd1972099f28636b5deea200022b528f3a0bd523",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/fd1972099f28636b5deea200022b528f3a0bd523.patch",
+    "download_sha256": "fe8f557af63f2b9516a01beab97cf255685547745b450fc26380f4cf4cdc95e3",
+    "production_sha256": "8a62a9afdda7ee90cd495c65ff3be3d39f0f66164b67f674da3d4aec5eb7308d",
+    "paths": [
+      "networking/udhcp/dhcpc.c"
+    ],
+    "applies": true,
+    "output": "checking file networking/udhcp/dhcpc.c\n"
+  },
+  {
+    "commit": "56e9d36bb64fe508b4d5b9fb01f02bdee6dba792",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/56e9d36bb64fe508b4d5b9fb01f02bdee6dba792.patch",
+    "download_sha256": "986959c6eef87ad584b01053723fc171d7efb52930742604f33ff99e1a4c50fb",
+    "production_sha256": "3d8f953df6a25152bcbe231482136e2a566cdb3cf252e8eea4cb8069f941e7fd",
+    "paths": [
+      "networking/udhcp/d6_dhcpc.c",
+      "networking/udhcp/dhcpc.c"
+    ],
+    "applies": true,
+    "output": "checking file networking/udhcp/d6_dhcpc.c\nHunk #1 succeeded at 920 (offset -49 lines).\nHunk #2 succeeded at 929 (offset -49 lines).\nchecking file networking/udhcp/dhcpc.c\n"
+  },
+  {
+    "commit": "30bfacdf6a0f8873d7989926b993501a0d1dc7b6",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/30bfacdf6a0f8873d7989926b993501a0d1dc7b6.patch",
+    "download_sha256": "f1cf0fb246294b3e0e32115e25c15760adc8a4b6606b55f60d2ba13b7260511e",
+    "production_sha256": "b734c6177668c06a7a44d211c9e66cd6120aac83c2e13b32d69a3858f897b88c",
+    "paths": [
+      "networking/udhcp/d6_common.h",
+      "networking/udhcp/d6_dhcpc.c"
+    ],
+    "applies": false,
+    "output": "checking file networking/udhcp/d6_common.h\nchecking file networking/udhcp/d6_dhcpc.c\nHunk #1 succeeded at 511 (offset -21 lines).\nHunk #2 succeeded at 542 (offset -21 lines).\nHunk #3 succeeded at 614 (offset -21 lines).\nHunk #4 succeeded at 746 (offset -46 lines).\nHunk #5 succeeded at 788 (offset -46 lines).\nHunk #6 succeeded at 816 (offset -46 lines).\nHunk #7 FAILED at 921.\nHunk #8 FAILED at 940.\n2 out of 8 hunks FAILED\n"
+  },
+  {
+    "commit": "41d60c3429ca1dd533ad141cc512a51a926bfe61",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/41d60c3429ca1dd533ad141cc512a51a926bfe61.patch",
+    "download_sha256": "4eb8d8cefcecc56d376d634ac05ba82a275fd7e0143d80405abf3eaf2f9fff75",
+    "production_sha256": "4136babc180a69574a30b66b90a4b5911e1b278fbea494c4103616cf0cf46060",
+    "paths": [
+      "networking/udhcp/d6_common.h",
+      "networking/udhcp/d6_dhcpc.c",
+      "networking/udhcp/d6_packet.c"
+    ],
+    "applies": false,
+    "output": "checking file networking/udhcp/d6_common.h\nHunk #1 succeeded at 172 (offset -1 lines).\nchecking file networking/udhcp/d6_dhcpc.c\nHunk #1 succeeded at 1193 (offset -91 lines).\nHunk #2 succeeded at 1243 (offset -91 lines).\nHunk #3 succeeded at 1578 (offset -93 lines).\nHunk #4 FAILED at 1828.\nHunk #5 FAILED at 1880.\n2 out of 5 hunks FAILED\nchecking file networking/udhcp/d6_packet.c\n"
+  },
+  {
+    "commit": "0eba9072d84be88c91b62da5e443529bf31e0613",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/0eba9072d84be88c91b62da5e443529bf31e0613.patch",
+    "download_sha256": "7e3478068d1c1a6ccb2478b60c43cf3fd0715ad7b775d6fd53026c0c18cca90a",
+    "production_sha256": "973d56e951348462da5b021df6878b6ac3a4e149e702857ab06e867debe3ca93",
+    "paths": [
+      "networking/udhcp/d6_dhcpc.c"
+    ],
+    "applies": false,
+    "output": "checking file networking/udhcp/d6_dhcpc.c\nHunk #1 FAILED at 1284.\nHunk #2 FAILED at 1334.\nHunk #3 FAILED at 1828.\nHunk #4 FAILED at 1881.\n4 out of 4 hunks FAILED\n"
+  },
+  {
+    "commit": "c2dec52d37380d27d89827cf01a770f6b3b04e3a",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/c2dec52d37380d27d89827cf01a770f6b3b04e3a.patch",
+    "download_sha256": "83c56a1b00dd97946429fabe54c33eead3336fc2cc76645c057f6e1e38f0f501",
+    "production_sha256": "8aa915c91bbcdd6846764f987a419ac181b11653c21e5be2e008d2cd60b45ba0",
+    "paths": [
+      "libpwdgrp/pwd_grp.c"
+    ],
+    "applies": true,
+    "output": "checking file libpwdgrp/pwd_grp.c\n"
+  },
+  {
+    "commit": "e2c5cc04206008acc82d28dac4fcb1963e8f0acf",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/e2c5cc04206008acc82d28dac4fcb1963e8f0acf.patch",
+    "download_sha256": "9aee9b0a36e5d8bbfcda4b301835a2a45ef52d9acbc5849bfe5781f86b315619",
+    "production_sha256": "f74dd4f2dd8bc5aac36182adf1da68c17e757867ce8e6c1707b35595a129d0f0",
+    "paths": [
+      "archival/dpkg.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/dpkg.c\n"
+  },
+  {
+    "commit": "43a9d7d31560ad4e9d6a341207b1aa191cb9b0db",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/43a9d7d31560ad4e9d6a341207b1aa191cb9b0db.patch",
+    "download_sha256": "9b30b167aea2d1da0c192e42f277acf78245ed289d12a8fe8fa5f72b730c13ad",
+    "production_sha256": "af64184fb5723cb95090a29bd006edbbc2df81e416d05830c9a097e2870ead13",
+    "paths": [
+      "archival/dpkg.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/dpkg.c\n"
+  },
+  {
+    "commit": "f5a4a02a157e250d28976e2ba4ea61a2fa7eb51f",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/f5a4a02a157e250d28976e2ba4ea61a2fa7eb51f.patch",
+    "download_sha256": "d659badb86e309d22825b99446aa215d951e8a9b24a1d60e25ed0ec08b21e1b9",
+    "production_sha256": "19d05773fdf035f77f2e5219812158e61932128639a823bc4faa172417cdfc54",
+    "paths": [
+      "archival/dpkg.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/dpkg.c\n"
+  },
+  {
+    "commit": "7c611860df44c2e214579548795cf0c073936d2d",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/7c611860df44c2e214579548795cf0c073936d2d.patch",
+    "download_sha256": "d6756cb93f147fff2564c2f162a1d64d71e0603287a249ad115af51aac1b2772",
+    "production_sha256": "91b9c39e4e1668e3885e9afcb5056a44ec79cd6eee1cb4e2d05f23a92f161d6f",
+    "paths": [
+      "archival/dpkg.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/dpkg.c\n"
+  },
+  {
+    "commit": "21f9c36676634787d60a32dc09a1f1520f93124b",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/21f9c36676634787d60a32dc09a1f1520f93124b.patch",
+    "download_sha256": "08b0c75765998fa88e7c8ea7004f8f6a43ab238e9b650dc7f968b4db8ba7757d",
+    "production_sha256": "9f0f8e42c038e4250718ea3fe86c5035ccb2b5b954f3e472134f07ea01a51cb5",
+    "paths": [
+      "archival/dpkg.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/dpkg.c\n"
+  },
+  {
+    "commit": "d5cc94063b2bb5b54fe1021e54600cbcbce6a350",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/d5cc94063b2bb5b54fe1021e54600cbcbce6a350.patch",
+    "download_sha256": "c5b4a3239f4c4cd7debc7a6f8449c02ac972e8d3fefd1a68ddd3880dc0080d06",
+    "production_sha256": "9f4146325207b9a505fdbe0cb23ba27ea3436fdad72dcd030079c9d75668b5a2",
+    "paths": [
+      "archival/dpkg.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/dpkg.c\nHunk #1 succeeded at 532 (offset -2 lines).\nHunk #2 succeeded at 805 (offset -4 lines).\nHunk #3 succeeded at 814 (offset -4 lines).\nHunk #4 succeeded at 864 (offset -4 lines).\nHunk #5 succeeded at 874 (offset -4 lines).\nHunk #6 succeeded at 891 (offset -4 lines).\n"
+  },
+  {
+    "commit": "5da20102b5db249c76edddd2cf608394a1ad34dc",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/5da20102b5db249c76edddd2cf608394a1ad34dc.patch",
+    "download_sha256": "86785220d09581bba0c231f8fc09a27f8eb8c9eb47e33554c84c677a1ad775af",
+    "production_sha256": "b79158770d974a57b9cc86f2b9dac4d80fc88b8acafe130c1501d44a4e1f0d92",
+    "paths": [
+      "archival/libarchive/unsafe_prefix.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/libarchive/unsafe_prefix.c\n"
+  },
+  {
+    "commit": "382008b3f07d78e3abbc50d00bb857622dbbfac6",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/382008b3f07d78e3abbc50d00bb857622dbbfac6.patch",
+    "download_sha256": "aca284928b17287490ff7d3e4e793b88efa1f397a55c4f6ee7d623f48f5bfaab",
+    "production_sha256": "a27b51db384f1b03ad7f187400555122750ec34125ac8b848622ec96c01ed083",
+    "paths": [
+      "archival/libarchive/unsafe_symlink_target.c"
+    ],
+    "applies": true,
+    "output": "checking file archival/libarchive/unsafe_symlink_target.c\n"
+  },
+  {
+    "commit": "9073c1d15c9953c6f1e39145815fc5dccfa6081c",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/9073c1d15c9953c6f1e39145815fc5dccfa6081c.patch",
+    "download_sha256": "b23833ac1dc5d31b2783ef20274a9ec0d1d8cb416bacb11e78594ca8ddc2dff7",
+    "production_sha256": "aab23cb3f1e6c1a170d7d6dc6e2ffb44412807f70855aac0c020d00093cfa960",
+    "paths": [
+      "util-linux/volume_id/romfs.c",
+      "util-linux/volume_id/util.c"
+    ],
+    "applies": true,
+    "output": "checking file util-linux/volume_id/romfs.c\nchecking file util-linux/volume_id/util.c\n"
+  },
+  {
+    "commit": "f783338e5eabe206c9803b5f55a9769358bdf372",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/f783338e5eabe206c9803b5f55a9769358bdf372.patch",
+    "download_sha256": "c2fbe6d0baa17ea321015abb3263a9c508e7d5f7fe1e217438cf76a68cb16de8",
+    "production_sha256": "a51061b57a10d031b016e60d87c8930697d19edd7560353d8ce41c0871333e54",
+    "paths": [
+      "util-linux/volume_id/hfs.c",
+      "util-linux/volume_id/util.c",
+      "util-linux/volume_id/volume_id_internal.h"
+    ],
+    "applies": false,
+    "output": "checking file util-linux/volume_id/hfs.c\nchecking file util-linux/volume_id/util.c\nHunk #1 FAILED at 17.\n1 out of 1 hunk FAILED\nchecking file util-linux/volume_id/volume_id_internal.h\nHunk #1 FAILED at 159.\n1 out of 1 hunk FAILED\n"
+  },
+  {
+    "commit": "7310339e73d369e9636d1f44446234f58b4ca54e",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/7310339e73d369e9636d1f44446234f58b4ca54e.patch",
+    "download_sha256": "b2fd880af780acf9451276c84b020401f5227dc942d38abc96689ab3f8544fbe",
+    "production_sha256": "08bb5960a386500a0aa256801399fec16492307b191123e7ccf75a4e19ffbc82",
+    "paths": [
+      "util-linux/volume_id/util.c"
+    ],
+    "applies": true,
+    "output": "checking file util-linux/volume_id/util.c\nHunk #1 succeeded at 243 (offset 10 lines).\n"
+  },
+  {
+    "commit": "cdcb4ce314531bfea23b844be7df28ab8c0818da",
+    "url": "https://github.com/vda-linux/busybox_mirror/commit/cdcb4ce314531bfea23b844be7df28ab8c0818da.patch",
+    "download_sha256": "a06630883c44e69b69db18881f0f715affebc8424d16718c5bdb18af339dab93",
+    "production_sha256": "7baa3c8a0c6fa5059c9f25a71eff4fd641c165b6ec47a8aeb28838c2de438c9a",
+    "paths": [
+      "util-linux/volume_id/util.c",
+      "util-linux/volume_id/volume_id.c",
+      "util-linux/volume_id/volume_id_internal.h"
+    ],
+    "applies": true,
+    "output": "checking file util-linux/volume_id/util.c\nHunk #1 succeeded at 186 (offset 10 lines).\nHunk #2 succeeded at 240 (offset 10 lines).\nchecking file util-linux/volume_id/volume_id.c\nchecking file util-linux/volume_id/volume_id_internal.h\n"
+  }
+]

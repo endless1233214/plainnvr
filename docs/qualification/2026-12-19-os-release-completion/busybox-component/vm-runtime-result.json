@@ -1,0 +1,16 @@
+{
+  "only_busybox_package_changed": true,
+  "installed_version": "1:1.37.0-6+plainnvr1",
+  "installed_binary_sha256": "aeba7c838f4f7e0f555c8a0c24253accf5fbdc690b499bf6def668ea122f8852",
+  "udeb_binary_sha256": "27b37848be9bed6a116cbffe976872f1deba55ebb8ce059e57a4e0b3e184e20a",
+  "initrd_sha256": "b4d9937319275feb26c5693334fe09fd44c98d5b2839ea84b5edccb3f9d39ad3",
+  "initrd_busybox_paths": [
+    "initrd-expanded/main/usr/bin/busybox"
+  ],
+  "initrd_busybox_exact_match": true,
+  "unrelated_runtime_and_boot_configuration_unchanged": true,
+  "backend_pid_unchanged": true,
+  "applet_inventory_unchanged": true,
+  "ordinary_ash_awk_tar_and_installer_ash": "pass",
+  "scope": "Existing disposable QEMU component installation and temporary initramfs hook packaging; no boot qualification or whole-artifact security clearance"
+}

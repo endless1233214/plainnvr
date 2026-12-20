@@ -1,0 +1,269 @@
+{
+  "scope": "Mechanical join of scoped technical decisions, not release approval or replacement of frozen dispositions. Categories deliberately retain custom-input/hardware and artifact boundaries.",
+  "frozen_and_delta_input_pairs": 1312,
+  "joined_pairs": 1315,
+  "pairs_with_successor_component_review": 223,
+  "component_counts": {
+    "alsa-lib": {
+      "component correction qualified": 3,
+      "component/source exclusion": 1
+    },
+    "amd64-microcode": {
+      "vendor package qualified; hardware scope pending": 20,
+      "hardware advisory unresolved": 2
+    },
+    "busybox": {
+      "correction/integration unresolved": 5,
+      "component correction qualified": 27,
+      "specified-path exclusion proposed": 2
+    },
+    "chromium": {
+      "component correction qualified": 18
+    },
+    "curl": {
+      "component/source exclusion": 13,
+      "supported-consumer exclusion; residual custom scope": 31,
+      "component correction qualified": 8
+    },
+    "elfutils": {
+      "component/source exclusion": 5,
+      "collector caller excluded; other consumers unresolved": 2
+    },
+    "firmware-nonfree": {
+      "vendor package qualified; hardware scope pending": 6
+    },
+    "glibc": {
+      "individual scope disposition; residual conditions retained": 8,
+      "maintained correction prepared; component qualification pending": 3
+    },
+    "initramfs-tools": {
+      "component/source exclusion": 1
+    },
+    "libxml2": {
+      "component/source exclusion": 5,
+      "supported-consumer exclusion; residual custom scope": 6,
+      "component correction qualified": 7
+    },
+    "linux": {
+      "component mitigation qualified; artifact integration pending": 1
+    },
+    "perl": {
+      "individual scope disposition; residual conditions retained": 12
+    },
+    "python3.13": {
+      "component correction qualified": 1
+    },
+    "sqlite3": {
+      "supported-input exclusion proposed": 14,
+      "component/source exclusion proposed": 3,
+      "component correction qualified": 5
+    },
+    "sudo": {
+      "default-role exclusion; retained configuration hold": 2
+    },
+    "systemd": {
+      "custom SELinux policy applicability unresolved": 1,
+      "preserved conditional record; not approved": 3,
+      "component/source exclusion": 2,
+      "vendor-fixed collector component qualified": 3
+    },
+    "xz-utils": {
+      "component correction qualified": 3
+    }
+  },
+  "pairs_without_new_component_projection_by_source": {
+    "linux": 403,
+    "nvidia-graphics-drivers-tesla-535": 83,
+    "binutils": 70,
+    "xwayland": 45,
+    "openssh": 30,
+    "cups": 28,
+    "python3.13": 26,
+    "samba": 23,
+    "xorg-server": 20,
+    "grub2": 18,
+    "openjpeg2": 16,
+    "tiff": 14,
+    "expat": 13,
+    "avahi": 12,
+    "krb5": 12,
+    "vim": 11,
+    "open-iscsi": 10,
+    "gnutls28": 9,
+    "libxi": 9,
+    "busybox": 8,
+    "cryptsetup": 8,
+    "gcc-14": 7,
+    "libseccomp": 7,
+    "wget": 7,
+    "patch": 6,
+    "util-linux": 6,
+    "cpio": 5,
+    "glib2.0": 5,
+    "gnupg2": 5,
+    "libsndfile": 5,
+    "openldap": 5,
+    "tar": 5,
+    "coreutils": 4,
+    "ghostscript": 4,
+    "libtirpc": 4,
+    "libx11": 4,
+    "libxfont": 4,
+    "mesa": 4,
+    "nss": 4,
+    "ppp": 4,
+    "shim": 4,
+    "sudo": 4,
+    "x11-xkb-utils": 4,
+    "cairo": 3,
+    "cfitsio": 3,
+    "dracut": 3,
+    "flac": 3,
+    "gdk-pixbuf": 3,
+    "giflib": 3,
+    "llvm-toolchain-19": 3,
+    "pam": 3,
+    "popt": 3,
+    "screen": 3,
+    "shadow": 3,
+    "wpa": 3,
+    "xdg-utils": 3,
+    "acl": 2,
+    "cyrus-sasl2": 2,
+    "dash": 2,
+    "jpeg-xl": 2,
+    "json-glib": 2,
+    "libgcrypt20": 2,
+    "libpng1.6": 2,
+    "libusb-1.0": 2,
+    "libvorbis": 2,
+    "libxtst": 2,
+    "multipath-tools": 2,
+    "ncurses": 2,
+    "openssl": 2,
+    "p11-kit": 2,
+    "pango1.0": 2,
+    "policykit-1": 2,
+    "rtmpdump": 2,
+    "slang2": 2,
+    "vte": 2,
+    "apt": 1,
+    "apt-setup": 1,
+    "attr": 1,
+    "bash": 1,
+    "bzip2": 1,
+    "chromium": 1,
+    "cifs-utils": 1,
+    "cracklib2": 1,
+    "dbus": 1,
+    "diffutils": 1,
+    "dpkg": 1,
+    "duktape": 1,
+    "efivar": 1,
+    "iptables": 1,
+    "iputils": 1,
+    "isc-dhcp": 1,
+    "jbig2dec": 1,
+    "jbigkit": 1,
+    "kbd": 1,
+    "lcms2": 1,
+    "less": 1,
+    "libfontenc": 1,
+    "libglvnd": 1,
+    "libheif": 1,
+    "libidn": 1,
+    "libtheora": 1,
+    "libxpm": 1,
+    "libxrender": 1,
+    "live-boot": 1,
+    "lvm2": 1,
+    "nano": 1,
+    "ntfs-3g": 1,
+    "os-prober": 1,
+    "pixman": 1,
+    "sysvinit": 1,
+    "wide-dhcpv6": 1,
+    "wlroots": 1,
+    "xfsprogs": 1,
+    "xserver-xorg-video-nouveau": 1,
+    "xterm": 1
+  },
+  "kernel_alternative": {
+    "reviewed_pairs": 404,
+    "status": "separate unadopted route; read kernel-7.3.9-coverage-counts.json and KERNEL-7.3.9-ROUTE-REVIEW.md; do not count vendor source fixes as frozen artifact fixes"
+  },
+  "inputs": [
+    {
+      "file": "ledger-reconciliation-view.tsv",
+      "sha256": "f7bfdc4fb673a5c280b26097b5389748252a0110c29f454c0825107a0f561c63",
+      "canonical_lf_sha256": "928986432e8b20a60353dde544276e39ac9ce487e50c89ccc0e23d6975fed90d"
+    },
+    {
+      "file": "libxml-successor-dispositions.tsv",
+      "sha256": "ced4819be47f0b006dac60b46d1430847173fc7c3e90510574c2461411c52800",
+      "canonical_lf_sha256": "820e82580c5069e2cbbd2177be3328fbe33169ae815412f580975be5385cf38e"
+    },
+    {
+      "file": "curl-complete-baseline-review.tsv",
+      "sha256": "eb99268340e5f057a8fbdca09fe2f4a4a8b57723b159de7a32dab5a3fd488db6",
+      "canonical_lf_sha256": "eb99268340e5f057a8fbdca09fe2f4a4a8b57723b159de7a32dab5a3fd488db6"
+    },
+    {
+      "file": "amd-microcode-successor-dispositions.tsv",
+      "sha256": "7867002a029243592afb0e89e8b3982a7c07376df73a34fdc9b00633b638c559",
+      "canonical_lf_sha256": "7867002a029243592afb0e89e8b3982a7c07376df73a34fdc9b00633b638c559"
+    },
+    {
+      "file": "sqlite-successor-dispositions.tsv",
+      "sha256": "cb808663ad4eaf64c10fae00182f0ad17ca4f60e93dce6d9947fe45fe3580f33",
+      "canonical_lf_sha256": "cb808663ad4eaf64c10fae00182f0ad17ca4f60e93dce6d9947fe45fe3580f33"
+    },
+    {
+      "file": "xz-successor-dispositions.tsv",
+      "sha256": "2bc97eb6ccd8814b3dda443b7c8e7f43a829cb577b211be509f935e79c5b32a3",
+      "canonical_lf_sha256": "2bc97eb6ccd8814b3dda443b7c8e7f43a829cb577b211be509f935e79c5b32a3"
+    },
+    {
+      "file": "browser-official-inspection.json",
+      "sha256": "4599ad767ff6ab88314b38479569504d8c4c9791947ea8b0825435e75ddfe124",
+      "canonical_lf_sha256": "4599ad767ff6ab88314b38479569504d8c4c9791947ea8b0825435e75ddfe124"
+    },
+    {
+      "file": "systemd-collector-dispositions.tsv",
+      "sha256": "746b92cee89fbd0305d4bc35a4a24b4ca5f701f6f8f39d14616a695fc29428b4",
+      "canonical_lf_sha256": "7457dd2a60baa584992fef3d92fb61c80d1d9107dfa13a00d77681fcdd49fdbb"
+    },
+    {
+      "file": "busybox-individual-review.tsv",
+      "sha256": "f4a92540dafb1581892a210f7b0bbe74de1a8c7457c8d78a3b495b60060d205e",
+      "canonical_lf_sha256": "f4a92540dafb1581892a210f7b0bbe74de1a8c7457c8d78a3b495b60060d205e"
+    },
+    {
+      "file": "elfutils-collector-dispositions.tsv",
+      "sha256": "2e9535e52a49e4fd316e50a88a718a39590baf89a529f3a282b8004c41bd1ae9",
+      "canonical_lf_sha256": "2e9535e52a49e4fd316e50a88a718a39590baf89a529f3a282b8004c41bd1ae9"
+    },
+    {
+      "file": "glibc-disposition-supplement.tsv",
+      "sha256": "c842e678356e80851722e7d09dc84825dd2be6cf33bbc407c71260454f20aa94",
+      "canonical_lf_sha256": "c842e678356e80851722e7d09dc84825dd2be6cf33bbc407c71260454f20aa94"
+    },
+    {
+      "file": "perl-disposition-supplement.tsv",
+      "sha256": "6e4f02a2ba99e40b232f74cbee05d7024aa61135ac0dfe5eeb02a30406312d8a",
+      "canonical_lf_sha256": "6e4f02a2ba99e40b232f74cbee05d7024aa61135ac0dfe5eeb02a30406312d8a"
+    },
+    {
+      "file": "initramfs-applicability.json",
+      "sha256": "980d9d5677b15926bda95073552dd85cfb9b5cfff01e7119029940272598cc8b",
+      "canonical_lf_sha256": "980d9d5677b15926bda95073552dd85cfb9b5cfff01e7119029940272598cc8b"
+    },
+    {
+      "file": "kernel-7.3.9-baseline-coverage.tsv",
+      "sha256": "094bec221bf990840c194eb3029656073cff98f718b320828621f6db75368fc8",
+      "canonical_lf_sha256": "89141d36ed11bfb780faba847cf8ef66d1a0d62992a7267c2d78607624ffa211"
+    }
+  ],
+  "limits": "Unprojected rows are not all confirmed vulnerabilities; they retain original screening and individual scope evidence. Qualified components still require exact successor integration. Counts are not risk acceptance. Five remaining BusyBox holds are not promoted by its27qualified rows. Open-iSCSI corrections await their separate final row-level receipt in this projection.",
+  "input_hash_scope": "sha256 records inspected working-tree bytes; canonical_lf_sha256 records Git-normalized LF text. Neither overwrites hashes of preserved external artifacts."
+}

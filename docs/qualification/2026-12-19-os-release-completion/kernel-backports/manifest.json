@@ -1,0 +1,29 @@
+[
+  {
+    "advisory": "CVE-2026-98972",
+    "file": "kernel/cgroup/cpuset.c",
+    "upstream_commit": "e06b678e3b4e12fdaa0b51a7a5a54abc5dbd6469",
+    "preimage_sha256": "294c6c06b0955be7ffbad366461bb0528f2a6a15efd248432bd8437dbed2cefb",
+    "postimage_sha256": "58b0d089ddc6e445d78e250e94f0c9da5fe19fa108885cc65868c98d3d769a31",
+    "patch_sha256": "b8f891dd748665abe99e26202c7fd17390768c8b1d9c9c53b606428b60d639ec",
+    "adaptation": "Relocate the unchanged cached-mode declaration beside the existing 6.12 isolated_cpus global; preserve upstream read and bind assignment."
+  },
+  {
+    "advisory": "CVE-2026-99934",
+    "file": "drivers/scsi/sd.c",
+    "upstream_commit": "085bb18a0b91007f04ddca13af30277c78040157",
+    "preimage_sha256": "0960e5da297424320ecc2a4c50c8cffed5d828fba02cdf91fe7b8049e7e65c92",
+    "postimage_sha256": "95997d7ea43ed8f7132bf2a9ee5678d1f9466ce055166192bdd4211e38d258f3",
+    "patch_sha256": "da676022a64715bfe4eb950e4a32a039e1623970b98de5b1639f1a4b51976920",
+    "adaptation": "Retain the 6.12 int sd_remove(struct device *) signature; apply identical upstream failed-resume condition and disk-dead operation."
+  },
+  {
+    "advisory": "CVE-2026-99664",
+    "file": "mm/gup.c",
+    "upstream_commit": "79cb51d538abc459f74e046d27797d36b133ce0e",
+    "preimage_sha256": "1b0da1ed96a4249ff625ae15edd148403966d743e3c03e0f7bef9d98f8d4708e",
+    "postimage_sha256": "b668e7325af117f0708cb965abdc8f7f9c5aece153b14a0e7bfc12f76a69d12c",
+    "patch_sha256": "661039e2c1f3ba4f0733ed84a63f45e39c79c8f22c08dea2b8669d16fe0dac86",
+    "adaptation": "Retain 6.12 follow_page_context and devmap reference handling; transfer upstream PUD validation, lock/recheck, fallback and return control flow without broad devmap cleanup prerequisites."
+  }
+]

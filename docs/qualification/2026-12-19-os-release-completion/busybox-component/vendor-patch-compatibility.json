@@ -1,0 +1,50 @@
+[
+  {
+    "patch": "awk.c-fix-CVE-2023-42366-bug-15874.patch",
+    "sha256": "fae2209a1023c94ebcfea696ceac024466817767dcfe2bf49b3a25cbb65a005e",
+    "applies": true,
+    "output": "checking file editors/awk.c\nHunk #1 succeeded at 1234 (offset 66 lines).\n"
+  },
+  {
+    "patch": "wget-disallow-control-chars-in-URLs-CVE-2025-60876.patch",
+    "sha256": "92bc4c959b2f76977f9fa86a1c4f120e7ef13cd6298228b5eb6aa3ca61f462ce",
+    "applies": true,
+    "output": "checking file networking/wget.c\n"
+  },
+  {
+    "patch": "archival-libarchive-sanitize-filenames-on-output-CVE-2025-46394-2.patch",
+    "sha256": "1bf97746a70f65796ade19e94439f13cadbb2838d94510594a536c49cf429bfe",
+    "applies": true,
+    "output": "checking file archival/libarchive/header_verbose_list.c\n"
+  },
+  {
+    "patch": "netstat-sanitize-argv0-for-p-CVE-2024-58251.patch",
+    "sha256": "1f16493b0698ea5b1440f937cee26ac997625249536b9a1ed01ab8dfc1e80d51",
+    "applies": true,
+    "output": "checking file networking/netstat.c\nHunk #1 succeeded at 42 (offset 1 line).\nHunk #2 succeeded at 316 (offset 1 line).\nHunk #3 succeeded at 691 (offset 1 line).\n"
+  },
+  {
+    "patch": "ash-fix-out-of-bounds-read-in-ifsbreakup-CVE-2026-38754.patch",
+    "sha256": "00ecbcc806e13c15ca0a1048c17fdf1fb9f6550d48c6a42434741a920f58e912",
+    "applies": false,
+    "output": "checking file shell/ash.c\nHunk #1 FAILED at 5574.\nHunk #2 succeeded at 5913 (offset -85 lines).\nHunk #3 succeeded at 5939 (offset -85 lines).\nHunk #4 succeeded at 9454 (offset -347 lines).\nHunk #5 succeeded at 13486 (offset -530 lines).\n1 out of 5 hunks FAILED\n"
+  },
+  {
+    "patch": "ash-fix-stack-overflow-in-evalfun-CVE-2026-38755.patch",
+    "sha256": "8a8b56c1c3edcf509124ed39bcff2f91754b517f6e3ce49142a3c8511314c7f0",
+    "applies": false,
+    "output": "checking file shell/ash.c\nHunk #1 succeeded at 414 (offset -67 lines).\nHunk #2 succeeded at 507 (offset -82 lines).\nHunk #3 succeeded at 9922 (offset -381 lines).\nHunk #4 FAILED at 10325.\nHunk #5 succeeded at 9965 (offset -381 lines).\n1 out of 5 hunks FAILED\n"
+  },
+  {
+    "patch": "awk-fix-stack-overflow-in-evaluate-CVE-2026-38752.patch",
+    "sha256": "6b17e255c419acfa9ea38fd00539835a48d5caf375fc4c390fe87dd7dd259d74",
+    "applies": true,
+    "output": "checking file editors/awk.c\nHunk #1 succeeded at 638 (offset 5 lines).\nHunk #2 succeeded at 710 (offset 6 lines).\nHunk #3 succeeded at 2998 (offset 8 lines).\nHunk #4 succeeded at 3310 (offset 8 lines).\nHunk #5 succeeded at 3348 (offset 8 lines).\nHunk #6 succeeded at 3706 (offset 8 lines).\n"
+  },
+  {
+    "patch": "awk-fix-use-after-free-in-awk_sub-CVE-2026-38753.patch",
+    "sha256": "167d95f6654d2b26a2ff949eb06ffe57e8c02869dadbc04cc3238dc8d2f2b86e",
+    "applies": true,
+    "output": "checking file editors/awk.c\nHunk #1 succeeded at 2563 (offset 10 lines).\nHunk #2 succeeded at 2581 (offset 10 lines).\nHunk #3 succeeded at 2673 (offset 10 lines).\n"
+  }
+]

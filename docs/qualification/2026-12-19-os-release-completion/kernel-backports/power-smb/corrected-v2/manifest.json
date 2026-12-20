@@ -1,0 +1,30 @@
+[
+  {
+    "advisory": "CVE-2026-99380",
+    "upstream": "83d0d5e0ca22233c75daf139ec0063b9d2ff1ac7 via 20261210220440.102109-1-aivanov@corebit.ru",
+    "adaptation": "Correct the published 6.12 submission locally: rebase buf to hdr.Protocol before calculating buflen or returned pointers. Old smb_hdr includes a four-byte transport prefix. Preserve numeric checks before pointer formation.",
+    "status": "local correction awaiting independent review and candidate qualification",
+    "patch_sha256": "8c9af15e0be0533578c94b0225339b3fa20da99d5486eefcc60d6d76644b1889",
+    "files": [
+      {
+        "file": "fs/smb/client/cifssmb.c",
+        "preimage_sha256": "795420a38ef11db3db5da1f2bd783bd31464e5f72a59c43587385044ae914a30",
+        "postimage_sha256": "8d3d7ea1f3d4833a475b7bdef1a884e88215bb00006a37b10361ba6bb1718877"
+      }
+    ]
+  },
+  {
+    "advisory": "CVE-2026-99381",
+    "upstream": "531aa4239b0d80d7146b102b98f7aa7da989ccdd via stable 2cf23e25a9bd60d39608a369b917d79c19ad31cf",
+    "adaptation": "Unchanged FIND parameter-range correction; regenerate against corrected 99380 intermediate source. Preserve Protocol-relative response lengths and older-branch -EINVAL adaptation.",
+    "status": "local correction awaiting independent review and candidate qualification",
+    "patch_sha256": "88110cb62d91443badc16a2b5184c506cb1393807d2f7c0cda31eaefe3e652df",
+    "files": [
+      {
+        "file": "fs/smb/client/cifssmb.c",
+        "preimage_sha256": "8d3d7ea1f3d4833a475b7bdef1a884e88215bb00006a37b10361ba6bb1718877",
+        "postimage_sha256": "f17a783cdef0416876799642887ae2714be787963cb754f3c89b1089613b3a41"
+      }
+    ]
+  }
+]

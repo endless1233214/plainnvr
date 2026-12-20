@@ -1,0 +1,29 @@
+{
+  "preservation": {
+    "configuration": true,
+    "camera_settings_users": true,
+    "schema": true,
+    "completed_recordings": true,
+    "integrity": true,
+    "new_segments": true
+  },
+  "before_completed_count": 796,
+  "after_completed_count": 808,
+  "recent_segments": 13,
+  "installed_package_inventory_unchanged": true,
+  "backend_pid_unchanged": true,
+  "tests": [
+    "exact udeb identity",
+    "ordinary loopback SendTargets discovery",
+    "node persistence",
+    "configuration update/readback",
+    "private network/mount namespace cleanup"
+  ],
+  "scope": "No login, block-device I/O, physical storage, initrd boot or whole-installer qualification. Exact new ISO remains pending.",
+  "fixture_failures_preserved": [
+    "Container discovery stopped because no iscsi_tcp transport; no host module added.",
+    "First VM preflight found optional /etc/iscsi and /var/lib/iscsi absent; temporary empty mountpoints were created and removed.",
+    "Foreground iscsid shutdown signaled its process group after all functional assertions passed. Remaining exact temporary target process was identified by executable path and stopped; preservation/cleanup checked separately. Reusable harness now gives both daemons separate sessions."
+  ],
+  "privacy": "Private config/table/recording fingerprints retained outside repository; public receipt carries comparisons/counts only."
+}

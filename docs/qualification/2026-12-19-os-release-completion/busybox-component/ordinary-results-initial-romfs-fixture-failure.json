@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "variant": "deb",
+      "case": "binary identity",
+      "pass": true,
+      "package_sha256": "d6df31e0248442202a1a2362c3f07c67f640038dd58888fbc4c17a01815d44b7",
+      "binary_sha256": "aeba7c838f4f7e0f555c8a0c24253accf5fbdc690b499bf6def668ea122f8852",
+      "applet_count": 271
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary ash functions and field splitting",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary awk substitution and bounded calls",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary tar ordinary",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary tar symlink-directory",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary tar hardlink-to-symlink",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "documented hardlink destination symlink-directory refusal",
+      "pass": true,
+      "returncode": 1
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary archive listing",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary cpio files and internal links",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary loopback HTTP download and timeout option",
+      "pass": true
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary loopback FTP download",
+      "pass": true,
+      "commands": [
+        "USER",
+        "PASS",
+        "TYPE",
+        "SIZE",
+        "EPSV",
+        "RETR"
+      ]
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary loopback FTP resume",
+      "pass": true,
+      "commands": [
+        "USER",
+        "PASS",
+        "TYPE",
+        "SIZE",
+        "EPSV",
+        "REST",
+        "RETR"
+      ]
+    },
+    {
+      "variant": "deb",
+      "case": "ordinary FAT label probe",
+      "pass": true
+    }
+  ],
+  "complete": false,
+  "all_passed": false,
+  "limits": [
+    "No vulnerability reproductions, malformed inputs or stress",
+    "DHCP client compilation/help only; no wire handshake claim",
+    "No TFTP/TLS fallback/CPIO-target/volume-overflow/dpkg-deb-link finding clearance"
+  ]
+}

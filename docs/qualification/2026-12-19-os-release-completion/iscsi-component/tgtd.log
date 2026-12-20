@@ -1,0 +1,3 @@
+tgtd: iser_ib_init(3431) Failed to initialize RDMA; load kernel modules?
+tgtd: work_timer_start(146) use timer_fd based scheduler
+tgtd: bs_init(387) use signalfd notification

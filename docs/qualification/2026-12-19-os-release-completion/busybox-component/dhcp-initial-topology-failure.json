@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "all_passed": false,
+  "results": [],
+  "error": "AssertionError('Timed out waiting for renew')",
+  "scope": "Normal valid dnsmasq leases and explicit renewal in private container veth pair; no malformed/flood/reproduction traffic"
+}

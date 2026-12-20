@@ -1,0 +1,82 @@
+{
+  "scope": "Separate exact-source and exact vendor-config findings; frozen source and configs unmodified.",
+  "findings": [
+    {
+      "advisory": "CVE-2019-16234",
+      "disposition": "excluded reported source condition",
+      "reason": "The affected iwlwifi receive-buffer allocation workqueue has a checked result and ENOMEM cleanup exit before work initialization. The7.3 source moved to pcie/gen1_2/trans.c; exclusion is based on the preserved checked path, not filename absence.",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "file": "drivers/net/wireless/intel/iwlwifi/pcie/trans.c",
+          "sha256": "ebe115ae7be91617690f90056437668e3848f62f17959c3e28f89fa6c83283b2",
+          "function_sha256": "73a18297700c14f867b0ad00bb26d676b613ae14ff22dd3bdba5a99b5d7e173a",
+          "allocation_checked_before_initialization": true
+        },
+        {
+          "version": "7.3.9-1",
+          "file": "drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c",
+          "sha256": "8ed5c442313a5c2858f3e42b84d68bec726c7f4061e6f34db13c5ce0137a59ee",
+          "function_sha256": "7e39d701ee01c80b92a7d6403d5fe558b22e7938420b68ed61141bc9c3b9907c",
+          "allocation_checked_before_initialization": true
+        }
+      ]
+    },
+    {
+      "advisory": "CVE-2022-0400",
+      "disposition": "excluded compiled feature for alternative 7.3.9 only",
+      "reason": "Vendor7.3.9 amd64 config disables DIBS; SMC depends on DIBS and its Kbuild directory/object are CONFIG_SMC-gated. SMC is not enabled. Frozen6.12.122 enables SMC=m and remains unresolved. No config was altered.",
+      "evidence": [
+        {
+          "file": "packages/linux-base-7.3.9+deb14-amd64/usr/lib/modules/7.3.9+deb14-amd64/config",
+          "sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800"
+        },
+        {
+          "file": "exact-source/net/smc/Kconfig",
+          "sha256": "d143cf2cf209f7b54b583a6c65ca4375dfab6a33e1eb4a4cd427577d5e9d7c92"
+        },
+        {
+          "file": "exact-source/net/smc/Makefile",
+          "sha256": "72e5681c9396ef98af2541d01de4fb2eda17be6edb5d84c4d269115c3885e734"
+        },
+        {
+          "file": "exact-source/net/Makefile",
+          "sha256": "639261748f1ad0470c0dae760676dc41df8c4303b981dc9fbc71bd101d91eabb"
+        }
+      ],
+      "frozen_config_sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8",
+      "compatibility_limit": "Vendor kernel SMC feature availability differs from frozen kernel; this is not ordinary TCP removal. No claim about future complete module package content or actual appliance SMC use."
+    }
+  ],
+  "new_source_binding": {
+    "files": [
+      {
+        "file": "drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c",
+        "sha256": "8ed5c442313a5c2858f3e42b84d68bec726c7f4061e6f34db13c5ce0137a59ee"
+      },
+      {
+        "file": "net/Kconfig",
+        "sha256": "1c0b9c9e69faeb549fe3bf5d0228ec43a34b7406ae02fd0e9544a620066e0618"
+      },
+      {
+        "file": "net/Makefile",
+        "sha256": "639261748f1ad0470c0dae760676dc41df8c4303b981dc9fbc71bd101d91eabb"
+      },
+      {
+        "file": "net/smc/Kconfig",
+        "sha256": "d143cf2cf209f7b54b583a6c65ca4375dfab6a33e1eb4a4cd427577d5e9d7c92"
+      },
+      {
+        "file": "net/smc/Makefile",
+        "sha256": "72e5681c9396ef98af2541d01de4fb2eda17be6edb5d84c4d269115c3885e734"
+      },
+      {
+        "file": "net/smc/smc_clc.c",
+        "sha256": "97ecc53909fa4f9582a48c67f992caca24bd6ef0cded30356a2ac764bd926f3a"
+      }
+    ],
+    "debian_patch_matches": [],
+    "unmatched_paths": []
+  },
+  "limits": "No kernel or module install/load, protocol experiment, vulnerability reproduction or blanket clearance. Frozen2022-0400 remains open. New artifact binding required."
+}

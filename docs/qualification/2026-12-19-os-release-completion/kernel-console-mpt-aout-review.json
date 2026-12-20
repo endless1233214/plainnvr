@@ -1,0 +1,165 @@
+{
+  "scope": "Exact unchanged source/build applicability. No new runtime correction or release approval.",
+  "findings": [
+    {
+      "advisory": "CVE-2019-11191",
+      "disposition": "excluded removed feature",
+      "reason": "The reported a.out executable-loader feature was removed upstream and has no build/config entry in either exact kernel. Evidence includes maintained upstream removal merge plus actual Kbuild/Kconfig/config, not a filename search alone.",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "files": [
+            {
+              "file": "fs/Kconfig.binfmt",
+              "sha256": "10c2f90686710cf89ea0ffe553bfb3fac0994f8631af106fdc21330930296187"
+            },
+            {
+              "file": "fs/Makefile",
+              "sha256": "2db1160e9bf2e34f2a75d9494626ca54371a31e3b07141362d42459f036c1864"
+            },
+            {
+              "file": "/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/boot/config-6.12.122+deb13-amd64",
+              "sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8"
+            }
+          ],
+          "aout_build_entry_and_config_absent": true
+        },
+        {
+          "version": "7.3.9-1",
+          "files": [
+            {
+              "file": "fs/Kconfig.binfmt",
+              "sha256": "94e922c13950645542c0a8e442a1aff83e0125907f204e0aff15842794e044ca"
+            },
+            {
+              "file": "fs/Makefile",
+              "sha256": "5e8462335c1749e142a7ee484cf4fbca9cc88ff4a6e3a3face705b885dbde074"
+            },
+            {
+              "file": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/forky/packages/linux-base-7.3.9+deb14-amd64/usr/lib/modules/7.3.9+deb14-amd64/config",
+              "sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800"
+            }
+          ],
+          "aout_build_entry_and_config_absent": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-11191.html",
+        "sha256": "eee3a11ed06ed804a4e96c01af971443c6e6cd4f9bda3412055e3304458e6110"
+      }
+    },
+    {
+      "advisory": "CVE-2019-12379",
+      "disposition": "excluded reported source condition",
+      "reason": "Both successful allocations are stored in the dictionary ownership tree. Later allocation failure does not lose the earlier pointer; con_release_unimap frees rows and directories. Debian explicitly disputes the leak; exact source corroborates ownership.",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "file": "drivers/tty/vt/consolemap.c",
+          "sha256": "d23c6f85cf6d5c1c43bb74092565543ba2c1bc2383bc6a584ee922a5cef14ae5",
+          "functions": {
+            "con_insert_unipair": "06ba431ced63ed124e1b780fd8d44c112969d48f05ff415cade73313c7be8be8",
+            "con_release_unimap": "581651c6bc9da1b8e9cf1ff2bcdb05413f1245c248d473f12eaff6c211e9e10e"
+          },
+          "ownership_preserved_until_release": true
+        },
+        {
+          "version": "7.3.9-1",
+          "file": "drivers/tty/vt/consolemap.c",
+          "sha256": "aa40eab1206dd2df168fa61ed2a2d983a2bed42c877f0649440e72a7fd5e7268",
+          "functions": {
+            "con_insert_unipair": "06ba431ced63ed124e1b780fd8d44c112969d48f05ff415cade73313c7be8be8",
+            "con_release_unimap": "581651c6bc9da1b8e9cf1ff2bcdb05413f1245c248d473f12eaff6c211e9e10e"
+          },
+          "ownership_preserved_until_release": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-12379.html",
+        "sha256": "898a7c6781706f83cb9ffafc3b4a71e93a78d65713a11d16876125265fe044ea"
+      }
+    },
+    {
+      "advisory": "CVE-2019-12456",
+      "disposition": "excluded reported source condition",
+      "reason": "Controller verification uses the first copied header. Both native and compat paths pass that verified controller to _ctl_do_mpt_command, which never reads karg.hdr/ioc_number; native additionally rejects mismatched copied identifiers. The reported second fetch is not used to select a controller.",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "file": "drivers/scsi/mpt3sas/mpt3sas_ctl.c",
+          "sha256": "d6561bc730429ed1e72a153dc0f20705c1066c72a905de9023b00a99221b5116",
+          "functions": {
+            "_ctl_ioctl_main": "d99a09b8423a027f3ff460ecf8f60ca4bac69970c1759fe9331dee44b4ea298a",
+            "_ctl_do_mpt_command": "9f1191dd2d6e08312df8e3a53eb574e3d69ec2b10ed6bf717106f502982a5bbe",
+            "_ctl_compat_mpt_command": "b0d6aee87335704625e3e6b3b8ab04c29586ab5eff282f7420115f95273d3265"
+          },
+          "verified_controller_passed_to_native_and_compat_handler": true,
+          "second_header_unused_by_command_handler": true
+        },
+        {
+          "version": "7.3.9-1",
+          "file": "drivers/scsi/mpt3sas/mpt3sas_ctl.c",
+          "sha256": "a47f3a9421cdd45857305938d57f07af6e034d55ba29f3d9b9d2ebe10c855436",
+          "functions": {
+            "_ctl_ioctl_main": "d99a09b8423a027f3ff460ecf8f60ca4bac69970c1759fe9331dee44b4ea298a",
+            "_ctl_do_mpt_command": "533d406cdc84da0b8daa375af2ea45f901c7099f95a8e3b7169591aee6ff2879",
+            "_ctl_compat_mpt_command": "b0d6aee87335704625e3e6b3b8ab04c29586ab5eff282f7420115f95273d3265"
+          },
+          "verified_controller_passed_to_native_and_compat_handler": true,
+          "second_header_unused_by_command_handler": true
+        }
+      ],
+      "vendor_reference": {
+        "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2019-12456.html",
+        "sha256": "d7decd2b6a6732b30302e3edb3423ffa99206e2f54e67257241bf2417300c7a3"
+      }
+    }
+  ],
+  "new_source_binding": {
+    "files": [
+      {
+        "file": "drivers/gpu/drm/amd/amdkfd/kfd_interrupt.c",
+        "sha256": "5b749ec470ff639b740eae679befb9c3b50e50eb513e28996d344cc51cdd10e9"
+      },
+      {
+        "file": "drivers/gpu/drm/radeon/radeon_display.c",
+        "sha256": "a46337809f619c338a6a090e74d12fb5b010e5f34403ffeae6b2bca350027ecb"
+      },
+      {
+        "file": "drivers/net/wireless/marvell/libertas/if_sdio.c",
+        "sha256": "e67a98ff4d435dbc048504f7c3bd5e524bd0f694e970779e518b60604af4d466"
+      },
+      {
+        "file": "drivers/tty/vt/consolemap.c",
+        "sha256": "aa40eab1206dd2df168fa61ed2a2d983a2bed42c877f0649440e72a7fd5e7268"
+      },
+      {
+        "file": "drivers/scsi/mpt3sas/mpt3sas_ctl.c",
+        "sha256": "a47f3a9421cdd45857305938d57f07af6e034d55ba29f3d9b9d2ebe10c855436"
+      },
+      {
+        "file": "fs/Kconfig.binfmt",
+        "sha256": "94e922c13950645542c0a8e442a1aff83e0125907f204e0aff15842794e044ca"
+      },
+      {
+        "file": "fs/Makefile",
+        "sha256": "5e8462335c1749e142a7ee484cf4fbca9cc88ff4a6e3a3face705b885dbde074"
+      },
+      {
+        "file": "drivers/spi/spi-gpio.c",
+        "sha256": "3b5a471a1f47e1f478d97666a0688694cd8d9ff5d4583dc67fb1b73ad3f8da5d"
+      },
+      {
+        "file": "include/uapi/sound/compress_offload.h",
+        "sha256": "f44c1dc4b5aaf197109579ef7ff2c039eeb507f2ebc623481ed2a8d348c5344d"
+      }
+    ],
+    "debian_patch_matches": [],
+    "extraction_note": "Initial extraction asserted all ten paths, but old iwlwifi pcie/trans.c path absent in7.3.9 archive; nine files extracted successfully. No finding excluded based on path absence."
+  },
+  "aout_upstream_removal": {
+    "url": "https://github.com/torvalds/linux/commit/12ed00ba01abf39e0869c02ccdde5e24a357466b",
+    "preserved_metadata_sha256": "c7f4ed15e818ab711ca9c8c242b1fbb5e6a4cec3e4ddef296f4cd35a9aa57330"
+  },
+  "limits": "No race, allocation-failure or exploit tests. Vendor records retained; future artifact binding remains required."
+}

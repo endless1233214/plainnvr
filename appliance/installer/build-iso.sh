@@ -59,6 +59,17 @@ cp -R "$repo_dir/appliance/installer/config/." config/
 sh "$security_script" "$security_lock" stage "$packages" deb config/packages.chroot
 sh "$security_script" "$security_lock" stage "$packages" deb config/packages.binary
 sh "$security_script" "$security_lock" stage "$packages" udeb config/packages.binary
+# Collector postinst must not run until its reviewed diversion/policy exists.
+# Keep its exact verified package in the offline media, but configure it ourselves
+# after live-build has completed the base chroot and unmounted its API filesystems.
+collector=systemd-coredump_257.13-1~deb13u1_amd64.deb
+mkdir coredump-package
+mv "config/packages.chroot/$collector" coredump-package/
+cat > config/archives/plainnvr-collector-build-only.pref.chroot <<'EOF'
+Package: systemd-coredump
+Pin: version *
+Pin-Priority: -1
+EOF
 sh "$repo_dir/appliance/installer/stage-chromium-security.sh"
 mkdir -p config/includes.chroot/usr/lib/plainnvr/installer
 install -m 0644 "$security_lock" "$security_script" \
@@ -114,7 +125,31 @@ chmod +x config/hooks/live/*.hook.binary
 chmod +x config/includes.chroot/usr/lib/plainnvr/installer/session config/includes.chroot/usr/lib/plainnvr/installer/launch config/includes.chroot/usr/lib/plainnvr/installer/gparted-session config/includes.chroot/usr/lib/plainnvr/installer/prepare-media
 sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror" "$packages"
 sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
-lb build
+lb bootstrap
+lb chroot
+# live-build normally removes .pref.chroot during chroot deconfiguration.
+# If retained, remove it only after verifying the exact build-only contents.
+if [ -e chroot/etc/apt/preferences.d/plainnvr-collector-build-only.pref ]; then
+    cmp config/archives/plainnvr-collector-build-only.pref.chroot \
+        chroot/etc/apt/preferences.d/plainnvr-collector-build-only.pref
+    rm chroot/etc/apt/preferences.d/plainnvr-collector-build-only.pref
+fi
+rm config/archives/plainnvr-collector-build-only.pref.chroot
+python3 "$repo_dir/appliance/debian/install-coredump-offline.py" \
+    --root "$PWD/chroot" --package "$PWD/coredump-package/$collector"
+# live-build's binary manifest consumes these snapshots, not a fresh query.
+# The collector belongs in both install/live sets so the installer retains it.
+chroot chroot dpkg-query -W systemd-coredump >> chroot.packages.install
+LC_ALL=C sort -u -o chroot.packages.install chroot.packages.install
+chroot chroot dpkg-query -W > chroot.packages.live
+chroot chroot ls -lR > chroot.files
+python3 "$repo_dir/appliance/debian/check-no-cores.py" "$PWD/chroot"
+lb installer
+lb binary
+lb source
+python3 "$repo_dir/appliance/debian/prepare-coredump.py" --check \
+    --root "$PWD/chroot" --package "$PWD/coredump-package/$collector"
+python3 "$repo_dir/appliance/debian/check-no-cores.py" "$PWD/chroot"
 test -s binary/live/filesystem.squashfs
 grep -Fx 'plainnvr:x:50000:50000::/var/lib/plainnvr:/usr/sbin/nologin' chroot/etc/passwd
 grep -Fx 'plainnvr:x:50000:' chroot/etc/group
@@ -126,6 +161,11 @@ sh "$security_script" "$security_lock" root chroot/var/lib/dpkg
 sh "$security_script" "$repo_dir/appliance/installer/chromium-security.lock" root chroot/var/lib/dpkg
 sh "$repo_dir/appliance/installer/check-rauc-policy.sh" chroot
 mkdir -p security-inventory
+unsquashfs -ls binary/live/filesystem.squashfs > security-inventory/live-rootfs-members.txt
+if grep -E '^squashfs-root/var/lib/systemd/coredump/.+' security-inventory/live-rootfs-members.txt; then
+    echo 'Collected diagnostics found in installer filesystem.' >&2
+    exit 1
+fi
 unsquashfs -cat binary/live/filesystem.squashfs var/lib/dpkg/status > security-inventory/status
 unsquashfs -cat binary/live/filesystem.squashfs usr/share/dbus-1/system.d/de.pengutronix.rauc.conf |
     cmp - chroot/usr/share/dbus-1/system.d/de.pengutronix.rauc.conf

@@ -1,0 +1,8 @@
+test_exact_busybox_pin_is_required_in_both_profiles (test_security_packages.BusyBoxInitrdStatusTests.test_exact_busybox_pin_is_required_in_both_profiles) ... ok
+test_missing_busybox_is_rejected_in_both_profiles (test_security_packages.BusyBoxInitrdStatusTests.test_missing_busybox_is_rejected_in_both_profiles) ... ok
+test_old_busybox_is_rejected_in_both_profiles (test_security_packages.BusyBoxInitrdStatusTests.test_old_busybox_is_rejected_in_both_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.036s
+
+OK

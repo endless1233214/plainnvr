@@ -138,5 +138,59 @@ class InstallerLzmaPin(unittest.TestCase):
         self.verify_profiles('Package: liblzma5-udeb\nVersion: 5.8.1-1+deb13u2\n\n', False)
 
 
+@unittest.skipUnless(shutil.which('sh'), 'Requires shell')
+class BusyBoxInitrdStatusTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='plainnvr-initrd-busybox-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.version = '1:1.37.0-6+plainnvr1'
+        self.lock = self.root / 'lock'
+        self.lock.write_text(f'busybox-udeb {self.version} udeb ' + '0' * 64 + '\n')
+        self.status = self.root / 'status'
+
+    def verify_profiles(self, content, success):
+        self.status.write_text(content)
+        for profile in ('text', 'gtk'):
+            with self.subTest(profile=profile):
+                result = subprocess.run(['sh', str(SCRIPT), str(self.lock),
+                                         'initrd-status', str(self.status), profile],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+
+    def test_exact_busybox_pin_is_required_in_both_profiles(self):
+        self.verify_profiles(f'Package: busybox-udeb\nVersion: {self.version}\n\n', True)
+
+    def test_missing_busybox_is_rejected_in_both_profiles(self):
+        self.verify_profiles('Package: unrelated\nVersion: 1\n\n', False)
+
+    def test_old_busybox_is_rejected_in_both_profiles(self):
+        self.verify_profiles('Package: busybox-udeb\nVersion: 1:1.37.0-6+b9\n\n', False)
+
+
+@unittest.skipUnless(shutil.which('sh'), 'Requires shell')
+class OptionalIscsiInitrdStatusTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='plainnvr-initrd-iscsi-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.lock = self.root / 'lock'
+        self.status = self.root / 'status'
+        self.version = '2.1.11-1+deb13u2+plainnvr1'
+        self.lock.write_text(f'open-iscsi-udeb {self.version} udeb ' + '0' * 64 + '\n')
+
+    verify_profiles = BusyBoxInitrdStatusTests.verify_profiles
+
+    def test_present_iscsi_matches_pin_in_both_profiles(self):
+        self.verify_profiles(f'Package: open-iscsi-udeb\nVersion: {self.version}\n\n', True)
+
+    def test_absent_iscsi_is_optional_in_both_profiles(self):
+        # The offline pool must contain the pin; initrds may omit network storage.
+        self.verify_profiles('Package: unrelated\nVersion: 1\n\n', True)
+
+    def test_old_iscsi_is_rejected_in_both_profiles(self):
+        self.verify_profiles('Package: open-iscsi-udeb\nVersion: 2.1.11-1+deb13u2\n\n', False)
+
+
 if __name__ == '__main__':
     unittest.main()

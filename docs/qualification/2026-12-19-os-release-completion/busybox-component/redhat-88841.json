@@ -1,0 +1,13 @@
+{
+  "faults": [],
+  "bugs": [
+    {
+      "status": "NEW",
+      "resolution": "",
+      "cf_fixed_in": "",
+      "id": 2539987,
+      "data_category": "Public",
+      "summary": "CVE-2026-88841 busybox: busybox: dpkg write_status_file() stale cursor causes out-of-bounds read and status file corruption"
+    }
+  ]
+}

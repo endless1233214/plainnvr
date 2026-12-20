@@ -1,0 +1,51 @@
+{
+  "status": "all three object compilation checks passed; no full link, modpost or runtime claim",
+  "jobs": 1,
+  "scratch_directory": "/mnt/plainnvr-chromium159-build/plainnvr-kernel-three-components-20261220",
+  "evidence_directory": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/backports",
+  "files": [
+    {
+      "file": "compile.log",
+      "sha256": "bb45ac352c524969554e4aecc943ef738d04ec80519746d3c87da9cc0abfb31f"
+    },
+    {
+      "file": "object-hashes.sha256",
+      "sha256": "084e8527687c7dddaffb164b20f4d8db2d5a47c0ae2e59a952608b295df360cc"
+    },
+    {
+      "file": "postimages.sha256",
+      "sha256": "4b16eac4ad4ee0c0c2775cd155ff5a701b0a9b9cfbd14e38cbaeac83f6a559ee"
+    },
+    {
+      "file": "unchanged-inputs.sha256",
+      "sha256": "8cb3d0ef176a8414e182f93ec0417e0dc0e800d968601d03bdbdfb56c0bf5a15"
+    },
+    {
+      "file": "result.txt",
+      "sha256": "78bde7b5bd21a759a5251e666da0c473e783c39a5dafe4620289ac6a0af0e3b3"
+    }
+  ],
+  "objects": [
+    {
+      "file": "kernel/cgroup/cpuset.o",
+      "sha256": "5814cbdb4e7b92a8723f4d96ca6b835be6c505ff3720b0fc37d7311c2c743def",
+      "module_define": false,
+      "command_file_sha256": "a8e3d9e458e82a94c0b6bf794f6167567eb623f980225d362b69920b4de7834e",
+      "bytes": 1145280
+    },
+    {
+      "file": "drivers/scsi/sd.o",
+      "sha256": "6d4007d6d20a852270b45580137f77a5fa0c9e094b5feaed173edccb746ba733",
+      "module_define": true,
+      "command_file_sha256": "70fe120cf8ac3ff19b68d23f648f058153d494236dee239e7dbb5c53283df7f5",
+      "bytes": 681600
+    },
+    {
+      "file": "mm/gup.o",
+      "sha256": "557ff96d7dcd8be0d278fca87b4d2a42164fd8df6a0622e3f32e646dde5d7b4a",
+      "module_define": false,
+      "command_file_sha256": "19e92ab418e2cf05b6394b88cf3254b5d463e608afb4fd9a69c65b5d069640c3",
+      "bytes": 1081776
+    }
+  ]
+}

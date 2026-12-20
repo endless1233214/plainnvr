@@ -1,0 +1,110 @@
+{
+  "scope": "Exact existing compiled-feature exclusion, not vendor status alteration.",
+  "findings": [
+    {
+      "advisory": "CVE-2023-31082",
+      "disposition": "excluded compiled feature",
+      "reason": "The n_gsm object is explicitly CONFIG_N_GSM-gated, and both exact amd64 configs explicitly leave N_GSM unset. No configuration was changed.",
+      "evidence": [
+        {
+          "version": "6.12.122-1",
+          "files": [
+            {
+              "path": "/mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/boot/config-6.12.122+deb13-amd64",
+              "sha256": "16df549cbe0ee7192599493a86ca7606994888e5c10f71285ad2def4d744c6f8"
+            },
+            {
+              "path": "/mnt/plainnvr-r26-browser-runtime/linux-check/linux-source-6.12/drivers/tty/Makefile",
+              "sha256": "bb6ca72a697e897e6ac313aa623826a47fb5f1c9936a8f5d638de2f373694707"
+            },
+            {
+              "path": "/mnt/plainnvr-r26-browser-runtime/linux-check/linux-source-6.12/drivers/tty/Kconfig",
+              "sha256": "976b9055ac74dfd5c86041e407cd2ccb89978798666f62841371df25edceef32"
+            }
+          ],
+          "controlling_feature_explicitly_disabled": true
+        },
+        {
+          "version": "7.3.9-1",
+          "files": [
+            {
+              "path": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/forky/packages/linux-base-7.3.9+deb14-amd64/usr/lib/modules/7.3.9+deb14-amd64/config",
+              "sha256": "ca8549850e9dee237458bdc9e40e6635373f108ac0c371a6466cc821c06ea800"
+            },
+            {
+              "path": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/forky/exact-source/drivers/tty/Makefile",
+              "sha256": "0b936e3b6e6ee89e94231a3ede210db8f0ed13acdacd4e0a7a2e7582ac42bd97"
+            },
+            {
+              "path": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/forky/exact-source/drivers/tty/Kconfig",
+              "sha256": "ca71d34e3363d0907e8456d874d1cd4487b99498f9e966e73f1593639156f3d0"
+            }
+          ],
+          "controlling_feature_explicitly_disabled": true
+        }
+      ]
+    }
+  ],
+  "vendor_reference": {
+    "url": "https://kernel-team.pages.debian.net/kernel-sec/CVE-2023-31082.html",
+    "sha256": "17753fe6e8e5881689dbeae93d6f5f6ef0095bec5d1d5d3312635f435f877ace"
+  },
+  "new_source_binding": {
+    "files": [
+      {
+        "file": "drivers/clk/sunxi/Kconfig",
+        "sha256": "26d0f9a3467132d786d4b7256f7f2659c080fb064959bf9b45d8be08f781b4a4"
+      },
+      {
+        "file": "drivers/clk/sunxi/Makefile",
+        "sha256": "535e796586ef5fc317f6bd00c422017262f4f70b1fe05a98ab5cdce93b589b4a"
+      },
+      {
+        "file": "drivers/clk/sunxi/clk-sunxi.c",
+        "sha256": "af8312eca69ef20591b531e443c507eca5d699e20a7ca83f7eb05a4e493058bb"
+      },
+      {
+        "file": "drivers/gpu/drm/drm_edid_load.c",
+        "sha256": "abd5dbad7c2fe225d89e28da00f09d1e477b10646de5873bf5f8bd1b167a45b4"
+      },
+      {
+        "file": "drivers/net/fjes/fjes_main.c",
+        "sha256": "8bf17cb206c14592782c85254b9a7fd8adc1e9af70ad53825c0247f40dd85139"
+      },
+      {
+        "file": "drivers/scsi/qla2xxx/qla_os.c",
+        "sha256": "2ff15eef4185ea19ec52199b1b5dd83dea1ccc37e5d778e7af295e208d8c9caa"
+      },
+      {
+        "file": "drivers/tty/Kconfig",
+        "sha256": "ca71d34e3363d0907e8456d874d1cd4487b99498f9e966e73f1593639156f3d0"
+      },
+      {
+        "file": "drivers/tty/Makefile",
+        "sha256": "0b936e3b6e6ee89e94231a3ede210db8f0ed13acdacd4e0a7a2e7582ac42bd97"
+      },
+      {
+        "file": "drivers/tty/vcc.c",
+        "sha256": "1b08b35e4c685ff0cdf337938a9420e601d81d6d058e2859fe653f5f08e46ab1"
+      },
+      {
+        "file": "net/ethtool/ioctl.c",
+        "sha256": "db803990ef25b3b1fbbd12a161a309e01f01b7c75c565b751a0bcc5ffb83034f"
+      },
+      {
+        "file": "net/ipv4/ip_sockglue.c",
+        "sha256": "984c7679729424ca9890f16a1af13d84f0586a2daa588c29704e9d6f6ebeeb87"
+      },
+      {
+        "file": "net/ipv6/ipv6_sockglue.c",
+        "sha256": "aa2aa50249482d8281c6ad071f16a32e6780a179c042be8965118d0a35d0a0e9"
+      },
+      {
+        "file": "sound/core/compress_offload.c",
+        "sha256": "70ec2cae791cd1685dddc1509dc49ddde01b0964bbf9936b66fe3e3de17f891c"
+      }
+    ],
+    "debian_patch_matches": []
+  },
+  "limits": "No device, fault or exploit test. Reopen if module/config changes. Future artifact binding required."
+}

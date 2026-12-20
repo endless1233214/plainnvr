@@ -1,0 +1,1092 @@
+{
+  "configs": {
+    "deb": [
+      "CONFIG_FEATURE_SUID=y",
+      "CONFIG_FEATURE_SUID_CONFIG=y",
+      "CONFIG_FEATURE_SUID_CONFIG_QUIET=y",
+      "CONFIG_AR=y",
+      "CONFIG_CPIO=y",
+      "CONFIG_DPKG=y",
+      "CONFIG_DPKG_DEB=y",
+      "# CONFIG_USE_BB_PWD_GRP is not set",
+      "# CONFIG_USE_BB_SHADOW is not set",
+      "CONFIG_BLKID=y",
+      "CONFIG_FEATURE_MOUNT_FAKE=y",
+      "# CONFIG_FEATURE_MOUNT_VERBOSE is not set",
+      "CONFIG_FEATURE_MOUNT_HELPERS=y",
+      "CONFIG_FEATURE_MOUNT_LABEL=y",
+      "# CONFIG_FEATURE_MOUNT_NFS is not set",
+      "# CONFIG_FEATURE_MOUNT_CIFS is not set",
+      "CONFIG_FEATURE_MOUNT_FLAGS=y",
+      "CONFIG_FEATURE_MOUNT_FSTAB=y",
+      "CONFIG_FEATURE_MOUNT_OTHERTAB=y",
+      "CONFIG_FEATURE_MOUNT_LOOP=y",
+      "CONFIG_FEATURE_MOUNT_LOOP_CREATE=y",
+      "CONFIG_VOLUMEID=y",
+      "CONFIG_ARP=y",
+      "CONFIG_ARPING=y",
+      "CONFIG_SSL_CLIENT=y",
+      "CONFIG_FEATURE_WGET_LONG_OPTIONS=y",
+      "CONFIG_FEATURE_WGET_STATUSBAR=y",
+      "CONFIG_FEATURE_WGET_FTP=y",
+      "CONFIG_FEATURE_WGET_AUTHENTICATION=y",
+      "CONFIG_FEATURE_WGET_TIMEOUT=y",
+      "CONFIG_FEATURE_WGET_HTTPS=y",
+      "CONFIG_FEATURE_WGET_OPENSSL=y",
+      "CONFIG_UDHCPC=y",
+      "CONFIG_UDHCPC_DEFAULT_SCRIPT=\"/etc/udhcpc/default.script\"",
+      "CONFIG_UDHCPC6_DEFAULT_SCRIPT=\"/etc/udhcpc/default6.script\"",
+      "CONFIG_UDHCPC6=y",
+      "CONFIG_UDHCPC_DEFAULT_INTERFACE=\"eth0\"",
+      "CONFIG_UDHCPC_SLACK_FOR_BUGGY_SERVERS=80"
+    ],
+    "udeb": [
+      "CONFIG_FEATURE_SUID=y",
+      "# CONFIG_FEATURE_SUID_CONFIG is not set",
+      "# CONFIG_FEATURE_SUID_CONFIG_QUIET is not set",
+      "CONFIG_AR=y",
+      "# CONFIG_CPIO is not set",
+      "# CONFIG_DPKG is not set",
+      "# CONFIG_DPKG_DEB is not set",
+      "CONFIG_USE_BB_PWD_GRP=y",
+      "# CONFIG_USE_BB_SHADOW is not set",
+      "# CONFIG_BLKID is not set",
+      "CONFIG_FEATURE_MOUNT_FAKE=y",
+      "# CONFIG_FEATURE_MOUNT_VERBOSE is not set",
+      "# CONFIG_FEATURE_MOUNT_HELPERS is not set",
+      "# CONFIG_FEATURE_MOUNT_LABEL is not set",
+      "# CONFIG_FEATURE_MOUNT_NFS is not set",
+      "# CONFIG_FEATURE_MOUNT_CIFS is not set",
+      "CONFIG_FEATURE_MOUNT_FLAGS=y",
+      "CONFIG_FEATURE_MOUNT_FSTAB=y",
+      "CONFIG_FEATURE_MOUNT_OTHERTAB=y",
+      "CONFIG_FEATURE_MOUNT_LOOP=y",
+      "CONFIG_FEATURE_MOUNT_LOOP_CREATE=y",
+      "# CONFIG_VOLUMEID is not set",
+      "# CONFIG_ARP is not set",
+      "CONFIG_ARPING=y",
+      "# CONFIG_SSL_CLIENT is not set",
+      "# CONFIG_FEATURE_WGET_LONG_OPTIONS is not set",
+      "# CONFIG_FEATURE_WGET_STATUSBAR is not set",
+      "# CONFIG_FEATURE_WGET_FTP is not set",
+      "# CONFIG_FEATURE_WGET_AUTHENTICATION is not set",
+      "# CONFIG_FEATURE_WGET_TIMEOUT is not set",
+      "# CONFIG_FEATURE_WGET_HTTPS is not set",
+      "# CONFIG_FEATURE_WGET_OPENSSL is not set",
+      "CONFIG_UDHCPC=y",
+      "CONFIG_UDHCPC_DEFAULT_SCRIPT=\"/etc/udhcpc/default.script\"",
+      "CONFIG_UDHCPC6_DEFAULT_SCRIPT=\"/etc/udhcpc/default6.script\"",
+      "CONFIG_UDHCPC6=y",
+      "CONFIG_UDHCPC_DEFAULT_INTERFACE=\"eth0\"",
+      "CONFIG_UDHCPC_SLACK_FOR_BUGGY_SERVERS=80"
+    ]
+  },
+  "root_binary_mode": "0o755",
+  "root_binary_sha256": "b8744863758c9e192ecc6aa758699b3ee865bf1df3727f7f6eff12021ea51ca3",
+  "root_explicit_callers": [
+    {
+      "path": "usr/share/initramfs-tools/hooks/zz-busybox",
+      "sha256": "41b934003c3683a39d0aba0fee8fc4febffabce90498d2e126c1648b55ec64ae",
+      "matches": [
+        {
+          "line": 3,
+          "text": "# This hook copies busybox binary into the initramfs directory"
+        },
+        {
+          "line": 14,
+          "text": "BB_BIN=/usr/bin/busybox"
+        },
+        {
+          "line": 22,
+          "text": "  # initramfs copies busybox into /bin/sh, undo this"
+        },
+        {
+          "line": 25,
+          "text": "rm -f $DESTDIR/bin/busybox\t# for compatibility with old initramfs"
+        },
+        {
+          "line": 26,
+          "text": "copy_exec $BB_BIN /bin/busybox"
+        },
+        {
+          "line": 38,
+          "text": "    ln \"$DESTDIR/bin/busybox\" \"$DESTDIR/$alias\""
+        }
+      ]
+    },
+    {
+      "path": "usr/share/initramfs-tools/hooks/klibc-utils",
+      "sha256": "56e06e437c8b05f066d3f86f9af7b49425b27949164aaf83890dbe154ebe42ba",
+      "matches": [
+        {
+          "line": 8,
+          "text": "\t\t# Ensure busybox installs all its commands before"
+        },
+        {
+          "line": 10,
+          "text": "\t\techo zz-busybox"
+        }
+      ]
+    },
+    {
+      "path": "usr/sbin/mkinitramfs",
+      "sha256": "16780cbe540fa1a9d7b1faad173b1fd74bdd4de3e56e773d10462d9ce77161bf",
+      "matches": [
+        {
+          "line": 10,
+          "text": "# Will be updated by busybox's conf hook, if present"
+        },
+        {
+          "line": 140,
+          "text": "# Check busybox dependency"
+        },
+        {
+          "line": 142,
+          "text": "\techo >&2 \"E: busybox or busybox-static is required but not installed\""
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/smoke/inspect-image.sh",
+      "sha256": "f18f0d6b92f1e3d5efdfaf4301cab5ad1fd96cbec8ef9f7fe0afd7b790beaa11",
+      "matches": [
+        {
+          "line": 94,
+          "text": "  for entry in busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 libssl3=3.5.10-r0 libcrypto3=3.5.10-r0 zlib=1.4-r0 sqlite-libs=3.54.1-r1; do"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/09ea6edf1fad0268e569a65a0819e6b50f3f17f845332671a42359f862c371d3/apk-installed.txt",
+      "sha256": "4c9a030d7537ad04dfc94b61e4a6cbf5c82254d2c2d123d2952d52a312b4e497",
+      "matches": [
+        {
+          "line": 7,
+          "text": "busybox-1.37.0-r32"
+        },
+        {
+          "line": 8,
+          "text": "busybox-binsh-1.37.0-r32"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/09ea6edf1fad0268e569a65a0819e6b50f3f17f845332671a42359f862c371d3/candidate-versions.txt",
+      "sha256": "40ec6019372007c5be37469e2d61f624606da9d13a41462362b86cba607002e7",
+      "matches": [
+        {
+          "line": 130,
+          "text": "busybox-1.37.0-r32"
+        },
+        {
+          "line": 131,
+          "text": "busybox-binsh-1.37.0-r32"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/491c4c18352aedb60c2d307532f64e4a7414eea91b5603c17b99fb37dfb15279/candidate-versions.txt",
+      "sha256": "5d5093b3ea787b01c14090d6bbaf41dda700fcfc5b38718514bf0ffe71747309",
+      "matches": [
+        {
+          "line": 133,
+          "text": "busybox-1.37.0-r34"
+        },
+        {
+          "line": 134,
+          "text": "busybox-binsh-1.37.0-r34"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac/apk-installed.txt",
+      "sha256": "4c9a030d7537ad04dfc94b61e4a6cbf5c82254d2c2d123d2952d52a312b4e497",
+      "matches": [
+        {
+          "line": 7,
+          "text": "busybox-1.37.0-r32"
+        },
+        {
+          "line": 8,
+          "text": "busybox-binsh-1.37.0-r32"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac/candidate-versions.txt",
+      "sha256": "1eb5cf70c524a463277f46ed748a68cd8f17b01882ec6b63d2158ee32778d348",
+      "matches": [
+        {
+          "line": 132,
+          "text": "busybox-1.37.0-r32"
+        },
+        {
+          "line": 133,
+          "text": "busybox-binsh-1.37.0-r32"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+      "sha256": "483948497145c4793b9bd7ecccec1d9b309fd4d7f62b609d6decb87aba4b4dac",
+      "matches": [
+        {
+          "line": 133,
+          "text": "busybox-1.37.0-r34"
+        },
+        {
+          "line": 134,
+          "text": "busybox-binsh-1.37.0-r34"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/9d986c0f5eb1909f971cab6a38abaddae1786c30d98eb12d419673b016365c13/apk-installed.txt",
+      "sha256": "4c9a030d7537ad04dfc94b61e4a6cbf5c82254d2c2d123d2952d52a312b4e497",
+      "matches": [
+        {
+          "line": 7,
+          "text": "busybox-1.37.0-r32"
+        },
+        {
+          "line": 8,
+          "text": "busybox-binsh-1.37.0-r32"
+        }
+      ]
+    },
+    {
+      "path": "opt/plainnvr/releases/0.1.11/share/plainnvr/sources/build/release/security-reviews/evidence/9d986c0f5eb1909f971cab6a38abaddae1786c30d98eb12d419673b016365c13/candidate-versions.txt",
+      "sha256": "ba8454cce2188cac1cbcdbc2d6cbb92384f79cadb35052d290e08fcc9bda2e17",
+      "matches": [
+        {
+          "line": 132,
+          "text": "busybox-1.37.0-r32"
+        },
+        {
+          "line": 133,
+          "text": "busybox-binsh-1.37.0-r32"
+        }
+      ]
+    }
+  ],
+  "installers": {
+    "text": {
+      "initrd_sha256": "cdf5e6f722cc0fbce4b6e3a5b6ebdcd0bc97c1b272a4de65908e217269196cb5",
+      "busybox": {
+        "sha256": "72d6b65258228562913742cf6b37c20995549d92b39dafc3dcedecacadd52e00",
+        "mode": "0o755"
+      },
+      "links": [
+        "usr/bin/sha1sum",
+        "usr/bin/tty",
+        "usr/bin/rm",
+        "usr/bin/printf",
+        "usr/bin/mount",
+        "usr/bin/mkdir",
+        "usr/bin/sed",
+        "usr/bin/awk",
+        "usr/bin/free",
+        "usr/bin/ps",
+        "usr/bin/mktemp",
+        "usr/bin/grep",
+        "usr/bin/bzcat",
+        "usr/bin/pidof",
+        "usr/bin/chown",
+        "usr/bin/sleep",
+        "usr/bin/fgrep",
+        "usr/bin/less",
+        "usr/bin/blkdiscard",
+        "usr/bin/hostname",
+        "usr/bin/resume",
+        "usr/bin/[[",
+        "usr/bin/pwd",
+        "usr/bin/dd",
+        "usr/bin/more",
+        "usr/bin/seq",
+        "usr/bin/getopt",
+        "usr/bin/tail",
+        "usr/bin/uniq",
+        "usr/bin/dmesg",
+        "usr/bin/mknod",
+        "usr/bin/stty",
+        "usr/bin/sh",
+        "usr/bin/false",
+        "usr/bin/sha256sum",
+        "usr/bin/wc",
+        "usr/bin/cut",
+        "usr/bin/ls",
+        "usr/bin/gunzip",
+        "usr/bin/udhcpc6",
+        "usr/bin/sort",
+        "usr/bin/readlink",
+        "usr/bin/env",
+        "usr/bin/umount",
+        "usr/bin/tr",
+        "usr/bin/unxz",
+        "usr/bin/ar",
+        "usr/bin/sha512sum",
+        "usr/bin/basename",
+        "usr/bin/dnsdomainname",
+        "usr/bin/cat",
+        "usr/bin/find",
+        "usr/bin/dirname",
+        "usr/bin/test",
+        "usr/bin/arch",
+        "usr/bin/zcat",
+        "usr/bin/svok",
+        "usr/bin/groups",
+        "usr/bin/mv",
+        "usr/bin/ping6",
+        "usr/bin/nuke",
+        "usr/bin/id",
+        "usr/bin/base64",
+        "usr/bin/tftp",
+        "usr/bin/df",
+        "usr/bin/md5sum",
+        "usr/bin/ping",
+        "usr/bin/realpath",
+        "usr/bin/expr",
+        "usr/bin/ln",
+        "usr/bin/xzcat",
+        "usr/bin/uname",
+        "usr/bin/touch",
+        "usr/bin/tar",
+        "usr/bin/[",
+        "usr/bin/kill",
+        "usr/bin/logger",
+        "usr/bin/rmdir",
+        "usr/bin/crc32",
+        "usr/bin/date",
+        "usr/bin/cp",
+        "usr/bin/lsscsi",
+        "usr/bin/egrep",
+        "usr/bin/echo",
+        "usr/bin/nc",
+        "usr/bin/chmod",
+        "usr/bin/true",
+        "usr/bin/ash",
+        "usr/bin/head",
+        "usr/bin/install",
+        "usr/bin/sync",
+        "usr/bin/ascii",
+        "usr/bin/cmp",
+        "usr/sbin/mkswap",
+        "usr/sbin/run-init",
+        "usr/sbin/chroot",
+        "usr/sbin/ip",
+        "usr/sbin/freeramdisk",
+        "usr/sbin/vconfig",
+        "usr/sbin/halt",
+        "usr/sbin/swapoff",
+        "usr/sbin/arping",
+        "usr/sbin/klogd",
+        "usr/sbin/poweroff",
+        "usr/sbin/reboot",
+        "usr/sbin/udhcpc",
+        "usr/sbin/route",
+        "usr/sbin/switch_root",
+        "usr/sbin/syslogd",
+        "usr/sbin/blockdev",
+        "usr/sbin/fstrim",
+        "usr/sbin/swapon",
+        "usr/sbin/hwclock",
+        "usr/sbin/pivot_root"
+      ],
+      "callers": [
+        {
+          "path": "etc/udhcpc/default.script",
+          "sha256": "6c74593058b342362f675dc51bfdb744f3758faf5e390cb4b5443e443d239571",
+          "matches": [
+            {
+              "line": 31,
+              "text": "\tlocal file=\"/var/lib/udhcp/udhcpc.leases\""
+            },
+            {
+              "line": 82,
+              "text": "\t\tlogger -t udhcpc \"Got IP $ip (using $interface) and routing through $router\""
+            },
+            {
+              "line": 87,
+              "text": "\t\techo \"udhcpc: has been called with an unknown param: $1\""
+            }
+          ]
+        },
+        {
+          "path": "var/lib/dpkg/info/cdrom-detect.postinst",
+          "sha256": "b344eea6c08622cb02ff60b5bd3d401dcba1e4f323b73d98e0cc32bcf2f72b96",
+          "matches": [
+            {
+              "line": 22,
+              "text": "\tif mount -t $type -o $OPTIONS $device /cdrom; then"
+            },
+            {
+              "line": 23,
+              "text": "\t\tlog \"CD-ROM mount succeeded: device=$device fstype=$type\""
+            },
+            {
+              "line": 36,
+              "text": "\t\tlog \"CD-ROM mount failed: device=$device fstype=$type\""
+            },
+            {
+              "line": 84,
+              "text": "mount | grep -q 'on /cdrom' && set_suite_and_codename && exit 0"
+            },
+            {
+              "line": 215,
+              "text": "\t\tif mount -t $CDFS -o $OPTIONS $device /cdrom; then"
+            },
+            {
+              "line": 216,
+              "text": "\t\t\tlog \"CD-ROM mount succeeded: device=$device fstype=$CDFS\""
+            },
+            {
+              "line": 220,
+              "text": "\t\t\tlog \"CD-ROM mount failed: device=$device fstype=$CDFS\""
+            }
+          ]
+        },
+        {
+          "path": "init",
+          "sha256": "b7f6bbee2c44b28ad97b96fb31398929765a683d30884ba0cc2ba4fe228158ff",
+          "matches": [
+            {
+              "line": 7,
+              "text": "mount /run"
+            },
+            {
+              "line": 9,
+              "text": "mount /proc"
+            },
+            {
+              "line": 10,
+              "text": "mount /sys"
+            },
+            {
+              "line": 13,
+              "text": "init='/bin/busybox init'"
+            }
+          ]
+        },
+        {
+          "path": "usr/bin/mountmedia",
+          "sha256": "9c65f3ceaa8babb5a5c381e53c493fb6f4537d204908c90d4e696c3ce6db92e9",
+          "matches": [
+            {
+              "line": 27,
+              "text": "\tmount | cut -d' ' -f3 | grep -q \"^$MNT$\""
+            },
+            {
+              "line": 34,
+              "text": "\tmount $1 -tauto $MNT || true"
+            },
+            {
+              "line": 36,
+              "text": "\tmount $1 -tauto $MNT"
+            },
+            {
+              "line": 65,
+              "text": "\t\tmount --bind /hd-media /media"
+            }
+          ]
+        },
+        {
+          "path": "usr/bin/block-attr",
+          "sha256": "23471bf1fbd142dd94d958400765b8bb9feee04f2ea22ef05c1ba4f8d773fcf0",
+          "matches": [
+            {
+              "line": 29,
+              "text": "elif type blkid >/dev/null 2>&1; then"
+            },
+            {
+              "line": 30,
+              "text": "\tblkid -o value -s \"$blkid_tag\" \"$1\""
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/preseed/preseed.sh",
+          "sha256": "ac737180e1fdaba4a49e79970526dd9f8ef58a35269dc149232f047e4789fc5c",
+          "matches": [
+            {
+              "line": 174,
+              "text": "\tfor file in /var/lib/dhcp/dhclient.leases /var/lib/dhcp3/dhclient.leases /var/lib/udhcp/udhcpc.leases; do"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/finish-install.d/08hw-detect",
+          "sha256": "c60fe7bd0951c6a154a2fea25ebfb91549a1e30eff8798f1a49eafa01eb64b6a",
+          "matches": [
+            {
+              "line": 47,
+              "text": "\tmount -t sysfs none /target/sys"
+            },
+            {
+              "line": 51,
+              "text": "\tmount -t proc none /target/proc"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/finish-install.d/15cdrom-detect",
+          "sha256": "23167d69a491a4ed00d5845923096d59273c484bccde55d2e559f4b237f48511",
+          "matches": [
+            {
+              "line": 12,
+              "text": "CDDEV=$(mount | grep \"on /cdrom\" | cut -d ' ' -f 1)"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/debian-installer/start-udev",
+          "sha256": "f182721ed677765232254cb183e27f321b7f4ad59634d3fc3bbea2bcd0343631",
+          "matches": [
+            {
+              "line": 8,
+              "text": "    mount -n -o mode=0755 -t devtmpfs devtmpfs /dev"
+            },
+            {
+              "line": 21,
+              "text": "mount -t devpts -o noexec,nosuid,gid=5,mode=0620 devpts /dev/pts"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/chroot-setup.sh",
+          "sha256": "c5f9aaef68c55898d420f60870acf76f5c353ff65ecedd3e43df71fcecc0cf22",
+          "matches": [
+            {
+              "line": 116,
+              "text": "\tmountpoints > /tmp/mount.pre"
+            },
+            {
+              "line": 123,
+              "text": "\t\t\t\tmount -t proc proc /target/proc"
+            },
+            {
+              "line": 129,
+              "text": "\t\t\t\tmount -t sysfs sysfs /target/sys"
+            },
+            {
+              "line": 134,
+              "text": "\t\t\t\tmount -t efivarfs efivarfs /target/sys/firmware/efi/efivars"
+            },
+            {
+              "line": 140,
+              "text": "\t\t\t\tmount -t devpts devpts -o noexec,nosuid,gid=5,mode=620 \\"
+            },
+            {
+              "line": 145,
+              "text": "\t\t\t\tmount --bind /run /target/run"
+            },
+            {
+              "line": 152,
+              "text": "\t\t\t\tmount -t linprocfs proc /target/proc"
+            },
+            {
+              "line": 157,
+              "text": "\t\t\t\tmount -t linsysfs sysfs /target/sys"
+            },
+            {
+              "line": 162,
+              "text": "\tmountpoints > /tmp/mount.post"
+            },
+            {
+              "line": 213,
+              "text": "\tfor dir in $( (cat /tmp/mount.pre /tmp/mount.pre; mountpoints ) | \\"
+            },
+            {
+              "line": 220,
+              "text": "\trm -f /tmp/mount.pre /tmp/mount.post"
+            },
+            {
+              "line": 233,
+              "text": "\tfor dir in $( (cat /tmp/mount.pre /tmp/mount.pre /tmp/mount.post ) | \\"
+            },
+            {
+              "line": 240,
+              "text": "\trm -f /tmp/mount.pre /tmp/mount.post"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/post-base-installer.d/50install-firmware",
+          "sha256": "41e5279b8227aa9f6c61dc68f25a62ac24e823bb85fc854a7288d882db5003cc",
+          "matches": [
+            {
+              "line": 34,
+              "text": "\t\t\tfiles=$(awk \"\\$2 == \\\"$deb\\\" { print \\$1 }\" \"$contents\")"
+            }
+          ]
+        },
+        {
+          "path": "usr/sbin/init",
+          "sha256": "c47a8e0021b102981fe16c5ea8e8ef983107bf4a17328249726cca7b29acddab",
+          "matches": [
+            {
+              "line": 9,
+              "text": "mount /proc"
+            },
+            {
+              "line": 11,
+              "text": "if mount -t tmpfs -o size=100M tmpfs /mnt ; then"
+            },
+            {
+              "line": 13,
+              "text": "elif mount -t shm shm mnt; then"
+            },
+            {
+              "line": 16,
+              "text": "\tmount -t ramfs ramfs /mnt"
+            },
+            {
+              "line": 23,
+              "text": "mount /proc"
+            },
+            {
+              "line": 25,
+              "text": "mount /sys"
+            },
+            {
+              "line": 30,
+              "text": "exec /usr/sbin/chroot . /bin/busybox init < /dev/console > /dev/console 2>&1"
+            }
+          ]
+        },
+        {
+          "path": "usr/share/console-setup/keyboard-configuration.config",
+          "sha256": "c1a8353158c6f806c27306cfdb09558fafde9b0a6082e99b071d7dd33dd2a25a",
+          "matches": [
+            {
+              "line": 1488,
+              "text": "&& which awk 2>/dev/null >/dev/null"
+            },
+            {
+              "line": 1538,
+              "text": "eval $(awk \"$awk_expr\" < /etc/X11/xorg.conf)"
+            }
+          ]
+        },
+        {
+          "path": "plainnvr-partman",
+          "sha256": "6e20f6eb7479b319d608a0ee32973a75e26e8f83ce37d2c1048476694439d498",
+          "matches": [
+            {
+              "line": 19,
+              "text": "    for device in $(awk '$2 == \"/cdrom\" || $2 == \"/hd-media\" { print $1 }' /proc/mounts); do"
+            }
+          ]
+        }
+      ]
+    },
+    "gtk": {
+      "initrd_sha256": "3b7749146a0f3c6bcc2dace9791c276165a285a476cad3c8b4ddbbe7737104a0",
+      "busybox": {
+        "sha256": "72d6b65258228562913742cf6b37c20995549d92b39dafc3dcedecacadd52e00",
+        "mode": "0o755"
+      },
+      "links": [
+        "usr/bin/sha1sum",
+        "usr/bin/tty",
+        "usr/bin/rm",
+        "usr/bin/printf",
+        "usr/bin/mount",
+        "usr/bin/mkdir",
+        "usr/bin/sed",
+        "usr/bin/awk",
+        "usr/bin/free",
+        "usr/bin/ps",
+        "usr/bin/mktemp",
+        "usr/bin/grep",
+        "usr/bin/bzcat",
+        "usr/bin/pidof",
+        "usr/bin/chown",
+        "usr/bin/sleep",
+        "usr/bin/fgrep",
+        "usr/bin/less",
+        "usr/bin/blkdiscard",
+        "usr/bin/hostname",
+        "usr/bin/resume",
+        "usr/bin/[[",
+        "usr/bin/pwd",
+        "usr/bin/dd",
+        "usr/bin/more",
+        "usr/bin/seq",
+        "usr/bin/getopt",
+        "usr/bin/tail",
+        "usr/bin/uniq",
+        "usr/bin/dmesg",
+        "usr/bin/mknod",
+        "usr/bin/stty",
+        "usr/bin/sh",
+        "usr/bin/false",
+        "usr/bin/sha256sum",
+        "usr/bin/wc",
+        "usr/bin/cut",
+        "usr/bin/ls",
+        "usr/bin/gunzip",
+        "usr/bin/udhcpc6",
+        "usr/bin/sort",
+        "usr/bin/readlink",
+        "usr/bin/env",
+        "usr/bin/umount",
+        "usr/bin/tr",
+        "usr/bin/unxz",
+        "usr/bin/ar",
+        "usr/bin/sha512sum",
+        "usr/bin/basename",
+        "usr/bin/dnsdomainname",
+        "usr/bin/cat",
+        "usr/bin/find",
+        "usr/bin/dirname",
+        "usr/bin/test",
+        "usr/bin/arch",
+        "usr/bin/zcat",
+        "usr/bin/svok",
+        "usr/bin/groups",
+        "usr/bin/mv",
+        "usr/bin/ping6",
+        "usr/bin/nuke",
+        "usr/bin/id",
+        "usr/bin/base64",
+        "usr/bin/tftp",
+        "usr/bin/df",
+        "usr/bin/md5sum",
+        "usr/bin/ping",
+        "usr/bin/realpath",
+        "usr/bin/expr",
+        "usr/bin/ln",
+        "usr/bin/xzcat",
+        "usr/bin/uname",
+        "usr/bin/touch",
+        "usr/bin/tar",
+        "usr/bin/[",
+        "usr/bin/kill",
+        "usr/bin/logger",
+        "usr/bin/rmdir",
+        "usr/bin/crc32",
+        "usr/bin/date",
+        "usr/bin/cp",
+        "usr/bin/lsscsi",
+        "usr/bin/egrep",
+        "usr/bin/echo",
+        "usr/bin/nc",
+        "usr/bin/chmod",
+        "usr/bin/true",
+        "usr/bin/ash",
+        "usr/bin/head",
+        "usr/bin/install",
+        "usr/bin/sync",
+        "usr/bin/ascii",
+        "usr/bin/cmp",
+        "usr/sbin/mkswap",
+        "usr/sbin/run-init",
+        "usr/sbin/chroot",
+        "usr/sbin/ip",
+        "usr/sbin/freeramdisk",
+        "usr/sbin/vconfig",
+        "usr/sbin/halt",
+        "usr/sbin/swapoff",
+        "usr/sbin/arping",
+        "usr/sbin/klogd",
+        "usr/sbin/poweroff",
+        "usr/sbin/reboot",
+        "usr/sbin/udhcpc",
+        "usr/sbin/route",
+        "usr/sbin/switch_root",
+        "usr/sbin/syslogd",
+        "usr/sbin/blockdev",
+        "usr/sbin/fstrim",
+        "usr/sbin/swapon",
+        "usr/sbin/hwclock",
+        "usr/sbin/pivot_root"
+      ],
+      "callers": [
+        {
+          "path": "etc/udhcpc/default.script",
+          "sha256": "6c74593058b342362f675dc51bfdb744f3758faf5e390cb4b5443e443d239571",
+          "matches": [
+            {
+              "line": 31,
+              "text": "\tlocal file=\"/var/lib/udhcp/udhcpc.leases\""
+            },
+            {
+              "line": 82,
+              "text": "\t\tlogger -t udhcpc \"Got IP $ip (using $interface) and routing through $router\""
+            },
+            {
+              "line": 87,
+              "text": "\t\techo \"udhcpc: has been called with an unknown param: $1\""
+            }
+          ]
+        },
+        {
+          "path": "var/lib/dpkg/info/cdrom-detect.postinst",
+          "sha256": "b344eea6c08622cb02ff60b5bd3d401dcba1e4f323b73d98e0cc32bcf2f72b96",
+          "matches": [
+            {
+              "line": 22,
+              "text": "\tif mount -t $type -o $OPTIONS $device /cdrom; then"
+            },
+            {
+              "line": 23,
+              "text": "\t\tlog \"CD-ROM mount succeeded: device=$device fstype=$type\""
+            },
+            {
+              "line": 36,
+              "text": "\t\tlog \"CD-ROM mount failed: device=$device fstype=$type\""
+            },
+            {
+              "line": 84,
+              "text": "mount | grep -q 'on /cdrom' && set_suite_and_codename && exit 0"
+            },
+            {
+              "line": 215,
+              "text": "\t\tif mount -t $CDFS -o $OPTIONS $device /cdrom; then"
+            },
+            {
+              "line": 216,
+              "text": "\t\t\tlog \"CD-ROM mount succeeded: device=$device fstype=$CDFS\""
+            },
+            {
+              "line": 220,
+              "text": "\t\t\tlog \"CD-ROM mount failed: device=$device fstype=$CDFS\""
+            }
+          ]
+        },
+        {
+          "path": "init",
+          "sha256": "b7f6bbee2c44b28ad97b96fb31398929765a683d30884ba0cc2ba4fe228158ff",
+          "matches": [
+            {
+              "line": 7,
+              "text": "mount /run"
+            },
+            {
+              "line": 9,
+              "text": "mount /proc"
+            },
+            {
+              "line": 10,
+              "text": "mount /sys"
+            },
+            {
+              "line": 13,
+              "text": "init='/bin/busybox init'"
+            }
+          ]
+        },
+        {
+          "path": "usr/bin/mountmedia",
+          "sha256": "9c65f3ceaa8babb5a5c381e53c493fb6f4537d204908c90d4e696c3ce6db92e9",
+          "matches": [
+            {
+              "line": 27,
+              "text": "\tmount | cut -d' ' -f3 | grep -q \"^$MNT$\""
+            },
+            {
+              "line": 34,
+              "text": "\tmount $1 -tauto $MNT || true"
+            },
+            {
+              "line": 36,
+              "text": "\tmount $1 -tauto $MNT"
+            },
+            {
+              "line": 65,
+              "text": "\t\tmount --bind /hd-media /media"
+            }
+          ]
+        },
+        {
+          "path": "usr/bin/block-attr",
+          "sha256": "23471bf1fbd142dd94d958400765b8bb9feee04f2ea22ef05c1ba4f8d773fcf0",
+          "matches": [
+            {
+              "line": 29,
+              "text": "elif type blkid >/dev/null 2>&1; then"
+            },
+            {
+              "line": 30,
+              "text": "\tblkid -o value -s \"$blkid_tag\" \"$1\""
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/preseed/preseed.sh",
+          "sha256": "ac737180e1fdaba4a49e79970526dd9f8ef58a35269dc149232f047e4789fc5c",
+          "matches": [
+            {
+              "line": 174,
+              "text": "\tfor file in /var/lib/dhcp/dhclient.leases /var/lib/dhcp3/dhclient.leases /var/lib/udhcp/udhcpc.leases; do"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/finish-install.d/08hw-detect",
+          "sha256": "c60fe7bd0951c6a154a2fea25ebfb91549a1e30eff8798f1a49eafa01eb64b6a",
+          "matches": [
+            {
+              "line": 47,
+              "text": "\tmount -t sysfs none /target/sys"
+            },
+            {
+              "line": 51,
+              "text": "\tmount -t proc none /target/proc"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/finish-install.d/15cdrom-detect",
+          "sha256": "23167d69a491a4ed00d5845923096d59273c484bccde55d2e559f4b237f48511",
+          "matches": [
+            {
+              "line": 12,
+              "text": "CDDEV=$(mount | grep \"on /cdrom\" | cut -d ' ' -f 1)"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/debian-installer/start-udev",
+          "sha256": "f182721ed677765232254cb183e27f321b7f4ad59634d3fc3bbea2bcd0343631",
+          "matches": [
+            {
+              "line": 8,
+              "text": "    mount -n -o mode=0755 -t devtmpfs devtmpfs /dev"
+            },
+            {
+              "line": 21,
+              "text": "mount -t devpts -o noexec,nosuid,gid=5,mode=0620 devpts /dev/pts"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/chroot-setup.sh",
+          "sha256": "c5f9aaef68c55898d420f60870acf76f5c353ff65ecedd3e43df71fcecc0cf22",
+          "matches": [
+            {
+              "line": 116,
+              "text": "\tmountpoints > /tmp/mount.pre"
+            },
+            {
+              "line": 123,
+              "text": "\t\t\t\tmount -t proc proc /target/proc"
+            },
+            {
+              "line": 129,
+              "text": "\t\t\t\tmount -t sysfs sysfs /target/sys"
+            },
+            {
+              "line": 134,
+              "text": "\t\t\t\tmount -t efivarfs efivarfs /target/sys/firmware/efi/efivars"
+            },
+            {
+              "line": 140,
+              "text": "\t\t\t\tmount -t devpts devpts -o noexec,nosuid,gid=5,mode=620 \\"
+            },
+            {
+              "line": 145,
+              "text": "\t\t\t\tmount --bind /run /target/run"
+            },
+            {
+              "line": 152,
+              "text": "\t\t\t\tmount -t linprocfs proc /target/proc"
+            },
+            {
+              "line": 157,
+              "text": "\t\t\t\tmount -t linsysfs sysfs /target/sys"
+            },
+            {
+              "line": 162,
+              "text": "\tmountpoints > /tmp/mount.post"
+            },
+            {
+              "line": 213,
+              "text": "\tfor dir in $( (cat /tmp/mount.pre /tmp/mount.pre; mountpoints ) | \\"
+            },
+            {
+              "line": 220,
+              "text": "\trm -f /tmp/mount.pre /tmp/mount.post"
+            },
+            {
+              "line": 233,
+              "text": "\tfor dir in $( (cat /tmp/mount.pre /tmp/mount.pre /tmp/mount.post ) | \\"
+            },
+            {
+              "line": 240,
+              "text": "\trm -f /tmp/mount.pre /tmp/mount.post"
+            }
+          ]
+        },
+        {
+          "path": "usr/lib/post-base-installer.d/50install-firmware",
+          "sha256": "41e5279b8227aa9f6c61dc68f25a62ac24e823bb85fc854a7288d882db5003cc",
+          "matches": [
+            {
+              "line": 34,
+              "text": "\t\t\tfiles=$(awk \"\\$2 == \\\"$deb\\\" { print \\$1 }\" \"$contents\")"
+            }
+          ]
+        },
+        {
+          "path": "usr/sbin/init",
+          "sha256": "c47a8e0021b102981fe16c5ea8e8ef983107bf4a17328249726cca7b29acddab",
+          "matches": [
+            {
+              "line": 9,
+              "text": "mount /proc"
+            },
+            {
+              "line": 11,
+              "text": "if mount -t tmpfs -o size=100M tmpfs /mnt ; then"
+            },
+            {
+              "line": 13,
+              "text": "elif mount -t shm shm mnt; then"
+            },
+            {
+              "line": 16,
+              "text": "\tmount -t ramfs ramfs /mnt"
+            },
+            {
+              "line": 23,
+              "text": "mount /proc"
+            },
+            {
+              "line": 25,
+              "text": "mount /sys"
+            },
+            {
+              "line": 30,
+              "text": "exec /usr/sbin/chroot . /bin/busybox init < /dev/console > /dev/console 2>&1"
+            }
+          ]
+        },
+        {
+          "path": "usr/share/console-setup/keyboard-configuration.config",
+          "sha256": "c1a8353158c6f806c27306cfdb09558fafde9b0a6082e99b071d7dd33dd2a25a",
+          "matches": [
+            {
+              "line": 1488,
+              "text": "&& which awk 2>/dev/null >/dev/null"
+            },
+            {
+              "line": 1538,
+              "text": "eval $(awk \"$awk_expr\" < /etc/X11/xorg.conf)"
+            }
+          ]
+        },
+        {
+          "path": "plainnvr-partman",
+          "sha256": "6e20f6eb7479b319d608a0ee32973a75e26e8f83ce37d2c1048476694439d498",
+          "matches": [
+            {
+              "line": 19,
+              "text": "    for device in $(awk '$2 == \"/cdrom\" || $2 == \"/hd-media\" { print $1 }' /proc/mounts); do"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

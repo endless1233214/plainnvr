@@ -1,0 +1,289 @@
+{
+  "status": "PASS unsigned ordinary compile, modpost, final linking and BTF generation",
+  "kernel": "7.3.9-1 / 7.3.9+deb14-amd64",
+  "zfs_source": "2.4.5-1~bpo13+1 authenticated Debian source with its series applied",
+  "container": "plainnvr-zfs739-build-20261220",
+  "base_image": "sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c",
+  "nano_cpus": 1000000000,
+  "memory_limit": 2147483648,
+  "network": "Only authenticated package acquisition; no physical cameras or production target",
+  "modules": [
+    {
+      "file": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/source/zfs-linux-2.4.5/module/spl.ko",
+      "sha256": "926e0093969be84aee84686fd72d033752d7b308f322b8dea6216fddb230f16b",
+      "size": 5416512,
+      "modinfo": {
+        "version": "2.4.5-1~bpo13+1",
+        "vermagic": "7.3.9+deb14-amd64 SMP preempt mod_unload",
+        "license": "GPL",
+        "depends": "",
+        "signer": "",
+        "sig_id": ""
+      }
+    },
+    {
+      "file": "/mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/work/source/zfs-linux-2.4.5/module/zfs.ko",
+      "sha256": "3d8351e3b312a26d68fed64ff61118174e4dae843cf5ac025e447792038423ac",
+      "size": 119318816,
+      "modinfo": {
+        "version": "2.4.5-1~bpo13+1",
+        "vermagic": "7.3.9+deb14-amd64 SMP preempt mod_unload",
+        "license": "CDDL\nDual BSD/GPL\nDual MIT/GPL",
+        "depends": "spl",
+        "signer": "",
+        "sig_id": ""
+      }
+    }
+  ],
+  "kernel_config_sha256": "8a5176d080c20cb9bfa248de358b31215fdc247b7b285cc43fff15fb683a4a53",
+  "module_symvers_sha256": "389f2a051417bf31f4a497a013f9997cb8de09c325e1ac6a9eb9c1377a2b0181",
+  "logs": {
+    "prepare-build.log": "5bc6fb8cce2a244d0d4974c9dcf0e4e5974829dc5d6c60d26fb4f6e062653409",
+    "compile-zfs.log": "e34c304cc164f3c7b1e19811764311dac8d51c56a7a5e71c0703a8574735bf0c",
+    "build-packages.tsv": "a076e1101b593efe29ad070522ebf021f0f7f710d44789bc508dcb108bdd26c6",
+    "compiler.txt": "53fd0faf7241324d27dbdc14b19c0e981a879276cc964e4655bb2f3ca2eb479b",
+    "kernel-inputs.sha256": "f84d439c7af1d01e75de53b202ea27dc2663aba2f8f21c3e862797d4d466a8c9",
+    "module-hashes.txt": "1513e344d35d6653a4f9cec47044dd5cd0d4043f96353a8ea8a8b2723013caf9"
+  },
+  "warnings": [
+    "configure.ac: warning: AM_GNU_GETTEXT is used, but not AM_GNU_GETTEXT_VERSION or AM_GNU_GETTEXT_REQUIRE_VERSION",
+    "warning: pahole version differs from the one used to build the kernel",
+    "spl.o: warning: objtool: spl_kmem_cache_create+0x62e: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: spl_kmem_cache_destroy+0x238: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: kstat_seq_data_addr+0x6b: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: kstat_seq_show+0x132: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: __kstat_create+0x2e3: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: kstat_seq_start+0x3aa: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: __kstat_delete+0x7b: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: taskq_destroy+0x34b: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "spl.o: warning: objtool: taskq_create_synced+0xd2: spl_panic() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: luaG_errormsg+0x96: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: GCTM+0x161: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: inclinenumber+0x150: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: save+0x13c: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: lexerror+0xad: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: luaM_realloc_+0x57: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "zfs.o: warning: objtool: luaV_execute+0x5a3: luaD_throw() missing __noreturn in .c/.h or NORETURN() in noreturns.h",
+    "make: warning:  Clock skew detected.  Your build may be incomplete."
+  ],
+  "build_behavior": [
+    {
+      "path": "config/always-compiler-options.m4",
+      "sha256": "06104558605a32cedb0e6e9b95d18824a00f3d02899ac37997340602824adb5e",
+      "matches": []
+    },
+    {
+      "path": "config/kernel.m4",
+      "sha256": "ff845cee9298702e141aade312a0e56e0d8bef654fdc2d50ee3b4c5d7c2fc6a2",
+      "matches": [
+        {
+          "line": 36,
+          "text": "dnl # only once the compilation can be done in parallel significantly",
+          "context": [
+            "dnl # Generate and compile all of the kernel API test cases to determine",
+            "dnl # which interfaces are available.  By invoking the kernel build system",
+            "dnl # only once the compilation can be done in parallel significantly",
+            "dnl # speeding up the process.",
+            "dnl #"
+          ]
+        },
+        {
+          "line": 265,
+          "text": "\tZFS_AC_KERNEL_1ARG_ASSIGN_STR",
+          "context": [
+            "\tZFS_AC_KERNEL_MM_PAGE_SIZE",
+            "\tZFS_AC_KERNEL_MM_PAGE_MAPPING",
+            "\tZFS_AC_KERNEL_1ARG_ASSIGN_STR",
+            "\tZFS_AC_KERNEL_FILE",
+            "\tZFS_AC_KERNEL_PIN_USER_PAGES"
+          ]
+        },
+        {
+          "line": 651,
+          "text": "# make modules -C $LINUX_OBJ $ARCH_UM M=$PWD/build/$1",
+          "context": [
+            "\tcat - <<_ACEOF >$file",
+            "# Example command line to manually build source",
+            "# make modules -C $LINUX_OBJ $ARCH_UM M=$PWD/build/$1",
+            "",
+            "ccflags-y := -Werror $FRAME_LARGER_THAN"
+          ]
+        },
+        {
+          "line": 720,
+          "text": "\t    make modules -k -j$TEST_JOBS ${KERNEL_CC:+CC=$KERNEL_CC}",
+          "context": [
+            "\tAC_TRY_COMMAND([",
+            "\t    KBUILD_MODPOST_NOFINAL=\"$5\" KBUILD_MODPOST_WARN=\"$6\"",
+            "\t    make modules -k -j$TEST_JOBS ${KERNEL_CC:+CC=$KERNEL_CC}",
+            "\t    ${KERNEL_LD:+LD=$KERNEL_LD} ${KERNEL_LLVM:+LLVM=$KERNEL_LLVM}",
+            "\t    CONFIG_MODULES=y CFLAGS_MODULE=-DCONFIG_MODULES"
+          ]
+        },
+        {
+          "line": 877,
+          "text": "dnl # TEST_JOBS environment variable.  Otherwise, it default to $(nproc).",
+          "context": [
+            "dnl #",
+            "dnl # The maximum allowed parallelism can be controlled by setting the",
+            "dnl # TEST_JOBS environment variable.  Otherwise, it default to $(nproc).",
+            "dnl #",
+            "AC_DEFUN([ZFS_LINUX_TEST_COMPILE_ALL], ["
+          ]
+        },
+        {
+          "line": 896,
+          "text": "\tdnl # would significantly slow down this phase.",
+          "context": [
+            "\tdnl # modpost phase exiting early.  This check is not performed on",
+            "\tdnl # every symbol since the majority are compatible and doing so",
+            "\tdnl # would significantly slow down this phase.",
+            "\tdnl #",
+            "\tdnl # When configuring for builtin (--enable-linux-builtin)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "module/Makefile.in",
+      "sha256": "4b34620d69ad3297f4c8ca33594f13387285fe8c9beb54648c7d9c7a1c9d0b73",
+      "matches": [
+        {
+          "line": 8,
+          "text": "install: modules_install data_install",
+          "context": [
+            "all: modules",
+            "distclean maintainer-clean: clean",
+            "install: modules_install data_install",
+            "uninstall: modules_uninstall data_uninstall",
+            "check:"
+          ]
+        },
+        {
+          "line": 15,
+          "text": "\tmodules_install modules_install-Linux modules_install-FreeBSD \\",
+          "context": [
+            "\tmodules modules-Linux modules-FreeBSD modules-unknown \\",
+            "\tclean clean-Linux clean-FreeBSD \\",
+            "\tmodules_install modules_install-Linux modules_install-FreeBSD \\",
+            "\tdata_install data_install-Linux data_install-FreeBSD \\",
+            "\tmodules_uninstall modules_uninstall-Linux modules_uninstall-FreeBSD \\"
+          ]
+        },
+        {
+          "line": 30,
+          "text": "  $(filter -j%,$(MFLAGS)); \\",
+          "context": [
+            "  $(filter-out --%,$(firstword $(MFLAGS))) \\",
+            "  $(filter -I%,$(MFLAGS)) \\",
+            "  $(filter -j%,$(MFLAGS)); \\",
+            "fmakeflags=\"\"; \\",
+            "while getopts :deiI:j:knqrstw flag; do \\"
+          ]
+        },
+        {
+          "line": 37,
+          "text": "\t if [ -n \"$$ncpus\" ]; then fmakeflags=\"$$fmakeflags -j$$ncpus\"; fi; \\",
+          "context": [
+            "    :) if [ $$OPTARG = \"j\" ]; then \\",
+            "\t ncpus=$$(sysctl -n kern.smp.cpus 2>/dev/null || :); \\",
+            "\t if [ -n \"$$ncpus\" ]; then fmakeflags=\"$$fmakeflags -j$$ncpus\"; fi; \\",
+            "       fi;; \\",
+            "    d) fmakeflags=\"$$fmakeflags -dA\";; \\"
+          ]
+        },
+        {
+          "line": 62,
+          "text": "\t\tM=\"$$PWD\" @KERNEL_MAKE@ CONFIG_ZFS=m modules",
+          "context": [
+            "\t\t$(if @KERNEL_ARCH@,ARCH=@KERNEL_ARCH@) \\",
+            "\t\t$(if @OBJTOOL_DISABLE_WERROR@,objtool=@abs_top_builddir@/scripts/objtool-wrapper) \\",
+            "\t\tM=\"$$PWD\" @KERNEL_MAKE@ CONFIG_ZFS=m modules",
+            "",
+            "modules-FreeBSD:"
+          ]
+        },
+        {
+          "line": 92,
+          "text": "modules_install-Linux: modules_uninstall-Linux-legacy",
+          "context": [
+            "",
+            "KMODDIR := $(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@",
+            "modules_install-Linux: modules_uninstall-Linux-legacy",
+            "\t@# Install the kernel modules",
+            "\t$(MAKE) -C @LINUX_OBJ@ M=\"$$PWD\" modules_install \\"
+          ]
+        },
+        {
+          "line": 94,
+          "text": "\t$(MAKE) -C @LINUX_OBJ@ M=\"$$PWD\" modules_install \\",
+          "context": [
+            "modules_install-Linux: modules_uninstall-Linux-legacy",
+            "\t@# Install the kernel modules",
+            "\t$(MAKE) -C @LINUX_OBJ@ M=\"$$PWD\" modules_install \\",
+            "\t\tINSTALL_MOD_PATH=$(INSTALL_MOD_PATH) \\",
+            "\t\tINSTALL_MOD_DIR=$(INSTALL_MOD_DIR) \\"
+          ]
+        },
+        {
+          "line": 116,
+          "text": "modules_install-FreeBSD:",
+          "context": [
+            "\tfi",
+            "",
+            "modules_install-FreeBSD:",
+            "\t@# Install the kernel modules",
+            "\t+$(FMAKE) install"
+          ]
+        },
+        {
+          "line": 120,
+          "text": "modules_install: modules_install-@ac_system@",
+          "context": [
+            "\t+$(FMAKE) install",
+            "",
+            "modules_install: modules_install-@ac_system@",
+            "",
+            "data_install-Linux:"
+          ]
+        },
+        {
+          "line": 149,
+          "text": "\t@CPPCHECK@ -j@CPU_COUNT@ --std=c99 --quiet --force --error-exitcode=2 \\",
+          "context": [
+            "",
+            "cppcheck-Linux:",
+            "\t@CPPCHECK@ -j@CPU_COUNT@ --std=c99 --quiet --force --error-exitcode=2 \\",
+            "\t\t--inline-suppr \\",
+            "\t\t--suppress=unmatchedSuppression \\"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/dkms.mkconf",
+      "sha256": "d7dcc46619319a81e79198e68873d2b13b2400601f0d878c2034669fb6ec1909",
+      "matches": []
+    },
+    {
+      "path": "scripts/dkms.postbuild",
+      "sha256": "e41bffa77c8ba102d44f5157624ed6ee0a82e079727438f9801812eb85a8ea94",
+      "matches": []
+    }
+  ],
+  "limits": [
+    "No DKMS package/autoinstaller, key generation, signing, module installation or loading.",
+    "Unsigned outputs are compile evidence only, not distributable trusted modules.",
+    "No ZFS pool creation/import/upgrade, runtime storage, boot or rollback qualification.",
+    "Kbuild emitted objtool warnings retained verbatim below; successful compile does not resolve them by assertion.",
+    "Preparation first ended after source unpack because unprefixed gcc-16 is not supplied by gcc-16-for-host; actual compiler x86_64-linux-gnu-gcc-16 verified and used. No source/config workaround was applied."
+  ],
+  "config_packaging_note": "Header .config exactly matches authenticated header deb and pre-build hash. It includes ordinary build-only config fields omitted from linux-base runtime config; no build configuration was changed.",
+  "runtime_vs_header_config_diff": "--- /mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-source-check/forky/packages/linux-base-7.3.9+deb14-amd64/usr/lib/modules/7.3.9+deb14-amd64/config\t2026-12-14 13:06:47.000000000 -0500\n+++ /mnt/plainnvr-chromium159-build/plainnvr-zfs739-qualification/root/usr/src/linux-headers-7.3.9+deb14-amd64/.config\t2026-12-14 13:06:47.000000000 -0500\n@@ -45,6 +45,7 @@\n # CONFIG_WERROR is not set\n CONFIG_LOCALVERSION=\"\"\n # CONFIG_LOCALVERSION_AUTO is not set\n+CONFIG_BUILD_SALT=\"7.3.9+deb14-amd64\"\n CONFIG_HAVE_KERNEL_GZIP=y\n CONFIG_HAVE_KERNEL_BZIP2=y\n CONFIG_HAVE_KERNEL_LZMA=y\n@@ -1071,6 +1072,7 @@\n # CONFIG_MODULE_SRCVERSION_ALL is not set\n CONFIG_MODULE_SIG=y\n # CONFIG_MODULE_SIG_FORCE is not set\n+CONFIG_MODULE_SIG_ALL=y\n CONFIG_MODULE_SIG_SHA256=y\n # CONFIG_MODULE_SIG_SHA384 is not set\n # CONFIG_MODULE_SIG_SHA512 is not set\n@@ -11413,11 +11415,13 @@\n #\n # Certificates for signature checking\n #\n+CONFIG_MODULE_SIG_KEY=\"output/signing_key.pem\"\n CONFIG_MODULE_SIG_KEY_TYPE_RSA=y\n # CONFIG_MODULE_SIG_KEY_TYPE_MLDSA_44 is not set\n # CONFIG_MODULE_SIG_KEY_TYPE_MLDSA_65 is not set\n # CONFIG_MODULE_SIG_KEY_TYPE_MLDSA_87 is not set\n CONFIG_SYSTEM_TRUSTED_KEYRING=y\n+CONFIG_SYSTEM_TRUSTED_KEYS=\"\"\n # CONFIG_SYSTEM_EXTRA_CERTIFICATE is not set\n CONFIG_SECONDARY_TRUSTED_KEYRING=y\n # CONFIG_SECONDARY_TRUSTED_KEYRING_SIGNED_BY_BUILTIN is not set\n",
+  "incremental_timestamp_check": {
+    "status": "PASS no-change incremental Kbuild; modules unchanged",
+    "log_sha256": "9963f1b8a8c4576d212789cf390751bf47b653caf57afd23009a06ce32135f60",
+    "explanation": "Initial generated module Makefile was0.28seconds ahead of make; initial full compilation/link completed. Later incremental check invoked no compile/link commands, reported no timestamp skew and left both exact module hashes unchanged. Original warning retained; no full unchanged rebuild."
+  },
+  "pahole_limit": "Builder uses maintained trixie pahole1.30; kernel build recorded1.32. BTF generation succeeded, but this does not establish identical kernel-builder output or runtime qualification."
+}

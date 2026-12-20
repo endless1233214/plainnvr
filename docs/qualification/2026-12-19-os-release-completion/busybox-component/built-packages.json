@@ -1,0 +1,27 @@
+[
+  {
+    "file": "busybox-dbgsym_1.37.0-6+plainnvr1_amd64.deb",
+    "sha256": "8bcf876bf2328edb08f5d2fc62004b57214008036eefb51f4c1478ba9ece4647",
+    "metadata": "Package: busybox-dbgsym\nVersion: 1:1.37.0-6+plainnvr1\nArchitecture: amd64\nDepends: busybox (= 1:1.37.0-6+plainnvr1)\n"
+  },
+  {
+    "file": "busybox-static-dbgsym_1.37.0-6+plainnvr1_amd64.deb",
+    "sha256": "d287c48fb1c2165af3d79a34f8aa04c1724e885b00a2f7d24ad1d3a91ce951f6",
+    "metadata": "Package: busybox-static-dbgsym\nVersion: 1:1.37.0-6+plainnvr1\nArchitecture: amd64\nDepends: busybox-static (= 1:1.37.0-6+plainnvr1)\n"
+  },
+  {
+    "file": "busybox-static_1.37.0-6+plainnvr1_amd64.deb",
+    "sha256": "48a824c57a6f617331649a2570fad6e65020ef7dcf760b6d94e28adc3ab299ae",
+    "metadata": "Package: busybox-static\nVersion: 1:1.37.0-6+plainnvr1\nArchitecture: amd64\n"
+  },
+  {
+    "file": "busybox-udeb_1.37.0-6+plainnvr1_amd64.udeb",
+    "sha256": "b84f14b42a08944716708ec25f82471c65380f55fe94590abb8030b7bddfd463",
+    "metadata": "Package: busybox-udeb\nVersion: 1:1.37.0-6+plainnvr1\nArchitecture: amd64\nDepends: libc6-udeb (>= 2.41)\n"
+  },
+  {
+    "file": "busybox_1.37.0-6+plainnvr1_amd64.deb",
+    "sha256": "d6df31e0248442202a1a2362c3f07c67f640038dd58888fbc4c17a01815d44b7",
+    "metadata": "Package: busybox\nVersion: 1:1.37.0-6+plainnvr1\nArchitecture: amd64\nDepends: libc6 (>= 2.38)\n"
+  }
+]

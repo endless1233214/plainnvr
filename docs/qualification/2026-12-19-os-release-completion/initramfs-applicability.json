@@ -1,0 +1,15 @@
+{
+  "artifact_scope": "frozen revision26 rootfs archive, matched original build root files",
+  "hashes": {
+    "etc/initramfs-tools/initramfs.conf": "fc29caea4dbdbfd8891d3f7a64f136ba1a0c427fece0993063cb46846a105bdf",
+    "usr/share/initramfs-tools/init": "0a9bb34973c78987922b57f010e99c36ddf102e8a5a2fd198385566539f5d6d5"
+  },
+  "advisory": "CVE-2008-4996",
+  "disposition": "old /tmp/initramfs.debug path absent; logging target is a private directory under freshly mounted /run before user hooks/root mount",
+  "limits": "does not approve custom initramfs, arbitrary debug shell, altered hooks, persisted custom /run, or other boot findings. Actual successor initramfs must preserve these semantics.",
+  "generated_initramfs_archive_member": "boot/initrd.img-6.12.122+deb13-amd64",
+  "generated_initramfs_sha256": "433fa4d5c879b60fc3d496cdb4723cce5e5ab8b1f20ecca52a9ff4b8b129a7e9",
+  "generated_init_matches_root_script": true,
+  "inspection": "Unmodified unmkinitramfs extracted preserved initramfs into new scratch; source image read-only. No guest, shell inside initramfs, or malformed inputs executed.",
+  "scope": "root, installed and offline initramfs-tools package; actual supplied rootfs initramfs independently bound. GTK/text installer do not join this source package."
+}

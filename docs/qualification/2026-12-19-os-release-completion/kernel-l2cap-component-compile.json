@@ -1,0 +1,74 @@
+{
+  "status": "unsigned component compile/link/modpost/BTF pass; not installed or loaded; runtime findings remain open",
+  "jobs": 1,
+  "scratch_directory": "/mnt/plainnvr-chromium159-build/plainnvr-l2cap-component-20261220",
+  "evidence_directory": "/mnt/d/PlainNVR-024-release-completion-2026-12-19/kernel-l2cap-review",
+  "compile_script_sha256": "a0db10d63ee210f201a6ff4a7eabf179034cd57c05a2b854e792d786b6acbe14",
+  "records": [
+    {
+      "file": "compile.log",
+      "sha256": "c48b2919e5b5517e1d069b994d56e3167588595cbac7e673d7c425a4d976ad29"
+    },
+    {
+      "file": "module-inspection.log",
+      "sha256": "d2e9d9996fa75c65f72527bf901b1fabb8728e9cf6d13e0baf6223c9a3b2548c"
+    },
+    {
+      "file": "module-hashes.sha256",
+      "sha256": "592b4ee29d4e63faaaa0e8fc46fa5a9996646b5d96b0147a517715d436bb604a"
+    },
+    {
+      "file": "unchanged-inputs.sha256",
+      "sha256": "e9ba6479dd5a9200ebcc450e5ef859c7eea47fa724c366fb6c8b35dfa73b6320"
+    },
+    {
+      "file": "postimage-verification.log",
+      "sha256": "bde20b7b6531a1c7d005afc3868fa6f6c5d9891314f13e02532453552c1e5006"
+    },
+    {
+      "file": "patched-header.sha256",
+      "sha256": "33bf8db5542500804eb83db9ba0145d4aa05654923061e45d0ab61459f5b1fe8"
+    },
+    {
+      "file": "result.txt",
+      "sha256": "fe87352087b8fff6fee16ce4428999a732a8da0f0e415cf605c83e40094be216"
+    }
+  ],
+  "modules": [
+    {
+      "path": "work/l2cap-source/net/bluetooth/bluetooth.ko",
+      "sha256": "f15cb335ef0dbf7ee6f65e26a9feb465981cd26c354c366d255ca962fd37a0e5",
+      "bytes": 20337400,
+      "btf_section_present": true,
+      "signature_trailer_present": false
+    },
+    {
+      "path": "work/l2cap-source/net/bluetooth/bluetooth_6lowpan.ko",
+      "sha256": "4eb44dc0ad54c10c84f26aa1acaedcb5dd0c4d2de2b906b827e604cd13161831",
+      "bytes": 973496,
+      "btf_section_present": true,
+      "signature_trailer_present": false
+    },
+    {
+      "path": "work/l2cap-source/net/bluetooth/bnep/bnep.ko",
+      "sha256": "f535df655db59f6ad3f0aee38a5107e230650a3eff5f63a386fb8e0d068d2d40",
+      "bytes": 1741080,
+      "btf_section_present": true,
+      "signature_trailer_present": false
+    },
+    {
+      "path": "work/l2cap-source/net/bluetooth/hidp/hidp.ko",
+      "sha256": "938ee8f6c1481b51793adb2840731ba14503f5f312efc8b21c4269aea29e83cb",
+      "bytes": 1434368,
+      "btf_section_present": true,
+      "signature_trailer_present": false
+    },
+    {
+      "path": "work/l2cap-source/net/bluetooth/rfcomm/rfcomm.ko",
+      "sha256": "d7c35efed64c877c731aa6a96a6028c4681de22295184f7de548027cc661dade",
+      "bytes": 2495168,
+      "btf_section_present": true,
+      "signature_trailer_present": false
+    }
+  ]
+}

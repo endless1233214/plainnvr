@@ -1,0 +1,30 @@
+{
+  "review": "independent agent source review; not protected approval",
+  "reviewed_patch_sha256": "aa64686cf7628304e6270d02c9cfcd1718b89ccb408198f4f93735570cde6787",
+  "authenticated_intake_record_sha256": "e46cacbca4f273a20a36ee01129a28941a9ffb7e90cfdcef8c07a993c0ce3eab",
+  "postimages_verified": 6,
+  "decision": "composition appropriate for isolated compilation after adopting maintained const-qualified pointer/cast follow-up",
+  "followup": {
+    "path": "usr/initiator_common.c",
+    "maintained_file_sha256": "2d1b9578b5883e3c767be0dbd443ebe9f44813013fda115100fddccab8587b6e",
+    "changes": [
+      "const unsigned char *cp",
+      "for (cp = (const unsigned char *)name; ...)"
+    ],
+    "purpose": "Preserve constness and explicit signedness conversion; no behavior change."
+  },
+  "observations": [
+    "IQN validator and all reviewed call-site checks match maintained 2.1.13 behavior apart from pointer typing",
+    "Both name/value loops reserve one byte for NUL and retain downstream bounds behavior",
+    "iscsistart initializes target empty; existing required-target validation rejects unset target after an ignored invalid first option",
+    "Repeated invalid target option retains previously accepted target, matching maintained behavior",
+    "Long values are bounded and warning-truncated; no claim that entire malformed configuration lines are newly rejected",
+    "No public structure layout changes introduced by these patches",
+    "iscsiuio is excluded only by separately established absent-component scope"
+  ],
+  "limits": [
+    "No tests/builds or malformed fixtures executed by this review",
+    "Ordinary ASCII IQN, configuration and isolated installer behavior still require qualification",
+    "No physical storage or production operation authorized"
+  ]
+}

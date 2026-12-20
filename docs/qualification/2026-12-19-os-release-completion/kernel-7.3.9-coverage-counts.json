@@ -1,0 +1,850 @@
+{
+  "candidate_source": "linux 7.3.9-1",
+  "baseline_linux_rows": 404,
+  "vendor_assessment_counts": {
+    "unresolved-for-7.3.9-1": 80,
+    "vendor-reports-fixed-in-7.3.9-1": 324
+  },
+  "original_hold_rows": 363,
+  "original_hold_candidate_counts": {
+    "unresolved-for-7.3.9-1": 80,
+    "vendor-reports-fixed-in-7.3.9-1": 283
+  },
+  "baseline_unresolved": [
+    {
+      "advisory": "CVE-2004-0230",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2004-0230"
+    },
+    {
+      "advisory": "CVE-2005-3660",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2005-3660"
+    },
+    {
+      "advisory": "CVE-2007-3719",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2007-3719"
+    },
+    {
+      "advisory": "CVE-2008-2544",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2008-2544"
+    },
+    {
+      "advisory": "CVE-2008-4609",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2008-4609"
+    },
+    {
+      "advisory": "CVE-2010-4563",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2010-4563"
+    },
+    {
+      "advisory": "CVE-2010-5321",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2010-5321"
+    },
+    {
+      "advisory": "CVE-2011-4915",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2011-4915"
+    },
+    {
+      "advisory": "CVE-2011-4916",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2011-4916"
+    },
+    {
+      "advisory": "CVE-2011-4917",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2011-4917"
+    },
+    {
+      "advisory": "CVE-2012-4542",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2012-4542"
+    },
+    {
+      "advisory": "CVE-2013-7445",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2013-7445"
+    },
+    {
+      "advisory": "CVE-2014-9892",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2014-9892"
+    },
+    {
+      "advisory": "CVE-2014-9900",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2014-9900"
+    },
+    {
+      "advisory": "CVE-2015-2877",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2015-2877"
+    },
+    {
+      "advisory": "CVE-2016-10723",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2016-10723"
+    },
+    {
+      "advisory": "CVE-2016-8660",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2016-8660"
+    },
+    {
+      "advisory": "CVE-2017-0630",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2017-0630"
+    },
+    {
+      "advisory": "CVE-2017-13693",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2017-13693"
+    },
+    {
+      "advisory": "CVE-2017-13694",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2017-13694"
+    },
+    {
+      "advisory": "CVE-2018-1121",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2018-1121"
+    },
+    {
+      "advisory": "CVE-2018-12928",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2018-12928"
+    },
+    {
+      "advisory": "CVE-2018-17977",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2018-17977"
+    },
+    {
+      "advisory": "CVE-2019-11191",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-11191"
+    },
+    {
+      "advisory": "CVE-2019-12378",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12378"
+    },
+    {
+      "advisory": "CVE-2019-12379",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12379"
+    },
+    {
+      "advisory": "CVE-2019-12380",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12380"
+    },
+    {
+      "advisory": "CVE-2019-12381",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12381"
+    },
+    {
+      "advisory": "CVE-2019-12382",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12382"
+    },
+    {
+      "advisory": "CVE-2019-12455",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12455"
+    },
+    {
+      "advisory": "CVE-2019-12456",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-12456"
+    },
+    {
+      "advisory": "CVE-2019-15213",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-15213"
+    },
+    {
+      "advisory": "CVE-2019-16089",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16089"
+    },
+    {
+      "advisory": "CVE-2019-16229",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16229"
+    },
+    {
+      "advisory": "CVE-2019-16230",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16230"
+    },
+    {
+      "advisory": "CVE-2019-16231",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16231"
+    },
+    {
+      "advisory": "CVE-2019-16232",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16232"
+    },
+    {
+      "advisory": "CVE-2019-16233",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16233"
+    },
+    {
+      "advisory": "CVE-2019-16234",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-16234"
+    },
+    {
+      "advisory": "CVE-2019-19070",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-19070"
+    },
+    {
+      "advisory": "CVE-2019-19378",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-19378"
+    },
+    {
+      "advisory": "CVE-2019-19449",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-19449"
+    },
+    {
+      "advisory": "CVE-2019-19814",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-19814"
+    },
+    {
+      "advisory": "CVE-2019-20794",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2019-20794"
+    },
+    {
+      "advisory": "CVE-2020-0347",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "undetermined",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2020-0347"
+    },
+    {
+      "advisory": "CVE-2020-11725",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2020-11725"
+    },
+    {
+      "advisory": "CVE-2020-14304",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2020-14304"
+    },
+    {
+      "advisory": "CVE-2020-35501",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2020-35501"
+    },
+    {
+      "advisory": "CVE-2020-36694",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2020-36694"
+    },
+    {
+      "advisory": "CVE-2021-26934",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2021-26934"
+    },
+    {
+      "advisory": "CVE-2021-3714",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2021-3714"
+    },
+    {
+      "advisory": "CVE-2021-3847",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2021-3847"
+    },
+    {
+      "advisory": "CVE-2021-3864",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2021-3864"
+    },
+    {
+      "advisory": "CVE-2022-0400",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-0400"
+    },
+    {
+      "advisory": "CVE-2022-1247",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-1247"
+    },
+    {
+      "advisory": "CVE-2022-25265",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-25265"
+    },
+    {
+      "advisory": "CVE-2022-2961",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-2961"
+    },
+    {
+      "advisory": "CVE-2022-3238",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-3238"
+    },
+    {
+      "advisory": "CVE-2022-41848",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-41848"
+    },
+    {
+      "advisory": "CVE-2022-44032",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-44032"
+    },
+    {
+      "advisory": "CVE-2022-44033",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-44033"
+    },
+    {
+      "advisory": "CVE-2022-4543",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-4543"
+    },
+    {
+      "advisory": "CVE-2022-45884",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-45884"
+    },
+    {
+      "advisory": "CVE-2022-45885",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2022-45885"
+    },
+    {
+      "advisory": "CVE-2023-23039",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-23039"
+    },
+    {
+      "advisory": "CVE-2023-26242",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-26242"
+    },
+    {
+      "advisory": "CVE-2023-31081",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-31081"
+    },
+    {
+      "advisory": "CVE-2023-31082",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-31082"
+    },
+    {
+      "advisory": "CVE-2023-31085",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-31085"
+    },
+    {
+      "advisory": "CVE-2023-3397",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-3397"
+    },
+    {
+      "advisory": "CVE-2023-3640",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-3640"
+    },
+    {
+      "advisory": "CVE-2023-37454",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-37454"
+    },
+    {
+      "advisory": "CVE-2023-6238",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-6238"
+    },
+    {
+      "advisory": "CVE-2023-6240",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-6240"
+    },
+    {
+      "advisory": "CVE-2024-0564",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-0564"
+    },
+    {
+      "advisory": "CVE-2024-21803",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-21803"
+    },
+    {
+      "advisory": "CVE-2024-2193",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-2193"
+    },
+    {
+      "advisory": "CVE-2024-21963",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-21963"
+    },
+    {
+      "advisory": "CVE-2024-24864",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-24864"
+    },
+    {
+      "advisory": "TEMP-0000000-F7A20F",
+      "baseline_scope": "installed,root",
+      "frozen_r26_screen": "hold for evidence",
+      "forky_status": "open",
+      "vendor_fixed_version": "",
+      "candidate_source_assessment": "unresolved-for-7.3.9-1",
+      "artifact_status": "not integrated or qualified",
+      "tracker": "https://security-tracker.debian.org/tracker/TEMP-0000000-F7A20F"
+    }
+  ],
+  "additional_open_forky_rows": [],
+  "tracker_provenance": {
+    "url": "https://security-tracker.debian.org/tracker/data/json",
+    "retrieved_utc": "2026-12-20T10:56:28.478636+00:00",
+    "sha256": "e4304d2bd6a198495954cc5b50d97a39ec17dca34aa269822ea3e8497ba2d73e",
+    "bytes": 102841596,
+    "linux_subset_sha256": "b20e77339ce3833540d10f34c5cab39560374c36415b8d8edc839f53fb51ae00"
+  },
+  "tsv_sha256": "094bec221bf990840c194eb3029656073cff98f718b320828621f6db75368fc8",
+  "limits": "Vendor metadata assessment per advisory only. Frozen revision26 dispositions remain unchanged. No blanket source audit or new artifact qualification. Existing cryptographic records were mechanically retained without extending weakness analysis.",
+  "source_review_exclusions_among_vendor_open": [
+    "CVE-2014-9892",
+    "CVE-2014-9900",
+    "CVE-2019-11191",
+    "CVE-2019-12378",
+    "CVE-2019-12379",
+    "CVE-2019-12381",
+    "CVE-2019-12382",
+    "CVE-2019-12455",
+    "CVE-2019-12456",
+    "CVE-2019-16089",
+    "CVE-2019-16229",
+    "CVE-2019-16230",
+    "CVE-2019-16231",
+    "CVE-2019-16232",
+    "CVE-2019-16233",
+    "CVE-2019-16234",
+    "CVE-2022-0400",
+    "CVE-2023-23039",
+    "CVE-2023-31082"
+  ],
+  "source_review_corrections_among_vendor_open": [
+    "CVE-2019-15213"
+  ],
+  "vendor_open_without_source_review_disposition": 60
+}

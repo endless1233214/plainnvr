@@ -1,0 +1,42 @@
+{
+  "commit": "f6af83adcb64af9bf1f0cdb7f6955f17775e38d1",
+  "apkbuild_sha256": "8d048d808949ed6258db11bb6e8778a8dbff6e453578d7d5dc7eaaa3b57dd85a",
+  "authentication": "Maintained Alpine source over HTTPS, immutable GitHub commit and matching APKBUILD hashes; not a signed Debian archive source",
+  "files": [
+    {
+      "file": "0045-wget-fix-heap-overflow-on-FTP-resume-past-reported-file-size.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/f6af83adcb64af9bf1f0cdb7f6955f17775e38d1/main/busybox/0045-wget-fix-heap-overflow-on-FTP-resume-past-reported-file-size.patch",
+      "sha512_matches_maintained_apkbuild": true,
+      "download_sha256": "8a454b048ba4bb16617278ed44645e81bd47924eb16abf8df96d630f4b2fde0a",
+      "production_only_sha256": "d8e6796a5be15a5227c8a0224aa78f23c55aedf6f9fc53486280b883e9383a55"
+    },
+    {
+      "file": "0001-tar-fix-16018-masking-of-potentially-malicious-tar-cpio-content.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/f6af83adcb64af9bf1f0cdb7f6955f17775e38d1/main/busybox/0001-tar-fix-16018-masking-of-potentially-malicious-tar-cpio-content.patch",
+      "sha512_matches_maintained_apkbuild": true,
+      "download_sha256": "8b4262ffbaaa721d3c1d6a2b1deb84a794a99252b1b15e974ec76ccb9eb3c517",
+      "production_only_sha256": "973f1dca40e64f830189ecbdea0e1b8ccc67535dac6952c66e1d966d61f62763"
+    },
+    {
+      "file": "0001-tar-fix-TOCTOU-symlink-race-condition.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/f6af83adcb64af9bf1f0cdb7f6955f17775e38d1/main/busybox/0001-tar-fix-TOCTOU-symlink-race-condition.patch",
+      "sha512_matches_maintained_apkbuild": true,
+      "download_sha256": "1a65d0870075fc83d58d75e91a2e518d1bee1898083086fb950281eb79b7d3a8",
+      "production_only_sha256": "470627cc5f5b436a7db2584f6d97e8a629f08fa951674ce4452b6131ffb0b19f"
+    },
+    {
+      "file": "0009-properly-fix-wget-https-support.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/f6af83adcb64af9bf1f0cdb7f6955f17775e38d1/main/busybox/0009-properly-fix-wget-https-support.patch",
+      "sha512_matches_maintained_apkbuild": true,
+      "download_sha256": "4be0a9d28acaa4c117c694a4816fad4a2d3f78e224676dfc2d1407d3ad0dc17a",
+      "production_only_sha256": "f819b7dc25b9ae233af63e6ffbace39600e2de531027a06f733608e68e3d0cf3"
+    },
+    {
+      "file": "ssl_client.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/f6af83adcb64af9bf1f0cdb7f6955f17775e38d1/main/busybox/ssl_client.c",
+      "sha512_matches_maintained_apkbuild": true,
+      "download_sha256": "f36fb83637a12fe0706f828a3e9a4181ac6ed452b59d5d30fcf4dbe1884b8aed",
+      "production_only_sha256": "f36fb83637a12fe0706f828a3e9a4181ac6ed452b59d5d30fcf4dbe1884b8aed"
+    }
+  ]
+}

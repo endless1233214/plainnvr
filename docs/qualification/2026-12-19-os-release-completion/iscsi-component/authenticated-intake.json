@@ -1,0 +1,56 @@
+[
+  {
+    "suite": "trixie",
+    "version": "2.1.11-1+deb13u2",
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "sources_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+    "files": [
+      {
+        "name": "open-iscsi_2.1.11-1+deb13u2.dsc",
+        "sha256": "baa278c4a517a82f66ef1bae8d4f0ba26f79702f949d2385645bb7a00f1825bd",
+        "size": 2662
+      },
+      {
+        "name": "open-iscsi_2.1.11.orig.tar.gz",
+        "sha256": "2630a2eb737f6f0ab81339ddabcf19b1d2aeec4dbab314d82a0700ddd50bb8e2",
+        "size": 644295
+      },
+      {
+        "name": "open-iscsi_2.1.11-1+deb13u2.debian.tar.xz",
+        "sha256": "27508867b71215f790247a4e24d0a85d7aede94e965b31478c8df6195cc22212",
+        "size": 58668
+      }
+    ]
+  },
+  {
+    "suite": "forky",
+    "version": "2.1.13-1",
+    "inrelease_sha256": "40ae4eece3e016a0b62b21c180af9aacd378cc8498a3bf807ab8f7346bb8f864",
+    "sources_sha256": "926b16d88818e3a8fb1899b7ba8bad93c6de732d6a829bc859adbb6ee05511fb",
+    "files": [
+      {
+        "name": "open-iscsi_2.1.13-1.dsc",
+        "sha256": "aa7e9ce56bf69547b4e69582ad5a910709a01c462f8f38036c53eea59a2cf4b9",
+        "size": 2479
+      },
+      {
+        "name": "open-iscsi_2.1.13.orig.tar.gz",
+        "sha256": "2b06968d7d744ac4d13c20f5b6420f550c05e0ad1e097aaef55bb30e877a6a24",
+        "size": 649462
+      },
+      {
+        "name": "open-iscsi_2.1.13-1.debian.tar.xz",
+        "sha256": "e8695dac1293a63d0b8c845fc909005cb2098a5af0b2e388961240ce9a765a22",
+        "size": 63388
+      }
+    ]
+  },
+  {
+    "package": "open-iscsi-udeb",
+    "version": "2.1.13-1",
+    "filename": "open-iscsi-udeb_2.1.13-1_amd64.udeb",
+    "sha256": "b26f027bca5d2bdbbb92d0dbf6ca572c927a8f2a7542b652e84995430456a167",
+    "depends": "scsi-modules, libc6-udeb (>= 2.43), libcrypto3-udeb (>= 3.6.4), libisns-udeb, libkmod2-udeb (>= 33~), libmount1-udeb (>= 2.33)",
+    "scope": "Authenticated maintained package inspected, not installed or qualified."
+  }
+]

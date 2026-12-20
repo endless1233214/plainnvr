@@ -1,0 +1,19 @@
+{
+  "unsigned": true,
+  "shipped_only": "open-iscsi-udeb",
+  "artifacts": {
+    "open-iscsi-dbgsym_2.1.11-1+deb13u2+plainnvr1_amd64.deb": "29878402ebafa334ffe8aad4cf1c76b66d135d9a41dd6c601dbf63878f1b355f",
+    "open-iscsi_2.1.11-1+deb13u2+plainnvr1_amd64.changes": "d1d5fb7ed2d448174687a728960849b8dc036403f05912a56f00e7754293cf89",
+    "iscsiuio_2.1.11-1+deb13u2+plainnvr1_amd64.deb": "b54c4dc09bb7a40a7abbcd89bddcafef1f3905674634635e1114476ad496158b",
+    "libopeniscsiusr_2.1.11-1+deb13u2+plainnvr1_amd64.deb": "fd3365993aacd30dff15d063b67da6713aecfa87692dbfef8274f979429d3a3b",
+    "libopeniscsiusr-dbgsym_2.1.11-1+deb13u2+plainnvr1_amd64.deb": "46a0e023b623e76a6a32aacf09e301613bcafa3e3e1fdffa307eca68a93c9e20",
+    "open-iscsi_2.1.11-1+deb13u2+plainnvr1_amd64.deb": "78ca63bee4c6873442c370f27309f2582cd29873edd60cd979878d5bab8a218f",
+    "iscsiuio-dbgsym_2.1.11-1+deb13u2+plainnvr1_amd64.deb": "04d06b4ab8a92e4c72c337dd1fd20fe7684de5e42cc0aed6fe91ec66bd746bcc",
+    "open-iscsi_2.1.11-1+deb13u2+plainnvr1_amd64.buildinfo": "2a3ce5c78ad7088036e3525d15482b73fb6a4115f01775634d02792b8e6d453f",
+    "libopeniscsiusr-dev_2.1.11-1+deb13u2+plainnvr1_all.deb": "0a678e7717d8a09221d4def3c1c4602d6d5a40f2fda7e932840fb5501dc2abbf",
+    "open-iscsi-udeb_2.1.11-1+deb13u2+plainnvr1_amd64.udeb": "cb88089f814a733cbdfca9f8f8e17c5b6dc11679affa860ab7929be1c3331584"
+  },
+  "build_log_sha256": "cf055cb5e28f14e9c5774525475469399fdf9532c49e519f03006a06e7a239a3",
+  "build_recipe_sha256": "eca130276b9196949437caff5654f6b5eacf99195eebf9c0d2a671b24a607884",
+  "reproducibility": "Single isolated build; independent byte-for-byte rebuild not claimed."
+}

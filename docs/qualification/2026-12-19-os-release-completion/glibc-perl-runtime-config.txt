@@ -1,0 +1,22 @@
+File::Path 2.18
+File::Temp 0.2311
+CPAN::Meta::YAML 0.018
+Module::Load 0.36
+Net::FTP 3.15
+Pod::Text 5.0102
+Archive::Tar 3.02_001
+C
+C.utf8
+POSIX
+
+CONFIG etc/default/locale
+LANG=C.UTF-8
+
+CONFIG etc/locale.gen
+
+CONFIG etc/environment
+
+CONFIG etc/resolv.conf
+b85210f03baeb859ee20b1324e59497f27f319eda9e2d3d1ecd163a79d884a7d  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/bin/perl
+c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/x86_64-linux-gnu/libc.so.6
+b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5  /mnt/plainnvr-r26-browser-runtime/build/iso26/chroot/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2

@@ -1,0 +1,28 @@
+{
+  "build_version": "1:1.37.0-6+plainnvr1",
+  "build_exit": 0,
+  "build_log_sha256": "666778084abbb7b54d660f2ef8d22a6534c91fc9b3481cdc36bc70d69e74284d",
+  "source_recipe_lf_sha256": "8f707d4925be0ebda4103ca73364c9eb74a38dfd656e0e1e0571f8e2d024be5f",
+  "production_patch_sha256": "a391e72abebba7fc2a3ff50dd622b911e6a858d427a4d60e386e3c7061de4bb8",
+  "base_checks": 42,
+  "dhcp_acquire_renew_cases": 6,
+  "focused_gate_suite_initial_cases": 16,
+  "gate_suite_evidence": "16-case tool receipt; three BusyBox cases rerun with exact package staging after pins were added, saved gate-tests.log",
+  "signed": false,
+  "network_scope": "HTTP/FTP loopback and DHCP private veth in isolated container namespaces only",
+  "dhcp_fixture_correction": "First same-namespace topology acquired but could not route renewal correctly. Preserved failure; separated server namespace then all six normal cases passed. No runtime source change/rebuild.",
+  "other_fixture_corrections": [
+    "ROMFS test medium padded to ordinary 2MiB valid filesystem medium after initial tiny image was not identified; initial partial result retained.",
+    "dpkg fixture copied dynamic loader with file permissions preserved; no runtime source change."
+  ],
+  "intentional_compatibility_limit": "Archive hardlink destination through a symlink directory is refused; ordinary regular files through an internal symlink directory and hardlinks to symlinks remain supported.",
+  "qualification_limits": [
+    "No malformed/adversarial/vulnerability reproduction, stress, bzip2 test, or cryptographic analysis.",
+    "HFS correction compiled and source-reviewed; no HFS image fixture executed.",
+    "Temporary initramfs and component packaging tested; no successor boot, installer, A/B slot or full ISO/RAUC qualification yet.",
+    "Five correction holds and two scoped exclusions remain individually tracked.",
+    "Static package qualified for composition consistency; not pinned or added to OS runtime.",
+    "No protected GitHub approval, official signing, publication, production change or risk acceptance."
+  ],
+  "containers_stopped": true
+}

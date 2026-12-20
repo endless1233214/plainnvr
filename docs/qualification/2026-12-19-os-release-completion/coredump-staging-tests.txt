@@ -1,0 +1,28 @@
+test_any_collected_store_entry_rejected (test_coredump_artifacts.CoredumpArtifacts.test_any_collected_store_entry_rejected) ... ok
+test_clean_empty_collector_store (test_coredump_artifacts.CoredumpArtifacts.test_clean_empty_collector_store) ... ok
+test_elf_core_type_rejected_for_both_byte_orders (test_coredump_artifacts.CoredumpArtifacts.test_elf_core_type_rejected_for_both_byte_orders) ... ok
+test_live_manager_or_sysctl_tree_rejected (test_coredump_artifacts.CoredumpArtifacts.test_live_manager_or_sysctl_tree_rejected) ... ok
+test_mounted_descendants_rejected_before_configuration (test_coredump_artifacts.CoredumpArtifacts.test_mounted_descendants_rejected_before_configuration) ... ok
+test_redirected_store_rejected (test_coredump_artifacts.CoredumpArtifacts.test_redirected_store_rejected) ... ok
+test_regular_runtime_elf_and_core_named_source_are_allowed (test_coredump_artifacts.CoredumpArtifacts.test_regular_runtime_elf_and_core_named_source_are_allowed) ... ok
+test_root_mount_itself_allowed_but_not_escaped_child_mount (test_coredump_artifacts.CoredumpArtifacts.test_root_mount_itself_allowed_but_not_escaped_child_mount) ... ok
+test_changed_metadata_permissions_fail_before_repair (test_coredump_policy.CoredumpPolicy.test_changed_metadata_permissions_fail_before_repair) ... ok
+test_changed_vendor_file_requires_new_review (test_coredump_policy.CoredumpPolicy.test_changed_vendor_file_requires_new_review) ... ok
+test_check_requires_preserved_vendor_file (test_coredump_policy.CoredumpPolicy.test_check_requires_preserved_vendor_file) ... ok
+test_check_requires_root_group_for_managed_files (test_coredump_policy.CoredumpPolicy.test_check_requires_root_group_for_managed_files) ... ok
+test_existing_alternate_diversion_is_preserved (test_coredump_policy.CoredumpPolicy.test_existing_alternate_diversion_is_preserved) ... ok
+test_existing_vendor_file_is_preserved_by_real_diversion (test_coredump_policy.CoredumpPolicy.test_existing_vendor_file_is_preserved_by_real_diversion) ... ok
+test_external_config_symlink_is_not_followed (test_coredump_policy.CoredumpPolicy.test_external_config_symlink_is_not_followed) ... ok
+test_idempotent_preparation_precedes_package_and_preserves_zero (test_coredump_policy.CoredumpPolicy.test_idempotent_preparation_precedes_package_and_preserves_zero) ... ok
+test_ignore_failure_sysctl_override_is_still_a_conflict (test_coredump_policy.CoredumpPolicy.test_ignore_failure_sysctl_override_is_still_a_conflict) ... ok
+test_modified_policy_fails_closed (test_coredump_policy.CoredumpPolicy.test_modified_policy_fails_closed) ... ok
+test_only_exact_debian_default_core_limit_is_allowed (test_coredump_policy.CoredumpPolicy.test_only_exact_debian_default_core_limit_is_allowed) ... ok
+test_owner_hard_core_limit_is_not_replaced (test_coredump_policy.CoredumpPolicy.test_owner_hard_core_limit_is_not_replaced) ... ok
+test_owner_pam_limit_is_not_replaced (test_coredump_policy.CoredumpPolicy.test_owner_pam_limit_is_not_replaced) ... ok
+test_owner_sysctl_conflict_fails_before_mutation (test_coredump_policy.CoredumpPolicy.test_owner_sysctl_conflict_fails_before_mutation) ... ok
+test_root_host_and_unreviewed_package_are_rejected (test_coredump_policy.CoredumpPolicy.test_root_host_and_unreviewed_package_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.857s
+
+OK

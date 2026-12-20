@@ -1,0 +1,88 @@
+{
+  "status": "proposed upstream stable backport; source application checked; not built or integrated",
+  "evidence_directory": "D:/PlainNVR-024-release-completion-2026-12-19/kernel-l2cap-review",
+  "source_version": "Debian linux-source-6.12 6.12.122-1",
+  "scope": "scratch copies of four exact source files",
+  "files": [
+    {
+      "file": "series-1.html",
+      "sha256": "ed0cf70ed88a67707e7be075f3257191bc7d36a490b7005b9a143b70c721f6a1"
+    },
+    {
+      "file": "series-2.html",
+      "sha256": "1212cd79e596f726d42b69f26831ef15ab9d24526d05993a203b47f68b49f818"
+    },
+    {
+      "file": "series-3.html",
+      "sha256": "e285062f02982fbb1cd143d87e37edef56a067c55203dab6848d2ad592bcca1d"
+    },
+    {
+      "file": "series-4.html",
+      "sha256": "8418c9f7fed89b287948772f7411b2d06dd2f248485f93997b9480c4f8fd55e9"
+    },
+    {
+      "file": "series-5.html",
+      "sha256": "9e426ae6adea79c74dd5845987586dfc5fc4d31ed347c3b14b2f840a204eeda3"
+    },
+    {
+      "file": "series-1.patch",
+      "sha256": "78a224924dae55f14d0ce0ee5d90145d2671561bd011625ccd0a59d95ca6b872"
+    },
+    {
+      "file": "series-2.patch",
+      "sha256": "71d356a343cc802dad2e7cf56345890630ad3c1db31e5af83f8bc1fd74b862b2"
+    },
+    {
+      "file": "series-3.patch",
+      "sha256": "85b01ce71d7ac6759d204b04524d16719ca24ce230b7b4a06b193d9f76b81418"
+    },
+    {
+      "file": "series-4.patch",
+      "sha256": "76ba241c5755ce91549c6cd76425f2d04c9bc4684815459c88b401966bf886fd"
+    },
+    {
+      "file": "series-5.patch",
+      "sha256": "d89638fedc3d39b97e0ad70e11d41b0a867e7ac6d54701befb3fce9fbf33e75b"
+    },
+    {
+      "file": "upstream-1.patch",
+      "sha256": "89534e01e2e00b49fba5ad747aeb6419f2e8e6517e34a6d87d0b8876ba97e50c"
+    },
+    {
+      "file": "upstream-2.patch",
+      "sha256": "de1cd63949a463d141da5dcf6b5b085c8c8a45fc9c6e4e6707e076dfbe26c439"
+    },
+    {
+      "file": "upstream-3.patch",
+      "sha256": "c4167b45a1be48f1adf43d99d08cd44745dcc59d4aa8942a46f696eadd598cc3"
+    },
+    {
+      "file": "upstream-4.patch",
+      "sha256": "f5ad992501576b17e01b05860693b606e72e8bb152569bba8dda778ea65f08cb"
+    },
+    {
+      "file": "upstream-5.patch",
+      "sha256": "e76a8b6de2366e5a8d86dc0d2afdb01f81493dd54a6001e02a906798717d998e"
+    },
+    {
+      "file": "source-preimage.sha256",
+      "sha256": "b48a1a6cdb1b5041ddc750d093d9ee26e853d7fba60496e40beefadded4e3c12"
+    },
+    {
+      "file": "source-postimage.sha256",
+      "sha256": "b3ce21a80bb0320328ed20172b3cc0252652fb94e913feed1e4e715242d1b87e"
+    },
+    {
+      "file": "series-apply.log",
+      "sha256": "32cfd66b06b4671d3b899c36d4a56d4be24c97bd98a42680d2d6477467d62f6a"
+    },
+    {
+      "file": "extract-series.py",
+      "sha256": "68b9f31336d80a264f79643159d1b0a21266fd89bcd8f24290ec522fc49722a2"
+    },
+    {
+      "file": "check-series.sh",
+      "sha256": "79b70b4e4c698bd2ea2d12dcb3446d9623f1e956ad3105c0af061214dc8150a4"
+    }
+  ]
+}

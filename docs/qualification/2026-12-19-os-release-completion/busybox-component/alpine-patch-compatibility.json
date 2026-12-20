@@ -1,0 +1,17 @@
+[
+  {
+    "patch": "0045-wget-fix-heap-overflow-on-FTP-resume-past-reported-file-size.patch",
+    "applies": true,
+    "output": "checking file networking/wget.c\nHunk #1 succeeded at 907 (offset 9 lines).\nHunk #2 succeeded at 982 (offset 9 lines).\n"
+  },
+  {
+    "patch": "0001-tar-fix-TOCTOU-symlink-race-condition.patch",
+    "applies": true,
+    "output": "checking file archival/libarchive/data_extract_all.c\n"
+  },
+  {
+    "patch": "0009-properly-fix-wget-https-support.patch",
+    "applies": true,
+    "output": "checking file networking/wget.c\nHunk #2 succeeded at 780 (offset 5 lines).\nHunk #3 succeeded at 798 (offset 5 lines).\nHunk #4 succeeded at 813 (offset 5 lines).\n"
+  }
+]

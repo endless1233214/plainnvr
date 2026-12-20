@@ -1,0 +1,26 @@
+{
+  "source_version": "1:1.37.0-6",
+  "binary_version": "1:1.37.0-6+b9",
+  "root_sha256": "b8744863758c9e192ecc6aa758699b3ee865bf1df3727f7f6eff12021ea51ca3",
+  "mode": "0o755",
+  "file_capability_present": false,
+  "glibc_passwd_group_imports": [
+    "74: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getpwuid@GLIBC_2.2.5 (2)",
+    "97: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getgrgid@GLIBC_2.2.5 (2)",
+    "161: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getpwnam@GLIBC_2.2.5 (2)",
+    "182: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getgrnam@GLIBC_2.2.5 (2)",
+    "272: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getgrouplist@GLIBC_2.2.5 (2)"
+  ],
+  "files": {
+    "debian/config/pkg/deb": "9576c169c7d8b1317c68c819ca5af6497f4d173536719ac0fc78ce30d2ce201d",
+    "debian/config/pkg/udeb": "dc2c5315f683eec808b900f5ba5993544be3d8bab03192718046d77cbd809a8a",
+    "debian/rules": "78ad0234ff1b5db1e2114ff4f1090fcd017c958006271e8fddd48066476f9e6a",
+    "libpwdgrp/Kbuild.src": "08f48f11766fae956d4839ee39ea4966aee92a90b0cd71b2d371fc288ec1e680",
+    "archival/libarchive/Kbuild.src": "0e3a25daacc25de89cd2aeac1028096dde73af363bed565e06163e6c28ca0a84",
+    "archival/libarchive/get_header_ar.c": "ccd22535e3f5aed02b2543e6c914861c545800e92e13715cddc77acd473fd13b",
+    "networking/tls.c": "7f921d35af00844f5c0648cc53b68df4b4d9e7d059c17ba1d7239aa04c10d4ef",
+    "networking/wget.c": "331d555fb827e73bb6b6b0b9fa79bb054794b916f062621dc2340877a6fd746a",
+    "util-linux/mount.c": "cda9e18349091e880ab6704d522dbae53c493f33e5e0f33a8387e01b33dd2f40"
+  },
+  "source_binding": "Signed Debian Sources exact version; source config compared with preserved exact applet inventories; symbol imports additionally confirm root glibc passwd/group implementation."
+}

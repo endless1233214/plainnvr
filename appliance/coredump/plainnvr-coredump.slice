@@ -1,0 +1,9 @@
+[Unit]
+Description=Bounded PlainNVR diagnostic core processing
+
+[Slice]
+CPUQuota=25%
+CPUWeight=10
+IOWeight=10
+MemoryMax=256M
+TasksMax=32

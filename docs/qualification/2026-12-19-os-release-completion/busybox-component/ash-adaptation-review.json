@@ -1,0 +1,16 @@
+[
+  {
+    "patch": "ash-fix-out-of-bounds-read-in-ifsbreakup-CVE-2026-38754.patch",
+    "vendor_patch_sha256": "00ecbcc806e13c15ca0a1048c17fdf1fb9f6550d48c6a42434741a920f58e912",
+    "production_patch_sha256": "457db9cea4e0c572cfd7871a867a7769e77f12ff9041a0cda40602e45356cb0b",
+    "adaptation": "context only: older source lacks preceding blank line",
+    "output": "patching file shell/ash.c\nHunk #2 succeeded at 5914 (offset -85 lines).\nHunk #3 succeeded at 5940 (offset -85 lines).\nHunk #4 succeeded at 9455 (offset -347 lines).\nHunk #5 succeeded at 13487 (offset -530 lines).\n"
+  },
+  {
+    "patch": "ash-fix-stack-overflow-in-evalfun-CVE-2026-38755.patch",
+    "vendor_patch_sha256": "8a8b56c1c3edcf509124ed39bcff2f91754b517f6e3ce49142a3c8511314c7f0",
+    "production_patch_sha256": "6b3d1c107ab766d20a14cd45d2067141e16e5f1c74b304feec461043b64e4e89",
+    "adaptation": "context only: older source uses INT_ON not INTON",
+    "output": "patching file shell/ash.c\nHunk #1 succeeded at 414 (offset -67 lines).\nHunk #2 succeeded at 507 (offset -82 lines).\nHunk #3 succeeded at 9930 (offset -373 lines).\nHunk #4 succeeded at 9952 (offset -373 lines).\nHunk #5 succeeded at 9974 (offset -373 lines).\n"
+  }
+]

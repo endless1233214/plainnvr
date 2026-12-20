@@ -1,0 +1,48 @@
+{
+  "review": "all 11 glibc baseline rows retained individually",
+  "scope": "Exact frozen Debian 2.41-12+deb13u6; source package includes installed libc-bin/libc-dev-bin/libc-l10n/libc6/libc6-dev/locales plus installer libc6-udeb. No package removed.",
+  "selected_fixes": [
+    "CVE-2026-145112",
+    "CVE-2026-146838",
+    "CVE-2026-148716"
+  ],
+  "parent_technical_review": "passed before any build",
+  "unfixed_advisory": "CVE-2026-146837; conditional service-environment exclusion only, custom LANG/catalog scope unresolved",
+  "other_rows": "Seven legacy rows retain vendor classification and specific supported-input boundaries, not fixed status.",
+  "raw_evidence": [
+    {
+      "file": "current-vendor.json",
+      "sha256": "471fcbccacca5adbba1d07edd0b5a203e150a5263132b4060265c585c1ed42e7"
+    },
+    {
+      "file": "runtime-config.txt",
+      "sha256": "ed65a555d72dc4a9e1e366df218c43e5bde69516850af644daa31ccff81f32af"
+    },
+    {
+      "file": "native-function-consumers.json",
+      "sha256": "73b02863516ae56247fcc0e291a8596c00f280d1855382f31e17fe4de44bab7c"
+    },
+    {
+      "file": "exact-components.json",
+      "sha256": "771ab1757d544d92e3a775761ea5a33372dc580e2378c05a783c2e53ed1d0313"
+    },
+    {
+      "file": "source-intake.json",
+      "sha256": "2e21998a7b9186d91b04be95f3575648ee93c58b8fc775a6fb9a80fbc36784a0"
+    },
+    {
+      "file": "exact-debian-patch-application.json",
+      "sha256": "b28c91f362322864cf399e578cc2550314324e79a0f9f780e3a0b63e5d4d0e1e"
+    },
+    {
+      "file": "reviewed-branch-corrections/intake.json",
+      "sha256": "ebbac4e6b099c359544addce5d4fbc8ede8450271f734392ebede954a97bca88"
+    },
+    {
+      "file": "reviewed-branch-corrections/exact-u6-precheck.json",
+      "sha256": "099fcb2e393a88ee6c777421b82c69d45b1d60cb1dc01dd352d6eaf6c542ed6f"
+    }
+  ],
+  "source_intake_note": "Initial Windows-filesystem extraction was stopped after slow partial progress and retained. Authenticated downloaded archives were reused for fast scratch extraction; no package build was restarted.",
+  "incorrect_reference_intake_note": "Tracker introducing-commit references are preserved under unselected-introduction-links and explicitly rejected as corrections. Correct branch fixes come from upstream advisory Fix-Commit entries."
+}
