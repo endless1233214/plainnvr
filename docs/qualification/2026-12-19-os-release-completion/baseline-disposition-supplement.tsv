@@ -1,0 +1,15 @@
+Source	Advisory	Disposition	Evidence and reopening boundary
+vim	CVE-2008-4677	excluded path	No netrw runtime; vim.tiny -eval
+vim	CVE-2026-134832	excluded path	No netrw runtime or expression evaluation for the described tag-to-network path
+vim	CVE-2026-151185	excluded path	No ps1.vim runtime; vim.tiny -eval
+vim	CVE-2026-73070	excluded feature	vim.tiny -channel and -autoservername
+vim	CVE-2026-73074	excluded feature	vim.tiny -textprop
+sudo	CVE-2026-82474	conditional configuration exclusion	Measured sudoers contains no intercept option or INTERCEPT command tag; reopen on policy changes
+linux	CVE-2025-71315	excluded compiled feature	CONFIG_DRM_VKMS is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-139550	excluded compiled feature	CONFIG_FBNIC is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-72454	excluded compiled feature	CONFIG_I3C is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-92493	excluded compiled feature	CONFIG_X86_AMD_PSTATE_UT is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-98277	excluded compiled feature	CONFIG_FBNIC is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-98304	excluded compiled feature	CONFIG_BCMGENET is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-98616	excluded compiled feature	CONFIG_FBNIC is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json
+linux	CVE-2026-99447	excluded compiled feature	CONFIG_SPI_PCI1XXXX is not set; controlling Kbuild rule and exact config verified; see kernel-exclusions.json

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var viewModel: PlainNVRViewModel
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -13,6 +14,9 @@ struct ContentView: View {
         }
         .task {
             viewModel.restoreSavedSession()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { viewModel.cancelPTZ() }
         }
         .alert(
             "PlainNVR",
@@ -487,7 +491,6 @@ struct PTZPressButton: View {
     var overlayStyle = false
 
     @State private var isPressed = false
-    @State private var startTask: Task<Void, Never>?
 
     var body: some View {
         Image(systemName: systemName)
@@ -510,25 +513,22 @@ struct PTZPressButton: View {
                         guard !isPressed else { return }
                         isPressed = true
                         if continuous {
-                            startTask = Task {
-                                await viewModel.beginPTZ(action: action)
-                            }
+                            viewModel.beginPTZ(action: action)
                         }
                     }
                     .onEnded { _ in
-                        let pendingStart = startTask
                         isPressed = false
-                        startTask = nil
                         if continuous {
-                            Task {
-                                await pendingStart?.value
-                                await viewModel.stopPTZ()
-                            }
+                            viewModel.cancelPTZ()
                         } else {
                             Task { await viewModel.sendPTZ(action: action) }
                         }
                     }
             )
+            .onDisappear {
+                isPressed = false
+                viewModel.cancelPTZ()
+            }
             .accessibilityLabel(label)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction {

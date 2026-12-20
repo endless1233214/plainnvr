@@ -1,0 +1,90 @@
+"""Synthetic ONVIF actuator bound only to loopback. Never uses camera inventory."""
+import threading
+import time
+import unittest
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest import mock
+
+from app import server
+from app.ptz_safety import PtzSafety
+
+
+class PtzLoopbackTests(unittest.TestCase):
+    def setUp(self):
+        self.requests = []
+        self.stop = threading.Event()
+        fixture = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *_args):
+                pass
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"])).decode()
+                fixture.requests.append((time.monotonic(), body))
+                if "<tptz:Stop>" in body:
+                    fixture.stop.set()
+                reply = b'<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope"><s:Body/></s:Envelope>'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/soap+xml")
+                self.send_header("Content-Length", str(len(reply)))
+                self.end_headers()
+                self.wfile.write(reply)
+
+        self.http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.thread = threading.Thread(target=self.http.serve_forever, daemon=True)
+        self.thread.start()
+        endpoint = f"http://127.0.0.1:{self.http.server_port}/onvif/ptz"
+        def fixture_url(url, allowed_hosts=None):
+            # Fixture-only loopback admission. Refuse every other destination.
+            self.assertTrue(url.startswith(f"http://127.0.0.1:{self.http.server_port}/"))
+            return url
+        self.url_patch = mock.patch("app.onvif_client.validated_onvif_url", side_effect=fixture_url)
+        self.url_patch.start()
+        self.proxy_patch = mock.patch.dict(os.environ, {"NO_PROXY": "127.0.0.1,localhost"})
+        self.proxy_patch.start()
+        self.camera = {
+            "id": "synthetic-loopback-only", "ptz_enabled": True, "ptz_type": "onvif",
+            "ptz_url": endpoint, "rtsp_url": "rtsp://127.0.0.1/synthetic",
+            "ptz_profile_token": "profile-one",
+            "onvif": {"success": True, "ptz_supported": True, "features": ["pt"],
+                      "selected_profile": {"token": "profile-one"}, "services": {"ptz": endpoint}},
+        }
+        self.safety = PtzSafety()
+        self.patch = mock.patch.object(server, "ptz_safety", self.safety)
+        self.patch.start()
+
+    def tearDown(self):
+        with self.safety._lock:
+            for state in self.safety._cameras.values():
+                self.safety._invalidate(state)
+        self.patch.stop()
+        self.http.shutdown()
+        self.http.server_close()
+        self.thread.join(2)
+        self.url_patch.stop()
+        self.proxy_patch.stop()
+
+    def test_client_disappears_and_server_sends_timed_stop_over_http(self):
+        lease = server.run_ptz_command(self.camera, {"action": "lease"})["lease"]
+        server.run_ptz_command(self.camera, {
+            "action": "left", "lease": lease, "sequence": 0,
+            "duration_ms": 300, "continuous": True,
+        })
+        self.assertTrue(self.stop.wait(1), "Expiry must independently send Stop")
+        self.assertIn("<tptz:Timeout>PT0.30S</tptz:Timeout>", self.requests[0][1])
+        self.assertIn('<tt:PanTilt x="-0.55"', self.requests[0][1])
+        self.assertLess(self.requests[-1][0] - self.requests[0][0], 0.8)
+        with self.assertRaises(ValueError):
+            server.run_ptz_command(self.camera, {"action": "right", "lease": lease, "sequence": 1})
+
+    def test_legacy_android_style_tap_emits_timeout_and_stop(self):
+        server.run_ptz_command(self.camera, {"action": "right", "speed": 0.5, "duration_ms": 300})
+        self.assertTrue(self.stop.wait(1))
+        self.assertIn("PT0.30S", self.requests[0][1])
+        self.assertEqual(len(self.requests), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

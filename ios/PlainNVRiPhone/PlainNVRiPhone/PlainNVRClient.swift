@@ -24,12 +24,18 @@ struct OKResponse: Decodable {
     let ok: Bool
 }
 
+struct PTZLeaseResponse: Decodable {
+    let lease: String
+}
+
 struct PTZCommandRequest: Encodable {
     let action: String
     let speed: Double
     let durationMs: Int
     let continuous: Bool?
     let presetToken: String?
+    let lease: String?
+    let sequence: Int?
 
     enum CodingKeys: String, CodingKey {
         case action
@@ -37,6 +43,7 @@ struct PTZCommandRequest: Encodable {
         case durationMs = "duration_ms"
         case continuous
         case presetToken = "preset_token"
+        case lease, sequence
     }
 }
 
@@ -250,7 +257,9 @@ final class PlainNVRClient {
         speed: Double,
         durationMs: Int = 300,
         continuous: Bool = false,
-        presetToken: String? = nil
+        presetToken: String? = nil,
+        lease: String? = nil,
+        sequence: Int? = nil
     ) async throws {
         let _: OKResponse = try await post(
             "/api/cameras/\(cameraID)/ptz",
@@ -259,9 +268,20 @@ final class PlainNVRClient {
                 speed: speed,
                 durationMs: durationMs,
                 continuous: continuous ? true : nil,
-                presetToken: presetToken
+                presetToken: presetToken,
+                lease: lease,
+                sequence: sequence
             )
         )
+    }
+
+    func acquirePTZLease(cameraID: String) async throws -> String {
+        let response: PTZLeaseResponse = try await post(
+            "/api/cameras/\(cameraID)/ptz",
+            body: PTZCommandRequest(action: "lease", speed: 0, durationMs: 0,
+                                    continuous: nil, presetToken: nil, lease: nil, sequence: nil)
+        )
+        return response.lease
     }
 
     func downloadSegment(_ segment: RecordingSegment, streamToken: String) async throws -> URL {

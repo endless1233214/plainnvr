@@ -159,6 +159,7 @@ try:
         setup_required as setup_required_impl,
         update_app_settings as update_app_settings_impl,
     )
+    from app.ptz_safety import PtzSafety
     from app.ptz import (
         camera_time as camera_time_impl,
         clean_control_url,
@@ -307,6 +308,7 @@ except ModuleNotFoundError:
         setup_required as setup_required_impl,
         update_app_settings as update_app_settings_impl,
     )
+    from ptz_safety import PtzSafety
     from ptz import (
         camera_time as camera_time_impl,
         clean_control_url,
@@ -1056,7 +1058,19 @@ def onvif_move_body(
     )
 
 
+ptz_safety = PtzSafety()
+
+
 def run_ptz_command(camera, payload):
+    if camera.get("ptz_type") == "onvif":
+        discovery = camera.get("onvif") or {}
+        if discovery.get("success") and discovery.get("ptz_supported") is False:
+            raise ValueError("This ONVIF camera does not advertise PTZ support.")
+        return ptz_safety.run(camera, payload, _dispatch_ptz_command, PTZ_MOVE_VECTORS)
+    return _dispatch_ptz_command(camera, payload)
+
+
+def _dispatch_ptz_command(camera, payload, before_move=None):
     return run_ptz_command_impl(
         camera,
         payload,
@@ -1076,6 +1090,7 @@ def run_ptz_command(camera, payload):
         onvif_allowed_endpoint_hosts=onvif_allowed_endpoint_hosts,
         onvif_soap_post=onvif_soap_post,
         goto_preset_body=goto_preset_body,
+        before_move=before_move,
     )
 
 
@@ -1289,6 +1304,7 @@ def main():
     try:
         server.serve_forever()
     finally:
+        ptz_safety.shutdown(_dispatch_ptz_command, PTZ_MOVE_VECTORS)
         recorder.shutdown()
         go2rtc.shutdown()
         server.server_close()

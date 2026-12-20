@@ -1,0 +1,47 @@
+VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Nov 04 2026 22:12:34)
+Included patches: 1-948, 950-1230, 1242, 1244
+Modified by team+vim@tracker.debian.org
+Compiled by team+vim@tracker.debian.org
+Tiny version without GUI.  Features included (+) or not (-):
++acl               +file_in_path      -mouse_urxvt       -tcl
+-arabic            -find_in_path      +mouse_xterm       -termguicolors
++autocmd           +float             +multi_byte        -terminal
+-autochdir         -folding           -multi_lang        +terminfo
+-autoservername    -footer            -mzscheme          +termresponse
+-balloon_eval      +fork()            -netbeans_intg     +textobjects
+-balloon_eval_term -gettext           +num64             -textprop
+-browse            -hangul_input      -packages          -timers
+++builtin_terms    +iconv             +path_extra        +title
+-byte_offset       +insert_expand     -perl              -toolbar
+-channel           -ipv6              -persistent_undo   +user_commands
++cindent           -job               -popupwin          -vartabs
+-clientserver      +jumplist          -printer           +vertsplit
+-clipboard         -keymap            -profile           +vim9script
++cmdline_compl     -lambda            -python            -viminfo
++cmdline_hist      -langmap           -python3           +virtualedit
++cmdline_info      -libcall           -quickfix          +visual
++comments          -linebreak         -reltime           +visualextra
+-conceal           +lispindent        -rightleft         +vreplace
+-cryptv            +listcmds          -ruby              +wildignore
+-cscope            +localmap          +scrollbind        +wildmenu
++cursorbind        -lua               -signs             +windows
+-cursorshape       -menu              +smartindent       +writebackup
+-dialog            -mksession         -sodium            -X11
+-diff              +modify_fname      -sound             -xattr
+-digraphs          +mouse             -spell             +xfontset
+-dnd               -mouseshape        -startuptime       -xim
+-ebcdic            -mouse_dec         -statusline        -xpm
+-emacs_tags        -mouse_gpm         -sun_workshop      -xsmp
+-eval              -mouse_jsbterm     -syntax            -xterm_clipboard
++ex_extra          -mouse_netterm     +tag_binary        -xterm_save
+-extra_search      +mouse_sgr         -tag_old_static
+-farsi             -mouse_sysmouse    -tag_any_white
+   system vimrc file: "/etc/vim/vimrc"
+     user vimrc file: "$HOME/.vimrc"
+ 2nd user vimrc file: "~/.vim/vimrc"
+ 3rd user vimrc file: "~/.config/vim/vimrc"
+      user exrc file: "$HOME/.exrc"
+       defaults file: "$VIMRUNTIME/defaults.vim"
+  fall-back for $VIM: "/usr/share/vim"
+Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H -Wdate-time -g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/vim-9.1.1230=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -DSYS_VIMRC_FILE=\"/etc/vim/vimrc\" -DSYS_GVIMRC_FILE=\"/etc/vim/gvimrc\" -DTINY_VIMRC -DSYS_TINYRC_FILE=\"/etc/vim/vimrc.tiny\" -D_REENTRANT -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1
+Linking: gcc -Wl,-z,relro -Wl,-z,now -Wl,--as-needed -o vim -lSM -lICE -lXt -lX11 -lXdmcp -lSM -lICE -lm -ltinfo -lselinux -lacl -lattr

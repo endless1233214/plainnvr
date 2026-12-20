@@ -629,6 +629,8 @@ function selectedPlaybackCamera() {
 }
 
 function renderPtzPanel() {
+  if (ptzHold.active && (ptzHold.active.camera.id !== selectedLiveCamera()?.id ||
+      !selectedLiveCamera()?.ptz_enabled)) ptzHold.cancel();
   const camera = selectedLiveCamera();
   const panel = $("ptzPanel");
   const ptzEnabled = Boolean(camera?.ptz_enabled);
@@ -1212,6 +1214,7 @@ function stopLiveMedia() {
 }
 
 function stopLive() {
+  ptzHold.cancel();
   state.liveActive = false;
   stopLiveMedia();
   $("liveEmpty").hidden = false;
@@ -1221,16 +1224,29 @@ function stopLive() {
   renderPtzPanel();
 }
 
+const ptzHold = new PtzHold(
+  (cameraId, body) => api(`/api/cameras/${cameraId}/ptz`, {
+    method: "POST", body: JSON.stringify(body), keepalive: body.action === "stop",
+  }),
+  (message) => { $("ptzState").textContent = message; },
+);
+window.addEventListener("blur", () => ptzHold.cancel());
+window.addEventListener("pagehide", () => ptzHold.cancel());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) ptzHold.cancel();
+});
+
 async function sendPtzCommand(action, options = {}) {
-  const camera = selectedLiveCamera();
+  if (action === "stop") ptzHold.cancel();
+  const camera = options.camera || selectedLiveCamera();
   if (!camera?.ptz_enabled) return;
   if (zoomActions.has(action) && usesDigitalZoom(camera)) {
     adjustDigitalZoom(action);
     $("ptzState").textContent =
       action === "stop" ? "Digital zoom reset" : `Digital zoom ${Math.round(state.digitalZoom * 100)}%`;
-    return;
+    if (action !== "stop") return;
   }
-  if (zoomActions.has(action) && !usesHardwareZoom(camera)) {
+  if (action !== "stop" && zoomActions.has(action) && !usesHardwareZoom(camera)) {
     $("ptzState").textContent = "Zoom disabled";
     return;
   }
@@ -1317,6 +1333,7 @@ function applyDigitalZoom() {
 }
 
 async function logout() {
+  ptzHold.cancel();
   await fetch("/api/auth/logout", {
     method: "POST",
     credentials: "same-origin",
@@ -1451,6 +1468,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   $("liveCamera").addEventListener("change", (event) => {
+    ptzHold.cancel();
     state.liveCameraId = event.target.value;
     const camera = selectedLiveCamera();
     $("liveSourceLabel").textContent = camera ? liveModeLabel(cameraLiveMode(camera)) : "";
@@ -1469,7 +1487,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (button.setPointerCapture) {
         button.setPointerCapture(event.pointerId);
       }
-      button.holdPromise = sendPtzCommand(button.dataset.ptz, { continuous: true });
+      void ptzHold.start(selectedLiveCamera(), button.dataset.ptz);
     });
     const stopHold = (event) => {
       if (button.dataset.holdActive !== "true") return;
@@ -1477,9 +1495,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (button.releasePointerCapture && button.hasPointerCapture?.(event.pointerId)) {
         button.releasePointerCapture(event.pointerId);
       }
-      Promise.resolve(button.holdPromise).finally(() => {
-        sendPtzCommand("stop");
-      });
+      ptzHold.cancel();
     };
     button.addEventListener("pointerup", stopHold);
     button.addEventListener("pointercancel", stopHold);
@@ -1488,6 +1504,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (button.dataset.suppressClick === "true") {
         button.dataset.suppressClick = "false";
         event.preventDefault();
+        return;
+      }
+      if (usesContinuousPtzButton(button)) {
+        void ptzHold.start(selectedLiveCamera(), button.dataset.ptz, false);
         return;
       }
       sendPtzCommand(button.dataset.ptz).catch((error) => {

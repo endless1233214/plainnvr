@@ -1,0 +1,33 @@
+Source	Advisory	Before	After	Disposition	Reference
+chromium	CVE-2026-147884	open	open	Existing Windows-specific exclusion; metadata delta only	https://security-tracker.debian.org/tracker/CVE-2026-147884
+chromium	CVE-2026-153128	resolved	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-153128
+chromium	CVE-2026-153232	resolved	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-153232
+chromium	CVE-2026-153233	resolved	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-153233
+chromium	CVE-2026-153311	resolved	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-153311
+chromium	CVE-2026-155242	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155242
+chromium	CVE-2026-155244	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155244
+chromium	CVE-2026-155247	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155247
+chromium	CVE-2026-155248	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155248
+chromium	CVE-2026-155250	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155250
+chromium	CVE-2026-155251	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155251
+chromium	CVE-2026-155252	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155252
+chromium	CVE-2026-155255	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155255
+chromium	CVE-2026-155256	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155256
+chromium	CVE-2026-155257	absent	open	Hold: candidate .149; authenticated .159 source, binary qualification pending	https://security-tracker.debian.org/tracker/CVE-2026-155257
+curl	CVE-2026-124335	open	open	Existing curl row retained; tracker urgency/repository metadata changed	https://security-tracker.debian.org/tracker/CVE-2026-124335
+linux	CVE-2026-146060	open	resolved	Debian now not affected (fixed_version=0); preserve row for exact source corroboration	https://security-tracker.debian.org/tracker/CVE-2026-146060
+shim	CVE-2026-154626	absent	open	Hold: new loader advisory; exact boot path and supported correction review required	https://security-tracker.debian.org/tracker/CVE-2026-154626
+shim	CVE-2026-155269	absent	open	Hold: new loader advisory; exact boot path and supported correction review required	https://security-tracker.debian.org/tracker/CVE-2026-155269
+shim	CVE-2026-155352	absent	open	Hold: new loader advisory; exact boot path and supported correction review required	https://security-tracker.debian.org/tracker/CVE-2026-155352
+sqlite3	CVE-2026-152923	open	open	Existing SQLite conditional input assessment retained; OS-wide consumer review open	https://security-tracker.debian.org/tracker/CVE-2026-152923
+sqlite3	CVE-2026-154739	absent	open	Hold: new FTS5 advisory; OS-wide consumer/SQL/database-input review required	https://security-tracker.debian.org/tracker/CVE-2026-154739
+sqlite3	CVE-2026-154740	absent	open	Hold: new FTS5 advisory; OS-wide consumer/SQL/database-input review required	https://security-tracker.debian.org/tracker/CVE-2026-154740
+sqlite3	CVE-2026-154741	absent	open	Hold: new FTS5 advisory; OS-wide consumer/SQL/database-input review required	https://security-tracker.debian.org/tracker/CVE-2026-154741
+sqlite3	CVE-2026-154742	absent	open	Hold: new FTS5 advisory; OS-wide consumer/SQL/database-input review required	https://security-tracker.debian.org/tracker/CVE-2026-154742
+sudo	CVE-2026-155918	absent	open	Conditional configuration exclusion: no SSSD, libsss_sudo or nsswitch sss entry	https://security-tracker.debian.org/tracker/CVE-2026-155918
+sudo	TEMP-0000000-E665C4	absent	open	Hold: sudoedit canonicalization; exact rules/callers and supported correction review required	https://security-tracker.debian.org/tracker/TEMP-0000000-E665C4
+vim	CVE-2026-155333	absent	open	Excluded for measured root: no filetype.vim and vim.tiny -eval	https://security-tracker.debian.org/tracker/CVE-2026-155333
+vim	CVE-2026-155334	absent	open	Excluded for measured root: vim.tiny -terminal	https://security-tracker.debian.org/tracker/CVE-2026-155334
+vim	CVE-2026-155335	absent	open	Excluded for measured root: vim.tiny -spell	https://security-tracker.debian.org/tracker/CVE-2026-155335
+vim	CVE-2026-155336	absent	open	Excluded for measured root: vim.tiny -spell	https://security-tracker.debian.org/tracker/CVE-2026-155336
+vim	CVE-2026-155337	absent	open	Excluded for measured root: no GUI and no netrw	https://security-tracker.debian.org/tracker/CVE-2026-155337

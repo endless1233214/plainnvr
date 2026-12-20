@@ -212,14 +212,14 @@ assert sock.sent.endswith(b'{}')
                 server.DATA_DIR = original_data
                 server.DB_PATH = original_db
 
-    def test_continuous_onvif_move_has_no_timeout(self):
+    def test_continuous_onvif_move_has_bounded_timeout(self):
         continuous = server.onvif_move_body(
             "left", 0.5, 300, "profile-1", continuous=True
         )
         pulse = server.onvif_move_body(
             "left", 0.5, 300, "profile-1", continuous=False
         )
-        self.assertNotIn("Timeout", continuous)
+        self.assertIn("PT0.30S", continuous)
         self.assertIn("PT0.30S", pulse)
 
     def test_go2rtc_restream_skips_separate_audio_source(self):

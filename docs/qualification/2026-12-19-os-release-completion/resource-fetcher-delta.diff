@@ -1,0 +1,11 @@
+--- prior-upstream-postimage
++++ debian159-source
+@@ -1357 +1357 @@
+-  base::AutoReset<bool> r(&is_in_request_resource_, true);
++  base::AutoReset<bool> r(&is_initiating_request_, true);
+@@ -2780,0 +2781,2 @@
++  base::AutoReset<bool> r(&is_initiating_request_, true);
++
+@@ -3131 +3133 @@
+-  base::AutoReset<bool> r(&is_in_request_resource_, true);
++  base::AutoReset<bool> r(&is_initiating_request_, true);

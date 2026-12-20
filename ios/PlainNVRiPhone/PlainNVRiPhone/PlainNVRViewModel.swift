@@ -32,6 +32,7 @@ final class PlainNVRViewModel: ObservableObject {
     @Published var serverAddress: String {
         didSet {
             guard serverAddress != oldValue else { return }
+            cancelPTZ()
             cancelConnectionAttempt()
             connectionMessage = nil
             if connectionState != .signedIn {
@@ -51,7 +52,9 @@ final class PlainNVRViewModel: ObservableObject {
     @Published private(set) var status: StatusResponse?
     @Published private(set) var coverage: RecordingCoverage?
     @Published private(set) var segments: [RecordingSegment] = []
-    @Published var selectedCameraID: String?
+    @Published var selectedCameraID: String? {
+        didSet { if selectedCameraID != oldValue { cancelPTZ() } }
+    }
     @Published var selectedRecordingDate = Date()
     @Published var activeSegment: RecordingSegment?
     @Published var livePlaybackEnabled = true
@@ -63,6 +66,18 @@ final class PlainNVRViewModel: ObservableObject {
     private var attemptID: UUID?
     private var connectionTask: Task<Void, Never>?
     private var didCheckSavedSession = false
+    private final class PTZGesture {
+        let client: PlainNVRClient
+        let camera: Camera
+        var lease: String?
+        var cancelled = false
+        var stopSent = false
+        init(client: PlainNVRClient, camera: Camera) {
+            self.client = client
+            self.camera = camera
+        }
+    }
+    private var ptzGesture: PTZGesture?
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -294,6 +309,7 @@ final class PlainNVRViewModel: ObservableObject {
     }
 
     func stopLiveStream() async {
+        cancelPTZ()
         do {
             if let client, let camera = selectedCamera {
                 try await client.stopLive(cameraID: camera.id)
@@ -338,12 +354,54 @@ final class PlainNVRViewModel: ObservableObject {
         await sendPTZ(action: action)
     }
 
-    func beginPTZ(action: String) async {
-        await sendPTZ(action: action, continuous: true)
+    func beginPTZ(action: String) {
+        cancelPTZ()
+        guard let client, let camera = selectedCamera, camera.supportsPTZ else { return }
+        let gesture = PTZGesture(client: client, camera: camera)
+        ptzGesture = gesture
+        Task {
+            defer { if ptzGesture === gesture { ptzGesture = nil } }
+            do {
+                gesture.lease = try await client.acquirePTZLease(cameraID: camera.id)
+                var sequence = 0
+                let clock = ContinuousClock()
+                while !gesture.cancelled {
+                    let renewal = clock.now.advanced(by: .milliseconds(150))
+                    try await client.sendPTZ(cameraID: camera.id, action: action,
+                                             speed: camera.ptzSpeed ?? 0.55, durationMs: 300,
+                                             continuous: true, lease: gesture.lease, sequence: sequence)
+                    sequence += 1
+                    if !gesture.cancelled { try await clock.sleep(until: renewal) }
+                }
+            } catch {
+                gesture.cancelled = true
+                errorMessage = userFacingError(error)
+            }
+            await finishPTZ(gesture)
+        }
     }
 
     func stopPTZ() async {
-        await sendPTZ(action: "stop")
+        cancelPTZ()
+    }
+
+    func cancelPTZ() {
+        guard let gesture = ptzGesture else { return }
+        ptzGesture = nil
+        gesture.cancelled = true
+        // Cancellation never waits for an outstanding movement response.
+        Task { await finishPTZ(gesture) }
+    }
+
+    private func finishPTZ(_ gesture: PTZGesture) async {
+        guard let lease = gesture.lease, !gesture.stopSent else { return }
+        gesture.stopSent = true
+        do {
+            try await gesture.client.sendPTZ(cameraID: gesture.camera.id, action: "stop",
+                                             speed: 0, durationMs: 0, lease: lease)
+        } catch {
+            errorMessage = "Stop failed. Movement expiry remains active. Retry Stop. \(userFacingError(error))"
+        }
     }
 
     func goToPreset(_ preset: PTZPreset) async {
@@ -387,6 +445,7 @@ final class PlainNVRViewModel: ObservableObject {
     }
 
     func logout() async {
+        cancelPTZ()
         cancelConnectionAttempt()
         await runBusy {
             let signedInClient = client

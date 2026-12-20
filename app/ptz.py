@@ -849,17 +849,14 @@ def onvif_move_body(
             'VelocityGenericSpace"/>'
         )
 
-    timeout = ""
-    if not continuous:
-        timeout_seconds = max(
-            0.08,
-            min(duration_ms / 1000, 1.5),
-        )
-        timeout = (
-            "<tptz:Timeout>"
-            f"PT{timeout_seconds:.2f}S"
-            "</tptz:Timeout>"
-        )
+    # ContinuousMove is also used for holds. Every renewal is finite so loss
+    # of the client, server or network does not leave a conforming camera moving.
+    timeout_seconds = max(0.08, min(duration_ms / 1000, 1.5))
+    timeout = (
+        "<tptz:Timeout>"
+        f"PT{timeout_seconds:.2f}S"
+        "</tptz:Timeout>"
+    )
 
     return f"""<tptz:ContinuousMove>
       <tptz:ProfileToken>{token}</tptz:ProfileToken>
@@ -888,6 +885,7 @@ def run_ptz_command(
     onvif_allowed_endpoint_hosts,
     onvif_soap_post,
     goto_preset_body,
+    before_move=None,
 ):
     if not camera.get("ptz_enabled"):
         raise ValueError(
@@ -1123,6 +1121,8 @@ def run_ptz_command(
     last_error = None
     for url in candidates:
         try:
+            if action in move_vectors and before_move is not None:
+                before_move()
             onvif_soap_post(
                 url,
                 body,
@@ -1168,6 +1168,10 @@ def run_ptz_command(
             }
         except onvif_error as exc:
             last_error = exc
+            if action in move_vectors:
+                # Delivery is uncertain. Trying another endpoint can duplicate
+                # or restart motion; the safety coordinator will attempt Stop.
+                break
 
     raise RuntimeError(
         f"PTZ command failed: {last_error}"
