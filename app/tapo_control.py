@@ -1,6 +1,7 @@
 import ipaddress
 import json
 import os
+import re
 import subprocess
 import threading
 from urllib.parse import unquote, urlparse
@@ -104,6 +105,9 @@ def control_request(camera, operation, control=None, value=None):
         raise ValueError(
             "Tapo control credentials are too long."
         )
+    certificate_sha256 = str(camera.get("tapo_certificate_sha256") or "").strip().lower()
+    if not re.fullmatch(r"[a-f0-9]{64}", certificate_sha256):
+        raise ValueError("Enroll a verified Tapo TLS certificate SHA-256 before using camera controls.")
     if operation not in ("probe", "state", "set"):
         raise ValueError("Unsupported Tapo operation.")
     if operation == "set" and control not in TAPO_CONTROLS:
@@ -113,6 +117,7 @@ def control_request(camera, operation, control=None, value=None):
         "host": host,
         "username": username,
         "password": password,
+        "certificate_sha256": certificate_sha256,
         "operation": operation,
     }
     if operation == "set":

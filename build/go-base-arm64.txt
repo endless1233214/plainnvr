@@ -1,0 +1,1 @@
+docker.io/library/golang:1.27.5-alpine3.24@sha256:10a10e1424bc9711fce7dc4ea7face6221856a3f4849ce8bd90315a987682d80

@@ -1,0 +1,8 @@
+{
+  "archive_digest": "sha256:2d81a8657cc0d6d4a0e2ea2c496025989eb363cdc7069f49c3e4ea603bb0052f",
+  "artifact_id": "16636174534",
+  "attempt": 1,
+  "run_id": "49019910798",
+  "source": "eacf8299bd9160b02d53f9f7a549c11f4dc80cb6",
+  "workflow_id": 449086868
+}

@@ -41,14 +41,24 @@ struct PTZCommandRequest: Encodable {
 }
 
 final class PlainNVRClient {
+    enum Traffic {
+        case regular
+        case interactiveConnection
+    }
+
+    private static let connectionRequestTimeout: TimeInterval = 5
+    private static let credentialRequestTimeout: TimeInterval = 16
+
     let baseURL: URL
     let serverAddress: String
 
+    private let traffic: Traffic
     private let session: URLSession
+    private let startingCookies: [HTTPCookie]
     private let decoder: JSONDecoder
     private let encoder = JSONEncoder()
 
-    init(serverAddress: String) throws {
+    init(serverAddress: String, traffic: Traffic = .regular) throws {
         let normalized = try Self.normalizedServerAddress(serverAddress)
         guard let url = URL(string: normalized) else {
             throw PlainNVRClientError.invalidServerURL
@@ -57,18 +67,53 @@ final class PlainNVRClient {
         self.baseURL = url
         self.serverAddress = normalized
 
-        let configuration = URLSessionConfiguration.default
-        configuration.waitsForConnectivity = true
-        configuration.timeoutIntervalForRequest = 12
-        configuration.timeoutIntervalForResource = 120
+        self.traffic = traffic
+        let configuration: URLSessionConfiguration
+        switch traffic {
+        case .regular:
+            configuration = .default
+            configuration.waitsForConnectivity = true
+            configuration.timeoutIntervalForRequest = 12
+            configuration.timeoutIntervalForResource = 120
+            configuration.httpCookieStorage = .shared
+            startingCookies = []
+        case .interactiveConnection:
+            configuration = .ephemeral
+            configuration.waitsForConnectivity = false
+            configuration.timeoutIntervalForRequest = Self.connectionRequestTimeout
+            configuration.timeoutIntervalForResource = Self.credentialRequestTimeout
+            startingCookies = HTTPCookieStorage.shared.cookies(for: url) ?? []
+            for cookie in startingCookies {
+                configuration.httpCookieStorage?.setCookie(cookie)
+            }
+        }
         configuration.httpShouldSetCookies = true
         configuration.httpCookieAcceptPolicy = .always
-        configuration.httpCookieStorage = .shared
         self.session = URLSession(configuration: configuration)
 
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         self.decoder = decoder
+    }
+
+    // Only the accepted connection attempt may update the app's saved session.
+    func commitInteractiveCookies() {
+        guard traffic == .interactiveConnection else { return }
+        let current = session.configuration.httpCookieStorage?.cookies(for: baseURL) ?? []
+        let shared = HTTPCookieStorage.shared
+        for cookie in startingCookies where !current.contains(where: {
+            $0.name == cookie.name && $0.domain == cookie.domain && $0.path == cookie.path
+        }) {
+            shared.deleteCookie(cookie)
+        }
+        for cookie in current {
+            shared.setCookie(cookie)
+        }
+    }
+
+    func cancelInteractiveRequests() {
+        guard traffic == .interactiveConnection else { return }
+        session.invalidateAndCancel()
     }
 
     static func normalizedServerAddress(_ value: String) throws -> String {
@@ -122,7 +167,8 @@ final class PlainNVRClient {
 
     func login(username: String, password: String, setupRequired: Bool) async throws -> AuthResponse {
         let endpoint = setupRequired ? "/api/auth/setup" : "/api/auth/login"
-        return try await post(endpoint, body: ["username": username, "password": password])
+        let timeout = traffic == .interactiveConnection ? Self.credentialRequestTimeout : nil
+        return try await post(endpoint, body: ["username": username, "password": password], timeout: timeout)
     }
 
     func logout() async throws {
@@ -264,16 +310,23 @@ final class PlainNVRClient {
         try await request(path, method: "GET", bodyData: nil)
     }
 
-    private func post<T: Decodable, Body: Encodable>(_ path: String, body: Body) async throws -> T {
-        try await request(path, method: "POST", bodyData: encoder.encode(body))
+    private func post<T: Decodable, Body: Encodable>(
+        _ path: String, body: Body, timeout: TimeInterval? = nil
+    ) async throws -> T {
+        try await request(path, method: "POST", bodyData: encoder.encode(body), timeout: timeout)
     }
 
-    private func request<T: Decodable>(_ path: String, method: String, bodyData: Data?) async throws -> T {
+    private func request<T: Decodable>(
+        _ path: String, method: String, bodyData: Data?, timeout: TimeInterval? = nil
+    ) async throws -> T {
         guard let url = absoluteURL(for: path) else {
             throw PlainNVRClientError.invalidServerURL
         }
 
         var request = URLRequest(url: url)
+        if traffic == .interactiveConnection {
+            request.timeoutInterval = timeout ?? Self.connectionRequestTimeout
+        }
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.cachePolicy = .reloadIgnoringLocalCacheData
@@ -309,7 +362,10 @@ final class PlainNVRClient {
             do {
                 return try await session.data(for: request)
             } catch let error as URLError {
-                if attempt == 0 && Self.shouldRetry(error) {
+                if Task.isCancelled || error.code == .cancelled {
+                    throw CancellationError()
+                }
+                if traffic == .regular && attempt == 0 && Self.shouldRetry(error) {
                     try await Task.sleep(nanoseconds: 350_000_000)
                     continue
                 }

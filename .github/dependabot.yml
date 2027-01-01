@@ -8,11 +8,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  - package-ecosystem: gomod
-    directory: /build/go2rtc
-    schedule:
-      interval: weekly
-    groups:
-      go2rtc-dependencies:
-        patterns:
-          - "*"
+  # build/go2rtc is an overlay applied to authenticated upstream source.
+  # Dependabot tidies this source-free directory to an empty module (PRs 84-87).
+  # Update it with the upstream tree present; retain readonly builds and scans.

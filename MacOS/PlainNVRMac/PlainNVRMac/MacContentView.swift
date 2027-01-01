@@ -11,11 +11,7 @@ struct MacContentView: View {
                 MacSignInView()
             }
         }
-        .task {
-            if viewModel.connectionState == .checking {
-                await viewModel.bootstrap()
-            }
-        }
+        .task { viewModel.restoreSavedSession() }
         .alert("PlainNVR", isPresented: Binding(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { viewModel.errorMessage = nil } }
@@ -32,9 +28,11 @@ private struct MacSignInView: View {
 
     var body: some View {
         VStack(spacing: 22) {
-            Image(systemName: "video.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.blue)
+            Image("PlainNVRLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 108, height: 108)
+                .accessibilityHidden(true)
             VStack(spacing: 6) {
                 Text("PlainNVR").font(.largeTitle.bold())
                 Text("Your cameras, in one place.").foregroundStyle(.secondary)
@@ -47,14 +45,27 @@ private struct MacSignInView: View {
                 SecureField("Password", text: $viewModel.password)
                     .textFieldStyle(.roundedBorder)
                 HStack {
-                    Button("Test Connection") { Task { await viewModel.testConnection() } }
+                    Button("Test Connection") { viewModel.testConnection() }
                     Spacer()
                     Button(viewModel.setupRequired ? "Create Account" : "Sign In") {
-                        Task { await viewModel.connectOrSignIn() }
+                        viewModel.connectOrSignIn()
                     }
                     .buttonStyle(.borderedProminent)
                 }
-                if viewModel.isBusy { ProgressView().controlSize(.small) }
+                if let attempt = viewModel.connectionAttempt {
+                    HStack {
+                        ProgressView().controlSize(.small)
+                        Text(attempt.label).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Cancel") { viewModel.cancelConnectionAttempt() }
+                            .keyboardShortcut(.cancelAction)
+                            .accessibilityIdentifier("connection.cancel")
+                    }
+                }
+                if let message = viewModel.connectionMessage {
+                    Text(message).font(.callout).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("connection.message")
+                }
             }
             .frame(width: 390)
         }

@@ -1,0 +1,352 @@
+offline	chromium	156.0.8078.149-1~deb13u1	CVE-2026-147884	open		not yet assigned
+offline	chromium	156.0.8078.149-1~deb13u1	CVE-2026-147895	open		not yet assigned
+offline	chromium	156.0.8078.149-1~deb13u1	CVE-2026-147986	open		not yet assigned
+offline	chromium	156.0.8078.149-1~deb13u1	CVE-2026-148009	open		not yet assigned
+offline	chromium	156.0.8078.149-1~deb13u1	CVE-2026-148081	open		not yet assigned
+root	chromium	156.0.8078.149-1~deb13u1	CVE-2026-147884	open		not yet assigned
+root	chromium	156.0.8078.149-1~deb13u1	CVE-2026-147895	open		not yet assigned
+root	chromium	156.0.8078.149-1~deb13u1	CVE-2026-147986	open		not yet assigned
+root	chromium	156.0.8078.149-1~deb13u1	CVE-2026-148009	open		not yet assigned
+root	chromium	156.0.8078.149-1~deb13u1	CVE-2026-148081	open		not yet assigned
+root	libxml2	2.12.7+dfsg+really2.9.14-2.1+deb13u3	CVE-2026-137073	open		unimportant
+root	libxml2	2.12.7+dfsg+really2.9.14-2.1+deb13u3	CVE-2026-137074	open		unimportant
+root	linux	6.12.121-1	CVE-2026-143053	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143094	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143166	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143187	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143188	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143194	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143206	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143207	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143208	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143214	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143223	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143225	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143227	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143230	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143231	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143232	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143240	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143242	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143245	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143246	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143250	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143251	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143259	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143268	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143271	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143278	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143286	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143288	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143289	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143291	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143293	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143297	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143302	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143311	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143312	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143316	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143323	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143324	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143329	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143339	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143341	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143342	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143344	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143346	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143353	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143358	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143363	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143377	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143470	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143471	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143472	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143483	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143484	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143490	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143502	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143503	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143504	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143505	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143506	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143510	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143521	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143530	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143545	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143546	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143560	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143566	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143576	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143579	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143594	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143599	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143605	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143612	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143614	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143616	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143618	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143626	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143633	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143640	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143641	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143643	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143650	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143652	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143653	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143660	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143661	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143664	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143676	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143679	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143683	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143686	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143687	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143689	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143692	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143697	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143699	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143700	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143701	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143702	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143703	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143715	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143716	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143720	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143721	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143738	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143745	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143752	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143753	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143759	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143763	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143766	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143775	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143783	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-143784	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145915	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145923	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145924	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145925	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145926	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145927	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145929	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-145930	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145931	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145947	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145948	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145952	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-145955	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145956	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145970	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-145971	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145978	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145980	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145983	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145988	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145989	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-145992	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145993	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145994	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145995	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145996	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145997	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145998	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-145999	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146000	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146001	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146002	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146003	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146004	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146005	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146006	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146008	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146009	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146010	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146011	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146012	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146013	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146014	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146015	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146016	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146017	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146018	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146019	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146020	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146021	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146023	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146025	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146026	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146027	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146028	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146029	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146030	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146032	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146033	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146034	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146035	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146036	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146038	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146041	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146042	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146043	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146044	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146046	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146047	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146048	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146050	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146052	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146053	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146054	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146057	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146060	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146061	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146062	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146063	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146064	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146065	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146066	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146068	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146069	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146070	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146071	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146072	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146074	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146075	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146076	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146077	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146078	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146079	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146082	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146083	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146084	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146085	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146086	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146087	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146088	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146089	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146090	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146091	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146092	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146093	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146095	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146098	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146099	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146100	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146101	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146102	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146103	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146104	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146105	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146106	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146107	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146108	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146109	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146110	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146111	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146112	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146113	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146114	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146115	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146116	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146117	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146118	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146119	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146120	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146121	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146122	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146123	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146124	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146125	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146126	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146127	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146128	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146129	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146130	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146131	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146132	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146133	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146135	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146136	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146137	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146139	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146140	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146141	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146142	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146144	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146145	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146146	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146148	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146149	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146150	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146151	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146152	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146153	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146155	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146157	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146159	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146161	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146162	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146163	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146164	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146165	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146166	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146167	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146168	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146170	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146173	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146174	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146175	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146176	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146177	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146178	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146180	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146181	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146188	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146189	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146190	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146191	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146192	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146193	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146195	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146197	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146198	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146199	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146200	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146201	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146202	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146203	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146204	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146205	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146206	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146208	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146209	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146210	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146212	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146213	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146214	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146215	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146216	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146218	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146219	open		not yet assigned
+root	linux	6.12.121-1	CVE-2026-146220	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146221	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146222	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146223	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146224	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146225	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146226	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146227	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146229	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146230	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146231	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146232	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146233	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146234	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146236	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146237	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146238	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146239	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-146240	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-98364	below-fix	6.12.122-1	not yet assigned
+root	linux	6.12.121-1	CVE-2026-99522	below-fix	6.12.122-1	not yet assigned
+root	sqlite3	3.46.1-7+deb13u2	CVE-2026-152923	open		not yet assigned

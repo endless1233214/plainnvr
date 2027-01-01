@@ -186,21 +186,16 @@ class RecorderSupervisor:
                 entry = None
 
             if entry:
-                stderr = ""
-                try:
-                    stderr = (
-                        entry["process"].stderr.read()
-                        if entry["process"].stderr
-                        else ""
-                    )
-                except Exception:
-                    stderr = ""
+                self._finish_stderr(entry)
+                stderr = entry.get("stderr_tail", "")
                 message = (
                     stderr.strip().splitlines()[-1]
                     if stderr.strip()
                     else "Recorder exited."
                 )
-                self.add_event(camera["id"], "warn", message)
+                self.add_event(
+                    camera["id"], "warn", self.redact_camera_text(message, camera)
+                )
                 self.processes.pop(camera["id"], None)
 
             try:
@@ -212,7 +207,6 @@ class RecorderSupervisor:
                     command,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.PIPE,
-                    text=True,
                     preexec_fn=os.setsid if hasattr(os, "setsid") else None,
                 )
             except (OSError, RuntimeError) as exc:
@@ -223,14 +217,44 @@ class RecorderSupervisor:
                 )
                 return
 
-            self.processes[camera["id"]] = {
+            entry = {
                 "process": process,
                 "started_at": self.iso_now(),
                 "started_wall": time.time(),
                 "command": command,
                 "relay_generation": relay_generation,
+                "stderr_tail": "",
             }
+            entry["stderr_thread"] = threading.Thread(
+                target=self._drain_stderr, args=(entry,), daemon=True
+            )
+            entry["stderr_thread"].start()
+            self.processes[camera["id"]] = entry
             self.add_event(camera["id"], "info", "Recorder started.")
+
+    @staticmethod
+    def _drain_stderr(entry):
+        stream = entry["process"].stderr
+        if stream is None:
+            return
+        tail = b""
+        try:
+            while True:
+                chunk = os.read(stream.fileno(), 4096)
+                if not chunk:
+                    break
+                tail = (tail + chunk)[-8192:]
+                entry["stderr_tail"] = tail.decode("utf-8", errors="replace")
+        except OSError:
+            pass
+        finally:
+            stream.close()
+
+    @staticmethod
+    def _finish_stderr(entry):
+        thread = entry.get("stderr_thread")
+        if thread:
+            thread.join(timeout=1)
 
     def output_age(self, camera_id):
         camera = self.get_camera(camera_id)
@@ -277,6 +301,8 @@ class RecorderSupervisor:
                 process.wait(timeout=8)
             except subprocess.TimeoutExpired:
                 process.kill()
+                process.wait(timeout=8)
+        self._finish_stderr(entry)
 
     def run_retention(self, cameras):
         now = time.time()
@@ -405,6 +431,45 @@ def segment_start(path, segment_re):
         return None
 
 
+def is_finalized_mp4(path, size=None):
+    """Require complete top-level MP4 boxes before advertising a segment."""
+    try:
+        if size is None:
+            size = path.stat().st_size
+        offset = 0
+        has_movie = False
+        has_media = False
+        with path.open("rb") as stream:
+            for _ in range(256):
+                if offset == size:
+                    return has_movie and has_media
+                if size - offset < 8:
+                    return False
+                stream.seek(offset)
+                header = stream.read(8)
+                if len(header) != 8:
+                    return False
+                box_size = int.from_bytes(header[:4], "big")
+                header_size = 8
+                if box_size == 1:
+                    extended = stream.read(8)
+                    if len(extended) != 8:
+                        return False
+                    box_size = int.from_bytes(extended, "big")
+                    header_size = 16
+                elif box_size == 0:
+                    # An open-ended media box cannot prove a recording was finalized.
+                    return False
+                if box_size < header_size or box_size > size - offset:
+                    return False
+                has_movie |= header[4:] == b"moov"
+                has_media |= header[4:] == b"mdat"
+                offset += box_size
+    except OSError:
+        return False
+    return False
+
+
 def scan_segments(
     camera,
     date_value=None,
@@ -432,6 +497,8 @@ def scan_segments(
         try:
             stat = path.stat()
         except OSError:
+            continue
+        if not is_finalized_mp4(path, stat.st_size):
             continue
 
         segments.append(
@@ -486,6 +553,8 @@ def recording_coverage(
         try:
             stat = path.stat()
         except OSError:
+            continue
+        if not is_finalized_mp4(path, stat.st_size):
             continue
 
         summary["count"] += 1

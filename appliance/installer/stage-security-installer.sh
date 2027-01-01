@@ -5,6 +5,7 @@ set -eu
 # matching security kernel. The caller supplies the four verified images.
 boot=$(realpath -e "$1")
 mirror=$2
+packages=$(realpath -e "$3")
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$root/kernel-lock.conf"
 cache=cache/installer_debian-installer
@@ -43,22 +44,11 @@ security_apt() {
         -o "Dir::State::lists=$state/lists" "$@"
 }
 security_apt apt-get update
-# DSA-6690-1: authenticate the fixed wpa udeb and the matching OpenSSL udebs
-# from the same Trixie security index used for the installer kernel.
-mkdir "$state/wifi"
-(
-    cd "$state/wifi"
-    while read -r name version format hash; do
-        test "$format" = udeb
-        security_apt apt-get download "$name=$version"
-        set -- "${name}_"*_amd64.udeb
-        test "$#" -eq 1
-        test -f "$1"
-        canonical="${name}_${version#*:}_amd64.udeb"
-        if [ "$1" != "$canonical" ]; then mv -- "$1" "$canonical"; fi
-    done < "$root/wifi-security.lock"
-)
-sh "$root/security-packages.sh" "$root/wifi-security.lock" stage "$state/wifi" udeb config/packages.binary
+# DSA-6690-1: the pinned wpa/SSL udebs may be withdrawn from the current
+# index. Reuse only their exact checksum-locked, package-metadata-verified
+# bytes from the supplied immutable component set. The caller records the
+# authenticated source ISO identity. Kernel udebs still come from security.
+sh "$root/security-packages.sh" "$root/wifi-security.lock" stage "$packages" udeb config/packages.binary
 modules=$(security_apt apt-cache pkgnames | grep -F -- "-$kernel_abi-di" | sort -u)
 test -n "$modules"
 (

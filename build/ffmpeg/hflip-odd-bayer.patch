@@ -1,0 +1,5 @@
+--- a/libavfilter/vf_hflip.c
++++ b/libavfilter/vf_hflip.c
+@@ -73 +73 @@
+-    s->bayer_plus1    = !!(pix_desc->flags & AV_PIX_FMT_FLAG_BAYER) + 1;
++    s->bayer_plus1    = (pix_desc->flags & AV_PIX_FMT_FLAG_BAYER && !(inlink->w & 1)) + 1;

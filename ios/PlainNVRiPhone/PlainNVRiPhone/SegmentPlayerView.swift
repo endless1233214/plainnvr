@@ -140,7 +140,7 @@ struct LivePlayerView: View {
     var isMuted = false
     var volume: Float = 0.85
     var rotationDegrees = 0
-    var viewerZoomEnabled = true
+    let zoomMode: LiveZoomMode
     var onZoomGesture: (String) -> Void = { _ in }
     var onTap: () -> Void = {}
     var onStatus: (String?) -> Void = { _ in }
@@ -157,6 +157,7 @@ struct LivePlayerView: View {
     @State private var playbackFailedObserver: NSObjectProtocol?
     @State private var liveEdgeTimer: Timer?
     @State private var retryTask: Task<Void, Never>?
+    @State private var handoffTask: Task<Void, Never>?
     @State private var isActive = false
     @State private var lastPlaybackTime: Double?
     @State private var lastPlaybackProgressAt = Date()
@@ -201,18 +202,19 @@ struct LivePlayerView: View {
             .highPriorityGesture(magnificationGesture(size: proxy.size))
             .simultaneousGesture(dragGesture(size: proxy.size))
             .simultaneousGesture(
-                TapGesture()
-                    .onEnded {
-                        onTap()
+                TapGesture(count: 2)
+                    .exclusively(before: TapGesture())
+                    .onEnded { tap in
+                        if case .first = tap, zoomMode == .digital {
+                            withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
+                                resetZoom()
+                            }
+                        } else {
+                            onTap()
+                        }
                     }
             )
-            .onTapGesture(count: 2) {
-                if viewerZoomEnabled {
-                    withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
-                        resetZoom()
-                    }
-                }
-            }
+            .id(zoomMode)
         }
         .background(.black)
         .onAppear {
@@ -223,6 +225,9 @@ struct LivePlayerView: View {
             resetZoom()
             startPlayback(newURL)
         }
+        .onChange(of: zoomMode) { _, _ in
+            resetZoom()
+        }
         .onChange(of: isMuted) { _, _ in
             applyAudioSettings()
         }
@@ -230,14 +235,14 @@ struct LivePlayerView: View {
             applyAudioSettings()
         }
         .onChange(of: nativeSession.hasVideo) { _, hasVideo in
-            guard isActive, hasVideo else { return }
-            usingHLS = false
-            stopHLSPlayback()
-            nativeSession.setAudio(isMuted: isMuted, volume: volume)
-            onStatus("Live · WebRTC")
+            if hasVideo { considerNativePlayback() }
+        }
+        .onChange(of: nativeSession.hasIncomingAudio) { _, hasAudio in
+            if hasAudio { considerNativePlayback() }
         }
         .onChange(of: nativeSession.failure) { _, failure in
             guard isActive, let failure else { return }
+            cancelHandoff()
             if !usingHLS {
                 usingHLS = true
                 startHLSPlayback(url)
@@ -265,6 +270,7 @@ struct LivePlayerView: View {
     }
 
     private func startPlayback(_ url: URL) {
+        cancelHandoff()
         usingHLS = true
         startHLSPlayback(url)
         nativeSession.start(hlsURL: url, isMuted: true, volume: volume, relayPort: relayPort)
@@ -280,8 +286,6 @@ struct LivePlayerView: View {
         playbackOpenedAt = Date()
         onStatus("Opening live stream...")
         let item = AVPlayerItem(url: url)
-        item.preferredForwardBufferDuration = 0.25
-        item.canUseNetworkResourcesForLiveStreamingWhilePaused = false
         logLiveDiagnostics("open", item: item)
         statusObservation = item.observe(\.status, options: [.new]) { item, _ in
             DispatchQueue.main.async {
@@ -291,6 +295,7 @@ struct LivePlayerView: View {
                     logLiveDiagnostics("ready", item: item)
                     player.play()
                     onStatus(nil)
+                    considerNativePlayback()
                 case .failed:
                     logLiveDiagnostics("failed", item: item)
                     scheduleRetry(
@@ -333,16 +338,56 @@ struct LivePlayerView: View {
             let error = notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error
             scheduleRetry(url, message: "Live playback stopped: \(error?.localizedDescription ?? "Unknown error")")
         }
-        player.automaticallyWaitsToMinimizeStalling = false
+        player.automaticallyWaitsToMinimizeStalling = true
         player.replaceCurrentItem(with: item)
         applyAudioSettings()
-        player.playImmediately(atRate: 1)
+        player.play()
         startLiveEdgeTimer()
     }
 
     private func stopPlayback() {
+        cancelHandoff()
         nativeSession.stop()
         stopHLSPlayback()
+    }
+
+    private func considerNativePlayback() {
+        guard isActive, !suspended, usingHLS, nativeSession.hasVideo else { return }
+        if nativeSession.hasIncomingAudio {
+            useNativePlayback()
+            return
+        }
+
+        guard handoffTask == nil else { return }
+        // Let the HLS item discover its tracks before discarding working audio.
+        handoffTask = Task { @MainActor in
+            do { try await Task.sleep(for: .seconds(5)) }
+            catch { return }
+            if player.currentItem?.status == .unknown {
+                do { try await Task.sleep(for: .seconds(5)) }
+                catch { return }
+            }
+            handoffTask = nil
+            guard isActive, !suspended, usingHLS, nativeSession.hasVideo else { return }
+            if player.currentItem?.tracks.contains(where: { $0.assetTrack?.mediaType == .audio }) == true {
+                nativeSession.stop()
+            } else {
+                useNativePlayback()
+            }
+        }
+    }
+
+    private func useNativePlayback() {
+        cancelHandoff()
+        usingHLS = false
+        stopHLSPlayback()
+        nativeSession.setAudio(isMuted: isMuted, volume: volume)
+        onStatus("Live · WebRTC")
+    }
+
+    private func cancelHandoff() {
+        handoffTask?.cancel()
+        handoffTask = nil
     }
 
     private func stopHLSPlayback() {
@@ -374,7 +419,7 @@ struct LivePlayerView: View {
     private func startLiveEdgeTimer() {
         stopLiveEdgeTimer()
         liveEdgeTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-            seekTowardLiveEdgeIfNeeded()
+            checkHLSPlaybackProgress()
         }
     }
 
@@ -383,36 +428,17 @@ struct LivePlayerView: View {
         liveEdgeTimer = nil
     }
 
-    private func seekTowardLiveEdgeIfNeeded() {
+    private func checkHLSPlaybackProgress() {
         logLiveDiagnostics("tick", item: player.currentItem)
-        guard let item = player.currentItem,
-              item.status == .readyToPlay,
-              let range = item.seekableTimeRanges.last?.timeRangeValue
-        else {
-            return
-        }
-
-        // A paused player must never be advanced by the live-edge timer.
-        // Startup and lifecycle callbacks explicitly request playback.
-        guard player.rate > 0 else { return }
-
-        let liveEdge = range.start + range.duration
-        let current = player.currentTime()
-        let currentSeconds = CMTimeGetSeconds(current)
+        guard player.currentItem?.status == .readyToPlay else { return }
+        let currentSeconds = player.currentTime().seconds
         if currentSeconds.isFinite,
            lastPlaybackTime == nil || currentSeconds > (lastPlaybackTime ?? 0) + 0.05 {
             lastPlaybackTime = currentSeconds
             lastPlaybackProgressAt = Date()
         } else if Date().timeIntervalSince(lastPlaybackProgressAt) > 12 {
             scheduleRetry(url, message: "Live video stopped advancing.")
-            return
         }
-        let lag = CMTimeGetSeconds(liveEdge - current)
-        guard lag.isFinite, lag > 2.5 else { return }
-
-        let target = liveEdge - CMTime(seconds: 0.5, preferredTimescale: 600)
-        logLiveDiagnostics("seek-live-edge", item: item)
-        player.seek(to: target, toleranceBefore: CMTime(seconds: 0.5, preferredTimescale: 600), toleranceAfter: .zero)
     }
 
     private func logLiveDiagnostics(_ event: String, item: AVPlayerItem?) {
@@ -455,10 +481,11 @@ struct LivePlayerView: View {
     private func magnificationGesture(size: CGSize) -> some Gesture {
         MagnificationGesture()
             .updating($gestureScale) { value, state, _ in
-                state = viewerZoomEnabled ? value : 1
+                state = zoomMode == .digital ? value : 1
             }
             .onEnded { value in
-                guard viewerZoomEnabled else {
+                guard zoomMode == .digital else {
+                    guard zoomMode == .hardware else { return }
                     if value > 1.12 {
                         onZoomGesture("zoom_in")
                     } else if value < 0.88 {
@@ -477,16 +504,16 @@ struct LivePlayerView: View {
     }
 
     private func dragGesture(size: CGSize) -> some Gesture {
-        DragGesture(minimumDistance: 0)
+        DragGesture(minimumDistance: 8)
             .updating($dragOffset) { value, state, _ in
-                guard viewerZoomEnabled, baseScale * gestureScale > 1 else {
+                guard zoomMode == .digital, baseScale * gestureScale > 1 else {
                     state = .zero
                     return
                 }
                 state = value.translation
             }
             .onEnded { value in
-                guard viewerZoomEnabled, baseScale > 1 else {
+                guard zoomMode == .digital, baseScale > 1 else {
                     baseOffset = .zero
                     return
                 }

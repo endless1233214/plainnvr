@@ -44,7 +44,17 @@ class SMBStorage(unittest.TestCase):
     def test_credentials_are_private_and_password_newlines_rejected(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(storage, 'SMB_CREDENTIALS', Path(directory) / 'smb.credentials'):
             plan = storage.validate(self.selection())
-            storage.save_smb_credentials(plan, 'test-password')
+            original_replace = os.replace
+            temporary_modes = []
+
+            def inspect_temporary(source, destination):
+                temporary_modes.append(Path(source).stat().st_mode & 0o777)
+                original_replace(source, destination)
+
+            with patch.object(storage.os, 'replace', side_effect=inspect_temporary):
+                storage.save_smb_credentials(plan, 'test-password')
+                storage.save_json(Path(directory) / 'setup.json', {'selection': plan})
+            self.assertEqual(temporary_modes, [0o600, 0o600])
             self.assertEqual(storage.SMB_CREDENTIALS.stat().st_mode & 0o777, 0o600)
             self.assertIn('password=test-password\n', storage.SMB_CREDENTIALS.read_text())
             with self.assertRaises(ValueError):

@@ -5,7 +5,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [publish-version, promote-latest]
+        options: [publish-version, publish-amd64, promote-latest]
         required: true
       version:
         description: Version tag without a v prefix
@@ -88,7 +88,10 @@ jobs:
         run: |
           python3 build/release/docker-qualification.py verify
           python3 build/release/verify-security-review.py docker
+          # The AMD64-specific tag uses the existing owner-protected version gate.
+          # It cannot promote latest or write the unsuffixed version tag.
           gate="plainnvr-docker-$OPERATION"
+          if [[ "$OPERATION" == publish-amd64 ]]; then gate=plainnvr-docker-publish-version; fi
           gh api "repos/$GITHUB_REPOSITORY/environments/$gate" | jq -e --arg owner "$OWNER" '
             .deployment_branch_policy.custom_branch_policies and
             any(.protection_rules[]?; .type == "required_reviewers" and (.prevent_self_review | not)
@@ -127,7 +130,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends skopeo
       - name: Verify and extract the exact qualified OCI manifest
-        if: inputs.operation == 'publish-version'
+        if: inputs.operation == 'publish-version' || inputs.operation == 'publish-amd64'
         env:
           GH_TOKEN: ${{ github.token }}
           RESTORE_REPOSITORY: ${{ vars.PLAINNVR_RESTORE_REPOSITORY }}

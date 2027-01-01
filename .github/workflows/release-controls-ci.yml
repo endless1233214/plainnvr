@@ -40,6 +40,8 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
+      - name: Reject incomplete or vulnerable go2rtc overlays
+        run: python3 build/go2rtc/check-overlay.py
       - name: Verify signed evidence and release policy controls
         run: python3 -m unittest discover -s build/release -p 'test_*.py' -v
       - name: Verify disposable private stage controls

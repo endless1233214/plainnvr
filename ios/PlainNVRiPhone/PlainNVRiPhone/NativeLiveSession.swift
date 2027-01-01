@@ -15,6 +15,8 @@ final class NativeLiveSession: NSObject, ObservableObject {
     @Published private(set) var status = "Connecting live video…"
     @Published private(set) var failure: String?
     @Published private(set) var hasVideo = false
+    @Published private(set) var hasIncomingAudio = false
+    private var checkingAudio = false
 
     private static let factory: RTCPeerConnectionFactory = {
         RTCInitializeSSL()
@@ -179,6 +181,7 @@ final class NativeLiveSession: NSObject, ObservableObject {
             Task { @MainActor in
                 guard let self else { return }
                 let age = Date().timeIntervalSince(self.lastFrameAt)
+                self.checkIncomingAudio()
                 if !self.hasVideo {
                     self.diagnostic("connecting-http-\((self.socket?.response as? HTTPURLResponse)?.statusCode ?? 0)")
                 }
@@ -193,8 +196,14 @@ final class NativeLiveSession: NSObject, ObservableObject {
     func setAudio(isMuted: Bool, volume: Float) {
         muted = isMuted
         self.volume = volume
+        #if os(iOS)
+        // Keep the receiver decoding while HLS owns the output, so the
+        // handoff can distinguish an audio track from audio actually arriving.
+        audioTrack?.source.volume = isMuted ? 0 : Double(min(max(volume, 0), 1))
+        #else
         audioTrack?.isEnabled = !isMuted
         audioTrack?.source.volume = Double(min(max(volume, 0), 1))
+        #endif
     }
 
     func stop() {
@@ -222,6 +231,26 @@ final class NativeLiveSession: NSObject, ObservableObject {
         serverCandidates = []
         offerSent = false
         hasVideo = false
+        hasIncomingAudio = false
+        checkingAudio = false
+    }
+
+    private func checkIncomingAudio() {
+        guard hasVideo, !hasIncomingAudio, !checkingAudio, audioTrack != nil, let peer else { return }
+        checkingAudio = true
+        let currentGeneration = generation
+        peer.statistics { [weak self] report in
+            let hasSamples = report.statistics.values.contains { statistic in
+                statistic.type == "inbound-rtp"
+                    && statistic.values["kind"] as? String == "audio"
+                    && ((statistic.values["jitterBufferEmittedCount"] as? NSNumber)?.uint64Value ?? 0) > 0
+            }
+            Task { @MainActor in
+                guard let self, self.generation == currentGeneration else { return }
+                self.checkingAudio = false
+                if hasSamples { self.hasIncomingAudio = true }
+            }
+        }
     }
 
     private func send(type: String, value: String, generation expectedGeneration: UUID) async throws {

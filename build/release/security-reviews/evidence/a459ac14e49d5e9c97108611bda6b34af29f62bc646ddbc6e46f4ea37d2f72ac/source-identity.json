@@ -1,0 +1,12 @@
+{
+  "artifact_id": 16636174534,
+  "artifact_zip_sha256": "sha256:2d81a8657cc0d6d4a0e2ea2c496025989eb363cdc7069f49c3e4ea603bb0052f",
+  "config": "sha256:5497c696d6364bc286933e17b1d5129920a5574846ad0e407ed002d6002da43a",
+  "layers": 21,
+  "manifest": "sha256:a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac",
+  "qualification_run": 49019910798,
+  "repository": "endless1233214/plainnvr",
+  "source_archive_sha256": "sha256:4e3c1a03250e10c54d756724df5bb45e256d254134e7e965d8fe7dff069a6f23",
+  "source_commit": "eacf8299bd9160b02d53f9f7a549c11f4dc80cb6",
+  "source_tree": "1d6d2e63cf37c28ae53744d928c4de76b7f6df72"
+}

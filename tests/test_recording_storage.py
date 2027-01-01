@@ -1,11 +1,13 @@
 import os
+import re
+import sys
 from pathlib import Path
 import tempfile
 import time
 import unittest
 from unittest import mock
 
-from app.recording import RecorderSupervisor
+from app.recording import RecorderSupervisor, is_finalized_mp4, scan_segments, recording_coverage
 
 
 class RecordingStorageTests(unittest.TestCase):
@@ -92,6 +94,42 @@ class RecordingStorageTests(unittest.TestCase):
         self.supervisor.relay.source_camera.assert_not_called()
         self.assertFalse(self.supervisor.status()[self.camera["id"]]["running"])
         self.assertEqual(self.events[-1][1], "error")
+
+    def test_repeated_ffmpeg_errors_cannot_fill_the_recorder_pipe(self):
+        self.supervisor.relay.source_camera.return_value = {"_relay_generation": 1}
+        self.supervisor.build_ffmpeg_command = lambda *args, **kwargs: [
+            sys.executable, "-c",
+            'import sys; sys.stderr.buffer.write(b"x" * 1048576 + b"\\nlast-error\\n")',
+        ]
+        self.supervisor.ensure_running(self.camera, storage_ready=True)
+        entry = self.supervisor.processes[self.camera["id"]]
+        self.assertEqual(entry["process"].wait(timeout=10), 0)
+        self.supervisor._finish_stderr(entry)
+        self.assertLessEqual(len(entry["stderr_tail"]), 8192)
+        self.assertTrue(entry["stderr_tail"].endswith("last-error\n"))
+        self.supervisor.ensure_running(self.camera, storage_ready=True)
+        self.assertIn("last-error", str(self.events))
+        self.supervisor.stop(self.camera["id"])
+
+    def test_only_finalized_mp4_is_advertised(self):
+        partial = self.camera_root / "20261215T120000.mp4"
+        complete = self.camera_root / "20261215T120100.mp4"
+        def box(name, data):
+            return (8 + len(data)).to_bytes(4, "big") + name + data
+        payload = box(b"ftyp", b"isom") + box(b"mdat", b"frame") + box(b"moov", b"index")
+        partial.write_bytes(payload[:-4])
+        complete.write_bytes(payload)
+        matcher = re.compile(r"^(?P<stamp>\d{8}T\d{6})\.mp4$")
+        camera = {**self.camera, "name": "fixture"}
+        self.assertFalse(is_finalized_mp4(partial))
+        self.assertTrue(is_finalized_mp4(complete))
+        self.assertEqual(
+            [item["filename"] for item in scan_segments(camera, camera_dir=lambda _: self.camera_root, segment_re=matcher)],
+            [complete.name],
+        )
+        self.assertEqual(recording_coverage(camera, camera_dir=lambda _: self.camera_root, segment_re=matcher)["count"], 1)
+        partial.write_bytes(payload)
+        self.assertTrue(is_finalized_mp4(partial))
 
 
 if __name__ == "__main__":

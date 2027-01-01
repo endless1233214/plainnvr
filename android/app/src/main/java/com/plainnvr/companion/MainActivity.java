@@ -1,6 +1,9 @@
 package com.plainnvr.companion;
 
 import android.app.Activity;
+import android.content.res.Configuration;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -21,11 +24,13 @@ import org.json.JSONObject;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.CancellationException;
 import java.util.Locale;
 
 /** Native, server-hosted companion: no camera credentials or recordings are stored on device. */
 public final class MainActivity extends Activity {
-    private final ExecutorService network = Executors.newSingleThreadExecutor();
+    private final ExecutorService network = Executors.newFixedThreadPool(3);
     private LinearLayout page;
     private PlainNvrApi api;
     private JSONObject status;
@@ -35,6 +40,10 @@ public final class MainActivity extends Activity {
     private EditText serverField;
     private EditText usernameField;
     private EditText passwordField;
+    private PlainNvrApi.RequestHandle interactiveHandle;
+    private Future<?> interactiveTask;
+    private Button cancelButton;
+    private int interactiveGeneration;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -42,14 +51,53 @@ public final class MainActivity extends Activity {
         if (address.isEmpty()) { showConnection(); return; }
         try { api = new PlainNvrApi(address); }
         catch (IllegalArgumentException error) { showConnection(); return; }
-        perform(() -> api.get("/api/auth/state"), auth -> {
-            if (auth.optBoolean("authenticated")) refresh();
-            else showLogin(auth.optBoolean("setup_required"));
-        });
+        // Session cookies are deliberately memory-only. Show sign-in immediately after process restart.
+        showLogin(false);
+    }
+
+    @Override public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        if (status != null) render();
     }
 
     private interface Request { JSONObject run() throws Exception; }
+    private interface InteractiveRequest { JSONObject run(PlainNvrApi.RequestHandle handle) throws Exception; }
     private interface Success { void accept(JSONObject value); }
+
+    private void cancelInteractive() {
+        interactiveGeneration++;
+        if (interactiveHandle != null) interactiveHandle.cancel();
+        if (interactiveTask != null) interactiveTask.cancel(true);
+        interactiveHandle = null;
+        interactiveTask = null;
+        if (cancelButton != null) cancelButton.setVisibility(View.GONE);
+    }
+
+    private void performInteractive(InteractiveRequest request, Success success) {
+        cancelInteractive();
+        int generation = interactiveGeneration;
+        PlainNvrApi.RequestHandle handle = new PlainNvrApi.RequestHandle();
+        interactiveHandle = handle;
+        if (cancelButton != null) cancelButton.setVisibility(View.VISIBLE);
+        interactiveTask = network.submit(() -> {
+            try {
+                JSONObject value = request.run(handle);
+                runOnUiThread(() -> {
+                    if (generation != interactiveGeneration || interactiveHandle != handle) return;
+                    cancelInteractive();
+                    success.accept(value);
+                });
+            } catch (CancellationException ignored) {
+                // Cancel deliberately discards the result and leaves the current form usable.
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (generation != interactiveGeneration || interactiveHandle != handle) return;
+                    cancelInteractive();
+                    message(error.getMessage() == null ? "Connection failed" : error.getMessage());
+                });
+            }
+        });
+    }
 
     private void perform(Request request, Success success) {
         network.execute(() -> {
@@ -110,21 +158,36 @@ public final class MainActivity extends Activity {
     private void gap() { View view = new View(this); page.addView(view, new LinearLayout.LayoutParams(1, dp(16))); }
 
     private void showConnection() {
+        cancelInteractive();
+        api = null;
+        status = null;
+        selectedCamera = null;
         resetPage("Connect to PlainNVR");
         note("Enter the address of your own PlainNVR server. Use HTTPS when connecting outside a trusted local network.");
         serverField = input("https://nvr.example.com or http://192.168.1.x:8787",
                 getPreferences(MODE_PRIVATE).getString("server", ""));
+        serverField.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence text, int start, int before, int count) {
+                cancelInteractive();
+            }
+            @Override public void afterTextChanged(Editable text) { }
+        });
         button("Connect", () -> {
-            try { api = new PlainNvrApi(serverField.getText().toString()); }
+            PlainNvrApi candidate;
+            try { candidate = new PlainNvrApi(serverField.getText().toString()); }
             catch (IllegalArgumentException error) { message(error.getMessage()); return; }
-            if (api.origin().startsWith("http://"))
+            if (candidate.origin().startsWith("http://"))
                 message("HTTP is unencrypted. Use it only on a trusted local network.");
-            perform(() -> api.get("/api/auth/state"), auth -> {
+            performInteractive(handle -> candidate.get("/api/auth/state", handle), auth -> {
+                api = candidate;
                 getPreferences(MODE_PRIVATE).edit().putString("server", api.origin()).apply();
                 if (auth.optBoolean("authenticated")) refresh();
                 else showLogin(auth.optBoolean("setup_required"));
             });
         });
+        cancelButton = button("Cancel connection", this::cancelInteractive);
+        cancelButton.setVisibility(View.GONE);
     }
 
     private void showLogin(boolean setup) {
@@ -137,18 +200,36 @@ public final class MainActivity extends Activity {
             String username = usernameField.getText().toString().trim();
             String password = passwordField.getText().toString();
             if (username.isEmpty() || password.isEmpty()) { message("Enter username and password."); return; }
-            perform(() -> api.post(setup ? "/api/auth/setup" : "/api/auth/login",
-                    new JSONObject().put("username", username).put("password", password)), value -> {
+            PlainNvrApi target = api;
+            performInteractive(handle -> target.post(setup ? "/api/auth/setup" : "/api/auth/login",
+                    new JSONObject().put("username", username).put("password", password), handle), value -> {
                 passwordField.setText("");
                 getPreferences(MODE_PRIVATE).edit().putString("username", username).apply();
                 refresh();
+            });
+        });
+        cancelButton = button("Cancel sign-in", () -> {
+            cancelInteractive();
+            api = new PlainNvrApi(api.origin());
+        });
+        cancelButton.setVisibility(View.GONE);
+        button("Test connection", () -> {
+            PlainNvrApi target = api;
+            performInteractive(handle -> target.get("/api/auth/state", handle), auth -> {
+                if (auth.optBoolean("authenticated")) refresh();
+                else if (auth.optBoolean("setup_required") != setup)
+                    showLogin(auth.optBoolean("setup_required"));
+                else message("Server reachable. Sign in to continue.");
             });
         });
         button("Change server", this::showConnection);
     }
 
     private void refresh() {
-        perform(() -> api.get("/api/status"), value -> { status = value; render(); });
+        PlainNvrApi target = api;
+        perform(() -> target.get("/api/status"), value -> {
+            if (api == target) { status = value; render(); }
+        });
     }
 
     private JSONArray cameras() { return status == null ? new JSONArray() : status.optJSONArray("cameras"); }
@@ -233,10 +314,10 @@ public final class MainActivity extends Activity {
         if (selectedCamera == null) return;
         String id = selectedCamera.optString("id");
         String token = status.optString("stream_token", "");
-        PlayerView view = new PlayerView(this);
-        view.setMinimumHeight(dp(230));
+        PlayerView view = (PlayerView) getLayoutInflater().inflate(R.layout.live_player, page, false);
         view.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(260)));
         page.addView(view);
+        new LiveZoomController(this, view);
         player = new ExoPlayer.Builder(this).build();
         view.setPlayer(player);
         player.setMediaItem(MediaItem.fromUri(api.url(PlainNvrApi.livePath(id, token))));
@@ -257,7 +338,7 @@ public final class MainActivity extends Activity {
                         () -> ptz(camera, action, null));
         }
         if (!"victure_direct".equals(camera.optString("ptz_type"))
-                && (features == null || features.length() == 0 || contains(features, "zoom"))) {
+                && features != null && contains(features, "zoom")) {
             button("Zoom in", () -> ptz(camera, "zoom_in", null));
             button("Zoom out", () -> ptz(camera, "zoom_out", null));
         }
@@ -366,6 +447,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        cancelInteractive();
         if (player != null) player.release();
         network.shutdownNow();
         super.onDestroy();
@@ -374,5 +456,10 @@ public final class MainActivity extends Activity {
     @Override protected void onStop() {
         if (player != null) player.pause();
         super.onStop();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (player != null) player.play();
     }
 }

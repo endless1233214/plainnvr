@@ -53,7 +53,8 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
     go mod verify
     patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/rtsp-message-bounds.patch"
     patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/rtsp-regressions.patch"
-    CGO_ENABLED=0 go test -mod=readonly ./pkg/tcp ./pkg/rtsp ./pkg/bubble ./pkg/multitrans ./internal/rtsp ./internal/webrtc ./internal/hls ./pkg/webrtc
+    patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/go2rtc/mjpeg-fragment-bounds.patch"
+    CGO_ENABLED=0 go test -mod=readonly ./pkg/tcp ./pkg/rtsp ./pkg/bubble ./pkg/multitrans ./internal/rtsp ./internal/webrtc ./internal/hls ./pkg/webrtc ./pkg/mjpeg
     CGO_ENABLED=0 go list -deps . > "$work_dir/go2rtc-deps.txt"
     if grep -q '^golang.org/x/crypto/openpgp$' "$work_dir/go2rtc-deps.txt"; then
         echo "Unexpected OpenPGP dependency" >&2
@@ -64,14 +65,14 @@ cp "$repo_dir/build/go2rtc/go.mod" "$repo_dir/build/go2rtc/go.sum" "$work_dir/go
     go version -m "$release/bin/go2rtc" > "$release/share/plainnvr/go2rtc-dependencies.txt"
     grep -Eq ': go1\.27\.5$' "$release/share/plainnvr/go2rtc-dependencies.txt"
     for module in github.com/pion/webrtc/v4 github.com/pion/rtp github.com/expr-lang/expr; do
-        expected=$(awk -v name="$module" '$1 == name { print $2 }' "$repo_dir/build/go2rtc/go.mod")
+        expected=$(awk -v name="$module" '$1 == name { print $2 }' "$repo_dir/build/go2rtc/go.mod" | tr -d '\r')
         test -n "$expected"
         awk -v name="$module" -v version="$expected" '
             $1 == "dep" && $2 == name && $3 == version { found = 1 }
             END { exit !found }
         ' "$release/share/plainnvr/go2rtc-dependencies.txt"
     done
-    sh "$repo_dir/build/go2rtc/write-provenance.sh" "$release/bin/go2rtc" "$repo_dir/build/go2rtc/rtsp-message-bounds.patch" \
+    sh "$repo_dir/build/go2rtc/write-provenance.sh" "$release/bin/go2rtc" "$repo_dir/build/go2rtc/rtsp-message-bounds.patch" "$repo_dir/build/go2rtc/mjpeg-fragment-bounds.patch" "$repo_dir/build/go2rtc/rtsp-regressions.patch" \
         > "$release/share/plainnvr/go2rtc-build.txt"
     cp LICENSE "$release/licenses/go2rtc/LICENSE"
     cp "$(go env GOROOT)/LICENSE" "$release/licenses/go2rtc/GO-LICENSE"
@@ -108,9 +109,15 @@ tar -xJf "$work_dir/ffmpeg.tar.xz" -C "$work_dir/ffmpeg" --strip-components=1
     cd "$work_dir/ffmpeg"
     patch -p1 < "$repo_dir/build/ffmpeg/mov-seek-bounds.patch"
     sh "$repo_dir/build/ffmpeg/test-mov-seek-bounds.sh"
+    patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/ffmpeg/color-map-primaries-validation.patch"
+    # Upstream 24f8e5d: ffmpeg_select enables hflip even with --disable-everything.
+    patch -p1 --batch --forward --fuzz=0 < "$repo_dir/build/ffmpeg/hflip-odd-bayer.patch"
     FFMPEG_PREFIX=/opt/plainnvr/current/ffmpeg \
         FFMPEG_DESTDIR="$stage" \
         sh "$repo_dir/build/ffmpeg/configure.sh"
+    sh "$repo_dir/build/ffmpeg/test-color-map-primaries.sh" \
+        "$release/ffmpeg/bin/ffmpeg"
+    sh "$repo_dir/build/ffmpeg/check-advisory-filters.sh" config_components.h
     mkdir -p "$release/licenses/ffmpeg" "$release/share/plainnvr"
     cp COPYING.LGPLv3 "$release/licenses/ffmpeg/"
     cp config_components.h "$release/share/plainnvr/ffmpeg-config-components.h"

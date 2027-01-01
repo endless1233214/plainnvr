@@ -40,7 +40,7 @@ func main() {
 		}
 		input.Value = float64(value)
 	}
-	client, err := newCameraClient(input.Host, input.Username, input.Password, 8*time.Second)
+	client, err := newCameraClient(input.Host, input.Username, input.Password, input.CertificateSHA256, 8*time.Second)
 	if err != nil {
 		fail(err)
 	}

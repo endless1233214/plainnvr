@@ -17,6 +17,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.CancellationException;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -24,6 +26,40 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
 public final class PlainNvrApiDeviceTest {
+    @Test public void cancellationDisconnectsAnActuallyDelayedRequest() throws Exception {
+        ExecutorService threads = Executors.newFixedThreadPool(2);
+        CountDownLatch accepted = new CountDownLatch(1);
+        try (ServerSocket listener = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+            Future<Boolean> server = threads.submit(() -> {
+                try (Socket socket = listener.accept()) {
+                    socket.setSoTimeout(3000);
+                    BufferedReader input = new BufferedReader(new InputStreamReader(
+                            socket.getInputStream(), StandardCharsets.UTF_8));
+                    while (true) {
+                        String line = input.readLine();
+                        if (line == null || line.isEmpty()) break;
+                    }
+                    accepted.countDown();
+                    return socket.getInputStream().read() == -1;
+                }
+            });
+            PlainNvrApi api = new PlainNvrApi("http://127.0.0.1:" + listener.getLocalPort());
+            PlainNvrApi.RequestHandle handle = new PlainNvrApi.RequestHandle();
+            Future<?> request = threads.submit(() -> {
+                try { api.get("/api/auth/state", handle); }
+                catch (CancellationException expected) { return; }
+                catch (Exception expectedAfterDisconnect) { return; }
+                throw new AssertionError("Delayed server unexpectedly responded");
+            });
+            assertTrue("Request did not reach fixture", accepted.await(2, TimeUnit.SECONDS));
+            handle.cancel();
+            assertTrue("Cancellation did not close the actual socket", server.get(2, TimeUnit.SECONDS));
+            request.get(2, TimeUnit.SECONDS);
+        } finally {
+            threads.shutdownNow();
+        }
+    }
+
     @Test public void authenticatesAndReusesSessionCookieOnDevice() throws Exception {
         ExecutorService serverThread = Executors.newSingleThreadExecutor();
         try (ServerSocket listener = new ServerSocket(0, 3, InetAddress.getByName("127.0.0.1"))) {

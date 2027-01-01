@@ -451,6 +451,11 @@
                       <input id="tapoPassword" type="password" autocomplete="new-password" placeholder="Leave blank to keep the saved password" />
                       <small class="field-help">New TPAP firmware locally verifies the TP-Link account password. The camera does not need internet access.</small>
                     </label>
+                    <label>
+                      Verified camera TLS certificate SHA-256
+                      <input id="tapoCertificateSha256" autocomplete="off" inputmode="text" maxlength="64" spellcheck="false" placeholder="64 hexadecimal characters" />
+                      <small class="field-help">Verify this fingerprint through a trusted camera setup channel before saving it. Local controls stay unavailable until enrolled; recording is unaffected.</small>
+                    </label>
                     <div class="onvif-actions">
                       <button id="probeTapo" type="button">Test local controls</button>
                       <span id="tapoProbeState" class="muted">Save the camera before testing.</span>

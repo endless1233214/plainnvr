@@ -7,12 +7,13 @@ import (
 )
 
 type request struct {
-	Host      string `json:"host"`
-	Username  string `json:"username"`
-	Password  string `json:"password"`
-	Operation string `json:"operation"`
-	Control   string `json:"control,omitempty"`
-	Value     any    `json:"value,omitempty"`
+	Host              string `json:"host"`
+	Username          string `json:"username"`
+	Password          string `json:"password"`
+	CertificateSHA256 string `json:"certificate_sha256"`
+	Operation         string `json:"operation"`
+	Control           string `json:"control,omitempty"`
+	Value             any    `json:"value,omitempty"`
 }
 
 type probeSpec struct {

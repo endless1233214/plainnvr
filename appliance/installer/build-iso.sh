@@ -112,7 +112,7 @@ chmod +x config/includes.chroot/usr/lib/plainnvr/boot-mirror config/includes.chr
 chmod +x config/hooks/live/*.hook.chroot config/includes.chroot/usr/lib/plainnvr/finish-install
 chmod +x config/hooks/live/*.hook.binary
 chmod +x config/includes.chroot/usr/lib/plainnvr/installer/session config/includes.chroot/usr/lib/plainnvr/installer/launch config/includes.chroot/usr/lib/plainnvr/installer/gparted-session config/includes.chroot/usr/lib/plainnvr/installer/prepare-media
-sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror"
+sh "$repo_dir/appliance/installer/stage-security-installer.sh" "$installer_boot" "$mirror" "$packages"
 sh "$repo_dir/appliance/installer/stage-openssh-udebs.sh" config/packages.binary
 lb build
 test -s binary/live/filesystem.squashfs
@@ -135,6 +135,9 @@ cat security-inventory/live-security-packages.txt
 chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
     /usr/lib/plainnvr/installer/security-packages.lock expat-runtime > security-inventory/live-python-expat.txt
 cat security-inventory/live-python-expat.txt
+chroot chroot sh /usr/lib/plainnvr/installer/security-packages.sh \
+    /usr/lib/plainnvr/installer/security-packages.lock python-http-runtime > security-inventory/live-python-http.txt
+cat security-inventory/live-python-http.txt
 for image in binary/install/initrd.gz binary/install/gtk/initrd.gz; do
     case "$image" in */gtk/*) profile=gtk ;; *) profile=text ;; esac
     gzip -dc "$image" | cpio -i --to-stdout var/lib/dpkg/status > "security-inventory/$profile-installer.status"

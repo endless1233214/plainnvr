@@ -1,0 +1,12 @@
+{
+  "product": "docker",
+  "version": "0.1.11",
+  "source_commit": "ccd4aa59ee73970b5b0bf36e6a2ea43d773759d6",
+  "artifacts": {
+    "manifest": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad"
+  },
+  "run_id": 49960117453,
+  "artifact_id": 17074415428,
+  "actions_zip_sha256": "sha256:e48e9d6f316c0d9f8c5609e1c4ec0d1fdf6aaff1731ecab34af820ed941eebdf",
+  "oci_tar_sha256": "sha256:23c1348192e31d90d3665ed5cf5c08347a5c00f44256e51f6d944719445d1c8b"
+}

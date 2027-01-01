@@ -1,9 +1,12 @@
 """Focused fixture tests for missing, stale and conflicting security evidence."""
 import hashlib
+import base64
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -89,6 +92,16 @@ class SecurityReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact artifact bytes"):
             self.read("os")
 
+    def test_docker_requires_current_ffmpeg_go_and_tapo_dispositions(self):
+        self.write_decision()
+        for advisory in ("CVE-2026-119586", "CVE-2026-150003", "CVE-2026-151033", "GO-2026-5932", "CODEQL-23"):
+            self.assertIn(advisory, verify.REQUIRED["docker"])
+            original = self.record["findings"]
+            self.record["findings"] = [item for item in original if item["id"] != advisory]
+            with self.assertRaisesRegex(ValueError, "Missing required advisory dispositions"):
+                self.read()
+            self.record["findings"] = original
+
     def test_rejects_stale_reviews_and_duplicate_aliases(self):
         self.write_decision()
         self.record["reviewed_at"] = (self.now - timedelta(days=8)).isoformat()
@@ -128,9 +141,9 @@ class SecurityReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "decision digest mismatch"):
             self.read()
 
-    def test_os_grub_decision_is_limited_to_frozen_installer_and_unpatched_risk(self):
-        self.env.update(VERSION="0.2.4", SOURCE=verify.OS_CONDITIONAL_SOURCE,
-                        ISO_SHA256=verify.OS_CONDITIONAL_INSTALLER.removeprefix("sha256:"))
+    def test_os_grub_decision_requires_exact_bytes_independent_review_and_unpatched_risk(self):
+        self.env.update(VERSION="0.2.4", SOURCE="c" * 40,
+                        ISO_SHA256="e" * 64)
         self.make_record("os")
         self.write_decision()
         grub = self.findings[verify.OS_CONDITIONAL_DECISION]
@@ -138,12 +151,19 @@ class SecurityReviewTests(unittest.TestCase):
         fields = ("product", "version", "source_commit", "artifacts", "reviewer")
         decision = {key: self.record[key] for key in fields}
         decision.update(advisory=verify.OS_CONDITIONAL_DECISION,
-                        decision="accept-conditional-installer-media-risk", affected_unpatched=True,
+                        decision="accept-conditional-grub-risk", affected_unpatched=True,
                         exposure_conditions="Writable unsigned installer boot material under signed GRUB.",
                         controlled_media="Verify ISO checksum and control removable media.",
                         remaining_risk="The Debian GRUB package remains vulnerable.",
                         secure_boot_limit="Installed Secure Boot is unsupported.",
+                        installed_boot_exposure="The installed loader is unchanged by RAUC.",
                         monitoring="Track the supported Debian correction.",
+                        independent_review={"reviewer": "fixture-independent",
+                                            "pull_request": "https://github.com/fixture-owner/plainnvr/pull/80",
+                                            "draft_path": "docs/qualification/fixture/GRUB-OWNER-DECISION-DRAFT.md",
+                                            "draft_sha256": "sha256:" + "a" * 64,
+                                            "conclusion": "approved-exact-artifact-risk",
+                                            "reviewed_at": self.now.isoformat()},
                         evidence_ref=grub["evidence"], evidence_file="scan.json",
                         evidence_sha256=self.index["files"]["scan.json"], decided_at=self.now.isoformat())
         folder = self.root / "decisions"
@@ -158,7 +178,18 @@ class SecurityReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "separate exact-artifact owner decision"):
             self.read("os")
         write_decision()
-        self.assertEqual(self.read("os")["product"], "os")
+        # The fixture has no real PR or token; exercise the production-only
+        # live-review call without making a network request in CI.
+        with mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}), \
+                mock.patch.object(verify, "verify_live_independent_review") as live_review:
+            self.assertEqual(self.read("os")["product"], "os")
+            live_review.assert_called_once()
+        decision["independent_review"]["reviewer"] = "fixture-owner"
+        write_decision()
+        with self.assertRaisesRegex(ValueError, "independent exact-artifact review"):
+            self.read("os")
+        decision["independent_review"]["reviewer"] = "fixture-independent"
+        write_decision()
         decision["affected_unpatched"] = False
         write_decision()
         with self.assertRaisesRegex(ValueError, "affected, unpatched"):
@@ -183,13 +214,29 @@ class SecurityReviewTests(unittest.TestCase):
         self.env["ISO_SHA256"] = "f" * 64
         with self.assertRaisesRegex(ValueError, "exact artifact bytes"):
             self.read("os")
-        self.env["ISO_SHA256"] = verify.OS_CONDITIONAL_INSTALLER.removeprefix("sha256:")
+        self.env["ISO_SHA256"] = "e" * 64
         grub["status"] = "fixed"
         del grub["decision_sha256"]
         other = self.findings["CVE-2026-139281"]
         other["status"] = "owner-accepted-conditional"
         with self.assertRaisesRegex(ValueError, "without clearance"):
             self.read("os")
+        other["status"] = "fixed"
+        extra = self.findings["CVE-2026-138620"]
+        extra["status"] = "owner-accepted-conditional"
+        with self.assertRaisesRegex(ValueError, "separate exact-artifact owner decision"):
+            self.read("os")
+        decision["advisory"] = extra["id"]
+        decision["evidence_ref"] = extra["evidence"]
+        extra_data = json.dumps(decision).encode()
+        (folder / (self.artifact + "-" + extra["id"] + ".json")).write_bytes(extra_data)
+        extra["decision_sha256"] = "sha256:" + hashlib.sha256(extra_data).hexdigest()
+        with mock.patch.object(verify, "verify_live_independent_review") as live_review:
+            self.assertEqual(self.read("os")["product"], "os")
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                live_review.assert_called_once_with(
+                    {key: self.record[key] for key in fields},
+                    decision["independent_review"], extra["id"])
 
     def test_required_and_new_tracked_findings(self):
         self.write_decision()
@@ -200,6 +247,45 @@ class SecurityReviewTests(unittest.TestCase):
         self.index["tracked_advisories"] = ["GO-2026-9999"]
         with self.assertRaisesRegex(ValueError, "Missing required advisory dispositions: GO-2026-9999"):
             self.read()
+
+    def test_current_os_grub_ffmpeg_and_codeql_alerts_cannot_be_omitted(self):
+        self.make_record("os")
+        self.write_decision()
+        for advisory in ("CVE-2026-138620", "CVE-2026-151041", "CODEQL-10"):
+            finding = self.findings[advisory]
+            self.record["findings"].remove(finding)
+            with self.assertRaisesRegex(ValueError, advisory):
+                self.read("os")
+            self.record["findings"].append(finding)
+
+    def test_live_independent_review_checks_merged_pr_head_and_draft_bytes(self):
+        draft = (b"CVE-2026-136524 " + b"b" * 40 + b" sha256:" + b"e" * 64
+                 + b" sha256:" + b"a" * 64)
+        head = "a" * 40
+        independent = {
+            "reviewer": "fixture-independent",
+            "pull_request": "https://github.com/fixture-owner/plainnvr/pull/80",
+            "draft_path": "docs/qualification/fixture/GRUB-OWNER-DECISION-DRAFT.md",
+            "draft_sha256": "sha256:" + hashlib.sha256(draft).hexdigest(),
+            "reviewed_at": self.now.isoformat(),
+        }
+        def api(path):
+            if "/contents/" in path:
+                return {"content": base64.b64encode(draft).decode()}
+            if path.endswith("/files?per_page=100"):
+                return [{"filename": independent["draft_path"]}]
+            if path.endswith("/reviews?per_page=100"):
+                return [{"state": "APPROVED", "user": {"login": independent["reviewer"]},
+                         "commit_id": head, "submitted_at": self.now.isoformat()}]
+            return {"merged_at": self.now.isoformat(), "base": {"ref": "main"}, "head": {"sha": head}}
+        with mock.patch.object(verify, "github_json", side_effect=api):
+            expected = {"reviewer": "fixture-owner", "source_commit": "b" * 40,
+                        "artifacts": {"installer": "sha256:" + "e" * 64,
+                                      "bundle": "sha256:" + "a" * 64}}
+            verify.verify_live_independent_review(expected, independent, verify.OS_CONDITIONAL_DECISION)
+            independent["draft_sha256"] = "sha256:" + "0" * 64
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                verify.verify_live_independent_review(expected, independent, verify.OS_CONDITIONAL_DECISION)
 
     def test_verified_evidence_is_required_for_every_scope(self):
         self.write_decision()

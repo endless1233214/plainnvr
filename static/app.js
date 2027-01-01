@@ -265,6 +265,7 @@ function cameraPayloadFromForm() {
     tapo_enabled: $("tapoEnabled").checked,
     tapo_host: $("tapoHost").value.trim(),
     tapo_username: $("tapoUsername").value.trim(),
+    tapo_certificate_sha256: $("tapoCertificateSha256").value.trim().toLowerCase(),
     schedule: selectedScheduleFromForm(),
   };
   const tapoPassword = $("tapoPassword").value;
@@ -303,6 +304,7 @@ function resetForm() {
   $("tapoEnabled").checked = false;
   $("tapoHost").value = "";
   $("tapoUsername").value = "";
+  $("tapoCertificateSha256").value = "";
   $("tapoPassword").value = "";
   $("tapoPassword").placeholder = "Control password";
   $("tapoProbeState").textContent = "Save the camera before testing.";
@@ -341,12 +343,15 @@ function editCamera(camera) {
   $("tapoEnabled").checked = Boolean(camera.tapo_enabled);
   $("tapoHost").value = camera.tapo_host || "";
   $("tapoUsername").value = camera.tapo_username || "";
+  $("tapoCertificateSha256").value = camera.tapo_certificate_sha256 || "";
   $("tapoPassword").value = "";
   $("tapoPassword").placeholder = camera.tapo_password_set
     ? "Saved — leave blank to keep"
     : "Control password";
   $("tapoProbeState").textContent = camera.tapo_enabled
-    ? "Ready to test the saved local-control settings."
+    ? (camera.tapo_certificate_sha256
+      ? "Ready to test the saved local-control settings."
+      : "Enroll a verified TLS certificate fingerprint before testing.")
     : "Enable and save local controls before testing.";
   $("cameraTime").value = localDateTimeValue();
   $("cameraTimePanel").hidden = !camera.time_sync_supported;
@@ -686,10 +691,12 @@ function renderTapoPanel() {
     element.hidden = Boolean(capabilities) && !capabilities[feature];
   });
   panel.querySelectorAll("button, input, select").forEach((element) => {
-    element.disabled = state.tapoBusy;
+    element.disabled = state.tapoBusy || !camera.tapo_certificate_sha256;
   });
   if (state.tapoBusy) {
     $("tapoState").textContent = "Contacting camera…";
+  } else if (!camera.tapo_certificate_sha256) {
+    $("tapoState").textContent = "Enroll a verified TLS certificate fingerprint in camera settings.";
   } else if (result) {
     const supported = Object.keys(result.capabilities || {}).length;
     $("tapoState").textContent = `${String(result.transport || "local").toUpperCase()}: ${supported} feature groups available`;
