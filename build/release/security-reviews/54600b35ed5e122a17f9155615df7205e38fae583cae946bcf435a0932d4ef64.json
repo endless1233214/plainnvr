@@ -263,7 +263,7 @@
         "historical-technical-delta.md",
         "hosted-amd64-dispositions-for-review.json"
       ],
-      "decision_sha256": "sha256:f3d961ade8302fa43c22e8f0c2d2791e631f6502b2228252fff8ef6d4523e97d"
+      "decision_sha256": "sha256:7bdee5602f899fe8df00fd00b4e9cbec78ad3c0856c1d1a9eb5e7d9703fca3ea"
     },
     {
       "id": "CVE-2025-25468",
