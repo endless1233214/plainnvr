@@ -1,0 +1,29 @@
+{
+  "source": "c21d37fac81a0838b2fc09bd5478062fd88cbc6d",
+  "run": 53169336709,
+  "attempt": 1,
+  "artifact": 18412949691,
+  "manifest": "sha256:54600b35ed5e122a17f9155615df7205e38fae583cae946bcf435a0932d4ef64",
+  "zip_digest": "sha256:e4a866d264fe74d78859a512ff1c199526fb1a503517a17dfb7591b54d9395a5",
+  "oci_tar_digest": "sha256:081d26f5f7311e75ae2d49fd8c50e095a0946d612f188b94e59d4df04db73b7b",
+  "artifact_metadata": {
+    "id": 18412949691,
+    "node_id": "MDg6QXJ0aWZhY3QxODQxMjk0OTY5MQ==",
+    "name": "candidate-linux-amd64-c21d37fac81a0838b2fc09bd5478062fd88cbc6d",
+    "size_in_bytes": 58185034,
+    "url": "https://api.github.com/repos/endless1233214/plainnvr/actions/artifacts/18412949691",
+    "archive_download_url": "https://api.github.com/repos/endless1233214/plainnvr/actions/artifacts/18412949691/zip",
+    "expired": false,
+    "digest": "sha256:e4a866d264fe74d78859a512ff1c199526fb1a503517a17dfb7591b54d9395a5",
+    "created_at": "2027-01-01T17:04:27Z",
+    "updated_at": "2027-01-01T17:04:27Z",
+    "expires_at": "2027-01-08T17:04:24Z",
+    "workflow_run": {
+      "id": 53169336709,
+      "repository_id": 1224060684,
+      "head_repository_id": 1224060684,
+      "head_branch": "work/relay-management-security-2027-01-01",
+      "head_sha": "c21d37fac81a0838b2fc09bd5478062fd88cbc6d"
+    }
+  }
+}

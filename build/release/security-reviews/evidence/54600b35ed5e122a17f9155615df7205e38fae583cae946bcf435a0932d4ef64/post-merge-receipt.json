@@ -1,0 +1,21 @@
+{
+  "verified_at": "2027-01-01T15:17:18.209219+00:00",
+  "pr": 89,
+  "merged_at": "2027-01-01T15:16:57Z",
+  "protected_main": "08a930ef9e8fe0ee8552f842e729cd668f149732",
+  "parents": [
+    "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+    "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c"
+  ],
+  "tree": "3d485a95d6b28ecd2cedc0c74d4445056eeb6447",
+  "qualified_head_merge_base": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c",
+  "selected": {
+    "qualification_pr": 88,
+    "run": 53144863195,
+    "attempt": 1,
+    "artifact": 18404525757,
+    "zip_digest": "sha256:4ba9e1f6dbf53a3145cd789350ae4f1f11a7b5133ce183545c5dbf71bee8779a",
+    "oci_archive_digest": "sha256:9445f1c16a7421c7d3295e05acca375699043b326f306abc6ab2b9b0fe41fe43",
+    "manifest": "sha256:3a1ddcdd698f208b3ca12d6c321b0c18ba3e923ee88c79eedfe3e41c219ba0fa"
+  }
+}

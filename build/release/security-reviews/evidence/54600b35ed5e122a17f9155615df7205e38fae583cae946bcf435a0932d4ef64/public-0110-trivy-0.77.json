@@ -1,0 +1,4138 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2ccc6-ad83-7b33-b25c-d3e0c4d70082",
+  "CreatedAt": "2026-12-31T10:45:02.339734821-05:00",
+  "ArtifactID": "sha256:5497c696d6364bc286933e17b1d5129920a5574846ad0e407ed002d6002da43a",
+  "ArtifactName": "PlainNVR Scratch/PlainNVR-P0-2026-12-31/published-0110.oci",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 130715648,
+    "OS": {
+      "Family": "alpine",
+      "Name": "3.24.4"
+    },
+    "ImageID": "sha256:5497c696d6364bc286933e17b1d5129920a5574846ad0e407ed002d6002da43a",
+    "DiffIDs": [
+      "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+      "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46",
+      "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa",
+      "sha256:cf07589cb7e327bee6026a9874f5ddc23622ee93c09b31cd538556ade866c02a",
+      "sha256:6eab607586e9e5a5e5b3ec785c01458f7e23c84813eabfe8cd927eb468bbe260",
+      "sha256:ba49b8a40f24044337885b3dd027e09be32dfe8d0f2e3058944041d2bb08a911",
+      "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c",
+      "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef",
+      "sha256:7dcf329ba8e20aa1ecfad8e948692c307d6f6b2b5eeb4cc027896457ed90ca7d",
+      "sha256:6d41bf6d910b8dba549c056eb0b95a7ad2496488d52dd1ef251a7abd837daf3b",
+      "sha256:8e0f115dbe87e2cb5e2eacfab85d14635aaea82d6cb01833a85d2846d6e80295",
+      "sha256:027f45406445a46691e9130c54c778b631b4e59352872b6dfacc411c27feabe5",
+      "sha256:d5916343addc4eaac9479e1ecf746a651ef5c6d05c3d800fc450ca4e9c639e08",
+      "sha256:90b171687e1f3e7e6f54a2be6e8ff6498b1611ae13d195d880c92221a0fad1f0",
+      "sha256:82177a4fdca0cc9d6ba6b3d22d075d6e7b5af21686201f5019f27f46779718b6",
+      "sha256:9a8b26fc36a97e027ba11e29de36556fd6fd6bc728a340a6c593697ca43a0d66",
+      "sha256:214fc8bef9714bf9c3ddaea7666ec457bf28ee753907289beff3e1bf1e02be40",
+      "sha256:1614d9b20c74a811f7f29e194f5e27a6447b8f3de548643e4af5dedf3f40e961",
+      "sha256:dd977ade1cbf40c383dc2af36fdf5b197fca4176eda8544bf5c7372572199ba0",
+      "sha256:3c6afa1e3ff7f5dba67bcc1cb7d93c7367d05c3d31b451cbf0d912f04bfe0af4",
+      "sha256:057ec61ee06ad7597d3c4dedb2a7dceb38b9de0946e8b3bba046333eecb489ea"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-12T20:09:08.372028738Z",
+      "history": [
+        {
+          "created": "2026-11-05T18:00:28.583714131Z",
+          "created_by": "ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-05T18:00:28.583714131Z",
+          "created_by": "CMD [\"/bin/sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-08T22:08:37.065155713Z",
+          "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-08T22:08:37.065155713Z",
+          "created_by": "ENV LANG=C.UTF-8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-08T22:08:37.065155713Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapk add --no-cache \t\tca-certificates \t\ttzdata \t; # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-08T22:08:37.065155713Z",
+          "created_by": "ENV PYTHON_VERSION=3.14.11",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-08T22:08:37.065155713Z",
+          "created_by": "ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-08T22:13:53.971269014Z",
+          "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .build-deps \t\tbluez-dev \t\tbzip2-dev \t\tdpkg-dev dpkg \t\tfindutils \t\tg++ \t\tgcc \t\tgdbm-dev \t\tgnupg \t\tlibc-dev \t\tlibffi-dev \t\tlibnsl-dev \t\tlibtirpc-dev \t\tlinux-headers \t\tmake \t\tncurses-dev \t\topenssl-dev \t\tpax-utils \t\treadline-dev \t\tsqlite-dev \t\ttar \t\ttcl-dev \t\ttk \t\ttk-dev \t\tutil-linux-dev \t\txz \t\txz-dev \t\tzlib-dev \t\tzstd-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' \u0026\u0026 echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"-DTHREAD_STACK_SIZE=0x100000\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(apk --print-arch)\"; \tcase \"$arch\" in \t\tx86_64|aarch64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\tx86) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' \t\t| tr ',' '\\n' \t\t| sort -u \t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t| xargs -rt apk add --no-network --virtual .python-rundeps \t; \tapk del --no-network .build-deps; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-08T22:13:54.043002634Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-08T22:13:54.043002634Z",
+          "created_by": "CMD [\"python3\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-12T20:06:31.511177964Z",
+          "created_by": "COPY /runtime/ / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:06:31.524437708Z",
+          "created_by": "COPY /runtime/ / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:06:34.850499204Z",
+          "created_by": "RUN /bin/sh -c apk add --no-cache 'busybox\u003e=1.37.0-r32' 'busybox-binsh\u003e=1.37.0-r32' 'ssl_client\u003e=1.37.0-r32' 'libssl3\u003e=3.5.10-r0' 'libcrypto3\u003e=3.5.10-r0' 'zlib\u003e=1.4-r0' ca-certificates tzdata     \u0026\u0026 python -m pip uninstall -y pip # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:06:35.038795883Z",
+          "created_by": "COPY /go2rtc /usr/local/bin/go2rtc # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:06:35.051876842Z",
+          "created_by": "COPY /go2rtc-build.txt /usr/share/plainnvr/go2rtc-build.txt # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:06:35.108457195Z",
+          "created_by": "COPY /plainnvr-tapoctl /usr/local/bin/plainnvr-tapoctl # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.109005841Z",
+          "created_by": "COPY /opt/ffmpeg/bin /usr/local/bin/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.15295656Z",
+          "created_by": "COPY /src/COPYING.LGPLv3 /usr/share/licenses/ffmpeg/COPYING.LGPLv3 # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.171672678Z",
+          "created_by": "COPY /licenses /usr/share/licenses/go2rtc/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.181374443Z",
+          "created_by": "COPY /compiled-packages.txt /usr/share/plainnvr/go2rtc-compiled-packages.txt # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.189469405Z",
+          "created_by": "COPY /compiled-packages.txt /usr/share/plainnvr/tapoctl-compiled-packages.txt # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.197655215Z",
+          "created_by": "COPY /src/config_components.h /usr/share/plainnvr/ffmpeg-config-components.h # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.206954943Z",
+          "created_by": "COPY build/ffmpeg/configure.sh /usr/share/plainnvr/ffmpeg-configure.sh # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.214455127Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.226382755Z",
+          "created_by": "COPY app /app/app # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.237364615Z",
+          "created_by": "COPY static /app/static # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.372028738Z",
+          "created_by": "RUN /bin/sh -c chmod -R a+rX /app/app /app/static     \u0026\u0026 mkdir -p /data /recordings \u0026\u0026 chown 568:568 /data /recordings # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-12T20:09:08.372028738Z",
+          "created_by": "ENV NVR_HOST=0.0.0.0 NVR_PORT=8787 NVR_DATA_DIR=/data NVR_RECORDINGS_DIR=/recordings NVR_STATIC_DIR=/app/static",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-12T20:09:08.372028738Z",
+          "created_by": "EXPOSE [8554/tcp 8555/tcp 8555/udp 8787/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-12T20:09:08.372028738Z",
+          "created_by": "HEALTHCHECK \u0026{[\"CMD-SHELL\" \"python -c \\\"import os, urllib.request; port = os.environ.get('NVR_PORT', '8787'); urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health', timeout=3).read()\\\" || exit 1\"] \"30s\" \"5s\" \"15s\" \"0s\" '\\x03'}",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-12T20:09:08.372028738Z",
+          "created_by": "USER 568:568",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-12T20:09:08.372028738Z",
+          "created_by": "CMD [\"python\" \"/app/app/server.py\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+          "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46",
+          "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa",
+          "sha256:cf07589cb7e327bee6026a9874f5ddc23622ee93c09b31cd538556ade866c02a",
+          "sha256:6eab607586e9e5a5e5b3ec785c01458f7e23c84813eabfe8cd927eb468bbe260",
+          "sha256:ba49b8a40f24044337885b3dd027e09be32dfe8d0f2e3058944041d2bb08a911",
+          "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c",
+          "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef",
+          "sha256:7dcf329ba8e20aa1ecfad8e948692c307d6f6b2b5eeb4cc027896457ed90ca7d",
+          "sha256:6d41bf6d910b8dba549c056eb0b95a7ad2496488d52dd1ef251a7abd837daf3b",
+          "sha256:8e0f115dbe87e2cb5e2eacfab85d14635aaea82d6cb01833a85d2846d6e80295",
+          "sha256:027f45406445a46691e9130c54c778b631b4e59352872b6dfacc411c27feabe5",
+          "sha256:d5916343addc4eaac9479e1ecf746a651ef5c6d05c3d800fc450ca4e9c639e08",
+          "sha256:90b171687e1f3e7e6f54a2be6e8ff6498b1611ae13d195d880c92221a0fad1f0",
+          "sha256:82177a4fdca0cc9d6ba6b3d22d075d6e7b5af21686201f5019f27f46779718b6",
+          "sha256:9a8b26fc36a97e027ba11e29de36556fd6fd6bc728a340a6c593697ca43a0d66",
+          "sha256:214fc8bef9714bf9c3ddaea7666ec457bf28ee753907289beff3e1bf1e02be40",
+          "sha256:1614d9b20c74a811f7f29e194f5e27a6447b8f3de548643e4af5dedf3f40e961",
+          "sha256:dd977ade1cbf40c383dc2af36fdf5b197fca4176eda8544bf5c7372572199ba0",
+          "sha256:3c6afa1e3ff7f5dba67bcc1cb7d93c7367d05c3d31b451cbf0d912f04bfe0af4",
+          "sha256:057ec61ee06ad7597d3c4dedb2a7dceb38b9de0946e8b3bba046333eecb489ea"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "python",
+          "/app/app/server.py"
+        ],
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "PYTHON_VERSION=3.14.11",
+          "PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "NVR_HOST=0.0.0.0",
+          "NVR_PORT=8787",
+          "NVR_DATA_DIR=/data",
+          "NVR_RECORDINGS_DIR=/recordings",
+          "NVR_STATIC_DIR=/app/static"
+        ],
+        "Labels": {
+          "org.opencontainers.image.revision": "eacf8299bd9160b02d53f9f7a549c11f4dc80cb6"
+        },
+        "User": "568:568",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "8554/tcp": {},
+          "8555/tcp": {},
+          "8555/udp": {},
+          "8787/tcp": {}
+        },
+        "ArgsEscaped": true
+      }
+    },
+    "Layers": [
+      {
+        "Size": 8713728,
+        "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+        "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+      },
+      {
+        "Size": 1544192,
+        "Digest": "sha256:6e44a44d68555db850b2acdbcedd8757a19cbd594b4fd8858b61ec9a2793b883",
+        "DiffID": "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46"
+      },
+      {
+        "Size": 47177216,
+        "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+        "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+      },
+      {
+        "Size": 5120,
+        "Digest": "sha256:6412d4a060ff5e67282efb751b7a94a6ac743546dec1d4b756559e8e4b3fa0b4",
+        "DiffID": "sha256:cf07589cb7e327bee6026a9874f5ddc23622ee93c09b31cd538556ade866c02a"
+      },
+      {
+        "Size": 325632,
+        "Digest": "sha256:b9e4aeafe9fb5ee5aa5f74c108b07fa39cbffa40573718b1507dab7cbd284e52",
+        "DiffID": "sha256:6eab607586e9e5a5e5b3ec785c01458f7e23c84813eabfe8cd927eb468bbe260"
+      },
+      {
+        "Size": 71680,
+        "Digest": "sha256:b8755a5f0ac9f5375a06a3982ccab098c5de94876d4b347548b89b84afdf4a77",
+        "DiffID": "sha256:ba49b8a40f24044337885b3dd027e09be32dfe8d0f2e3058944041d2bb08a911"
+      },
+      {
+        "Size": 5441024,
+        "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+        "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+      },
+      {
+        "Size": 30920192,
+        "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+        "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+      },
+      {
+        "Size": 3584,
+        "Digest": "sha256:8be30a2e807340793b2d5f096b8eb4b80c450294965348a131c401d809717976",
+        "DiffID": "sha256:7dcf329ba8e20aa1ecfad8e948692c307d6f6b2b5eeb4cc027896457ed90ca7d"
+      },
+      {
+        "Size": 10097664,
+        "Digest": "sha256:95972827db0a84d748742f5b4386ddac0fd05cdc26ac8f32719a4c8fe6c65081",
+        "DiffID": "sha256:6d41bf6d910b8dba549c056eb0b95a7ad2496488d52dd1ef251a7abd837daf3b"
+      },
+      {
+        "Size": 24048128,
+        "Digest": "sha256:20c60db79c6450eaf0341bbe3701ad08fefc0927116d3991cf6645d2391e2fce",
+        "DiffID": "sha256:8e0f115dbe87e2cb5e2eacfab85d14635aaea82d6cb01833a85d2846d6e80295"
+      },
+      {
+        "Size": 11264,
+        "Digest": "sha256:cce1f2783b6392bd4c842b26f52ec0e3be7a603c51a75558534f3d2de9ab7522",
+        "DiffID": "sha256:027f45406445a46691e9130c54c778b631b4e59352872b6dfacc411c27feabe5"
+      },
+      {
+        "Size": 151552,
+        "Digest": "sha256:9ace887e14989707c39912ea56405ad8af8452628e5b008c948a79c48a3380ac",
+        "DiffID": "sha256:d5916343addc4eaac9479e1ecf746a651ef5c6d05c3d800fc450ca4e9c639e08"
+      },
+      {
+        "Size": 17920,
+        "Digest": "sha256:ce9946fa1660f5cc9516fd7c047861501addb89d99c0c9e96e3a4ab87c6997bc",
+        "DiffID": "sha256:90b171687e1f3e7e6f54a2be6e8ff6498b1611ae13d195d880c92221a0fad1f0"
+      },
+      {
+        "Size": 7168,
+        "Digest": "sha256:2548cfca0ff977b948164dbf70d0e207b728bef9553aa35adfc8425844915687",
+        "DiffID": "sha256:82177a4fdca0cc9d6ba6b3d22d075d6e7b5af21686201f5019f27f46779718b6"
+      },
+      {
+        "Size": 78848,
+        "Digest": "sha256:a50230f927c30c4189bf05cc98bff7172f184aaf90b9280bbceaffb4a10f3824",
+        "DiffID": "sha256:9a8b26fc36a97e027ba11e29de36556fd6fd6bc728a340a6c593697ca43a0d66"
+      },
+      {
+        "Size": 5120,
+        "Digest": "sha256:c40abbac487b5a594e06bde38ce49c88d3513ac0fb73aba2cb3a35ac70f7ebf8",
+        "DiffID": "sha256:214fc8bef9714bf9c3ddaea7666ec457bf28ee753907289beff3e1bf1e02be40"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:e6d5e4a21b6241503dbbd4cd6e9ef2ed539a7747d3ef3f755f8409874af4b575",
+        "DiffID": "sha256:1614d9b20c74a811f7f29e194f5e27a6447b8f3de548643e4af5dedf3f40e961"
+      },
+      {
+        "Size": 670208,
+        "Digest": "sha256:3293d2b1a9ea0e5e6e9ce268c8fa4c6869739d75b4722cb694c9412ff2a04028",
+        "DiffID": "sha256:dd977ade1cbf40c383dc2af36fdf5b197fca4176eda8544bf5c7372572199ba0"
+      },
+      {
+        "Size": 1421824,
+        "Digest": "sha256:43985cf16cbacab1e1f47298850c615d306ca992cee1106baec97fe1644d3581",
+        "DiffID": "sha256:3c6afa1e3ff7f5dba67bcc1cb7d93c7367d05c3d31b451cbf0d912f04bfe0af4"
+      },
+      {
+        "Size": 2048,
+        "Digest": "sha256:599d3da9bbdecb03e55f69b259faa148c5a4cf4b03d75bd32e565a0caf749824",
+        "DiffID": "sha256:057ec61ee06ad7597d3c4dedb2a7dceb38b9de0946e8b3bba046333eecb489ea"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "PlainNVR Scratch/PlainNVR-P0-2026-12-31/published-0110.oci (alpine 3.24.4)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Packages": [
+        {
+          "ID": ".python-rundeps@20261208.221353",
+          "Name": ".python-rundeps",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/.python-rundeps@20261208.221353?arch=noarch\u0026distro=3.24.4",
+            "UID": "35d7aefad1b6b568"
+          },
+          "Version": "20261208.221353",
+          "Arch": "noarch",
+          "DependsOn": [
+            "gdbm@1.26-r0",
+            "libbz2@1.0.8-r6",
+            "libcrypto3@3.5.10-r0",
+            "libffi@3.8.2-r0",
+            "libncursesw@6.6_p20260516-r0",
+            "libpanelw@6.6_p20260516-r0",
+            "libssl3@3.5.10-r0",
+            "libuuid@2.42.3-r1",
+            "musl@1.2.6-r3",
+            "readline@8.3.3-r1",
+            "sqlite-libs@3.54.1-r0",
+            "xz-libs@5.8.5-r0",
+            "zlib@1.4-r0",
+            "zstd-libs@1.6.0-r1"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:643bca4d57f9c113d7555528ea22d55221531141",
+          "Digests": [
+            {
+              "Digest": "sha1:643bca4d57f9c113d7555528ea22d55221531141",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-baselayout@3.7.2-r1",
+          "Name": "alpine-baselayout",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "558e0a2564c69cfe"
+          },
+          "Version": "3.7.2-r1",
+          "Arch": "x86_64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.7.2-r1",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "alpine-baselayout-data@3.7.2-r1",
+            "busybox-binsh@1.37.0-r32"
+          ],
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:f0fcfdc2f4da058af6473bc45c4eab62916225b2",
+          "Digests": [
+            {
+              "Digest": "sha1:f0fcfdc2f4da058af6473bc45c4eab62916225b2",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/motd",
+            "etc/crontabs/root",
+            "etc/modprobe.d/aliases.conf",
+            "etc/modprobe.d/blacklist.conf",
+            "etc/modprobe.d/i386.conf",
+            "etc/profile.d/20locale.sh",
+            "etc/profile.d/README",
+            "etc/profile.d/color_prompt.sh.disabled",
+            "usr/lib/sysctl.d/00-alpine.conf",
+            "var/lock",
+            "var/run",
+            "var/spool/mail",
+            "var/spool/cron/crontabs"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-baselayout-data@3.7.2-r1",
+          "Name": "alpine-baselayout-data",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "fb2450c56a637ff3"
+          },
+          "Version": "3.7.2-r1",
+          "Arch": "x86_64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.7.2-r1",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:c6f9bded17d844b6f1b0bb5766d2c35c0d5c8508",
+          "Digests": [
+            {
+              "Digest": "sha1:c6f9bded17d844b6f1b0bb5766d2c35c0d5c8508",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/fstab",
+            "etc/group",
+            "etc/hostname",
+            "etc/hosts",
+            "etc/inittab",
+            "etc/modules",
+            "etc/mtab",
+            "etc/nsswitch.conf",
+            "etc/passwd",
+            "etc/profile",
+            "etc/protocols",
+            "etc/services",
+            "etc/shadow",
+            "etc/shells",
+            "etc/sysctl.conf"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-keys@2.6-r0",
+          "Name": "alpine-keys",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "4dde5fd8f65f8353"
+          },
+          "Version": "2.6-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-keys",
+          "SrcVersion": "2.6-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:d8d6b80e53c059a77e4915da78ba964f3ffea240",
+          "Digests": [
+            {
+              "Digest": "sha1:d8d6b80e53c059a77e4915da78ba964f3ffea240",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+            "usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+            "usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+            "usr/share/apk/keys/loongarch64/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+            "usr/share/apk/keys/mips64/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+            "usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+            "usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+            "usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+            "usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+            "usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+            "usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-release@3.24.4-r0",
+          "Name": "alpine-release",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-release@3.24.4-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "aab301301aadb10d"
+          },
+          "Version": "3.24.4-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-base",
+          "SrcVersion": "3.24.4-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "alpine-keys@2.6-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:87bf87b1072870b784437d26bbbb7ab4df851590",
+          "Digests": [
+            {
+              "Digest": "sha1:87bf87b1072870b784437d26bbbb7ab4df851590",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/alpine-release",
+            "etc/issue",
+            "etc/os-release",
+            "etc/secfixes.d/alpine",
+            "usr/lib/os-release"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "apk-tools@3.0.9-r0",
+          "Name": "apk-tools",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.9-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "ec45667580eb485d"
+          },
+          "Version": "3.0.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.9-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "ca-certificates-bundle@20261020-r0",
+            "libapk@3.0.9-r0",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r3",
+            "zlib@1.4-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:27bc7866754fcf6b1eb12774b5c8e6c0842390d6",
+          "Digests": [
+            {
+              "Digest": "sha1:27bc7866754fcf6b1eb12774b5c8e6c0842390d6",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "sbin/apk"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "busybox@1.37.0-r32",
+          "Name": "busybox",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "b11ac06ef90f36c5"
+          },
+          "Version": "1.37.0-r32",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.37.0-r32",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "Digest": "sha1:29af674e98e874364db70732c766e279cc2aecbc",
+          "Digests": [
+            {
+              "Digest": "sha1:29af674e98e874364db70732c766e279cc2aecbc",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin/busybox",
+            "etc/securetty",
+            "etc/busybox-paths.d/busybox",
+            "etc/logrotate.d/acpid",
+            "etc/network/if-up.d/dad",
+            "etc/udhcpc/udhcpc.conf",
+            "usr/share/udhcpc/default.script"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "busybox-binsh@1.37.0-r32",
+          "Name": "busybox-binsh",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c4a9775b73aee08d"
+          },
+          "Version": "1.37.0-r32",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.37.0-r32",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "DependsOn": [
+            "busybox@1.37.0-r32"
+          ],
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "Digest": "sha1:be22c7f7f0a57cede8119c81136fb00a11ed17a3",
+          "Digests": [
+            {
+              "Digest": "sha1:be22c7f7f0a57cede8119c81136fb00a11ed17a3",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin/sh"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ca-certificates@20261020-r0",
+          "Name": "ca-certificates",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "d6504f7a6402e12b"
+          },
+          "Version": "20261020-r0",
+          "Arch": "x86_64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261020-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "busybox-binsh@1.37.0-r32",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:6e44a44d68555db850b2acdbcedd8757a19cbd594b4fd8858b61ec9a2793b883",
+            "DiffID": "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46"
+          },
+          "Digest": "sha1:bb910099b0e7b8aaf6c91497986fdca3abb13d35",
+          "Digests": [
+            {
+              "Digest": "sha1:bb910099b0e7b8aaf6c91497986fdca3abb13d35",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ca-certificates.conf",
+            "etc/apk/protected_paths.d/ca-certificates.list",
+            "etc/ca-certificates/update.d/certhash",
+            "usr/bin/c_rehash",
+            "usr/sbin/update-ca-certificates",
+            "usr/share/ca-certificates/mozilla/ACCVRAIZ1.crt",
+            "usr/share/ca-certificates/mozilla/AC_RAIZ_FNMT-RCM.crt",
+            "usr/share/ca-certificates/mozilla/AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.crt",
+            "usr/share/ca-certificates/mozilla/ANF_Secure_Server_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/Actalis_Authentication_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_1.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_2.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_3.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_4.crt",
+            "usr/share/ca-certificates/mozilla/Atos_TrustedRoot_Root_CA_ECC_TLS_2021.crt",
+            "usr/share/ca-certificates/mozilla/Atos_TrustedRoot_Root_CA_RSA_TLS_2021.crt",
+            "usr/share/ca-certificates/mozilla/Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.crt",
+            "usr/share/ca-certificates/mozilla/BJCA_Global_Root_CA1.crt",
+            "usr/share/ca-certificates/mozilla/BJCA_Global_Root_CA2.crt",
+            "usr/share/ca-certificates/mozilla/Buypass_Class_2_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/Buypass_Class_3_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/CA_Disig_Root_R2.crt",
+            "usr/share/ca-certificates/mozilla/CFCA_EV_ROOT.crt",
+            "usr/share/ca-certificates/mozilla/COMODO_ECC_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/COMODO_RSA_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/Certainly_Root_E1.crt",
+            "usr/share/ca-certificates/mozilla/Certainly_Root_R1.crt",
+            "usr/share/ca-certificates/mozilla/Certigna_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/Certum_EC-384_CA.crt",
+            "usr/share/ca-certificates/mozilla/Certum_Trusted_Network_CA.crt",
+            "usr/share/ca-certificates/mozilla/Certum_Trusted_Network_CA_2.crt",
+            "usr/share/ca-certificates/mozilla/Certum_Trusted_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_BR_Root_CA_1_2020.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_BR_Root_CA_2_2023.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_EV_Root_CA_1_2020.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_EV_Root_CA_2_2023.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_Root_Class_3_CA_2_2009.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_G2.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_G3.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Global_Root_G2.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Global_Root_G3.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_TLS_ECC_P384_Root_G5.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_TLS_RSA4096_Root_G5.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Trusted_Root_G4.crt",
+            "usr/share/ca-certificates/mozilla/GDCA_TrustAUTH_R5_ROOT.crt",
+            "usr/share/ca-certificates/mozilla/GTS_Root_R1.crt",
+            "usr/share/ca-certificates/mozilla/GTS_Root_R3.crt",
+            "usr/share/ca-certificates/mozilla/GTS_Root_R4.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_ECC_Root_CA_-_R4.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_ECC_Root_CA_-_R5.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R3.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R6.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_E46.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_R46.crt",
+            "usr/share/ca-certificates/mozilla/Go_Daddy_Root_Certificate_Authority_-_G2.crt",
+            "usr/share/ca-certificates/mozilla/HARICA_TLS_ECC_Root_CA_2021.crt",
+            "usr/share/ca-certificates/mozilla/HARICA_TLS_RSA_Root_CA_2021.crt",
+            "usr/share/ca-certificates/mozilla/Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.crt",
+            "usr/share/ca-certificates/mozilla/Hellenic_Academic_and_Research_Institutions_RootCA_2015.crt",
+            "usr/share/ca-certificates/mozilla/HiPKI_Root_CA_-_G1.crt",
+            "usr/share/ca-certificates/mozilla/Hongkong_Post_Root_CA_3.crt",
+            "usr/share/ca-certificates/mozilla/ISRG_Root_X1.crt",
+            "usr/share/ca-certificates/mozilla/ISRG_Root_X2.crt",
+            "usr/share/ca-certificates/mozilla/IdenTrust_Commercial_Root_CA_1.crt",
+            "usr/share/ca-certificates/mozilla/IdenTrust_Public_Sector_Root_CA_1.crt",
+            "usr/share/ca-certificates/mozilla/Izenpe.com.crt",
+            "usr/share/ca-certificates/mozilla/Microsec_e-Szigno_Root_CA_2009.crt",
+            "usr/share/ca-certificates/mozilla/Microsoft_ECC_Root_Certificate_Authority_2017.crt",
+            "usr/share/ca-certificates/mozilla/Microsoft_RSA_Root_Certificate_Authority_2017.crt",
+            "usr/share/ca-certificates/mozilla/NAVER_Global_Root_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/NetLock_Arany_=Class_Gold=_Főtanúsítvány.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_Server_Root_ECC_G1.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_Server_Root_RSA_G1.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_WISeKey_Global_Root_GB_CA.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_WISeKey_Global_Root_GC_CA.crt",
+            "usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_1_G3.crt",
+            "usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_2_G3.crt",
+            "usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_3_G3.crt",
+            "usr/share/ca-certificates/mozilla/SECOM_TLS_ECC_Root_CA_2024.crt",
+            "usr/share/ca-certificates/mozilla/SECOM_TLS_RSA_Root_CA_2024.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_EV_Root_Certification_Authority_ECC.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_EV_Root_Certification_Authority_RSA_R2.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_Root_Certification_Authority_ECC.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_Root_Certification_Authority_RSA.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_TLS_ECC_Root_CA_2022.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_TLS_RSA_Root_CA_2022.crt",
+            "usr/share/ca-certificates/mozilla/SZAFIR_ROOT_CA2.crt",
+            "usr/share/ca-certificates/mozilla/Sectigo_Public_Server_Authentication_Root_E46.crt",
+            "usr/share/ca-certificates/mozilla/Sectigo_Public_Server_Authentication_Root_R46.crt",
+            "usr/share/ca-certificates/mozilla/SecureSign_Root_CA14.crt",
+            "usr/share/ca-certificates/mozilla/SecureSign_Root_CA15.crt",
+            "usr/share/ca-certificates/mozilla/Security_Communication_ECC_RootCA1.crt",
+            "usr/share/ca-certificates/mozilla/Security_Communication_RootCA2.crt",
+            "usr/share/ca-certificates/mozilla/Starfield_Root_Certificate_Authority_-_G2.crt",
+            "usr/share/ca-certificates/mozilla/Starfield_Services_Root_Certificate_Authority_-_G2.crt",
+            "usr/share/ca-certificates/mozilla/SwissSign_RSA_TLS_Root_CA_2022_-_1.crt",
+            "usr/share/ca-certificates/mozilla/T-TeleSec_GlobalRoot_Class_2.crt",
+            "usr/share/ca-certificates/mozilla/T-TeleSec_GlobalRoot_Class_3.crt",
+            "usr/share/ca-certificates/mozilla/TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.crt",
+            "usr/share/ca-certificates/mozilla/TWCA_CYBER_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TWCA_Global_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TWCA_Root_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/Telekom_Security_TLS_ECC_Root_2020.crt",
+            "usr/share/ca-certificates/mozilla/Telekom_Security_TLS_RSA_Root_2023.crt",
+            "usr/share/ca-certificates/mozilla/Telia_EC_TLS_Root_CA_v3.crt",
+            "usr/share/ca-certificates/mozilla/Telia_RSA_TLS_Root_CA_v3.crt",
+            "usr/share/ca-certificates/mozilla/Telia_Root_CA_v2.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_Global_Root_CA_G3.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_Global_Root_CA_G4.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_TLS_ECC_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_TLS_RSA_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TunTrust_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/UCA_Extended_Validation_Root.crt",
+            "usr/share/ca-certificates/mozilla/UCA_Global_G2_Root.crt",
+            "usr/share/ca-certificates/mozilla/USERTrust_ECC_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/USERTrust_RSA_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/certSIGN_Root_CA_G2.crt",
+            "usr/share/ca-certificates/mozilla/e-Szigno_Root_CA_2017.crt",
+            "usr/share/ca-certificates/mozilla/e-Szigno_TLS_Root_CA_2023.crt",
+            "usr/share/ca-certificates/mozilla/emSign_Root_CA_-_G1.crt",
+            "usr/share/ca-certificates/mozilla/vTrus_ECC_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/vTrus_Root_CA.crt"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ca-certificates-bundle@20261020-r0",
+          "Name": "ca-certificates-bundle",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "dae0bb6990f4aa1d"
+          },
+          "Version": "20261020-r0",
+          "Arch": "x86_64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261020-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:7c6e635f86aafb46cb3b015d8505b3a5f61156bd",
+          "Digests": [
+            {
+              "Digest": "sha1:7c6e635f86aafb46cb3b015d8505b3a5f61156bd",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/cert.pem",
+            "etc/ssl/certs/ca-certificates.crt",
+            "etc/ssl1.1/cert.pem",
+            "etc/ssl1.1/certs"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "gdbm@1.26-r0",
+          "Name": "gdbm",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gdbm@1.26-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "6750c0ccee8ce4a0"
+          },
+          "Version": "1.26-r0",
+          "Arch": "x86_64",
+          "SrcName": "gdbm",
+          "SrcVersion": "1.26-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:619493d8124fe49a8ee1d8f7a1372cf7e3977337",
+          "Digests": [
+            {
+              "Digest": "sha1:619493d8124fe49a8ee1d8f7a1372cf7e3977337",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libgdbm.so.6",
+            "usr/lib/libgdbm.so.6.0.0",
+            "usr/lib/libgdbm_compat.so.4",
+            "usr/lib/libgdbm_compat.so.4.0.0"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libapk@3.0.9-r0",
+          "Name": "libapk",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libapk@3.0.9-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "51755df5da12eb5"
+          },
+          "Version": "3.0.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.9-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.6-r3",
+            "zlib@1.4-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:a94f4d7f67ee47ba5c5185864af1d4b16113c598",
+          "Digests": [
+            {
+              "Digest": "sha1:a94f4d7f67ee47ba5c5185864af1d4b16113c598",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libapk.so.3.0.0"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libbz2@1.0.8-r6",
+          "Name": "libbz2",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64\u0026distro=3.24.4",
+            "UID": "6e57a6af15905f1"
+          },
+          "Version": "1.0.8-r6",
+          "Arch": "x86_64",
+          "SrcName": "bzip2",
+          "SrcVersion": "1.0.8-r6",
+          "Licenses": [
+            "bzip-2-1.0.6"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:08566ba5c7af97c25474be8b24e8b48f0116b67d",
+          "Digests": [
+            {
+              "Digest": "sha1:08566ba5c7af97c25474be8b24e8b48f0116b67d",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libbz2.so.1",
+            "usr/lib/libbz2.so.1.0.8"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libcrypto3@3.5.10-r0",
+          "Name": "libcrypto3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "fb033c4720c3ddf5"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:d83228b73d414705c7bf3b97ff4b2611211b69dc",
+          "Digests": [
+            {
+              "Digest": "sha1:d83228b73d414705c7bf3b97ff4b2611211b69dc",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/ct_log_list.cnf",
+            "etc/ssl/ct_log_list.cnf.dist",
+            "etc/ssl/openssl.cnf",
+            "etc/ssl/openssl.cnf.dist",
+            "usr/lib/libcrypto.so.3",
+            "usr/lib/engines-3/afalg.so",
+            "usr/lib/engines-3/capi.so",
+            "usr/lib/engines-3/loader_attic.so",
+            "usr/lib/engines-3/padlock.so",
+            "usr/lib/ossl-modules/legacy.so"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libffi@3.8.2-r0",
+          "Name": "libffi",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libffi@3.8.2-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "950b06adf4720e4d"
+          },
+          "Version": "3.8.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "libffi",
+          "SrcVersion": "3.8.2-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:6caab92d07414cc90955eb8328a4c9f3838dcdf7",
+          "Digests": [
+            {
+              "Digest": "sha1:6caab92d07414cc90955eb8328a4c9f3838dcdf7",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libffi.so.8",
+            "usr/lib/libffi.so.8.5.2"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libncursesw@6.6_p20260516-r0",
+          "Name": "libncursesw",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libncursesw@6.6_p20260516-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2bb6b2dca085612c"
+          },
+          "Version": "6.6_p20260516-r0",
+          "Arch": "x86_64",
+          "SrcName": "ncurses",
+          "SrcVersion": "6.6_p20260516-r0",
+          "Licenses": [
+            "X-11"
+          ],
+          "Maintainer": "Milan P. Stanić \u003cmps@arvanta.net\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3",
+            "ncurses-terminfo-base@6.6_p20260516-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:9f318e6e324d6827274829194cf6ac6afbaded12",
+          "Digests": [
+            {
+              "Digest": "sha1:9f318e6e324d6827274829194cf6ac6afbaded12",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libncursesw.so.6",
+            "usr/lib/libncursesw.so.6.6"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libpanelw@6.6_p20260516-r0",
+          "Name": "libpanelw",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libpanelw@6.6_p20260516-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "5ee089d0f8f7cb33"
+          },
+          "Version": "6.6_p20260516-r0",
+          "Arch": "x86_64",
+          "SrcName": "ncurses",
+          "SrcVersion": "6.6_p20260516-r0",
+          "Licenses": [
+            "X-11"
+          ],
+          "Maintainer": "Milan P. Stanić \u003cmps@arvanta.net\u003e",
+          "DependsOn": [
+            "libncursesw@6.6_p20260516-r0",
+            "musl@1.2.6-r3",
+            "ncurses-terminfo-base@6.6_p20260516-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:149bdc434232ed11fc5bb975ba519a07154a6f56",
+          "Digests": [
+            {
+              "Digest": "sha1:149bdc434232ed11fc5bb975ba519a07154a6f56",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libpanelw.so.6",
+            "usr/lib/libpanelw.so.6.6"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libssl3@3.5.10-r0",
+          "Name": "libssl3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "e26595228aac6d2c"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:20514c8dbf0dc37e70f42e6ecfb376b699e5f7bd",
+          "Digests": [
+            {
+              "Digest": "sha1:20514c8dbf0dc37e70f42e6ecfb376b699e5f7bd",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libssl.so.3"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libuuid@2.42.3-r1",
+          "Name": "libuuid",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libuuid@2.42.3-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "ccffad3afa39d5a2"
+          },
+          "Version": "2.42.3-r1",
+          "Arch": "x86_64",
+          "SrcName": "util-linux",
+          "SrcVersion": "2.42.3-r1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:8f041ef637ad75f381cc0c034f2afbbb0303264e",
+          "Digests": [
+            {
+              "Digest": "sha1:8f041ef637ad75f381cc0c034f2afbbb0303264e",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libuuid.so.1",
+            "usr/lib/libuuid.so.1.3.0"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "musl@1.2.6-r3",
+          "Name": "musl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl@1.2.6-r3?arch=x86_64\u0026distro=3.24.4",
+            "UID": "1f4423648539f658"
+          },
+          "Version": "1.2.6-r3",
+          "Arch": "x86_64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.6-r3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:770e8304d958dced98d76997df9e8fa1db5ca32f",
+          "Digests": [
+            {
+              "Digest": "sha1:770e8304d958dced98d76997df9e8fa1db5ca32f",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "lib/ld-musl-x86_64.so.1",
+            "lib/libc.musl-x86_64.so.1"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "musl-utils@1.2.6-r3",
+          "Name": "musl-utils",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.6-r3?arch=x86_64\u0026distro=3.24.4",
+            "UID": "662c06b58a47a88f"
+          },
+          "Version": "1.2.6-r3",
+          "Arch": "x86_64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.6-r3",
+          "Licenses": [
+            "MIT",
+            "BSD-2-Clause",
+            "GPL-2.0-or-later"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3",
+            "scanelf@1.3.9-r1"
+          ],
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:51372daafb234646960eca4d7a13f706324f24d6",
+          "Digests": [
+            {
+              "Digest": "sha1:51372daafb234646960eca4d7a13f706324f24d6",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "sbin/ldconfig",
+            "usr/bin/getconf",
+            "usr/bin/getent",
+            "usr/bin/iconv",
+            "usr/bin/ldd"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ncurses-terminfo-base@6.6_p20260516-r0",
+          "Name": "ncurses-terminfo-base",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ncurses-terminfo-base@6.6_p20260516-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "6125795e4295ed51"
+          },
+          "Version": "6.6_p20260516-r0",
+          "Arch": "x86_64",
+          "SrcName": "ncurses",
+          "SrcVersion": "6.6_p20260516-r0",
+          "Licenses": [
+            "X-11"
+          ],
+          "Maintainer": "Milan P. Stanić \u003cmps@arvanta.net\u003e",
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:9d551d828e9c8ee52c5801c1d6046828ebf15752",
+          "Digests": [
+            {
+              "Digest": "sha1:9d551d828e9c8ee52c5801c1d6046828ebf15752",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/terminfo/a/alacritty",
+            "etc/terminfo/a/ansi",
+            "etc/terminfo/d/dumb",
+            "etc/terminfo/g/gnome",
+            "etc/terminfo/g/gnome-256color",
+            "etc/terminfo/k/konsole",
+            "etc/terminfo/k/konsole-256color",
+            "etc/terminfo/k/konsole-linux",
+            "etc/terminfo/l/linux",
+            "etc/terminfo/p/putty",
+            "etc/terminfo/p/putty-256color",
+            "etc/terminfo/r/rxvt",
+            "etc/terminfo/r/rxvt-256color",
+            "etc/terminfo/s/screen",
+            "etc/terminfo/s/screen-256color",
+            "etc/terminfo/s/st-0.6",
+            "etc/terminfo/s/st-0.7",
+            "etc/terminfo/s/st-0.8",
+            "etc/terminfo/s/st-0.8.5",
+            "etc/terminfo/s/st-16color",
+            "etc/terminfo/s/st-256color",
+            "etc/terminfo/s/st-direct",
+            "etc/terminfo/s/sun",
+            "etc/terminfo/t/terminator",
+            "etc/terminfo/t/terminology",
+            "etc/terminfo/t/terminology-0.6.1",
+            "etc/terminfo/t/terminology-1.0.0",
+            "etc/terminfo/t/terminology-1.8.1",
+            "etc/terminfo/t/tmux",
+            "etc/terminfo/t/tmux-256color",
+            "etc/terminfo/v/vt100",
+            "etc/terminfo/v/vt102",
+            "etc/terminfo/v/vt200",
+            "etc/terminfo/v/vt220",
+            "etc/terminfo/v/vt52",
+            "etc/terminfo/v/vte",
+            "etc/terminfo/v/vte-256color",
+            "etc/terminfo/x/xterm",
+            "etc/terminfo/x/xterm-256color",
+            "etc/terminfo/x/xterm-color",
+            "etc/terminfo/x/xterm-xfree86"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "readline@8.3.3-r1",
+          "Name": "readline",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/readline@8.3.3-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "552499e5fbd43315"
+          },
+          "Version": "8.3.3-r1",
+          "Arch": "x86_64",
+          "SrcName": "readline",
+          "SrcVersion": "8.3.3-r1",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "Maintainer": "qaqland \u003cqaq@qaq.land\u003e",
+          "DependsOn": [
+            "libncursesw@6.6_p20260516-r0",
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:945b16e378bc00e44d89d4de8124bba7647fdf4d",
+          "Digests": [
+            {
+              "Digest": "sha1:945b16e378bc00e44d89d4de8124bba7647fdf4d",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/inputrc",
+            "usr/lib/libreadline.so.8",
+            "usr/lib/libreadline.so.8.3"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "scanelf@1.3.9-r1",
+          "Name": "scanelf",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/scanelf@1.3.9-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "7577091ad4447855"
+          },
+          "Version": "1.3.9-r1",
+          "Arch": "x86_64",
+          "SrcName": "pax-utils",
+          "SrcVersion": "1.3.9-r1",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+          },
+          "Digest": "sha1:013f903d0ba219673aebbdd04f74bb5ed82b01f0",
+          "Digests": [
+            {
+              "Digest": "sha1:013f903d0ba219673aebbdd04f74bb5ed82b01f0",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/scanelf"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "sqlite-libs@3.54.1-r0",
+          "Name": "sqlite-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/sqlite-libs@3.54.1-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "f8b5d3c9450bbb2"
+          },
+          "Version": "3.54.1-r0",
+          "Arch": "x86_64",
+          "SrcName": "sqlite",
+          "SrcVersion": "3.54.1-r0",
+          "Licenses": [
+            "blessing"
+          ],
+          "Maintainer": "Jingyun Hua \u003chuajingyun@loongson.cn\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:e5765f6e6a1217e5348d7a6775aee2fa3ac413d1",
+          "Digests": [
+            {
+              "Digest": "sha1:e5765f6e6a1217e5348d7a6775aee2fa3ac413d1",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libsqlite3.so.0",
+            "usr/lib/libsqlite3.so.3.54.1"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ssl_client@1.37.0-r32",
+          "Name": "ssl_client",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2222550b390640e2"
+          },
+          "Version": "1.37.0-r32",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.37.0-r32",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "Digest": "sha1:16e763e3dbf295a5a7046c1e1610f4657744b016",
+          "Digests": [
+            {
+              "Digest": "sha1:16e763e3dbf295a5a7046c1e1610f4657744b016",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/ssl_client"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "tzdata@2026f-r0",
+          "Name": "tzdata",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/tzdata@2026f-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "5202024c6388c13c"
+          },
+          "Version": "2026f-r0",
+          "Arch": "x86_64",
+          "SrcName": "tzdata",
+          "SrcVersion": "2026f-r0",
+          "Licenses": [
+            "Public-Domain"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:6e44a44d68555db850b2acdbcedd8757a19cbd594b4fd8858b61ec9a2793b883",
+            "DiffID": "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46"
+          },
+          "Digest": "sha1:08b3827f55f9cc5691e27f68d03d741bf9422a0b",
+          "Digests": [
+            {
+              "Digest": "sha1:08b3827f55f9cc5691e27f68d03d741bf9422a0b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/share/zoneinfo/CET",
+            "usr/share/zoneinfo/CST6CDT",
+            "usr/share/zoneinfo/Cuba",
+            "usr/share/zoneinfo/EET",
+            "usr/share/zoneinfo/EST",
+            "usr/share/zoneinfo/EST5EDT",
+            "usr/share/zoneinfo/Egypt",
+            "usr/share/zoneinfo/Eire",
+            "usr/share/zoneinfo/Factory",
+            "usr/share/zoneinfo/GB",
+            "usr/share/zoneinfo/GB-Eire",
+            "usr/share/zoneinfo/GMT",
+            "usr/share/zoneinfo/GMT+0",
+            "usr/share/zoneinfo/GMT-0",
+            "usr/share/zoneinfo/GMT0",
+            "usr/share/zoneinfo/Greenwich",
+            "usr/share/zoneinfo/HST",
+            "usr/share/zoneinfo/Hongkong",
+            "usr/share/zoneinfo/Iceland",
+            "usr/share/zoneinfo/Iran",
+            "usr/share/zoneinfo/Israel",
+            "usr/share/zoneinfo/Jamaica",
+            "usr/share/zoneinfo/Japan",
+            "usr/share/zoneinfo/Kwajalein",
+            "usr/share/zoneinfo/Libya",
+            "usr/share/zoneinfo/MET",
+            "usr/share/zoneinfo/MST",
+            "usr/share/zoneinfo/MST7MDT",
+            "usr/share/zoneinfo/NZ",
+            "usr/share/zoneinfo/NZ-CHAT",
+            "usr/share/zoneinfo/Navajo",
+            "usr/share/zoneinfo/PRC",
+            "usr/share/zoneinfo/PST8PDT",
+            "usr/share/zoneinfo/Poland",
+            "usr/share/zoneinfo/Portugal",
+            "usr/share/zoneinfo/ROC",
+            "usr/share/zoneinfo/ROK",
+            "usr/share/zoneinfo/Singapore",
+            "usr/share/zoneinfo/Turkey",
+            "usr/share/zoneinfo/UCT",
+            "usr/share/zoneinfo/UTC",
+            "usr/share/zoneinfo/Universal",
+            "usr/share/zoneinfo/W-SU",
+            "usr/share/zoneinfo/WET",
+            "usr/share/zoneinfo/Zulu",
+            "usr/share/zoneinfo/iso3166.tab",
+            "usr/share/zoneinfo/leap-seconds.list",
+            "usr/share/zoneinfo/posixrules",
+            "usr/share/zoneinfo/zone.tab",
+            "usr/share/zoneinfo/zone1970.tab",
+            "usr/share/zoneinfo/Africa/Abidjan",
+            "usr/share/zoneinfo/Africa/Accra",
+            "usr/share/zoneinfo/Africa/Addis_Ababa",
+            "usr/share/zoneinfo/Africa/Algiers",
+            "usr/share/zoneinfo/Africa/Asmara",
+            "usr/share/zoneinfo/Africa/Asmera",
+            "usr/share/zoneinfo/Africa/Bamako",
+            "usr/share/zoneinfo/Africa/Bangui",
+            "usr/share/zoneinfo/Africa/Banjul",
+            "usr/share/zoneinfo/Africa/Bissau",
+            "usr/share/zoneinfo/Africa/Blantyre",
+            "usr/share/zoneinfo/Africa/Brazzaville",
+            "usr/share/zoneinfo/Africa/Bujumbura",
+            "usr/share/zoneinfo/Africa/Cairo",
+            "usr/share/zoneinfo/Africa/Casablanca",
+            "usr/share/zoneinfo/Africa/Ceuta",
+            "usr/share/zoneinfo/Africa/Conakry",
+            "usr/share/zoneinfo/Africa/Dakar",
+            "usr/share/zoneinfo/Africa/Dar_es_Salaam",
+            "usr/share/zoneinfo/Africa/Djibouti",
+            "usr/share/zoneinfo/Africa/Douala",
+            "usr/share/zoneinfo/Africa/El_Aaiun",
+            "usr/share/zoneinfo/Africa/Freetown",
+            "usr/share/zoneinfo/Africa/Gaborone",
+            "usr/share/zoneinfo/Africa/Harare",
+            "usr/share/zoneinfo/Africa/Johannesburg",
+            "usr/share/zoneinfo/Africa/Juba",
+            "usr/share/zoneinfo/Africa/Kampala",
+            "usr/share/zoneinfo/Africa/Khartoum",
+            "usr/share/zoneinfo/Africa/Kigali",
+            "usr/share/zoneinfo/Africa/Kinshasa",
+            "usr/share/zoneinfo/Africa/Lagos",
+            "usr/share/zoneinfo/Africa/Libreville",
+            "usr/share/zoneinfo/Africa/Lome",
+            "usr/share/zoneinfo/Africa/Luanda",
+            "usr/share/zoneinfo/Africa/Lubumbashi",
+            "usr/share/zoneinfo/Africa/Lusaka",
+            "usr/share/zoneinfo/Africa/Malabo",
+            "usr/share/zoneinfo/Africa/Maputo",
+            "usr/share/zoneinfo/Africa/Maseru",
+            "usr/share/zoneinfo/Africa/Mbabane",
+            "usr/share/zoneinfo/Africa/Mogadishu",
+            "usr/share/zoneinfo/Africa/Monrovia",
+            "usr/share/zoneinfo/Africa/Nairobi",
+            "usr/share/zoneinfo/Africa/Ndjamena",
+            "usr/share/zoneinfo/Africa/Niamey",
+            "usr/share/zoneinfo/Africa/Nouakchott",
+            "usr/share/zoneinfo/Africa/Ouagadougou",
+            "usr/share/zoneinfo/Africa/Porto-Novo",
+            "usr/share/zoneinfo/Africa/Sao_Tome",
+            "usr/share/zoneinfo/Africa/Timbuktu",
+            "usr/share/zoneinfo/Africa/Tripoli",
+            "usr/share/zoneinfo/Africa/Tunis",
+            "usr/share/zoneinfo/Africa/Windhoek",
+            "usr/share/zoneinfo/America/Adak",
+            "usr/share/zoneinfo/America/Anchorage",
+            "usr/share/zoneinfo/America/Anguilla",
+            "usr/share/zoneinfo/America/Antigua",
+            "usr/share/zoneinfo/America/Araguaina",
+            "usr/share/zoneinfo/America/Aruba",
+            "usr/share/zoneinfo/America/Asuncion",
+            "usr/share/zoneinfo/America/Atikokan",
+            "usr/share/zoneinfo/America/Atka",
+            "usr/share/zoneinfo/America/Bahia",
+            "usr/share/zoneinfo/America/Bahia_Banderas",
+            "usr/share/zoneinfo/America/Barbados",
+            "usr/share/zoneinfo/America/Belem",
+            "usr/share/zoneinfo/America/Belize",
+            "usr/share/zoneinfo/America/Blanc-Sablon",
+            "usr/share/zoneinfo/America/Boa_Vista",
+            "usr/share/zoneinfo/America/Bogota",
+            "usr/share/zoneinfo/America/Boise",
+            "usr/share/zoneinfo/America/Buenos_Aires",
+            "usr/share/zoneinfo/America/Cambridge_Bay",
+            "usr/share/zoneinfo/America/Campo_Grande",
+            "usr/share/zoneinfo/America/Cancun",
+            "usr/share/zoneinfo/America/Caracas",
+            "usr/share/zoneinfo/America/Catamarca",
+            "usr/share/zoneinfo/America/Cayenne",
+            "usr/share/zoneinfo/America/Cayman",
+            "usr/share/zoneinfo/America/Chicago",
+            "usr/share/zoneinfo/America/Chihuahua",
+            "usr/share/zoneinfo/America/Ciudad_Juarez",
+            "usr/share/zoneinfo/America/Coral_Harbour",
+            "usr/share/zoneinfo/America/Cordoba",
+            "usr/share/zoneinfo/America/Costa_Rica",
+            "usr/share/zoneinfo/America/Coyhaique",
+            "usr/share/zoneinfo/America/Creston",
+            "usr/share/zoneinfo/America/Cuiaba",
+            "usr/share/zoneinfo/America/Curacao",
+            "usr/share/zoneinfo/America/Danmarkshavn",
+            "usr/share/zoneinfo/America/Dawson",
+            "usr/share/zoneinfo/America/Dawson_Creek",
+            "usr/share/zoneinfo/America/Denver",
+            "usr/share/zoneinfo/America/Detroit",
+            "usr/share/zoneinfo/America/Dominica",
+            "usr/share/zoneinfo/America/Edmonton",
+            "usr/share/zoneinfo/America/Eirunepe",
+            "usr/share/zoneinfo/America/El_Salvador",
+            "usr/share/zoneinfo/America/Ensenada",
+            "usr/share/zoneinfo/America/Fort_Nelson",
+            "usr/share/zoneinfo/America/Fort_Wayne",
+            "usr/share/zoneinfo/America/Fortaleza",
+            "usr/share/zoneinfo/America/Glace_Bay",
+            "usr/share/zoneinfo/America/Godthab",
+            "usr/share/zoneinfo/America/Goose_Bay",
+            "usr/share/zoneinfo/America/Grand_Turk",
+            "usr/share/zoneinfo/America/Grenada",
+            "usr/share/zoneinfo/America/Guadeloupe",
+            "usr/share/zoneinfo/America/Guatemala",
+            "usr/share/zoneinfo/America/Guayaquil",
+            "usr/share/zoneinfo/America/Guyana",
+            "usr/share/zoneinfo/America/Halifax",
+            "usr/share/zoneinfo/America/Havana",
+            "usr/share/zoneinfo/America/Hermosillo",
+            "usr/share/zoneinfo/America/Indianapolis",
+            "usr/share/zoneinfo/America/Inuvik",
+            "usr/share/zoneinfo/America/Iqaluit",
+            "usr/share/zoneinfo/America/Jamaica",
+            "usr/share/zoneinfo/America/Jujuy",
+            "usr/share/zoneinfo/America/Juneau",
+            "usr/share/zoneinfo/America/Knox_IN",
+            "usr/share/zoneinfo/America/Kralendijk",
+            "usr/share/zoneinfo/America/La_Paz",
+            "usr/share/zoneinfo/America/Lima",
+            "usr/share/zoneinfo/America/Los_Angeles",
+            "usr/share/zoneinfo/America/Louisville",
+            "usr/share/zoneinfo/America/Lower_Princes",
+            "usr/share/zoneinfo/America/Maceio",
+            "usr/share/zoneinfo/America/Managua",
+            "usr/share/zoneinfo/America/Manaus",
+            "usr/share/zoneinfo/America/Marigot",
+            "usr/share/zoneinfo/America/Martinique",
+            "usr/share/zoneinfo/America/Matamoros",
+            "usr/share/zoneinfo/America/Mazatlan",
+            "usr/share/zoneinfo/America/Mendoza",
+            "usr/share/zoneinfo/America/Menominee",
+            "usr/share/zoneinfo/America/Merida",
+            "usr/share/zoneinfo/America/Metlakatla",
+            "usr/share/zoneinfo/America/Mexico_City",
+            "usr/share/zoneinfo/America/Miquelon",
+            "usr/share/zoneinfo/America/Moncton",
+            "usr/share/zoneinfo/America/Monterrey",
+            "usr/share/zoneinfo/America/Montevideo",
+            "usr/share/zoneinfo/America/Montreal",
+            "usr/share/zoneinfo/America/Montserrat",
+            "usr/share/zoneinfo/America/Nassau",
+            "usr/share/zoneinfo/America/New_York",
+            "usr/share/zoneinfo/America/Nipigon",
+            "usr/share/zoneinfo/America/Nome",
+            "usr/share/zoneinfo/America/Noronha",
+            "usr/share/zoneinfo/America/Nuuk",
+            "usr/share/zoneinfo/America/Ojinaga",
+            "usr/share/zoneinfo/America/Panama",
+            "usr/share/zoneinfo/America/Pangnirtung",
+            "usr/share/zoneinfo/America/Paramaribo",
+            "usr/share/zoneinfo/America/Phoenix",
+            "usr/share/zoneinfo/America/Port-au-Prince",
+            "usr/share/zoneinfo/America/Port_of_Spain",
+            "usr/share/zoneinfo/America/Porto_Acre",
+            "usr/share/zoneinfo/America/Porto_Velho",
+            "usr/share/zoneinfo/America/Puerto_Rico",
+            "usr/share/zoneinfo/America/Punta_Arenas",
+            "usr/share/zoneinfo/America/Rainy_River",
+            "usr/share/zoneinfo/America/Rankin_Inlet",
+            "usr/share/zoneinfo/America/Recife",
+            "usr/share/zoneinfo/America/Regina",
+            "usr/share/zoneinfo/America/Resolute",
+            "usr/share/zoneinfo/America/Rio_Branco",
+            "usr/share/zoneinfo/America/Rosario",
+            "usr/share/zoneinfo/America/Santa_Isabel",
+            "usr/share/zoneinfo/America/Santarem",
+            "usr/share/zoneinfo/America/Santiago",
+            "usr/share/zoneinfo/America/Santo_Domingo",
+            "usr/share/zoneinfo/America/Sao_Paulo",
+            "usr/share/zoneinfo/America/Scoresbysund",
+            "usr/share/zoneinfo/America/Shiprock",
+            "usr/share/zoneinfo/America/Sitka",
+            "usr/share/zoneinfo/America/St_Barthelemy",
+            "usr/share/zoneinfo/America/St_Johns",
+            "usr/share/zoneinfo/America/St_Kitts",
+            "usr/share/zoneinfo/America/St_Lucia",
+            "usr/share/zoneinfo/America/St_Thomas",
+            "usr/share/zoneinfo/America/St_Vincent",
+            "usr/share/zoneinfo/America/Swift_Current",
+            "usr/share/zoneinfo/America/Tegucigalpa",
+            "usr/share/zoneinfo/America/Thule",
+            "usr/share/zoneinfo/America/Thunder_Bay",
+            "usr/share/zoneinfo/America/Tijuana",
+            "usr/share/zoneinfo/America/Toronto",
+            "usr/share/zoneinfo/America/Tortola",
+            "usr/share/zoneinfo/America/Vancouver",
+            "usr/share/zoneinfo/America/Virgin",
+            "usr/share/zoneinfo/America/Whitehorse",
+            "usr/share/zoneinfo/America/Winnipeg",
+            "usr/share/zoneinfo/America/Yakutat",
+            "usr/share/zoneinfo/America/Yellowknife",
+            "usr/share/zoneinfo/America/Argentina/Buenos_Aires",
+            "usr/share/zoneinfo/America/Argentina/Catamarca",
+            "usr/share/zoneinfo/America/Argentina/ComodRivadavia",
+            "usr/share/zoneinfo/America/Argentina/Cordoba",
+            "usr/share/zoneinfo/America/Argentina/Jujuy",
+            "usr/share/zoneinfo/America/Argentina/La_Rioja",
+            "usr/share/zoneinfo/America/Argentina/Mendoza",
+            "usr/share/zoneinfo/America/Argentina/Rio_Gallegos",
+            "usr/share/zoneinfo/America/Argentina/Salta",
+            "usr/share/zoneinfo/America/Argentina/San_Juan",
+            "usr/share/zoneinfo/America/Argentina/San_Luis",
+            "usr/share/zoneinfo/America/Argentina/Tucuman",
+            "usr/share/zoneinfo/America/Argentina/Ushuaia",
+            "usr/share/zoneinfo/America/Indiana/Indianapolis",
+            "usr/share/zoneinfo/America/Indiana/Knox",
+            "usr/share/zoneinfo/America/Indiana/Marengo",
+            "usr/share/zoneinfo/America/Indiana/Petersburg",
+            "usr/share/zoneinfo/America/Indiana/Tell_City",
+            "usr/share/zoneinfo/America/Indiana/Vevay",
+            "usr/share/zoneinfo/America/Indiana/Vincennes",
+            "usr/share/zoneinfo/America/Indiana/Winamac",
+            "usr/share/zoneinfo/America/Kentucky/Louisville",
+            "usr/share/zoneinfo/America/Kentucky/Monticello",
+            "usr/share/zoneinfo/America/North_Dakota/Beulah",
+            "usr/share/zoneinfo/America/North_Dakota/Center",
+            "usr/share/zoneinfo/America/North_Dakota/New_Salem",
+            "usr/share/zoneinfo/Antarctica/Casey",
+            "usr/share/zoneinfo/Antarctica/Davis",
+            "usr/share/zoneinfo/Antarctica/DumontDUrville",
+            "usr/share/zoneinfo/Antarctica/Macquarie",
+            "usr/share/zoneinfo/Antarctica/Mawson",
+            "usr/share/zoneinfo/Antarctica/McMurdo",
+            "usr/share/zoneinfo/Antarctica/Palmer",
+            "usr/share/zoneinfo/Antarctica/Rothera",
+            "usr/share/zoneinfo/Antarctica/South_Pole",
+            "usr/share/zoneinfo/Antarctica/Syowa",
+            "usr/share/zoneinfo/Antarctica/Troll",
+            "usr/share/zoneinfo/Antarctica/Vostok",
+            "usr/share/zoneinfo/Arctic/Longyearbyen",
+            "usr/share/zoneinfo/Asia/Aden",
+            "usr/share/zoneinfo/Asia/Almaty",
+            "usr/share/zoneinfo/Asia/Amman",
+            "usr/share/zoneinfo/Asia/Anadyr",
+            "usr/share/zoneinfo/Asia/Aqtau",
+            "usr/share/zoneinfo/Asia/Aqtobe",
+            "usr/share/zoneinfo/Asia/Ashgabat",
+            "usr/share/zoneinfo/Asia/Ashkhabad",
+            "usr/share/zoneinfo/Asia/Atyrau",
+            "usr/share/zoneinfo/Asia/Baghdad",
+            "usr/share/zoneinfo/Asia/Bahrain",
+            "usr/share/zoneinfo/Asia/Baku",
+            "usr/share/zoneinfo/Asia/Bangkok",
+            "usr/share/zoneinfo/Asia/Barnaul",
+            "usr/share/zoneinfo/Asia/Beirut",
+            "usr/share/zoneinfo/Asia/Bishkek",
+            "usr/share/zoneinfo/Asia/Brunei",
+            "usr/share/zoneinfo/Asia/Calcutta",
+            "usr/share/zoneinfo/Asia/Chita",
+            "usr/share/zoneinfo/Asia/Choibalsan",
+            "usr/share/zoneinfo/Asia/Chongqing",
+            "usr/share/zoneinfo/Asia/Chungking",
+            "usr/share/zoneinfo/Asia/Colombo",
+            "usr/share/zoneinfo/Asia/Dacca",
+            "usr/share/zoneinfo/Asia/Damascus",
+            "usr/share/zoneinfo/Asia/Dhaka",
+            "usr/share/zoneinfo/Asia/Dili",
+            "usr/share/zoneinfo/Asia/Dubai",
+            "usr/share/zoneinfo/Asia/Dushanbe",
+            "usr/share/zoneinfo/Asia/Famagusta",
+            "usr/share/zoneinfo/Asia/Gaza",
+            "usr/share/zoneinfo/Asia/Harbin",
+            "usr/share/zoneinfo/Asia/Hebron",
+            "usr/share/zoneinfo/Asia/Ho_Chi_Minh",
+            "usr/share/zoneinfo/Asia/Hong_Kong",
+            "usr/share/zoneinfo/Asia/Hovd",
+            "usr/share/zoneinfo/Asia/Irkutsk",
+            "usr/share/zoneinfo/Asia/Istanbul",
+            "usr/share/zoneinfo/Asia/Jakarta",
+            "usr/share/zoneinfo/Asia/Jayapura",
+            "usr/share/zoneinfo/Asia/Jerusalem",
+            "usr/share/zoneinfo/Asia/Kabul",
+            "usr/share/zoneinfo/Asia/Kamchatka",
+            "usr/share/zoneinfo/Asia/Karachi",
+            "usr/share/zoneinfo/Asia/Kashgar",
+            "usr/share/zoneinfo/Asia/Kathmandu",
+            "usr/share/zoneinfo/Asia/Katmandu",
+            "usr/share/zoneinfo/Asia/Khandyga",
+            "usr/share/zoneinfo/Asia/Kolkata",
+            "usr/share/zoneinfo/Asia/Krasnoyarsk",
+            "usr/share/zoneinfo/Asia/Kuala_Lumpur",
+            "usr/share/zoneinfo/Asia/Kuching",
+            "usr/share/zoneinfo/Asia/Kuwait",
+            "usr/share/zoneinfo/Asia/Macao",
+            "usr/share/zoneinfo/Asia/Macau",
+            "usr/share/zoneinfo/Asia/Magadan",
+            "usr/share/zoneinfo/Asia/Makassar",
+            "usr/share/zoneinfo/Asia/Manila",
+            "usr/share/zoneinfo/Asia/Muscat",
+            "usr/share/zoneinfo/Asia/Nicosia",
+            "usr/share/zoneinfo/Asia/Novokuznetsk",
+            "usr/share/zoneinfo/Asia/Novosibirsk",
+            "usr/share/zoneinfo/Asia/Omsk",
+            "usr/share/zoneinfo/Asia/Oral",
+            "usr/share/zoneinfo/Asia/Phnom_Penh",
+            "usr/share/zoneinfo/Asia/Pontianak",
+            "usr/share/zoneinfo/Asia/Pyongyang",
+            "usr/share/zoneinfo/Asia/Qatar",
+            "usr/share/zoneinfo/Asia/Qostanay",
+            "usr/share/zoneinfo/Asia/Qyzylorda",
+            "usr/share/zoneinfo/Asia/Rangoon",
+            "usr/share/zoneinfo/Asia/Riyadh",
+            "usr/share/zoneinfo/Asia/Saigon",
+            "usr/share/zoneinfo/Asia/Sakhalin",
+            "usr/share/zoneinfo/Asia/Samarkand",
+            "usr/share/zoneinfo/Asia/Seoul",
+            "usr/share/zoneinfo/Asia/Shanghai",
+            "usr/share/zoneinfo/Asia/Singapore",
+            "usr/share/zoneinfo/Asia/Srednekolymsk",
+            "usr/share/zoneinfo/Asia/Taipei",
+            "usr/share/zoneinfo/Asia/Tashkent",
+            "usr/share/zoneinfo/Asia/Tbilisi",
+            "usr/share/zoneinfo/Asia/Tehran",
+            "usr/share/zoneinfo/Asia/Tel_Aviv",
+            "usr/share/zoneinfo/Asia/Thimbu",
+            "usr/share/zoneinfo/Asia/Thimphu",
+            "usr/share/zoneinfo/Asia/Tokyo",
+            "usr/share/zoneinfo/Asia/Tomsk",
+            "usr/share/zoneinfo/Asia/Ujung_Pandang",
+            "usr/share/zoneinfo/Asia/Ulaanbaatar",
+            "usr/share/zoneinfo/Asia/Ulan_Bator",
+            "usr/share/zoneinfo/Asia/Urumqi",
+            "usr/share/zoneinfo/Asia/Ust-Nera",
+            "usr/share/zoneinfo/Asia/Vientiane",
+            "usr/share/zoneinfo/Asia/Vladivostok",
+            "usr/share/zoneinfo/Asia/Yakutsk",
+            "usr/share/zoneinfo/Asia/Yangon",
+            "usr/share/zoneinfo/Asia/Yekaterinburg",
+            "usr/share/zoneinfo/Asia/Yerevan",
+            "usr/share/zoneinfo/Atlantic/Azores",
+            "usr/share/zoneinfo/Atlantic/Bermuda",
+            "usr/share/zoneinfo/Atlantic/Canary",
+            "usr/share/zoneinfo/Atlantic/Cape_Verde",
+            "usr/share/zoneinfo/Atlantic/Faeroe",
+            "usr/share/zoneinfo/Atlantic/Faroe",
+            "usr/share/zoneinfo/Atlantic/Jan_Mayen",
+            "usr/share/zoneinfo/Atlantic/Madeira",
+            "usr/share/zoneinfo/Atlantic/Reykjavik",
+            "usr/share/zoneinfo/Atlantic/South_Georgia",
+            "usr/share/zoneinfo/Atlantic/St_Helena",
+            "usr/share/zoneinfo/Atlantic/Stanley",
+            "usr/share/zoneinfo/Australia/ACT",
+            "usr/share/zoneinfo/Australia/Adelaide",
+            "usr/share/zoneinfo/Australia/Brisbane",
+            "usr/share/zoneinfo/Australia/Broken_Hill",
+            "usr/share/zoneinfo/Australia/Canberra",
+            "usr/share/zoneinfo/Australia/Currie",
+            "usr/share/zoneinfo/Australia/Darwin",
+            "usr/share/zoneinfo/Australia/Eucla",
+            "usr/share/zoneinfo/Australia/Hobart",
+            "usr/share/zoneinfo/Australia/LHI",
+            "usr/share/zoneinfo/Australia/Lindeman",
+            "usr/share/zoneinfo/Australia/Lord_Howe",
+            "usr/share/zoneinfo/Australia/Melbourne",
+            "usr/share/zoneinfo/Australia/NSW",
+            "usr/share/zoneinfo/Australia/North",
+            "usr/share/zoneinfo/Australia/Perth",
+            "usr/share/zoneinfo/Australia/Queensland",
+            "usr/share/zoneinfo/Australia/South",
+            "usr/share/zoneinfo/Australia/Sydney",
+            "usr/share/zoneinfo/Australia/Tasmania",
+            "usr/share/zoneinfo/Australia/Victoria",
+            "usr/share/zoneinfo/Australia/West",
+            "usr/share/zoneinfo/Australia/Yancowinna",
+            "usr/share/zoneinfo/Brazil/Acre",
+            "usr/share/zoneinfo/Brazil/DeNoronha",
+            "usr/share/zoneinfo/Brazil/East",
+            "usr/share/zoneinfo/Brazil/West",
+            "usr/share/zoneinfo/Canada/Atlantic",
+            "usr/share/zoneinfo/Canada/Central",
+            "usr/share/zoneinfo/Canada/Eastern",
+            "usr/share/zoneinfo/Canada/Mountain",
+            "usr/share/zoneinfo/Canada/Newfoundland",
+            "usr/share/zoneinfo/Canada/Pacific",
+            "usr/share/zoneinfo/Canada/Saskatchewan",
+            "usr/share/zoneinfo/Canada/Yukon",
+            "usr/share/zoneinfo/Chile/Continental",
+            "usr/share/zoneinfo/Chile/EasterIsland",
+            "usr/share/zoneinfo/Etc/GMT",
+            "usr/share/zoneinfo/Etc/GMT+0",
+            "usr/share/zoneinfo/Etc/GMT+1",
+            "usr/share/zoneinfo/Etc/GMT+10",
+            "usr/share/zoneinfo/Etc/GMT+11",
+            "usr/share/zoneinfo/Etc/GMT+12",
+            "usr/share/zoneinfo/Etc/GMT+2",
+            "usr/share/zoneinfo/Etc/GMT+3",
+            "usr/share/zoneinfo/Etc/GMT+4",
+            "usr/share/zoneinfo/Etc/GMT+5",
+            "usr/share/zoneinfo/Etc/GMT+6",
+            "usr/share/zoneinfo/Etc/GMT+7",
+            "usr/share/zoneinfo/Etc/GMT+8",
+            "usr/share/zoneinfo/Etc/GMT+9",
+            "usr/share/zoneinfo/Etc/GMT-0",
+            "usr/share/zoneinfo/Etc/GMT-1",
+            "usr/share/zoneinfo/Etc/GMT-10",
+            "usr/share/zoneinfo/Etc/GMT-11",
+            "usr/share/zoneinfo/Etc/GMT-12",
+            "usr/share/zoneinfo/Etc/GMT-13",
+            "usr/share/zoneinfo/Etc/GMT-14",
+            "usr/share/zoneinfo/Etc/GMT-2",
+            "usr/share/zoneinfo/Etc/GMT-3",
+            "usr/share/zoneinfo/Etc/GMT-4",
+            "usr/share/zoneinfo/Etc/GMT-5",
+            "usr/share/zoneinfo/Etc/GMT-6",
+            "usr/share/zoneinfo/Etc/GMT-7",
+            "usr/share/zoneinfo/Etc/GMT-8",
+            "usr/share/zoneinfo/Etc/GMT-9",
+            "usr/share/zoneinfo/Etc/GMT0",
+            "usr/share/zoneinfo/Etc/Greenwich",
+            "usr/share/zoneinfo/Etc/UCT",
+            "usr/share/zoneinfo/Etc/UTC",
+            "usr/share/zoneinfo/Etc/Universal",
+            "usr/share/zoneinfo/Etc/Zulu",
+            "usr/share/zoneinfo/Europe/Amsterdam",
+            "usr/share/zoneinfo/Europe/Andorra",
+            "usr/share/zoneinfo/Europe/Astrakhan",
+            "usr/share/zoneinfo/Europe/Athens",
+            "usr/share/zoneinfo/Europe/Belfast",
+            "usr/share/zoneinfo/Europe/Belgrade",
+            "usr/share/zoneinfo/Europe/Berlin",
+            "usr/share/zoneinfo/Europe/Bratislava",
+            "usr/share/zoneinfo/Europe/Brussels",
+            "usr/share/zoneinfo/Europe/Bucharest",
+            "usr/share/zoneinfo/Europe/Budapest",
+            "usr/share/zoneinfo/Europe/Busingen",
+            "usr/share/zoneinfo/Europe/Chisinau",
+            "usr/share/zoneinfo/Europe/Copenhagen",
+            "usr/share/zoneinfo/Europe/Dublin",
+            "usr/share/zoneinfo/Europe/Gibraltar",
+            "usr/share/zoneinfo/Europe/Guernsey",
+            "usr/share/zoneinfo/Europe/Helsinki",
+            "usr/share/zoneinfo/Europe/Isle_of_Man",
+            "usr/share/zoneinfo/Europe/Istanbul",
+            "usr/share/zoneinfo/Europe/Jersey",
+            "usr/share/zoneinfo/Europe/Kaliningrad",
+            "usr/share/zoneinfo/Europe/Kiev",
+            "usr/share/zoneinfo/Europe/Kirov",
+            "usr/share/zoneinfo/Europe/Kyiv",
+            "usr/share/zoneinfo/Europe/Lisbon",
+            "usr/share/zoneinfo/Europe/Ljubljana",
+            "usr/share/zoneinfo/Europe/London",
+            "usr/share/zoneinfo/Europe/Luxembourg",
+            "usr/share/zoneinfo/Europe/Madrid",
+            "usr/share/zoneinfo/Europe/Malta",
+            "usr/share/zoneinfo/Europe/Mariehamn",
+            "usr/share/zoneinfo/Europe/Minsk",
+            "usr/share/zoneinfo/Europe/Monaco",
+            "usr/share/zoneinfo/Europe/Moscow",
+            "usr/share/zoneinfo/Europe/Nicosia",
+            "usr/share/zoneinfo/Europe/Oslo",
+            "usr/share/zoneinfo/Europe/Paris",
+            "usr/share/zoneinfo/Europe/Podgorica",
+            "usr/share/zoneinfo/Europe/Prague",
+            "usr/share/zoneinfo/Europe/Riga",
+            "usr/share/zoneinfo/Europe/Rome",
+            "usr/share/zoneinfo/Europe/Samara",
+            "usr/share/zoneinfo/Europe/San_Marino",
+            "usr/share/zoneinfo/Europe/Sarajevo",
+            "usr/share/zoneinfo/Europe/Saratov",
+            "usr/share/zoneinfo/Europe/Simferopol",
+            "usr/share/zoneinfo/Europe/Skopje",
+            "usr/share/zoneinfo/Europe/Sofia",
+            "usr/share/zoneinfo/Europe/Stockholm",
+            "usr/share/zoneinfo/Europe/Tallinn",
+            "usr/share/zoneinfo/Europe/Tirane",
+            "usr/share/zoneinfo/Europe/Tiraspol",
+            "usr/share/zoneinfo/Europe/Ulyanovsk",
+            "usr/share/zoneinfo/Europe/Uzhgorod",
+            "usr/share/zoneinfo/Europe/Vaduz",
+            "usr/share/zoneinfo/Europe/Vatican",
+            "usr/share/zoneinfo/Europe/Vienna",
+            "usr/share/zoneinfo/Europe/Vilnius",
+            "usr/share/zoneinfo/Europe/Volgograd",
+            "usr/share/zoneinfo/Europe/Warsaw",
+            "usr/share/zoneinfo/Europe/Zagreb",
+            "usr/share/zoneinfo/Europe/Zaporozhye",
+            "usr/share/zoneinfo/Europe/Zurich",
+            "usr/share/zoneinfo/Indian/Antananarivo",
+            "usr/share/zoneinfo/Indian/Chagos",
+            "usr/share/zoneinfo/Indian/Christmas",
+            "usr/share/zoneinfo/Indian/Cocos",
+            "usr/share/zoneinfo/Indian/Comoro",
+            "usr/share/zoneinfo/Indian/Kerguelen",
+            "usr/share/zoneinfo/Indian/Mahe",
+            "usr/share/zoneinfo/Indian/Maldives",
+            "usr/share/zoneinfo/Indian/Mauritius",
+            "usr/share/zoneinfo/Indian/Mayotte",
+            "usr/share/zoneinfo/Indian/Reunion",
+            "usr/share/zoneinfo/Mexico/BajaNorte",
+            "usr/share/zoneinfo/Mexico/BajaSur",
+            "usr/share/zoneinfo/Mexico/General",
+            "usr/share/zoneinfo/Pacific/Apia",
+            "usr/share/zoneinfo/Pacific/Auckland",
+            "usr/share/zoneinfo/Pacific/Bougainville",
+            "usr/share/zoneinfo/Pacific/Chatham",
+            "usr/share/zoneinfo/Pacific/Chuuk",
+            "usr/share/zoneinfo/Pacific/Easter",
+            "usr/share/zoneinfo/Pacific/Efate",
+            "usr/share/zoneinfo/Pacific/Enderbury",
+            "usr/share/zoneinfo/Pacific/Fakaofo",
+            "usr/share/zoneinfo/Pacific/Fiji",
+            "usr/share/zoneinfo/Pacific/Funafuti",
+            "usr/share/zoneinfo/Pacific/Galapagos",
+            "usr/share/zoneinfo/Pacific/Gambier",
+            "usr/share/zoneinfo/Pacific/Guadalcanal",
+            "usr/share/zoneinfo/Pacific/Guam",
+            "usr/share/zoneinfo/Pacific/Honolulu",
+            "usr/share/zoneinfo/Pacific/Johnston",
+            "usr/share/zoneinfo/Pacific/Kanton",
+            "usr/share/zoneinfo/Pacific/Kiritimati",
+            "usr/share/zoneinfo/Pacific/Kosrae",
+            "usr/share/zoneinfo/Pacific/Kwajalein",
+            "usr/share/zoneinfo/Pacific/Majuro",
+            "usr/share/zoneinfo/Pacific/Marquesas",
+            "usr/share/zoneinfo/Pacific/Midway",
+            "usr/share/zoneinfo/Pacific/Nauru",
+            "usr/share/zoneinfo/Pacific/Niue",
+            "usr/share/zoneinfo/Pacific/Norfolk",
+            "usr/share/zoneinfo/Pacific/Noumea",
+            "usr/share/zoneinfo/Pacific/Pago_Pago",
+            "usr/share/zoneinfo/Pacific/Palau",
+            "usr/share/zoneinfo/Pacific/Pitcairn",
+            "usr/share/zoneinfo/Pacific/Pohnpei",
+            "usr/share/zoneinfo/Pacific/Ponape",
+            "usr/share/zoneinfo/Pacific/Port_Moresby",
+            "usr/share/zoneinfo/Pacific/Rarotonga",
+            "usr/share/zoneinfo/Pacific/Saipan",
+            "usr/share/zoneinfo/Pacific/Samoa",
+            "usr/share/zoneinfo/Pacific/Tahiti",
+            "usr/share/zoneinfo/Pacific/Tarawa",
+            "usr/share/zoneinfo/Pacific/Tongatapu",
+            "usr/share/zoneinfo/Pacific/Truk",
+            "usr/share/zoneinfo/Pacific/Wake",
+            "usr/share/zoneinfo/Pacific/Wallis",
+            "usr/share/zoneinfo/Pacific/Yap",
+            "usr/share/zoneinfo/US/Alaska",
+            "usr/share/zoneinfo/US/Aleutian",
+            "usr/share/zoneinfo/US/Arizona",
+            "usr/share/zoneinfo/US/Central",
+            "usr/share/zoneinfo/US/East-Indiana",
+            "usr/share/zoneinfo/US/Eastern",
+            "usr/share/zoneinfo/US/Hawaii",
+            "usr/share/zoneinfo/US/Indiana-Starke",
+            "usr/share/zoneinfo/US/Michigan",
+            "usr/share/zoneinfo/US/Mountain",
+            "usr/share/zoneinfo/US/Pacific",
+            "usr/share/zoneinfo/US/Samoa"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "xz-libs@5.8.5-r0",
+          "Name": "xz-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/xz-libs@5.8.5-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "8a8b8116a755bf2a"
+          },
+          "Version": "5.8.5-r0",
+          "Arch": "x86_64",
+          "SrcName": "xz",
+          "SrcVersion": "5.8.5-r0",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "0BSD",
+            "Public-Domain",
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:6ed2d7756078e89c67006a596e56fcc1d0a7c0e8",
+          "Digests": [
+            {
+              "Digest": "sha1:6ed2d7756078e89c67006a596e56fcc1d0a7c0e8",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/liblzma.so.5",
+            "usr/lib/liblzma.so.5.8.5"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "zlib@1.4-r0",
+          "Name": "zlib",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/zlib@1.4-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "586d55138dff3de8"
+          },
+          "Version": "1.4-r0",
+          "Arch": "x86_64",
+          "SrcName": "zlib",
+          "SrcVersion": "1.4-r0",
+          "Licenses": [
+            "Zlib"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:e23f9ce4e32cbdd27bf1c89d84e83ba61c4290bc",
+          "Digests": [
+            {
+              "Digest": "sha1:e23f9ce4e32cbdd27bf1c89d84e83ba61c4290bc",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libz.so.1",
+            "usr/lib/libz.so.1.4"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "zstd-libs@1.6.0-r1",
+          "Name": "zstd-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/zstd-libs@1.6.0-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "5a6ff0f198659d14"
+          },
+          "Version": "1.6.0-r1",
+          "Arch": "x86_64",
+          "SrcName": "zstd",
+          "SrcVersion": "1.6.0-r1",
+          "Licenses": [
+            "BSD-3-Clause",
+            "GPL-2.0-or-later"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r3"
+          ],
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "Digest": "sha1:7cb33099659c4a33a4f6bd6438c1aab4390b9090",
+          "Digests": [
+            {
+              "Digest": "sha1:7cb33099659c4a33a4f6bd6438c1aab4390b9090",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libzstd.so.1",
+            "usr/lib/libzstd.so.1.6.0"
+          ],
+          "AnalyzedBy": "apk"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgID": "busybox@1.37.0-r32",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "b11ac06ef90f36c5"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:5bae2f6c37809f5c2055a6615bb7036b810423bd6d0b9fe00e88ab3959663c81",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "Description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124747",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569520",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124747",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124747"
+          ],
+          "PublishedDate": "2026-11-10T13:18:22.343Z",
+          "LastModifiedDate": "2026-11-14T03:17:23.86Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgID": "busybox@1.37.0-r32",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "b11ac06ef90f36c5"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r33",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:f41c380a51756c0d258a8ff9bb020a29fb5e99938228847968693e791d8eff79",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "Description": "A heap overflow in the ifsbreakup() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-125",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38754",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092353.html",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092360.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38754",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38754"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.233Z",
+          "LastModifiedDate": "2026-07-22T15:16:54.52Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgID": "busybox@1.37.0-r32",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "b11ac06ef90f36c5"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:73a273dd247f6d99efb094fb05473a943855331b00722c0b7a21b1f3ebf83363",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "Description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://busybox.com",
+            "https://access.redhat.com/security/cve/CVE-2026-38753",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38753",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38753"
+          ],
+          "PublishedDate": "2026-07-15T21:16:36.677Z",
+          "LastModifiedDate": "2026-07-20T16:16:58.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgID": "busybox@1.37.0-r32",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "b11ac06ef90f36c5"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:e5aa9164b276b5c10e054ef6e386271e523314eab2318c9c89cf31e739a89ce5",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "Description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38755",
+            "https://busybox.com",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38755",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38755"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.34Z",
+          "LastModifiedDate": "2026-07-20T16:16:59.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgID": "busybox@1.37.0-r32",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "b11ac06ef90f36c5"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:867e1d4c043b1ec69597254cfc84d775408ee242687f966d088ddb8518e70936",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "Description": "BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-284"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 5.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-60876",
+            "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+            "https://gist.github.com/subyumatest/41554af6a72aedaacaec026adc311092",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091817.html",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091818.html",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250823/ccdc96ef/attachment-0001.htm",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250828/e7f90492/attachment.htm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+            "https://www.cve.org/CVERecord?id=CVE-2025-60876"
+          ],
+          "PublishedDate": "2025-11-10T20:15:48.683Z",
+          "LastModifiedDate": "2026-06-17T09:50:10.33Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgID": "busybox-binsh@1.37.0-r32",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c4a9775b73aee08d"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:c5b07d79048625ff7e0447be0b4fb4c08839d61e99c47c32ff03686775bc4630",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "Description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124747",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569520",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124747",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124747"
+          ],
+          "PublishedDate": "2026-11-10T13:18:22.343Z",
+          "LastModifiedDate": "2026-11-14T03:17:23.86Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgID": "busybox-binsh@1.37.0-r32",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c4a9775b73aee08d"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r33",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:419ceb1ce1375e1e06b603301c60ed37998191cbb979cfbc11b13d7490e2b624",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "Description": "A heap overflow in the ifsbreakup() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-125",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38754",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092353.html",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092360.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38754",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38754"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.233Z",
+          "LastModifiedDate": "2026-07-22T15:16:54.52Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgID": "busybox-binsh@1.37.0-r32",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c4a9775b73aee08d"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:767a2c0b903566d0c0b6554415dfce6e5580f6debb857bf9d973c6bd8b2eaddc",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "Description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://busybox.com",
+            "https://access.redhat.com/security/cve/CVE-2026-38753",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38753",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38753"
+          ],
+          "PublishedDate": "2026-07-15T21:16:36.677Z",
+          "LastModifiedDate": "2026-07-20T16:16:58.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgID": "busybox-binsh@1.37.0-r32",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c4a9775b73aee08d"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:45a4704400b0774be0e271ba27bb5bf99ca9b776c429cf5bff424df8732ecf05",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "Description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38755",
+            "https://busybox.com",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38755",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38755"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.34Z",
+          "LastModifiedDate": "2026-07-20T16:16:59.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgID": "busybox-binsh@1.37.0-r32",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c4a9775b73aee08d"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:3700159c4d70b231a60cc91d8f4a40525b009bc3356c3c53801aa31f4ca84a92",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "Description": "BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-284"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 5.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-60876",
+            "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+            "https://gist.github.com/subyumatest/41554af6a72aedaacaec026adc311092",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091817.html",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091818.html",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250823/ccdc96ef/attachment-0001.htm",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250828/e7f90492/attachment.htm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+            "https://www.cve.org/CVERecord?id=CVE-2025-60876"
+          ],
+          "PublishedDate": "2025-11-10T20:15:48.683Z",
+          "LastModifiedDate": "2026-06-17T09:50:10.33Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119586",
+          "PkgID": "sqlite-libs@3.54.1-r0",
+          "PkgName": "sqlite-libs",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/sqlite-libs@3.54.1-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "f8b5d3c9450bbb2"
+          },
+          "InstalledVersion": "3.54.1-r0",
+          "FixedVersion": "3.54.1-r1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119586",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:4bcc3cab061a9c3601ef55d0b0f7dfd72dd87d3ceb085361e0c5b5495d69897a",
+          "Title": "sqlite: sqlite: Arbitrary command execution via .recover command",
+          "Description": "SQLite command-line shell through 3.54.1 contains a command injection vulnerability in the .recover command that emits attacker-planted dot-commands stored in sqlite_schema.sql values verbatim. Attackers can craft a database whose schema holds a valid CREATE statement followed by a .shell or .system line, executing OS commands when victims pipe .recover output into sqlite3.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-77"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "bitnami": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V40Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://abraxaslabs.tech/research/sqlite-cli-recover",
+            "https://access.redhat.com/errata/RHSA-2026:102648",
+            "https://access.redhat.com/errata/RHSA-2026:104830",
+            "https://access.redhat.com/security/cve/CVE-2026-119586",
+            "https://bugzilla.redhat.com/2563931",
+            "https://bugzilla.redhat.com/2563943",
+            "https://bugzilla.redhat.com/2563947",
+            "https://bugzilla.redhat.com/2563953",
+            "https://bugzilla.redhat.com/2563979",
+            "https://bugzilla.redhat.com/2564005",
+            "https://bugzilla.redhat.com/2564015",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563931",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563943",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563947",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563953",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563955",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563979",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563985",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564005",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564015",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119371",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119372",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119373",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119375",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119376",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119378",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119379",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119586",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-119591",
+            "https://errata.almalinux.org/8/ALSA-2026-102648.html",
+            "https://errata.rockylinux.org/RLSA-2026:104830",
+            "https://github.com/sqlite/sqlite",
+            "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/recover/sqlite3recover.c#L1221-L1223",
+            "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/shell.c.in#L7877-L7891",
+            "https://linux.oracle.com/cve/CVE-2026-119586.html",
+            "https://linux.oracle.com/errata/ELSA-2026-104830.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-119586",
+            "https://ubuntu.com/security/notices/USN-9511-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-119586",
+            "https://www.vulncheck.com/advisories/sqlite-cli-through-3.54.1-command-injection-via-recover-output"
+          ],
+          "PublishedDate": "2026-10-30T12:16:44.73Z",
+          "LastModifiedDate": "2026-12-23T20:43:45.08Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-154739",
+          "PkgID": "sqlite-libs@3.54.1-r0",
+          "PkgName": "sqlite-libs",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/sqlite-libs@3.54.1-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "f8b5d3c9450bbb2"
+          },
+          "InstalledVersion": "3.54.1-r0",
+          "FixedVersion": "3.54.1-r2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-154739",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:5305e0a993a6b85e23578f9f6109a7e3b32259bdc38dc9d7c275523584a260ce",
+          "Title": "sqlite: SQLite: Arbitrary code execution via heap buffer overflow in FTS5 NEAR queries",
+          "Description": "SQLite through 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability that allows attackers able to execute SQL to corrupt heap memory via FTS5 tables with pgsz=65536. Attackers can issue a NEAR query whose truncated position list is rewritten past the buffer end in fts5ExprNearIsMatch(), potentially achieving code execution in the host process.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "bitnami": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V40Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:120656",
+            "https://access.redhat.com/errata/RHSA-2026:121966",
+            "https://access.redhat.com/security/cve/CVE-2026-154739",
+            "https://bugzilla.redhat.com/2601436",
+            "https://bugzilla.redhat.com/2601449",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601436",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601448",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601449",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601457",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2603105",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-152923",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154739",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154740",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154741",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154742",
+            "https://errata.almalinux.org/8/ALSA-2026-121966.html",
+            "https://errata.rockylinux.org/RLSA-2026:120656",
+            "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_config.c#L937-L941",
+            "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_expr.c#L933-L937",
+            "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_index.c#L4515-L4524",
+            "https://github.com/sqlite/sqlite/commit/2f98790dd224128726c92a5771334d50fbab5f3a",
+            "https://linux.oracle.com/cve/CVE-2026-154739.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121964.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-154739",
+            "https://sqlite.org/bugs/forumpost/9c774e7435",
+            "https://sqlite.org/src/info/bbbd431a20",
+            "https://ubuntu.com/security/notices/USN-9927-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-154739",
+            "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-heap-buffer-overflow-via-fts5-near-query"
+          ],
+          "PublishedDate": "2026-12-17T15:25:50.423Z",
+          "LastModifiedDate": "2026-12-17T16:18:52.667Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-154740",
+          "PkgID": "sqlite-libs@3.54.1-r0",
+          "PkgName": "sqlite-libs",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/sqlite-libs@3.54.1-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "f8b5d3c9450bbb2"
+          },
+          "InstalledVersion": "3.54.1-r0",
+          "FixedVersion": "3.54.1-r2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+            "DiffID": "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-154740",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:7e57301ad80dc41444b9769730f87bf879d870f92ff5f6cea7f0b2161482331b",
+          "Title": "sqlite: sqlite: Arbitrary code execution via heap buffer overflow in FTS5",
+          "Description": "SQLite through 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability in fts5MergePrefixLists() that allows attackers to write past buffer bounds by supplying crafted FTS5 indexes. Attackers can provide a malicious database file or execute SQL building a malformed index, then trigger a prefix MATCH query to achieve code execution in the host process.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "bitnami": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V40Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:120656",
+            "https://access.redhat.com/errata/RHSA-2026:121966",
+            "https://access.redhat.com/security/cve/CVE-2026-154740",
+            "https://bugzilla.redhat.com/2601436",
+            "https://bugzilla.redhat.com/2601449",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601436",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601448",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601449",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2601457",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2603105",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-152923",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154739",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154740",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154741",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-154742",
+            "https://errata.almalinux.org/8/ALSA-2026-121966.html",
+            "https://errata.rockylinux.org/RLSA-2026:120656",
+            "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_buffer.c#L188-L196",
+            "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_index.c#L6553-L6566",
+            "https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e",
+            "https://linux.oracle.com/cve/CVE-2026-154740.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121964.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-154740",
+            "https://sqlite.org/bugs/forumpost/3004005afe",
+            "https://sqlite.org/src/info/89c3edfb3a",
+            "https://ubuntu.com/security/notices/USN-9927-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-154740",
+            "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-heap-buffer-overflow-via-fts5-fts5mergeprefixlists"
+          ],
+          "PublishedDate": "2026-12-17T15:25:50.68Z",
+          "LastModifiedDate": "2026-12-17T17:20:38.293Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgID": "ssl_client@1.37.0-r32",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2222550b390640e2"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:a76e062ef736021b13186a26f93df1daf8fe95cd89b68cbca53bfde3a47fab31",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "Description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124747",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569520",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124747",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124747"
+          ],
+          "PublishedDate": "2026-11-10T13:18:22.343Z",
+          "LastModifiedDate": "2026-11-14T03:17:23.86Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgID": "ssl_client@1.37.0-r32",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2222550b390640e2"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r33",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38754",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:356738aabc4600b08af01a74f2dad4b46166853f496a9dabb824deaad3cb627b",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in ifsbreakup() function",
+          "Description": "A heap overflow in the ifsbreakup() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-125",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38754",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092353.html",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092360.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38754",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38754"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.233Z",
+          "LastModifiedDate": "2026-07-22T15:16:54.52Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgID": "ssl_client@1.37.0-r32",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2222550b390640e2"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r34",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:f6029c420e2c4f4aee1d79eb6a25ac2851283032f23561b7aa72498c973e0afc",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "Description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://busybox.com",
+            "https://access.redhat.com/security/cve/CVE-2026-38753",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38753",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38753"
+          ],
+          "PublishedDate": "2026-07-15T21:16:36.677Z",
+          "LastModifiedDate": "2026-07-20T16:16:58.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgID": "ssl_client@1.37.0-r32",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2222550b390640e2"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:f3e504ffebafb4ba7c2fc74068cb9df282456ff6ffa252d58f2b9b9fde5ccfe0",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "Description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38755",
+            "https://busybox.com",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38755",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38755"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.34Z",
+          "LastModifiedDate": "2026-07-20T16:16:59.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgID": "ssl_client@1.37.0-r32",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "2222550b390640e2"
+          },
+          "InstalledVersion": "1.37.0-r32",
+          "FixedVersion": "1.37.0-r35",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:12f83e7808fc5a9a52d0eb6293d3ce5ce74f6f6ffec2cbd9609a45b74ce8d808",
+            "DiffID": "sha256:7c641d3c8a2afe918d07b893a110b9db0c814fab3a4ffd7a5b83d2738121200c"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:0ef2550f0ac41b085d24a394be881e65e7e2296d840a2654385f38579aa3ef8f",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "Description": "BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-284"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 5.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-60876",
+            "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+            "https://gist.github.com/subyumatest/41554af6a72aedaacaec026adc311092",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091817.html",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091818.html",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250823/ccdc96ef/attachment-0001.htm",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250828/e7f90492/attachment.htm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+            "https://www.cve.org/CVERecord?id=CVE-2025-60876"
+          ],
+          "PublishedDate": "2025-11-10T20:15:48.683Z",
+          "LastModifiedDate": "2026-06-17T09:50:10.33Z"
+        }
+      ]
+    },
+    {
+      "Target": "usr/local/bin/go2rtc",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "github.com/AlexxIT/go2rtc",
+          "Name": "github.com/AlexxIT/go2rtc",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/alexxit/go2rtc",
+            "UID": "aa39f739302bd75d"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/eclipse/paho.mqtt.golang@v1.5.2",
+            "github.com/expr-lang/expr@v1.18.1",
+            "github.com/google/uuid@v1.6.0",
+            "github.com/gorilla/websocket@v1.5.4-0.20240701034025-d67f41855da4",
+            "github.com/mattn/go-colorable@v0.1.14",
+            "github.com/mattn/go-isatty@v0.0.20",
+            "github.com/miekg/dns@v1.1.70",
+            "github.com/pion/datachannel@v1.6.4",
+            "github.com/pion/dtls/v3@v3.1.16",
+            "github.com/pion/ice/v4@v4.4.9",
+            "github.com/pion/interceptor@v0.1.51",
+            "github.com/pion/logging@v0.2.4",
+            "github.com/pion/mdns/v2@v2.2.2",
+            "github.com/pion/randutil@v0.1.0",
+            "github.com/pion/rtcp@v1.2.20",
+            "github.com/pion/rtp@v1.10.6",
+            "github.com/pion/sctp@v1.12.1",
+            "github.com/pion/sdp/v3@v3.0.20",
+            "github.com/pion/srtp/v3@v3.1.3",
+            "github.com/pion/stun/v3@v3.1.7",
+            "github.com/pion/stun/v4@v4.0.1",
+            "github.com/pion/transport/v4@v4.1.0",
+            "github.com/pion/transport/v5@v5.1.5",
+            "github.com/pion/turn/v5@v5.1.3",
+            "github.com/pion/webrtc/v4@v4.2.29",
+            "github.com/rs/zerolog@v1.34.0",
+            "github.com/sigurn/crc16@v0.0.0-20240131213347-83fcde1e29d1",
+            "github.com/sigurn/crc8@v0.0.0-20220107193325-2243fe600f9f",
+            "github.com/tadglines/go-pkgs@v0.0.0-20210623144937-b983b20f54f9",
+            "github.com/wlynxg/anet@v0.0.5",
+            "golang.org/x/crypto@v0.60.0",
+            "golang.org/x/net@v0.64.0",
+            "golang.org/x/sync@v0.22.0",
+            "golang.org/x/sys@v0.50.0",
+            "golang.org/x/time@v0.14.0",
+            "gopkg.in/yaml.v3@v3.0.1",
+            "stdlib@v1.27.5"
+          ],
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.5",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.5",
+            "UID": "b4bd2af0ca38afad"
+          },
+          "Version": "v1.27.5",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/eclipse/paho.mqtt.golang@v1.5.2",
+          "Name": "github.com/eclipse/paho.mqtt.golang",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/eclipse/paho.mqtt.golang@v1.5.2",
+            "UID": "f85a856c6e9edc97"
+          },
+          "Version": "v1.5.2",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:e29717b11de747d809b870a9042f1417aad37a1a48a07ad8466fa118e0aaed93",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/expr-lang/expr@v1.18.1",
+          "Name": "github.com/expr-lang/expr",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/expr-lang/expr@v1.18.1",
+            "UID": "8917d2d901024cf9"
+          },
+          "Version": "v1.18.1",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:9aee88d9e4e4c1480c3fe4382a04bd2297350abba452946b1bd3ec4183eff63b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/google/uuid@v1.6.0",
+          "Name": "github.com/google/uuid",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/uuid@v1.6.0",
+            "UID": "c96d8468db02d673"
+          },
+          "Version": "v1.6.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:348bda24330eb231c0f27d630212d2833ac0cf2d4782bfa136b6f9edefbde05d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/gorilla/websocket@v1.5.4-0.20240701034025-d67f41855da4",
+          "Name": "github.com/gorilla/websocket",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20240701034025-d67f41855da4",
+            "UID": "cf7c3d8f2d3f102e"
+          },
+          "Version": "v1.5.4-0.20240701034025-d67f41855da4",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:3d82b39621202138cb26826a6d5f744b4611686f0b340b08087e9fa7a300a42d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-colorable@v0.1.14",
+          "Name": "github.com/mattn/go-colorable",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-colorable@v0.1.14",
+            "UID": "735266459115078b"
+          },
+          "Version": "v0.1.14",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:f40f4b1d2a85ffb7725555fa83453d7309bda46de43fd812cdcb883c73ec6881",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-isatty@v0.0.20",
+          "Name": "github.com/mattn/go-isatty",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+            "UID": "8f98c20d66310f88"
+          },
+          "Version": "v0.0.20",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:c5f0f4883b842a70e4974deae258a607ebc7f86c4b12d2ff8dbe315494965846",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/miekg/dns@v1.1.70",
+          "Name": "github.com/miekg/dns",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/miekg/dns@v1.1.70",
+            "UID": "5bcf22eb06fdfc15"
+          },
+          "Version": "v1.1.70",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:0d9e2ed80577e55271743f45a3d7c85a6d75f41b102f9719535710f6cd0b92a0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/datachannel@v1.6.4",
+          "Name": "github.com/pion/datachannel",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/datachannel@v1.6.4",
+            "UID": "16c37172ed8c71df"
+          },
+          "Version": "v1.6.4",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:c85ca7aa7150d99f91d35fa4266714e9200c7a646cb7def666328956d6fcff86",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/dtls/v3@v3.1.16",
+          "Name": "github.com/pion/dtls/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/dtls/v3@v3.1.16",
+            "UID": "574fc7bbadbc0c17"
+          },
+          "Version": "v3.1.16",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:c59819b0d3b6e27337c0d187be6282b7fe89ea7c32e8a3918c56346254060dd0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/ice/v4@v4.4.9",
+          "Name": "github.com/pion/ice/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/ice/v4@v4.4.9",
+            "UID": "2d3128d92fe3e17f"
+          },
+          "Version": "v4.4.9",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:9591f5beafa67577f1b9985c6daacaea470b9016e28e020b14dfbf09d0e2dd6b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/interceptor@v0.1.51",
+          "Name": "github.com/pion/interceptor",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/interceptor@v0.1.51",
+            "UID": "d4e175ca4942b00"
+          },
+          "Version": "v0.1.51",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:3d4d3dcba46086359747801827e0153720d7ec49a0219b8314c18397ab262900",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/logging@v0.2.4",
+          "Name": "github.com/pion/logging",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/logging@v0.2.4",
+            "UID": "e0146212a3e037fc"
+          },
+          "Version": "v0.2.4",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:b537b0fbb72643e31cd694c12ca1f6a6e2ac3af866df67513ae98e67ae79cc1f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/mdns/v2@v2.2.2",
+          "Name": "github.com/pion/mdns/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/mdns/v2@v2.2.2",
+            "UID": "a5c36082e05073b0"
+          },
+          "Version": "v2.2.2",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:aaaf4a8f73e78c5d267d2c1df0872ed025f2e5aa187502a735422c18f794a609",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/randutil@v0.1.0",
+          "Name": "github.com/pion/randutil",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/randutil@v0.1.0",
+            "UID": "cc37ad553e5d1873"
+          },
+          "Version": "v0.1.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:0851b551d1129de39182512c9e29a15237f7dd1c23b9bc23eb17e239705ade60",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/rtcp@v1.2.20",
+          "Name": "github.com/pion/rtcp",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/rtcp@v1.2.20",
+            "UID": "47c303de89580e05"
+          },
+          "Version": "v1.2.20",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:6714296f5677b2df56e51b6ce0f8c6a02df29c3854b50f41fe2b4a261a3c8762",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/rtp@v1.10.6",
+          "Name": "github.com/pion/rtp",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/rtp@v1.10.6",
+            "UID": "60f7ba59430db9df"
+          },
+          "Version": "v1.10.6",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:d6ab37e7a6e69e249cf3d813175285748d247a3eea4dd2144a71ce5eedcfd846",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/sctp@v1.12.1",
+          "Name": "github.com/pion/sctp",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/sctp@v1.12.1",
+            "UID": "781063b96e045ccd"
+          },
+          "Version": "v1.12.1",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:0bd6afda2a8234651e3b9800ae8e2535d927671750a23232575bff11d238833c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/sdp/v3@v3.0.20",
+          "Name": "github.com/pion/sdp/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/sdp/v3@v3.0.20",
+            "UID": "3264948497922904"
+          },
+          "Version": "v3.0.20",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:4d2e83562a9c9a9fb8f5fd3e9a3c3d6a76ebf71637bc9b6c65ec3102f94c0914",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/srtp/v3@v3.1.3",
+          "Name": "github.com/pion/srtp/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/srtp/v3@v3.1.3",
+            "UID": "dd56028eba7f04f9"
+          },
+          "Version": "v3.1.3",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:3b7b1f6df59fabf3b211a5d16d7d3667448d4118a34bd9c375cfc311bf23c655",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/stun/v3@v3.1.7",
+          "Name": "github.com/pion/stun/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/stun/v3@v3.1.7",
+            "UID": "da352cb59e82e813"
+          },
+          "Version": "v3.1.7",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:b915cc4e518b7fcf56808b4637267a691e633135f43416f26d7003a500b39fe1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/stun/v4@v4.0.1",
+          "Name": "github.com/pion/stun/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/stun/v4@v4.0.1",
+            "UID": "e879c6f4af0aac4b"
+          },
+          "Version": "v4.0.1",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:4b68202b886c50924aa197e92fdd2e22a2114e3eb127434e20491781ca5089fd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/transport/v4@v4.1.0",
+          "Name": "github.com/pion/transport/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/transport/v4@v4.1.0",
+            "UID": "e8ef51d530bd6070"
+          },
+          "Version": "v4.1.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:f12fa7176ade336709baa0ba83bf0e572d8106099b767b3e69cc778c0f7b06f4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/transport/v5@v5.1.5",
+          "Name": "github.com/pion/transport/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/transport/v5@v5.1.5",
+            "UID": "428751e255262093"
+          },
+          "Version": "v5.1.5",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:ef77dadf9d98f5dabce6409df6bcf2055ef077faa1022048b93b70cd63b7592d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/turn/v5@v5.1.3",
+          "Name": "github.com/pion/turn/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/turn/v5@v5.1.3",
+            "UID": "c174495af5c477f1"
+          },
+          "Version": "v5.1.3",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:77106af8cea8e430b1223b6205036fb4790ab214bec6525b5f081cd4c2b3047f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pion/webrtc/v4@v4.2.29",
+          "Name": "github.com/pion/webrtc/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pion/webrtc/v4@v4.2.29",
+            "UID": "bdfc4ef2c189eb77"
+          },
+          "Version": "v4.2.29",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:b8bd45ee969e77eb5e3a590129a3b618edc7ef4a5a4dadb615e24bcb988e1bbe",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/rs/zerolog@v1.34.0",
+          "Name": "github.com/rs/zerolog",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/rs/zerolog@v1.34.0",
+            "UID": "92903c509ca51f3c"
+          },
+          "Version": "v1.34.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:938de74cb23071355002771f0b0e0a676558eae918a196813cd384f2dc6539e6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sigurn/crc16@v0.0.0-20240131213347-83fcde1e29d1",
+          "Name": "github.com/sigurn/crc16",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sigurn/crc16@v0.0.0-20240131213347-83fcde1e29d1",
+            "UID": "1caf42a271919ef1"
+          },
+          "Version": "v0.0.0-20240131213347-83fcde1e29d1",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:3552be3aa9dabe9c8599488a7d4307ae9bdb0a2d95168593adca48eda0da2762",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sigurn/crc8@v0.0.0-20220107193325-2243fe600f9f",
+          "Name": "github.com/sigurn/crc8",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sigurn/crc8@v0.0.0-20220107193325-2243fe600f9f",
+            "UID": "5e806effc0d4347d"
+          },
+          "Version": "v0.0.0-20220107193325-2243fe600f9f",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:d51f4a74a8c235277b17c8864f1229a080fda6b9581fc9ee3582add17bf07870",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tadglines/go-pkgs@v0.0.0-20210623144937-b983b20f54f9",
+          "Name": "github.com/tadglines/go-pkgs",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tadglines/go-pkgs@v0.0.0-20210623144937-b983b20f54f9",
+            "UID": "ca49f4b29612c50c"
+          },
+          "Version": "v0.0.0-20210623144937-b983b20f54f9",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:69e37e821395d1bd950a628a3b782a9c343c98b6e9001660451d85558c78a2e2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/wlynxg/anet@v0.0.5",
+          "Name": "github.com/wlynxg/anet",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/wlynxg/anet@v0.0.5",
+            "UID": "f80e65843aca62b0"
+          },
+          "Version": "v0.0.5",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:2775491a2d60be8d09c19fcfd7f61cffca7add2a16f7c0797479180e6a60bef5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.60.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.60.0",
+            "UID": "15528929a39679b2"
+          },
+          "Version": "v0.60.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:65930a7384c94c1ef75d4e87ddc7c0948e5b3964e79f8ec3530028a79d95bff2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/net@v0.64.0",
+          "Name": "golang.org/x/net",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/net@v0.64.0",
+            "UID": "b60ca9b6558f55f8"
+          },
+          "Version": "v0.64.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:e7789fae1133a7e38d2b7d2c9010a98ecd2e719ca7fde22959486a4108eb14d3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sync@v0.22.0",
+          "Name": "golang.org/x/sync",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sync@v0.22.0",
+            "UID": "f48659877e75da08"
+          },
+          "Version": "v0.22.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:4998e96de2e6ac2938c614526453595b980551e09e1608de92f23ffa07d271e9",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sys@v0.50.0",
+          "Name": "golang.org/x/sys",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sys@v0.50.0",
+            "UID": "8589b22d17421c00"
+          },
+          "Version": "v0.50.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:7642991054c429a2ebd6c8e1b345a22aaa22f098f99c76d2dcd8e6c75528309b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/time@v0.14.0",
+          "Name": "golang.org/x/time",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/time@v0.14.0",
+            "UID": "f25719828747d9aa"
+          },
+          "Version": "v0.14.0",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:311c7851a2eb0e8b5429474222accf0b8f2dd58f6100d14a211a4dc7e4def0f2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "gopkg.in/yaml.v3@v3.0.1",
+          "Name": "gopkg.in/yaml.v3",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+            "UID": "e6cb5846b4cce780"
+          },
+          "Version": "v3.0.1",
+          "Layer": {
+            "Digest": "sha256:402e5fcddcc7a408f7614ff2eb25fc8a9838cc59edfcf7faa45ca6d396965cfc",
+            "DiffID": "sha256:2a0fb6cab9ad9e7eccaefa478d20cd1101f95badf66f72bf2ddf87389a8cc3ef"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    },
+    {
+      "Target": "usr/local/bin/plainnvr-tapoctl",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "plainnvr.local/tapoctl",
+          "Name": "plainnvr.local/tapoctl",
+          "Identifier": {
+            "PURL": "pkg:golang/plainnvr.local/tapoctl",
+            "UID": "2bdc129dcf605258"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "stdlib@v1.27.5"
+          ],
+          "Layer": {
+            "Digest": "sha256:95972827db0a84d748742f5b4386ddac0fd05cdc26ac8f32719a4c8fe6c65081",
+            "DiffID": "sha256:6d41bf6d910b8dba549c056eb0b95a7ad2496488d52dd1ef251a7abd837daf3b"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.5",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.5",
+            "UID": "75cc7651d9a6d810"
+          },
+          "Version": "v1.27.5",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:95972827db0a84d748742f5b4386ddac0fd05cdc26ac8f32719a4c8fe6c65081",
+            "DiffID": "sha256:6d41bf6d910b8dba549c056eb0b95a7ad2496488d52dd1ef251a7abd837daf3b"
+          },
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    }
+  ]
+}

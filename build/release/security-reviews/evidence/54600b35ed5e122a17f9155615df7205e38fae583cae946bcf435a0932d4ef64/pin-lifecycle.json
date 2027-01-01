@@ -1,0 +1,12 @@
+{
+  "scope": "Temporary SQLite DB and source-matched Python application; camera and recorder I/O disabled. Synthetic values only.",
+  "checks": [
+    "empty initial pin",
+    "manual enrollment normalized",
+    "unrelated edit retains pin",
+    "invalid replacement rejected and existing pin retained",
+    "replacement allowed with new pin alone",
+    "stored value read back",
+    "clear causes control failure before helper"
+  ]
+}

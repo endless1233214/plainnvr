@@ -1,0 +1,14 @@
+{
+  "scope": "Hosted AMD64 receipt and OCI layout preflight only",
+  "verified_with_protected_source": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+  "verifier_sha256": "063487ecc0aeaf65834661c7412ca6ba72fbe7ba530a963fdd5f30ab0ae4f83f",
+  "run_id": "53144863195",
+  "attempt": 1,
+  "artifact_id": "18404525757",
+  "metadata_digest": "sha256:3d86b5db8662f53386148f5842783686fed0a45c564321ea24830e90734ade0c",
+  "original_zip_digest": "sha256:4ba9e1f6dbf53a3145cd789350ae4f1f11a7b5133ce183545c5dbf71bee8779a",
+  "manifest": "sha256:3a1ddcdd698f208b3ca12d6c321b0c18ba3e923ee88c79eedfe3e41c219ba0fa",
+  "source": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c",
+  "hosted_verify_run": "passed",
+  "prepare_layout": "passed"
+}

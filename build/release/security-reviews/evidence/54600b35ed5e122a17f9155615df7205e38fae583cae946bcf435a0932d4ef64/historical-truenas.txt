@@ -1,0 +1,24 @@
+2026-12-17T02:42:35Z
+TrueNAS-25.10.8
+[('pnvr-qa', 'RUNNING', '1.0.22')]
+127.0.0.1:5000/pnvr/plainnvr:0.1.11-amd64@sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad sha256:4f2a7fdd6b4eb1cc1b1f85170573f8298b29d2d7dc06ad015003fa0121081cb0 true
+3b84c1e6edba62b488747d07c7656e2fbba3edb0b22091e8986dfcf5924befc8  /usr/local/bin/ffmpeg
+2b883a22e10d29e69f30ceaa927ef2d65f07012c40f41dab459659ded07800d1  /usr/local/bin/ffprobe
+6e3f723021a5d41f4ffb5e70fe7b91f624522ba69e26aefe690c47a9544f2b4b  /usr/local/bin/go2rtc
+c489c9b83ef85ee1936dd923d0c5a5ce210d5147feb004c9bf9977e76dba6e41  /usr/local/bin/plainnvr-tapoctl
+sqlite-libs-3.54.1-r1
+pnvrqa/recordings@ix-app-upgrade-pnvr-qa-1.0.18
+pnvrqa/recordings@pre-0111-upgrade
+Original recording SHA-256 cbc1e7253b9551d227bf73e324b9550ff5f776cab1fada593e5c995eaafc1c55
+Original recording size 753636
+candidate-recheck TrueNAS container image 127.0.0.1:5000/pnvr/plainnvr:0.1.11-amd64@sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad, runtime 568:568, ICE bindings TCP and UDP 30454
+candidate-recheck administrator login, fixture settings and SQLite integrity passed
+Authenticated playback and seek verified SHA-256 cbc1e7253b9551d227bf73e324b9550ff5f776cab1fada593e5c995eaafc1c55
+ice ERROR: 2026/12/16 18:42:06 Failed to enable mDNS over IPv4: (listen udp4 224.0.0.0:5353: bind: address already in use)
+WebRTC accepted 20 normal RTP packets of video/H264
+WebRTC accepted 20 normal RTP packets of audio/opus
+ice ERROR: 2026/12/16 18:42:08 Failed to enable mDNS over IPv4: (listen udp4 224.0.0.0:5353: bind: address already in use)
+WebRTC accepted 20 normal RTP packets of video/H264
+WebRTC accepted 20 normal RTP packets of audio/opus
+Authenticated playback and seek verified SHA-256 91de41072a062ce9564528dc06696dceb5580864d622aad1a28cf3a4e99222fa
+Post-upgrade camera reconnect, new recordings and one-day retention configuration passed.

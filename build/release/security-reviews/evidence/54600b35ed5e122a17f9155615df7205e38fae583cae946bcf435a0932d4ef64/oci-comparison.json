@@ -1,0 +1,1825 @@
+{
+  "arch": "amd64",
+  "frozen": {
+    "archive": "sha256:2ce976eee6c10c0c4ecce0270ed2a8ecb48e9c83744c109b57093ffd2d711e22",
+    "manifest": "sha256:a3fc8e98b67c191fda5a5bf27e981ee1eec1c7897ed69481debaf0bb81cefb4b",
+    "config": "sha256:88ad76d9bef52c79c9ab4122195dd5c4dc735052b06b12bb3b49204580de2f82",
+    "runtime": {
+      "User": "568:568",
+      "ExposedPorts": {
+        "8554/tcp": {},
+        "8555/tcp": {},
+        "8555/udp": {},
+        "8787/tcp": {}
+      },
+      "Env": [
+        "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHON_VERSION=3.14.11",
+        "PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+        "NVR_HOST=0.0.0.0",
+        "NVR_PORT=8787",
+        "NVR_DATA_DIR=/data",
+        "NVR_RECORDINGS_DIR=/recordings",
+        "NVR_STATIC_DIR=/app/static"
+      ],
+      "Cmd": [
+        "python",
+        "/app/app/server.py"
+      ],
+      "WorkingDir": "/app",
+      "Labels": {
+        "org.opencontainers.image.revision": "005d0500aa2e8b76904510262b2a754ae7edb1ce",
+        "org.opencontainers.image.version": "0.1.12"
+      },
+      "ArgsEscaped": true
+    },
+    "source": "005d0500aa2e8b76904510262b2a754ae7edb1ce",
+    "layers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:37948115f77b0a4027bb91a0035885b841d6d82cdedebee2d7f04e4d8deed1aa",
+        "size": 3978971
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:63ada4bc16f5623d438a0856bf8b98e0cf088f9bdccc541b6485561aff413600",
+        "size": 420549
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:5f076ff5995a6770cc1655d403f07f499e4128635f2b5a460f48271ac961ed18",
+        "size": 17005476
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6412d4a060ff5e67282efb751b7a94a6ac743546dec1d4b756559e8e4b3fa0b4",
+        "size": 268
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:daf7a1aad6378cf4988766c385208387485c5f7ccd16745e43e30d0b4a3157e6",
+        "size": 125485
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:35f636d2c0f2a6dc52ff8ed7a7194ca7c1c3329f302ff7b8b1c6da88ab7933c8",
+        "size": 19315
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:069bb991606925b81063b7e4c9f051edb404dd96c96f3ad0150b3575bd34023f",
+        "size": 3367631
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:decb7297206543a0f9aae25d2c1e5f78976476ea1be0dac2f0722fa336859ee8",
+        "size": 16873552
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:5cceb31a54ebd95df93bd3995c0ef2898105d09699c2bc982a5d43deaf38278f",
+        "size": 546
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6514bc57d64235d0409e4e35db78f464bf588dbc4f5d1086eba490a5c52a2bd5",
+        "size": 5862268
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:ebb397de4ccfbe9f9c0c0bddc2d46714c03e9cac16f5fe225443789ed378f114",
+        "size": 9647124
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:3c5ffcc0d53c19edd73d7cbe4f8b5d5369b2c1c9f4da04b464275e287b537c0b",
+        "size": 2897
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:26d97e36ac403b600fb406574b6b92ebc78b99a4347898b9d23324f47a0297e6",
+        "size": 12618
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2217a66c356b106f23afd633f5dbe053dbe03a2108d34ab6b6107e03fb5449d9",
+        "size": 3054
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:d167b39d4fa4354f011d60560987a01db7bf9d1fba496106b8f1f8de4a5b1c7a",
+        "size": 1272
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:67de509ad7b22408d72a12536faf42e45578054de91677ab2a22d46aaed832ed",
+        "size": 10542
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:67142c17721f462244629ae5ddf466e90f42c41cf2e6767917fc6511c9b70358",
+        "size": 1047
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:1600bfa4e2694e53641b0f079a03efecab08e2d383959d0b7f22b4321bb82ed4",
+        "size": 99
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:9b0fe6f9ce83b064448f56ab6b83aec670ebaf7203dee50b1f2d3b8479641335",
+        "size": 60968
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e2f9f4fd14d5f177097080d5f0247bf1c7b13f5237d86f7c4abbb8e42e7e3254",
+        "size": 891475
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:98fbe15c35ebb17a08c9e2c75e0377f7ba0747d66952bd798be34b8fd5866809",
+        "size": 951252
+      }
+    ],
+    "diff_ids": [
+      "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+      "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46",
+      "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa",
+      "sha256:cf07589cb7e327bee6026a9874f5ddc23622ee93c09b31cd538556ade866c02a",
+      "sha256:22d26bce7ba8f4ba2167f61c19db0bc2d1352ac6e8b334c2a56104e9cd8440c0",
+      "sha256:31500b56741687bc04229a817f7f391469bfafb5344f8a43ce88137052373923",
+      "sha256:7209af10ef6a96cb294ec65f8a273dc3391907c485052a127acc9e8af8b5beb4",
+      "sha256:28d721fd44e46587690027d6182010d997506e9907e35606e82ab468a80eaff4",
+      "sha256:38687585456c6a1eaeecf70da8ac3318452ee77b93ce0caf351ad719f3b3dd2c",
+      "sha256:f5f2f97027d462ab17529b6c830f4325a0a13115453463408daa6f51f6ce9fbd",
+      "sha256:eced390ea57eb6eb2c89defc26354bcfeb5bac6d69c61ac988b9023014a9903a",
+      "sha256:de45ab7bf497a5ebab5207fab03baaa37cd189ed3efc3195b84a6fa3682f4b79",
+      "sha256:01edaad191dcd2b8336c605c47cf5ebf294b0fe3988dbfaedd4e36979ef072d6",
+      "sha256:6584cd4b47586ecd42d2164412f25a7db68690656db18f233edc61e8df91540b",
+      "sha256:828791d6c8694376b1038682bbb97943e0c933c3ab106bba40f86b0315f9bcc1",
+      "sha256:19b013d2f0d615318d1c0ab0c6dcf98ac3c745e14a05e63e83b8caee9697af09",
+      "sha256:4385bd41849386def7ec168446f7e2d67c8334296c8835b63f669992a7c70bae",
+      "sha256:3d4ad5da5b44f89296af432ad597da35564ec6f571e4350c951744501220bc09",
+      "sha256:7eb320251e03694d44d75c113e4099f7e61ee88f9008f02f5ffe22709aee260a",
+      "sha256:e1208f1e2d05d007956e6b584c3088bcef8d1ccfd76da3ae0ccd8857c50ef358",
+      "sha256:1fceb4b828de7d497a96ce53b24b4f59c6e79794859ca3fba313b1edd7912d87"
+    ],
+    "packages": {
+      "alpine-baselayout": "3.7.2-r1",
+      "alpine-baselayout-data": "3.7.2-r1",
+      "alpine-keys": "2.6-r0",
+      "alpine-release": "3.24.4-r0",
+      "apk-tools": "3.0.9-r0",
+      "busybox": "1.37.0-r35",
+      "busybox-binsh": "1.37.0-r35",
+      "ca-certificates-bundle": "20261020-r0",
+      "libapk": "3.0.9-r0",
+      "libcrypto3": "3.5.10-r0",
+      "libssl3": "3.5.10-r0",
+      "musl": "1.2.6-r3",
+      "musl-utils": "1.2.6-r3",
+      "scanelf": "1.3.9-r1",
+      "ssl_client": "1.37.0-r35",
+      "zlib": "1.4-r0",
+      "ca-certificates": "20261020-r0",
+      "tzdata": "2026f-r0",
+      ".python-rundeps": "20261208.221353",
+      "gdbm": "1.26-r0",
+      "libbz2": "1.0.8-r6",
+      "libffi": "3.8.2-r0",
+      "libncursesw": "6.6_p20260516-r0",
+      "libpanelw": "6.6_p20260516-r0",
+      "libuuid": "2.42.3-r1",
+      "ncurses-terminfo-base": "6.6_p20260516-r0",
+      "readline": "8.3.3-r1",
+      "sqlite-libs": "3.54.1-r2",
+      "xz-libs": "5.8.5-r0",
+      "zstd-libs": "1.6.0-r1"
+    }
+  },
+  "hosted": {
+    "archive": "sha256:9445f1c16a7421c7d3295e05acca375699043b326f306abc6ab2b9b0fe41fe43",
+    "manifest": "sha256:3a1ddcdd698f208b3ca12d6c321b0c18ba3e923ee88c79eedfe3e41c219ba0fa",
+    "config": "sha256:e23a416d98ae0170d2e4814521132408af457200ad294770049229dba38e875c",
+    "runtime": {
+      "User": "568:568",
+      "ExposedPorts": {
+        "8554/tcp": {},
+        "8555/tcp": {},
+        "8555/udp": {},
+        "8787/tcp": {}
+      },
+      "Env": [
+        "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHON_VERSION=3.14.11",
+        "PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+        "NVR_HOST=0.0.0.0",
+        "NVR_PORT=8787",
+        "NVR_DATA_DIR=/data",
+        "NVR_RECORDINGS_DIR=/recordings",
+        "NVR_STATIC_DIR=/app/static"
+      ],
+      "Cmd": [
+        "python",
+        "/app/app/server.py"
+      ],
+      "WorkingDir": "/app",
+      "Labels": {
+        "org.opencontainers.image.revision": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c"
+      },
+      "ArgsEscaped": true
+    },
+    "source": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c",
+    "layers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:94426b15e2a9d72f2199ac8185422a49b161efb9323dd0d9feaca9734e32934c",
+        "size": 3978904
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6e44a44d68555db850b2acdbcedd8757a19cbd594b4fd8858b61ec9a2793b883",
+        "size": 420548
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:ac28a218b3daa424e4e7ef9f1407a96f8c563944f1efb8e13ab206faa8d53d91",
+        "size": 17005280
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6412d4a060ff5e67282efb751b7a94a6ac743546dec1d4b756559e8e4b3fa0b4",
+        "size": 268
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:da8f09c698a867be1daee7883e770834d3b46ec6c40f4aeb0a4bcf633bfe38d4",
+        "size": 125486
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2d200c6fc671f3680951342bbae8286253da0f52dcb39ebc813ce6146f6e6007",
+        "size": 19318
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c43ea82e9e46dc846c0c4b294e0938f1961ac025eb4b8fc7611e66acb6a5660f",
+        "size": 3367444
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6a12eceea4d7dc3c4de8a0078c6d33d8bba18558f4a90a57397ea390e3810dd4",
+        "size": 16873251
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:db708b194212cf75988ab2b2539bcf2aa7e2e497c5be2da57c3fab79c360673a",
+        "size": 543
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:40726201f3f09527def44f06adeece3841d92949ee518cd6e9503169f246f8a8",
+        "size": 5862180
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:b0ed57d4cf4aaab94edffeb27099eefcc70cc780c53bdef5484ac774ba306729",
+        "size": 9646970
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:1ab38dd1162341c42f8e214ab8ee861388654403347535e120d23dd31a1fef94",
+        "size": 2894
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4b29b353414b558ab5e9daf70cfc9ff67fd845cb0b2ca57f8e12b9490a66fd7d",
+        "size": 12601
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:d2ccd6f4c321236d05158d44e74b3c81deedd0bef450ab499b6924b2f0e5b61d",
+        "size": 3045
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:584d6fdb5cc84ecb7f313a742de2a5f71133748e7b4f7abcf50e54868f17b7bb",
+        "size": 1268
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:50d68084ade2e56aa8a591d7d16faf076df5ad0f39ec09f3c6e9c10f61a6528d",
+        "size": 10537
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7f33c1520f7b228150ed10e6dd2824c67f2ccda009e44b34114be314c3a85f33",
+        "size": 1044
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:be78a9da69e12f86c2ca5430cfc0aadf82958297842f5dd9095c83aa5f068123",
+        "size": 99
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:198312572daee764a6866da9bac708443074bc681e522df34743c3702c38208c",
+        "size": 210699
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:85f53f536f9f585d77c9fe0b9ed2c7a25e3e2cb6112dc7cb3981f644f19e3d21",
+        "size": 891468
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:84db793fa30f4c220b004f4638795f322edfbb8a9b56faa4875e1330cc17dae1",
+        "size": 124
+      }
+    ],
+    "diff_ids": [
+      "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+      "sha256:05bd67407e71753270e5a7a0d4cfbf43669c9433f8fc8fdf03f7e13949201f46",
+      "sha256:628c5a625cb7accf11577ac826bd9d77c4d659f17046eb266ebd0a2ac27046fa",
+      "sha256:cf07589cb7e327bee6026a9874f5ddc23622ee93c09b31cd538556ade866c02a",
+      "sha256:3a0878378493537513ef0f5379ec2f5e957646ae7cb52bd761f8dd055277a899",
+      "sha256:2d1743be23640b89b6f685b50f88c36effd42bdf6919d25983f0c4a5e738cfef",
+      "sha256:5cd37e49844e45c50d55aa48e78db93603c3d5b77148d92c5bd2f9ce467bb7e7",
+      "sha256:9ee09f04f1838db904322013214f15cdd0b719c98bc65a871e69a1c31400b69a",
+      "sha256:06c4299a5e6db72a8fe70233c4a95027424a671562068c938ce413ff30342586",
+      "sha256:e35440a763b37044d951ed09c992affcc1747c719d11e1d3e87e7b885614f03f",
+      "sha256:a6570b45e599f5ccc659ea6f74aa2561d49eca709e98082faf9bbad00424a75a",
+      "sha256:98aca7558eb34ba98afdebc035fc105bc2eb7710919f0a58fcf2b6c9d59bc847",
+      "sha256:a6f1433ceab9b849ad3fd45418ffec78fbe89aa869128e7663f2759232ce06fc",
+      "sha256:9994626e1765f5833ddaa652cb981e776b3b44e7e289849feb1bf4c21c40cce2",
+      "sha256:f67668468c0abbb9f00305ceb4ca39e78ecaec002d6e73040dabc7cc11ec2c4e",
+      "sha256:3c70a56a47429cca51e4d45da46e252e419c511389046117f6f430ae0dd46d6c",
+      "sha256:a4f2b61fbee28e51e1c1bd43d03cd32e405bff2325e7b76ea608ff3984a8daf8",
+      "sha256:66c5f82d6a6974e2bf86921f24ebd05f6cef51f460c7c769a717a0eb8b6567bc",
+      "sha256:5b38bb7215dbef999800b8464f20c1b4d4c7def174c0b4b9b30193f101c22b58",
+      "sha256:5b149758d3bed1999e8fda6daf5fb7e608f46328540b320158067fdfde8e39dd",
+      "sha256:454f8f6f24100d5a7e9c94ee51bf8cb07f1a1bf99d6e6bee1a081fb09ebc6afd"
+    ],
+    "packages": {
+      "alpine-baselayout": "3.7.2-r1",
+      "alpine-baselayout-data": "3.7.2-r1",
+      "alpine-keys": "2.6-r0",
+      "alpine-release": "3.24.4-r0",
+      "apk-tools": "3.0.9-r0",
+      "busybox": "1.37.0-r35",
+      "busybox-binsh": "1.37.0-r35",
+      "ca-certificates-bundle": "20261020-r0",
+      "libapk": "3.0.9-r0",
+      "libcrypto3": "3.5.10-r0",
+      "libssl3": "3.5.10-r0",
+      "musl": "1.2.6-r3",
+      "musl-utils": "1.2.6-r3",
+      "scanelf": "1.3.9-r1",
+      "ssl_client": "1.37.0-r35",
+      "zlib": "1.4-r0",
+      "ca-certificates": "20261020-r0",
+      "tzdata": "2026f-r0",
+      ".python-rundeps": "20261208.221353",
+      "gdbm": "1.26-r0",
+      "libbz2": "1.0.8-r6",
+      "libffi": "3.8.2-r0",
+      "libncursesw": "6.6_p20260516-r0",
+      "libpanelw": "6.6_p20260516-r0",
+      "libuuid": "2.42.3-r1",
+      "ncurses-terminfo-base": "6.6_p20260516-r0",
+      "readline": "8.3.3-r1",
+      "sqlite-libs": "3.54.1-r2",
+      "xz-libs": "5.8.5-r0",
+      "zstd-libs": "1.6.0-r1"
+    }
+  },
+  "runtime_config_differences": {
+    "Labels": {
+      "frozen": {
+        "org.opencontainers.image.revision": "005d0500aa2e8b76904510262b2a754ae7edb1ce",
+        "org.opencontainers.image.version": "0.1.12"
+      },
+      "hosted": {
+        "org.opencontainers.image.revision": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c"
+      }
+    }
+  },
+  "package_version_differences": {},
+  "rootfs_differences_excluding_timestamps": {
+    "app/app/__pycache__": {
+      "frozen": null,
+      "hosted": [
+        "5",
+        493,
+        0,
+        0,
+        "",
+        {}
+      ]
+    },
+    "app/app/__pycache__/appliance_api.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:75043ed4429772fd17614289fa8a7bd494adbd0df5fc3b0f79359e5e1d5265c2"
+      ]
+    },
+    "app/app/__pycache__/auth.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c95c12bbddc9c691849763d452d9efabcf4d60e3b69dd9ca4f38ed5848c2c9e0"
+      ]
+    },
+    "app/app/__pycache__/camera_xml.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:8e2311e30f609be8c9a84dab55c2c849fa268da53a7f074f857e1f1aca31206f"
+      ]
+    },
+    "app/app/__pycache__/cameras.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c2817404d01855a0bfb0907619322514718310a05c6a647f9f50725269058831"
+      ]
+    },
+    "app/app/__pycache__/common.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:bb8481570419e2d4158a532391396ae8a5cefcded06051ae1b36e4dafedb2ca8"
+      ]
+    },
+    "app/app/__pycache__/diagnostics.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:bb2c916e299c74f7f74becc8cefe3426f3ae927211c46e189c7c6675c79ae9cc"
+      ]
+    },
+    "app/app/__pycache__/http_api.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:70607237c1f8557892452ed7ebbc3c4898c8d2260df59733a07b4676561bc610"
+      ]
+    },
+    "app/app/__pycache__/http_auth.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:bfacad9db7085ff4db53a28d875c4b142ce28f7f6a0216844e17eec164d21eb1"
+      ]
+    },
+    "app/app/__pycache__/http_handler.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:4dda17cf7223851d94217b1a570f1370ea32b5eec40cda9183bbd270aa3f48fd"
+      ]
+    },
+    "app/app/__pycache__/http_server.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:7b1b46182c2a1608e008c0ca65e98e8d2fc8fd20c4839630225f4c5b571af64e"
+      ]
+    },
+    "app/app/__pycache__/http_utils.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:6e8952e42e0906813bfabaf417f3f00e12b9f59d6f5b9003ed4658b503eda830"
+      ]
+    },
+    "app/app/__pycache__/media_commands.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5e646dc600959bf34498c6a3cfaecb8f501741047155327c7c8a9b66dfc323d8"
+      ]
+    },
+    "app/app/__pycache__/media_relay.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:bb0686a86304ba53da7f15ac62efb22c26f093e27d2a493cbb0671b147e8ab56"
+      ]
+    },
+    "app/app/__pycache__/night_mode.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:f64935e96151a1e5cf7da86e10033796733ae5b27f384f2b85e5fdc483596830"
+      ]
+    },
+    "app/app/__pycache__/onvif_client.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:2a7673a45b805dd576f80b18e364e44a07138c15daf9045517682f3420eabb0d"
+      ]
+    },
+    "app/app/__pycache__/persistence.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c7521e9820d474f0d29977c056b6c353fab6ec297262406c4cb78c8accda1baf"
+      ]
+    },
+    "app/app/__pycache__/ptz.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:2ac7190bccb13e9144ee2a128ceb853deb8998cbc4d88261e020d97a416a981c"
+      ]
+    },
+    "app/app/__pycache__/recording.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1d9fba7c4dfa99f3f10bb05e817acd0457fb37d08bc0a554f6cc42f441159495"
+      ]
+    },
+    "app/app/__pycache__/schedule.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:e06becf5afb1795e665553e5903123ef471b028c3e4a6938fd1ea28f756e866b"
+      ]
+    },
+    "app/app/__pycache__/server.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:4bf812ceedaf933a1fcaaf6e789e29d1f7a1b4adfab453c8b6671d1d8ae4102b"
+      ]
+    },
+    "app/app/__pycache__/tapo_control.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:407dce8925734413eae90dc2965eb778ade5645c29b3764284b668600ae03dd4"
+      ]
+    },
+    "app/app/__pycache__/victure_sidecar.cpython-314.pyc": {
+      "frozen": null,
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:db4be206200b28b238b2582f39a63869dbc2e5dc4a6abf28a01132ac1e4744d0"
+      ]
+    },
+    "app/app/appliance_api.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:6d5c4a564c8d017552c7b8aded896da2e5f423838bf88d5dd0e0ec04f250228b"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:6d5c4a564c8d017552c7b8aded896da2e5f423838bf88d5dd0e0ec04f250228b"
+      ]
+    },
+    "app/app/auth.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:770bf70cb6e1bce8cf0c4230c654f76588d2dee85f731cc90f49d3fa7519267a"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:770bf70cb6e1bce8cf0c4230c654f76588d2dee85f731cc90f49d3fa7519267a"
+      ]
+    },
+    "app/app/camera_xml.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:2603d1b895b1778e9b4d7e55446f957b1c107201406a196a4dfdef151dc598ec"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:2603d1b895b1778e9b4d7e55446f957b1c107201406a196a4dfdef151dc598ec"
+      ]
+    },
+    "app/app/cameras.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:98cad0ee9378908cf47b5112e3f56148a8a9568c88f97731268ca336a719eed9"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:98cad0ee9378908cf47b5112e3f56148a8a9568c88f97731268ca336a719eed9"
+      ]
+    },
+    "app/app/common.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:37c143798932df8440ac0c9045e83f95011084fc482d76fb5c70771e574d6275"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:37c143798932df8440ac0c9045e83f95011084fc482d76fb5c70771e574d6275"
+      ]
+    },
+    "app/app/diagnostics.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b4bfbcc0c0c5d68f662d7c346f9e61cb0c1308a038523555a7160e1852ab3f2f"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b4bfbcc0c0c5d68f662d7c346f9e61cb0c1308a038523555a7160e1852ab3f2f"
+      ]
+    },
+    "app/app/http_api.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:30e53fa1dfb5759c44d0fd7df438e69db38f19a0282a608c7952dec233be8c58"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:30e53fa1dfb5759c44d0fd7df438e69db38f19a0282a608c7952dec233be8c58"
+      ]
+    },
+    "app/app/http_auth.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:215974fcd593ebc3cd0a1bc9a186a87cd073fad5efb672ff5a84b0aca7f7dc45"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:215974fcd593ebc3cd0a1bc9a186a87cd073fad5efb672ff5a84b0aca7f7dc45"
+      ]
+    },
+    "app/app/http_handler.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:4f5ddaed49f8c975685fbe6a99f314a6d8dde072b844ddfa9abb820e8948ef9a"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:4f5ddaed49f8c975685fbe6a99f314a6d8dde072b844ddfa9abb820e8948ef9a"
+      ]
+    },
+    "app/app/http_server.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:dcc9465079a7a8a3b8a4e0132faed5015dc4e0b752da9a63b0a01f703e5d7f52"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:dcc9465079a7a8a3b8a4e0132faed5015dc4e0b752da9a63b0a01f703e5d7f52"
+      ]
+    },
+    "app/app/http_utils.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:289ac9357155231781ad2fb8cc4bea4235ee278801932b8f8300a6897cfbcc74"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:289ac9357155231781ad2fb8cc4bea4235ee278801932b8f8300a6897cfbcc74"
+      ]
+    },
+    "app/app/media_commands.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:697f0565f1c83a33196d218ecafa687c67a1a116f53c9da1d391ae97b7ff989f"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:697f0565f1c83a33196d218ecafa687c67a1a116f53c9da1d391ae97b7ff989f"
+      ]
+    },
+    "app/app/media_relay.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:e3ea0a6ced99e8d6dfd1067e27f50a07a0ee23d49d8001507afe2f7dcd0df92e"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:e3ea0a6ced99e8d6dfd1067e27f50a07a0ee23d49d8001507afe2f7dcd0df92e"
+      ]
+    },
+    "app/app/night_mode.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b68296399a2ed4ba1a84508461d4cf34ab62f37edd90cacfc77828637fc2a44b"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b68296399a2ed4ba1a84508461d4cf34ab62f37edd90cacfc77828637fc2a44b"
+      ]
+    },
+    "app/app/onvif_client.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3bc8d73ab3354b1305227e6e76094cb28594abfdf647fde6521f188ad4752eb4"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3bc8d73ab3354b1305227e6e76094cb28594abfdf647fde6521f188ad4752eb4"
+      ]
+    },
+    "app/app/persistence.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c56237a4f39352ddfb906c4340202556d79f9b9364b83916f830910647c5f2c2"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c56237a4f39352ddfb906c4340202556d79f9b9364b83916f830910647c5f2c2"
+      ]
+    },
+    "app/app/ptz.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9c84459e8c9165a2874c6c1bea15754fdd210594cc22e87d0e70cbfb58fc5f9f"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9c84459e8c9165a2874c6c1bea15754fdd210594cc22e87d0e70cbfb58fc5f9f"
+      ]
+    },
+    "app/app/recording.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5e712850dc47c61e12520f2e22e17a1f3843376193a20bebe2a45c3cf53ce4d1"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5e712850dc47c61e12520f2e22e17a1f3843376193a20bebe2a45c3cf53ce4d1"
+      ]
+    },
+    "app/app/schedule.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5a2650e7a0d2e101c8f4a2ab8a5a6b3a9122e5c6319c249f4119dcaa4b81831a"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5a2650e7a0d2e101c8f4a2ab8a5a6b3a9122e5c6319c249f4119dcaa4b81831a"
+      ]
+    },
+    "app/app/server.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:297478f9fcc3ed71a28aa24e0416354ac5278f3258c8ad1d172c26f134ad5ba2"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:297478f9fcc3ed71a28aa24e0416354ac5278f3258c8ad1d172c26f134ad5ba2"
+      ]
+    },
+    "app/app/tapo_control.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:be5237f4b7a804453c78b4c1f7dc26e065675d4fa2daab489602cf53d14b2e4c"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:be5237f4b7a804453c78b4c1f7dc26e065675d4fa2daab489602cf53d14b2e4c"
+      ]
+    },
+    "app/app/victure_sidecar.py": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:d6f6e2457f35035e0658b533cd8a08255219d8926c10dbdb69d5653828d8aba7"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:d6f6e2457f35035e0658b533cd8a08255219d8926c10dbdb69d5653828d8aba7"
+      ]
+    },
+    "app/static/app.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:43e321165866052b7881cea480743c4ee7ba99aec5cdbe74f69bf21fa90e213d"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:43e321165866052b7881cea480743c4ee7ba99aec5cdbe74f69bf21fa90e213d"
+      ]
+    },
+    "app/static/appliance-address.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:7e55eaa66f58ba05b51fc32eaa20154d83717c282550d8dfea9c3401b12773bc"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:7e55eaa66f58ba05b51fc32eaa20154d83717c282550d8dfea9c3401b12773bc"
+      ]
+    },
+    "app/static/appliance-files.html": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9a3dc91e3728ecd4559264252dea0873a5beaf64015d17383becc1830f83a61c"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9a3dc91e3728ecd4559264252dea0873a5beaf64015d17383becc1830f83a61c"
+      ]
+    },
+    "app/static/appliance-files.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:53fe974bc7e263a6b841a6f04bee64bba446bf1939be4efc9bc96b77dbe11992"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:53fe974bc7e263a6b841a6f04bee64bba446bf1939be4efc9bc96b77dbe11992"
+      ]
+    },
+    "app/static/appliance-terminal.html": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1d5769a68058ec84cd83d09a247be855936ba39baeecda44ad271294e0b5f771"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1d5769a68058ec84cd83d09a247be855936ba39baeecda44ad271294e0b5f771"
+      ]
+    },
+    "app/static/appliance-terminal.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9d019015b5a293be69fe32c8f1884c373b7dc5793d9d1cb9762e56e45b339ae1"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9d019015b5a293be69fe32c8f1884c373b7dc5793d9d1cb9762e56e45b339ae1"
+      ]
+    },
+    "app/static/appliance-updates.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1bf94cb9240592012166ae48d4ed9dbe797f3e82edc55e4d8d7f70ed9df40907"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1bf94cb9240592012166ae48d4ed9dbe797f3e82edc55e4d8d7f70ed9df40907"
+      ]
+    },
+    "app/static/appliance.css": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1d0cdbd68804bddf621a5c8168f3b77da589d2849aed39236b6e489dfe9ce849"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:1d0cdbd68804bddf621a5c8168f3b77da589d2849aed39236b6e489dfe9ce849"
+      ]
+    },
+    "app/static/appliance.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9f8fbd2a541471c54743355ae14882f00482c823502047cf009f84221d1c644a"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9f8fbd2a541471c54743355ae14882f00482c823502047cf009f84221d1c644a"
+      ]
+    },
+    "app/static/go2rtc-player.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:78d2b57f8525d70c2845aada98815be87ca20e8fd34b0efb01cde5f0b86913ac"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:78d2b57f8525d70c2845aada98815be87ca20e8fd34b0efb01cde5f0b86913ac"
+      ]
+    },
+    "app/static/index.html": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:61ee963934a1b68c508d243122d90590b14fca742b3c925ad5c0f5c6cdae82e0"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:61ee963934a1b68c508d243122d90590b14fca742b3c925ad5c0f5c6cdae82e0"
+      ]
+    },
+    "app/static/login.html": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:558de0b963477dc946dbd536e16f95a016924d7238e4c654386cddbf332b0c98"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:558de0b963477dc946dbd536e16f95a016924d7238e4c654386cddbf332b0c98"
+      ]
+    },
+    "app/static/os-client.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9b44126e289c603836d62ccfd7c564c416a95a3503b5ac5f5655eaf0a1c325f2"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:9b44126e289c603836d62ccfd7c564c416a95a3503b5ac5f5655eaf0a1c325f2"
+      ]
+    },
+    "app/static/plainnvr-icon.png": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:d5fcccdc6bc3b31794b97f01833c8dde56cfa879141d1c68f26cbef85f4898ac"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:d5fcccdc6bc3b31794b97f01833c8dde56cfa879141d1c68f26cbef85f4898ac"
+      ]
+    },
+    "app/static/styles.css": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:56258774cdff8d4f50adab956b937d8b7c767aab063fcf7b7a70d0d54b3f04e2"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:56258774cdff8d4f50adab956b937d8b7c767aab063fcf7b7a70d0d54b3f04e2"
+      ]
+    },
+    "app/static/ui.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b09f11605054a80888fa7b124a0cf7c2841ebaa83ec63db378d01b56425295f4"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b09f11605054a80888fa7b124a0cf7c2841ebaa83ec63db378d01b56425295f4"
+      ]
+    },
+    "app/static/vendor": {
+      "frozen": [
+        "5",
+        509,
+        0,
+        0,
+        "",
+        {}
+      ],
+      "hosted": [
+        "5",
+        493,
+        0,
+        0,
+        "",
+        {}
+      ]
+    },
+    "app/static/vendor/go2rtc": {
+      "frozen": [
+        "5",
+        509,
+        0,
+        0,
+        "",
+        {}
+      ],
+      "hosted": [
+        "5",
+        493,
+        0,
+        0,
+        "",
+        {}
+      ]
+    },
+    "app/static/vendor/go2rtc/LICENSE": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b0dcf4855af5a72b4dfbd9117c207b330f4cc35658576a0b5351d6e2becac546"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b0dcf4855af5a72b4dfbd9117c207b330f4cc35658576a0b5351d6e2becac546"
+      ]
+    },
+    "app/static/vendor/go2rtc/video-rtc.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:ee7348d122f5257d276be1880f56ebcdc3136fbda2695e6a96bc2b4e47e58535"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:ee7348d122f5257d276be1880f56ebcdc3136fbda2695e6a96bc2b4e47e58535"
+      ]
+    },
+    "app/static/vendor/xterm": {
+      "frozen": [
+        "5",
+        509,
+        0,
+        0,
+        "",
+        {}
+      ],
+      "hosted": [
+        "5",
+        493,
+        0,
+        0,
+        "",
+        {}
+      ]
+    },
+    "app/static/vendor/xterm/INTEGRITY": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3d85d31b247cc64bbdac20b7e9eb1553ac7d84eed6065eb06f346ebecb1a8ff4"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3d85d31b247cc64bbdac20b7e9eb1553ac7d84eed6065eb06f346ebecb1a8ff4"
+      ]
+    },
+    "app/static/vendor/xterm/LICENSE": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd"
+      ]
+    },
+    "app/static/vendor/xterm/xterm.css": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6"
+      ]
+    },
+    "app/static/vendor/xterm/xterm.js": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:14903579ff54664cd72f8e8699e6961a6272c21863ec1c3b118cdc8af5d4a972"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:14903579ff54664cd72f8e8699e6961a6272c21863ec1c3b118cdc8af5d4a972"
+      ]
+    },
+    "etc/shadow": {
+      "frozen": [
+        "0",
+        416,
+        0,
+        42,
+        "",
+        {},
+        "sha256:e4c35d1d1f2485cab256dd6c219a9b431721d4e24976cf9a0f750e08215d76b7"
+      ],
+      "hosted": [
+        "0",
+        416,
+        0,
+        42,
+        "",
+        {},
+        "sha256:bd6d59e62a18be5ff537dc3bc9b42de0ed52d1f86d37275932a55434366f7d34"
+      ]
+    },
+    "usr/local/lib/python3.14/http/__pycache__/client.cpython-314.pyc": {
+      "frozen": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:7743c4a271f09ff1090fd1c1a9fd7e113fc25bedb41ac4c8547d0aad642710f2"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:65a2690f72da948b8cb6422b4e0bd9bfd37273e6270ec9a4dfae60d7c80daeaa"
+      ]
+    },
+    "usr/share/plainnvr/ffmpeg-configure.sh": {
+      "frozen": [
+        "0",
+        436,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3697011436fab790096fa4d8179947a2b16d2f85263165842b65c6c409dd4734"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3697011436fab790096fa4d8179947a2b16d2f85263165842b65c6c409dd4734"
+      ]
+    },
+    "var/log/apk.log": {
+      "frozen": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:33287d1b133e75c8f8efb73162bac8c1d08e20067b43da98b81361e2e3cc4623"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:48a5b448baf1042c70089d7bbeb7a2ec302d7737e76c8667cd75f3ad441de852"
+      ]
+    }
+  },
+  "frozen_paths": 3146,
+  "hosted_paths": 3169,
+  "components": {
+    "lib/apk/db/installed": {
+      "frozen": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5f5894ac0d6d3d5e5c2b4056e5f71e2bb426468fb290a16ac5f03fce875ce165"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:5f5894ac0d6d3d5e5c2b4056e5f71e2bb426468fb290a16ac5f03fce875ce165"
+      ]
+    },
+    "usr/local/bin/ffmpeg": {
+      "frozen": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3b84c1e6edba62b488747d07c7656e2fbba3edb0b22091e8986dfcf5924befc8"
+      ],
+      "hosted": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:3b84c1e6edba62b488747d07c7656e2fbba3edb0b22091e8986dfcf5924befc8"
+      ]
+    },
+    "usr/local/bin/ffprobe": {
+      "frozen": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:2b883a22e10d29e69f30ceaa927ef2d65f07012c40f41dab459659ded07800d1"
+      ],
+      "hosted": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:2b883a22e10d29e69f30ceaa927ef2d65f07012c40f41dab459659ded07800d1"
+      ]
+    },
+    "usr/local/bin/go2rtc": {
+      "frozen": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:8a226a88e6bfc4ba7aada13a22db2fdbf8e04c08d1810288ad7f6003482c6d02"
+      ],
+      "hosted": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:8a226a88e6bfc4ba7aada13a22db2fdbf8e04c08d1810288ad7f6003482c6d02"
+      ]
+    },
+    "usr/local/bin/plainnvr-tapoctl": {
+      "frozen": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c489c9b83ef85ee1936dd923d0c5a5ce210d5147feb004c9bf9977e76dba6e41"
+      ],
+      "hosted": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        {},
+        "sha256:c489c9b83ef85ee1936dd923d0c5a5ce210d5147feb004c9bf9977e76dba6e41"
+      ]
+    },
+    "usr/share/plainnvr/ffmpeg-config-components.h": {
+      "frozen": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149"
+      ],
+      "hosted": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        {},
+        "sha256:76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149"
+      ]
+    }
+  }
+}

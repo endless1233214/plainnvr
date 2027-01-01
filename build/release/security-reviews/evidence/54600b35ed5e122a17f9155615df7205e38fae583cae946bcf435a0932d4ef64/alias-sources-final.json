@@ -1,0 +1,1573 @@
+{
+  "CVE-2025-25468": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2025-25468",
+      "http_status": 200,
+      "id": "CVE-2025-25468",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2025-25469": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2025-25469",
+      "http_status": 200,
+      "id": "CVE-2025-25469",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-103995": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-103995",
+      "http_status": 200,
+      "id": "CVE-2026-103995",
+      "aliases": [
+        "BIT-libpython-2026-103995",
+        "BIT-python-2026-103995",
+        "BIT-python-min-2026-103995",
+        "PSF-2026-47"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-107784": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-107784",
+      "http_status": 200,
+      "id": "CVE-2026-107784",
+      "aliases": [
+        "BIT-libpython-2026-107784",
+        "BIT-python-2026-107784",
+        "BIT-python-min-2026-107784",
+        "PSF-2026-49"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-113351": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-113351",
+      "http_status": 200,
+      "id": "CVE-2026-113351",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-114583": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-114583",
+      "http_status": 200,
+      "id": "CVE-2026-114583",
+      "aliases": [
+        "BIT-libpython-2026-114583",
+        "BIT-python-2026-114583",
+        "BIT-python-min-2026-114583",
+        "PSF-2026-45"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-115506": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-115506",
+      "http_status": 200,
+      "id": "CVE-2026-115506",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-115557": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-115557",
+      "http_status": 200,
+      "id": "CVE-2026-115557",
+      "aliases": [
+        "BIT-libpython-2026-115557",
+        "BIT-python-2026-115557",
+        "BIT-python-min-2026-115557",
+        "PSF-2026-46"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-115559": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-115559",
+      "http_status": 200,
+      "id": "CVE-2026-115559",
+      "aliases": [
+        "BIT-libpython-2026-115559",
+        "BIT-python-2026-115559",
+        "BIT-python-min-2026-115559",
+        "PSF-2026-50"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-115791": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-115791",
+      "http_status": 200,
+      "id": "CVE-2026-115791",
+      "aliases": [
+        "BIT-libpython-2026-115791",
+        "BIT-python-2026-115791",
+        "BIT-python-min-2026-115791",
+        "PSF-2026-51"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-116566": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-116566",
+      "http_status": 200,
+      "id": "CVE-2026-116566",
+      "aliases": [
+        "BIT-libpython-2026-116566",
+        "BIT-python-2026-116566",
+        "BIT-python-min-2026-116566",
+        "PSF-2026-48"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-117610": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-117610",
+      "http_status": 200,
+      "id": "CVE-2026-117610",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-118370": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-118370",
+      "http_status": 200,
+      "id": "CVE-2026-118370",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-119170": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-119170",
+      "http_status": 200,
+      "id": "CVE-2026-119170",
+      "aliases": [
+        "BIT-libpython-2026-119170",
+        "BIT-python-2026-119170",
+        "BIT-python-min-2026-119170",
+        "PSF-2026-52"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-119586": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-119586",
+      "http_status": 200,
+      "id": "CVE-2026-119586",
+      "aliases": [
+        "BIT-sqlite-2026-119586"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-124249": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-124249",
+      "http_status": 200,
+      "id": "CVE-2026-124249",
+      "aliases": [
+        "BIT-libpython-2026-124249",
+        "BIT-python-2026-124249",
+        "BIT-python-min-2026-124249",
+        "PSF-2026-53"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-124317": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-124317",
+      "http_status": 200,
+      "id": "CVE-2026-124317",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-124851": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-124851",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-124851",
+      "http_status": 200,
+      "id": "CVE-2026-124851",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://www.facebook.com/security/advisories/cve-2026-124851"
+      ],
+      "description": "An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents."
+    }
+  ],
+  "CVE-2026-128241": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-128241",
+      "http_status": 200,
+      "id": "CVE-2026-128241",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-134703": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-134703",
+      "http_status": 200,
+      "id": "CVE-2026-134703",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135703": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135703",
+      "http_status": 200,
+      "id": "CVE-2026-135703",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135704": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135704",
+      "http_status": 200,
+      "id": "CVE-2026-135704",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135705": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135705",
+      "http_status": 200,
+      "id": "CVE-2026-135705",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135706": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135706",
+      "http_status": 200,
+      "id": "CVE-2026-135706",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135707": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135707",
+      "http_status": 200,
+      "id": "CVE-2026-135707",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135708": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135708",
+      "http_status": 200,
+      "id": "CVE-2026-135708",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135709": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135709",
+      "http_status": 200,
+      "id": "CVE-2026-135709",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135710": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135710",
+      "http_status": 200,
+      "id": "CVE-2026-135710",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135711": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135711",
+      "http_status": 200,
+      "id": "CVE-2026-135711",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135712": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135712",
+      "http_status": 200,
+      "id": "CVE-2026-135712",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135713": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135713",
+      "http_status": 200,
+      "id": "CVE-2026-135713",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135714": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135714",
+      "http_status": 200,
+      "id": "CVE-2026-135714",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135715": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135715",
+      "http_status": 200,
+      "id": "CVE-2026-135715",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135716": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135716",
+      "http_status": 200,
+      "id": "CVE-2026-135716",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135717": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135717",
+      "http_status": 200,
+      "id": "CVE-2026-135717",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135718": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135718",
+      "http_status": 200,
+      "id": "CVE-2026-135718",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135719": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135719",
+      "http_status": 200,
+      "id": "CVE-2026-135719",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135721": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135721",
+      "http_status": 200,
+      "id": "CVE-2026-135721",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135722": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135722",
+      "http_status": 200,
+      "id": "CVE-2026-135722",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135723": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135723",
+      "http_status": 200,
+      "id": "CVE-2026-135723",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135724": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135724",
+      "http_status": 200,
+      "id": "CVE-2026-135724",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135725": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135725",
+      "http_status": 200,
+      "id": "CVE-2026-135725",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135726": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135726",
+      "http_status": 200,
+      "id": "CVE-2026-135726",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135727": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135727",
+      "http_status": 200,
+      "id": "CVE-2026-135727",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135728": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135728",
+      "http_status": 200,
+      "id": "CVE-2026-135728",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135729": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135729",
+      "http_status": 200,
+      "id": "CVE-2026-135729",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135730": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135730",
+      "http_status": 200,
+      "id": "CVE-2026-135730",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135731": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135731",
+      "http_status": 200,
+      "id": "CVE-2026-135731",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135732": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135732",
+      "http_status": 200,
+      "id": "CVE-2026-135732",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135733": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135733",
+      "http_status": 200,
+      "id": "CVE-2026-135733",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135734": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135734",
+      "http_status": 200,
+      "id": "CVE-2026-135734",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135735": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135735",
+      "http_status": 200,
+      "id": "CVE-2026-135735",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135736": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135736",
+      "http_status": 200,
+      "id": "CVE-2026-135736",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135737": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135737",
+      "http_status": 200,
+      "id": "CVE-2026-135737",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135738": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135738",
+      "http_status": 200,
+      "id": "CVE-2026-135738",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135739": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135739",
+      "http_status": 200,
+      "id": "CVE-2026-135739",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135740": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135740",
+      "http_status": 200,
+      "id": "CVE-2026-135740",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135741": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135741",
+      "http_status": 200,
+      "id": "CVE-2026-135741",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135742": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135742",
+      "http_status": 200,
+      "id": "CVE-2026-135742",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135743": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135743",
+      "http_status": 200,
+      "id": "CVE-2026-135743",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135744": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135744",
+      "http_status": 200,
+      "id": "CVE-2026-135744",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-135745": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-135745",
+      "http_status": 200,
+      "id": "CVE-2026-135745",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-137908": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-137908",
+      "http_status": 200,
+      "id": "CVE-2026-137908",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-137909": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-137909",
+      "http_status": 200,
+      "id": "CVE-2026-137909",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-137910": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-137910",
+      "http_status": 200,
+      "id": "CVE-2026-137910",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-137911": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-137911",
+      "http_status": 200,
+      "id": "CVE-2026-137911",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-137951": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-137951",
+      "http_status": 200,
+      "id": "CVE-2026-137951",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-137992": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-137992",
+      "http_status": 200,
+      "id": "CVE-2026-137992",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-139881": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-139881",
+      "http_status": 200,
+      "id": "CVE-2026-139881",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-141595": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-141595",
+      "http_status": 200,
+      "id": "CVE-2026-141595",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-141596": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-141596",
+      "http_status": 200,
+      "id": "CVE-2026-141596",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-144455": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-144455",
+      "http_status": 200,
+      "id": "CVE-2026-144455",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-144456": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-144456",
+      "http_status": 200,
+      "id": "CVE-2026-144456",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-145314": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-145314",
+      "http_status": 200,
+      "id": "CVE-2026-145314",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-147483": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-147483",
+      "http_status": 200,
+      "id": "CVE-2026-147483",
+      "aliases": [
+        "BIT-libpython-2026-147483",
+        "BIT-python-2026-147483",
+        "BIT-python-min-2026-147483",
+        "PSF-2026-54"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-150003": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-150003",
+      "http_status": 200,
+      "id": "CVE-2026-150003",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-150646": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-150646",
+      "http_status": 200,
+      "id": "CVE-2026-150646",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151018": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151018",
+      "http_status": 200,
+      "id": "CVE-2026-151018",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151019": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151019",
+      "http_status": 200,
+      "id": "CVE-2026-151019",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151020": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151020",
+      "http_status": 200,
+      "id": "CVE-2026-151020",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151021": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151021",
+      "http_status": 200,
+      "id": "CVE-2026-151021",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151022": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151022",
+      "http_status": 200,
+      "id": "CVE-2026-151022",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151023": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151023",
+      "http_status": 200,
+      "id": "CVE-2026-151023",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151024": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151024",
+      "http_status": 200,
+      "id": "CVE-2026-151024",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151025": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151025",
+      "http_status": 200,
+      "id": "CVE-2026-151025",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151026": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151026",
+      "http_status": 200,
+      "id": "CVE-2026-151026",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151027": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151027",
+      "http_status": 200,
+      "id": "CVE-2026-151027",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151028": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151028",
+      "http_status": 200,
+      "id": "CVE-2026-151028",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151029": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151029",
+      "http_status": 200,
+      "id": "CVE-2026-151029",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151030": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151030",
+      "http_status": 200,
+      "id": "CVE-2026-151030",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151031": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151031",
+      "http_status": 200,
+      "id": "CVE-2026-151031",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151032": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151032",
+      "http_status": 200,
+      "id": "CVE-2026-151032",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151033": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151033",
+      "http_status": 200,
+      "id": "CVE-2026-151033",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151034": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151034",
+      "http_status": 200,
+      "id": "CVE-2026-151034",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151035": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151035",
+      "http_status": 200,
+      "id": "CVE-2026-151035",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151036": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151036",
+      "http_status": 200,
+      "id": "CVE-2026-151036",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151037": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151037",
+      "http_status": 200,
+      "id": "CVE-2026-151037",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151038": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151038",
+      "http_status": 200,
+      "id": "CVE-2026-151038",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151039": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151039",
+      "http_status": 200,
+      "id": "CVE-2026-151039",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151040": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151040",
+      "http_status": 200,
+      "id": "CVE-2026-151040",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151041": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151041",
+      "http_status": 200,
+      "id": "CVE-2026-151041",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151042": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151042",
+      "http_status": 200,
+      "id": "CVE-2026-151042",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151043": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151043",
+      "http_status": 200,
+      "id": "CVE-2026-151043",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151044": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151044",
+      "http_status": 200,
+      "id": "CVE-2026-151044",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-151045": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-151045",
+      "http_status": 200,
+      "id": "CVE-2026-151045",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-152923": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-152923",
+      "http_status": 200,
+      "id": "CVE-2026-152923",
+      "aliases": [
+        "BIT-sqlite-2026-152923"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-160397": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-160397",
+      "http_status": 200,
+      "id": "CVE-2026-160397",
+      "aliases": [
+        "GHSA-3xjf-xpfw-crr5"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-16052": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-16052",
+      "http_status": 200,
+      "id": "CVE-2026-16052",
+      "aliases": [
+        "BIT-libpython-2026-16052",
+        "BIT-python-2026-16052",
+        "BIT-python-min-2026-16052",
+        "PSF-2026-55"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-97044": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-97044",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97044",
+      "http_status": 200,
+      "id": "CVE-2026-97044",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://go.dev/cl/851666",
+        "https://go.dev/cl/851765",
+        "https://go.dev/cl/868821",
+        "https://go.dev/cl/868822",
+        "https://go.dev/issue/82374",
+        "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+        "https://pkg.go.dev/vuln/GO-2026-7051"
+      ],
+      "description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion."
+    }
+  ],
+  "CVE-2026-97047": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-97047",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97047",
+      "http_status": 200,
+      "id": "CVE-2026-97047",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://go.dev/cl/862201",
+        "https://go.dev/cl/868107",
+        "https://go.dev/cl/868481",
+        "https://go.dev/cl/868821",
+        "https://go.dev/issue/82948",
+        "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+        "https://pkg.go.dev/vuln/GO-2026-7052"
+      ],
+      "description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently."
+    }
+  ],
+  "CVE-2026-97048": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-97048",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97048",
+      "http_status": 200,
+      "id": "CVE-2026-97048",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://go.dev/cl/870223",
+        "https://go.dev/issue/83243",
+        "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+        "https://pkg.go.dev/vuln/GO-2026-7037"
+      ],
+      "description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader."
+    }
+  ],
+  "CVE-2026-97049": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-97049",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97049",
+      "http_status": 200,
+      "id": "CVE-2026-97049",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://go.dev/cl/870224",
+        "https://go.dev/issue/83244",
+        "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+        "https://pkg.go.dev/vuln/GO-2026-7039"
+      ],
+      "description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits."
+    }
+  ],
+  "CVE-2026-97050": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-97050",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97050",
+      "http_status": 200,
+      "id": "CVE-2026-97050",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://go.dev/cl/870225",
+        "https://go.dev/cl/871243",
+        "https://go.dev/issue/83251",
+        "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+        "https://pkg.go.dev/vuln/GO-2026-7038"
+      ],
+      "description": "When using the ReportErrorsWithLegacySemantics(true) option (always set by encoding/json, off by default in encoding/json/v2), a malicious input could cause decoding to construct a large number of error values, leading to CPU and/or memory consumption disproportionate to the input size."
+    }
+  ],
+  "CVE-2026-97053": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-97053",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97053",
+      "http_status": 200,
+      "id": "CVE-2026-97053",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://go.dev/cl/865947",
+        "https://go.dev/cl/867325",
+        "https://go.dev/cl/865664",
+        "https://go.dev/issue/83349",
+        "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+        "https://pkg.go.dev/vuln/GO-2026-7049"
+      ],
+      "description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy."
+    }
+  ],
+  "GHSA-4xp7-86rr-9758": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-4xp7-86rr-9758",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-4xp7-86rr-9758",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/repos/blakeblackshear/frigate/security-advisories/GHSA-4xp7-86rr-9758",
+      "http_status": 200,
+      "id": "GHSA-4xp7-86rr-9758",
+      "state": "published",
+      "aliases": [],
+      "references": [],
+      "description": null
+    }
+  ],
+  "GHSA-9pr8-85xc-qhv7": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-9pr8-85xc-qhv7",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-9pr8-85xc-qhv7",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/repos/pion/webrtc/security-advisories/GHSA-9pr8-85xc-qhv7",
+      "http_status": 200,
+      "id": "GHSA-9pr8-85xc-qhv7",
+      "state": "published",
+      "aliases": [],
+      "references": [],
+      "description": null
+    }
+  ],
+  "GHSA-cfpf-hrx2-8rv6": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-cfpf-hrx2-8rv6",
+      "http_status": 200,
+      "id": "GHSA-cfpf-hrx2-8rv6",
+      "aliases": [
+        "CVE-2025-68156",
+        "GO-2025-4245"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-cfpf-hrx2-8rv6",
+      "http_status": 200,
+      "id": "GHSA-cfpf-hrx2-8rv6",
+      "aliases": [
+        "CVE-2025-68156"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "GO-2026-5932": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GO-2026-5932",
+      "http_status": 200,
+      "id": "GO-2026-5932",
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://vuln.go.dev/ID/GO-2026-5932.json",
+      "http_status": 200,
+      "id": "GO-2026-5932",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "GO-2026-6278": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GO-2026-6278",
+      "http_status": 200,
+      "id": "GO-2026-6278",
+      "aliases": [],
+      "withdrawn": "2026-12-09T18:45:06Z"
+    },
+    {
+      "url": "https://vuln.go.dev/ID/GO-2026-6278.json",
+      "http_status": 200,
+      "id": "GO-2026-6278",
+      "aliases": [
+        "GHSA-w67g-5rqw-f597"
+      ],
+      "withdrawn": "2026-12-09T18:45:06Z"
+    }
+  ],
+  "CVE-2025-60876": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2025-60876",
+      "http_status": 200,
+      "id": "CVE-2025-60876",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-124747": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-124747",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-124747",
+      "http_status": 200,
+      "id": "CVE-2026-124747",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-124747",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2569520"
+      ],
+      "description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS)."
+    }
+  ],
+  "CVE-2026-38755": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-38755",
+      "http_status": 404,
+      "id": null,
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-38755",
+      "http_status": 200,
+      "id": "CVE-2026-38755",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://busybox.net",
+        "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html"
+      ],
+      "description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input."
+    }
+  ],
+  "CVE-2026-154739": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-154739",
+      "http_status": 200,
+      "id": "CVE-2026-154739",
+      "aliases": [
+        "BIT-sqlite-2026-154739"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-154740": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-154740",
+      "http_status": 200,
+      "id": "CVE-2026-154740",
+      "aliases": [
+        "BIT-sqlite-2026-154740"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-84785": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-84785",
+      "http_status": 200,
+      "id": "CVE-2026-84785",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-84786": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-84786",
+      "http_status": 200,
+      "id": "CVE-2026-84786",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-107494": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-107494",
+      "http_status": 200,
+      "id": "CVE-2026-107494",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-120666": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-120666",
+      "http_status": 200,
+      "id": "CVE-2026-120666",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-121482": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-121482",
+      "http_status": 200,
+      "id": "CVE-2026-121482",
+      "aliases": [],
+      "withdrawn": null
+    }
+  ],
+  "GHSA-cqhp-ggp7-58qj": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-cqhp-ggp7-58qj",
+      "http_status": 200,
+      "id": "GHSA-cqhp-ggp7-58qj",
+      "aliases": [
+        "CVE-2026-135390",
+        "GO-2026-7068"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-cqhp-ggp7-58qj",
+      "http_status": 200,
+      "id": "GHSA-cqhp-ggp7-58qj",
+      "aliases": [
+        "CVE-2026-135390"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "GHSA-hhpj-h56m-9f2p": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-hhpj-h56m-9f2p",
+      "http_status": 200,
+      "id": "GHSA-hhpj-h56m-9f2p",
+      "aliases": [
+        "CVE-2026-135389",
+        "GO-2026-7069"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-hhpj-h56m-9f2p",
+      "http_status": 200,
+      "id": "GHSA-hhpj-h56m-9f2p",
+      "aliases": [
+        "CVE-2026-135389"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "GHSA-qpgj-64qg-5m4r": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-qpgj-64qg-5m4r",
+      "http_status": 200,
+      "id": "GHSA-qpgj-64qg-5m4r",
+      "aliases": [
+        "CVE-2026-135393",
+        "GO-2026-7066"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-qpgj-64qg-5m4r",
+      "http_status": 200,
+      "id": "GHSA-qpgj-64qg-5m4r",
+      "aliases": [
+        "CVE-2026-135393"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "GHSA-jp25-wc3w-p9xp": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-jp25-wc3w-p9xp",
+      "http_status": 200,
+      "id": "GHSA-jp25-wc3w-p9xp",
+      "aliases": [
+        "CVE-2026-135391",
+        "GO-2026-7057"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-jp25-wc3w-p9xp",
+      "http_status": 200,
+      "id": "GHSA-jp25-wc3w-p9xp",
+      "aliases": [
+        "CVE-2026-135391"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "GHSA-jm57-r6vj-mwg9": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-jm57-r6vj-mwg9",
+      "http_status": 200,
+      "id": "GHSA-jm57-r6vj-mwg9",
+      "aliases": [
+        "CVE-2026-135392",
+        "GO-2026-7056"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-jm57-r6vj-mwg9",
+      "http_status": 200,
+      "id": "GHSA-jm57-r6vj-mwg9",
+      "aliases": [
+        "CVE-2026-135392"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "GHSA-7c2r-jhm9-43vf": [
+    {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-7c2r-jhm9-43vf",
+      "http_status": 200,
+      "id": "GHSA-7c2r-jhm9-43vf",
+      "aliases": [
+        "CVE-2026-135388",
+        "GO-2026-7040"
+      ],
+      "withdrawn": null
+    },
+    {
+      "url": "https://api.github.com/advisories/GHSA-7c2r-jhm9-43vf",
+      "http_status": 200,
+      "id": "GHSA-7c2r-jhm9-43vf",
+      "aliases": [
+        "CVE-2026-135388"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "CVE-2026-161863": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161863",
+      "http_status": 200,
+      "id": "CVE-2026-161863",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26720",
+        "https://github.com/FFmpeg/FFmpeg/commit/0125084921c5c4a1ee81b061f05fd3c54acf4dcf",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_tinterlace.c#L366",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "description": "FFmpeg 3.4 through 9.1 contains a heap out-of-bounds read vulnerability in copy_picture_field() in libavfilter/vf_tinterlace.c that skips the check for a missing line below whenever the line above is also missing. Attackers who supply video only one to three lines high to the tinterlace filter with vertical low-pass filtering enabled can make it read past the last line of a plane, crashing the process or leaking adjacent heap memory into the output frame."
+    }
+  ],
+  "CVE-2026-77214": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-77214",
+      "http_status": 200,
+      "id": "CVE-2026-77214",
+      "state": "PUBLISHED",
+      "aliases": [],
+      "references": [
+        "https://github.com/libexpat/libexpat/pull/1393",
+        "https://github.com/libexpat/libexpat/commit/13c5f63a7f1c52c2feee3b16a1134d4fb68e9ea0",
+        "https://www.vulncheck.com/advisories/libexpat-heap-buffer-over-read-in-xmlparse-c-via-xml-parsebuffer"
+      ],
+      "description": "libexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser->m_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives."
+    }
+  ]
+}

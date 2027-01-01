@@ -1,0 +1,26 @@
+{
+  "previous": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c",
+  "successor": "c21d37fac81a0838b2fc09bd5478062fd88cbc6d",
+  "unchanged_inputs": [
+    "Dockerfile",
+    "build/ffmpeg",
+    "build/go2rtc",
+    "build/tapoctl",
+    "build/python-base.txt",
+    "build/python-security-review.json",
+    "app/media_commands.py",
+    "app/cameras.py",
+    "app/tapo_control.py",
+    "app/persistence.py"
+  ],
+  "changed_files": [
+    "README.md",
+    "app/http_api.py",
+    "app/media_relay.py",
+    "app/server.py",
+    "build/smoke/media.sh",
+    "build/smoke/relay-isolation.py",
+    "tests/test_live_streaming.py",
+    "tests/test_security.py"
+  ]
+}

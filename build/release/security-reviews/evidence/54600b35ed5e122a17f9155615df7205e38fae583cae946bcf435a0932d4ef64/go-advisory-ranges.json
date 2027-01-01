@@ -1,0 +1,781 @@
+{
+  "GO-2025-4245": {
+    "id": "GO-2025-4245",
+    "summary": "Expr has Denial of Service via Unbounded Recursion in Builtin Functions in github.com/expr-lang/expr",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2025-68156",
+      "GHSA-cfpf-hrx2-8rv6"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/expr-lang/expr",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.17.7"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-5932": {
+    "id": "GO-2026-5932",
+    "summary": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+    "withdrawn": null,
+    "aliases": [],
+    "affected": [
+      {
+        "package": {
+          "name": "golang.org/x/crypto",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.58.1-0.20261009181718-2f1f834330b2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "golang.org/x/crypto/openpgp",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-6278": {
+    "id": "GO-2026-6278",
+    "summary": "WITHDRAWN: Gorilla WebSocket Uses Cryptographically Weak PRNG for WebSocket Mask Key in github.com/gorilla/websocket",
+    "withdrawn": "2026-12-09T18:45:06Z",
+    "aliases": [
+      "GHSA-w67g-5rqw-f597"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/gorilla/websocket",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.5.1"
+              },
+              {
+                "introduced": "1.5.3"
+              },
+              {
+                "fixed": "1.5.4-0.20240701034025-d67f41855da4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7037": {
+    "id": "GO-2026-7037",
+    "summary": "Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-97048"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.12"
+              },
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7038": {
+    "id": "GO-2026-7038",
+    "summary": "Excessive memory consumption from unused JSON errors in decoding in encoding/json",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-97050"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7039": {
+    "id": "GO-2026-7039",
+    "summary": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-97049"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.12"
+              },
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7040": {
+    "id": "GO-2026-7040",
+    "summary": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation in github.com/pion/dtls",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-135388",
+      "GHSA-7c2r-jhm9-43vf"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v2",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.0.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v3",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "3.0.0"
+              },
+              {
+                "fixed": "3.1.13"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7049": {
+    "id": "GO-2026-7049",
+    "summary": "HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-97053"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.12"
+              },
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7051": {
+    "id": "GO-2026-7051",
+    "summary": "Excessive CPU consumption in IDNA processing in net/http",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-97044"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "golang.org/x/net",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.64.0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7052": {
+    "id": "GO-2026-7052",
+    "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-97047"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "golang.org/x/net",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.64.0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7056": {
+    "id": "GO-2026-7056",
+    "summary": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion in github.com/pion/dtls",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-135392",
+      "GHSA-jm57-r6vj-mwg9"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v2",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.1.4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v3",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "3.0.0"
+              },
+              {
+                "fixed": "3.1.13"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7057": {
+    "id": "GO-2026-7057",
+    "summary": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes in github.com/pion/dtls",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-135391",
+      "GHSA-jp25-wc3w-p9xp"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v2",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.0.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v3",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "3.0.0"
+              },
+              {
+                "fixed": "3.1.13"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v4",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "4.0.0-rc.6"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7066": {
+    "id": "GO-2026-7066",
+    "summary": "Repeated client certificate verification allows excessive CPU consumption in github.com/pion/dtls",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-135393",
+      "GHSA-qpgj-64qg-5m4r"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/pion/dtls",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.2.3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v2",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.0.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v3",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "3.0.0"
+              },
+              {
+                "fixed": "3.1.13"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v4",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "4.0.0-rc.6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pions/dtls",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.2.2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7068": {
+    "id": "GO-2026-7068",
+    "summary": "Pion DTLS: Client authentication bypass when client and server connections share a session store in github.com/pion/dtls",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-135390",
+      "GHSA-cqhp-ggp7-58qj"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v2",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.1.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v3",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "3.1.14"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v4",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "4.0.0-rc.6"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "GO-2026-7069": {
+    "id": "GO-2026-7069",
+    "summary": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching in github.com/pion/dtls",
+    "withdrawn": null,
+    "aliases": [
+      "CVE-2026-135389",
+      "GHSA-hhpj-h56m-9f2p"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v2",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.1.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v3",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "3.1.14"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "package": {
+          "name": "github.com/pion/dtls/v4",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "4.0.0-rc.6"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "same_account_set": true,
+  "changed_shadow_field_numbers": {
+    "klogd": [
+      3
+    ]
+  },
+  "same_credential_fields": true,
+  "http_client_pyc_same_payload_after_header": true,
+  "bytecode_matches_compiled_shipped_sources": {
+    "app/app/__pycache__/appliance_api.cpython-314.pyc": true,
+    "app/app/__pycache__/auth.cpython-314.pyc": true,
+    "app/app/__pycache__/camera_xml.cpython-314.pyc": true,
+    "app/app/__pycache__/cameras.cpython-314.pyc": true,
+    "app/app/__pycache__/common.cpython-314.pyc": true,
+    "app/app/__pycache__/diagnostics.cpython-314.pyc": true,
+    "app/app/__pycache__/http_api.cpython-314.pyc": true,
+    "app/app/__pycache__/http_auth.cpython-314.pyc": true,
+    "app/app/__pycache__/http_handler.cpython-314.pyc": true,
+    "app/app/__pycache__/http_server.cpython-314.pyc": true,
+    "app/app/__pycache__/http_utils.cpython-314.pyc": true,
+    "app/app/__pycache__/media_commands.cpython-314.pyc": true,
+    "app/app/__pycache__/media_relay.cpython-314.pyc": true,
+    "app/app/__pycache__/night_mode.cpython-314.pyc": true,
+    "app/app/__pycache__/onvif_client.cpython-314.pyc": true,
+    "app/app/__pycache__/persistence.cpython-314.pyc": true,
+    "app/app/__pycache__/ptz.cpython-314.pyc": true,
+    "app/app/__pycache__/recording.cpython-314.pyc": true,
+    "app/app/__pycache__/schedule.cpython-314.pyc": true,
+    "app/app/__pycache__/server.cpython-314.pyc": true,
+    "app/app/__pycache__/tapo_control.cpython-314.pyc": true,
+    "app/app/__pycache__/victure_sidecar.cpython-314.pyc": true
+  }
+}
