@@ -1,11 +1,10 @@
+from contextlib import ExitStack
 import mimetypes
 import re
 import select
 import shutil
-import socket
 import subprocess
 from http import HTTPStatus
-from urllib import error as urllib_error, request as urllib_request
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 
 try:
@@ -1188,23 +1187,13 @@ def proxy_go2rtc_websocket(
     response_sent = False
 
     try:
-        upstream = socket.create_connection(
-            (
-                app.GO2RTC_API_HOST,
-                app.GO2RTC_API_PORT,
-            ),
-            timeout=10,
-        )
+        upstream = app.go2rtc.connect_api(timeout=10)
         headers = [
             (
                 f"GET {upstream_path} "
                 "HTTP/1.1"
             ),
-            (
-                "Host: "
-                f"{app.GO2RTC_API_HOST}:"
-                f"{app.GO2RTC_API_PORT}"
-            ),
+            "Host: localhost",
             "Connection: Upgrade",
             "Upgrade: websocket",
         ]
@@ -1554,42 +1543,16 @@ def proxy_go2rtc_live_hls(
             handler.headers["Range"]
         )
 
-    request = urllib_request.Request(
-        (
-            "http://"
-            f"{app.GO2RTC_API_HOST}:"
-            f"{app.GO2RTC_API_PORT}"
-            f"{upstream_path}"
-        ),
-        headers=headers,
-        method=(
-            "HEAD"
-            if head_only
-            else "GET"
-        ),
-    )
+    with ExitStack() as stack:
+        try:
+            response = stack.enter_context(app.go2rtc.open_api(
+                upstream_path, method="HEAD" if head_only else "GET",
+                headers=headers, timeout=10,
+            ))
+        except OSError as exc:
+            handler.send_error(HTTPStatus.BAD_GATEWAY, f"go2rtc HLS proxy failed: {exc}")
+            return
 
-    try:
-        response = urllib_request.urlopen(
-            request,
-            timeout=10,
-        )
-    except urllib_error.HTTPError as exc:
-        response = exc
-    except (
-        OSError,
-        urllib_error.URLError,
-    ) as exc:
-        handler.send_error(
-            HTTPStatus.BAD_GATEWAY,
-            (
-                "go2rtc HLS proxy "
-                f"failed: {exc}"
-            ),
-        )
-        return
-
-    with response:
         content_type = response.headers.get(
             "Content-Type", ""
         )

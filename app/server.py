@@ -346,8 +346,6 @@ STATIC_DIR = Path(os.environ.get("NVR_STATIC_DIR", "/app/static")).expanduser()
 FFMPEG_BIN = os.environ.get("FFMPEG_BIN", "ffmpeg")
 FFPROBE_BIN = os.environ.get("FFPROBE_BIN", "ffprobe")
 GO2RTC_BIN = os.environ.get("GO2RTC_BIN", "go2rtc")
-GO2RTC_API_HOST = os.environ.get("NVR_GO2RTC_API_HOST", "127.0.0.1")
-GO2RTC_API_PORT = int(os.environ.get("NVR_GO2RTC_API_PORT", "1984"))
 GO2RTC_RTSP_HOST = os.environ.get("NVR_GO2RTC_RTSP_HOST", "127.0.0.1")
 GO2RTC_RTSP_PORT = int(os.environ.get("NVR_GO2RTC_RTSP_PORT", "8554"))
 GO2RTC_WEBRTC_PORT = int(os.environ.get("NVR_GO2RTC_WEBRTC_PORT", "8555"))
@@ -832,12 +830,9 @@ class Go2RTCManager(BaseGo2RTCManager):
         super().__init__(
             data_dir=DATA_DIR,
             binary=GO2RTC_BIN,
-            api_host=GO2RTC_API_HOST,
-            api_port=GO2RTC_API_PORT,
             rtsp_host=GO2RTC_RTSP_HOST,
             rtsp_port=GO2RTC_RTSP_PORT,
             webrtc_port=GO2RTC_WEBRTC_PORT,
-            ffmpeg_bin=FFMPEG_BIN,
             start_timeout_seconds=GO2RTC_START_TIMEOUT_SECONDS,
             media_stale_seconds=GO2RTC_MEDIA_STALE_SECONDS,
             stream_url_prefixes=STREAM_URL_PREFIXES,

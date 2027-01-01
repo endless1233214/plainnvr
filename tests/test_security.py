@@ -99,7 +99,7 @@ class RequestSafetyTests(unittest.TestCase):
                 run.assert_not_called()
 
     def test_rtsp_is_loopback_by_default(self):
-        self.assertEqual(server.Go2RTCManager()._config()['rtsp']['listen'], '127.0.0.1:8554')
+        self.assertEqual(server.Go2RTCManager()._config("/test/api.sock")['rtsp']['listen'], '127.0.0.1:8554')
 
     def test_login_rate_limit_expires_and_does_not_trust_usernames(self):
         limiter = server.LoginLimiter()
