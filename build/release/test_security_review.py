@@ -324,7 +324,8 @@ class TapoConditionalTests(SecurityReviewTests):
     def prepare_tapo(self):
         self.artifact = verify.TAPO_MANIFEST.split(":")[1]
         self.env.update(MANIFEST_DIGEST=verify.TAPO_MANIFEST, VERSION="0.1.12",
-                        SOURCE=verify.TAPO_SOURCE, GITHUB_REPOSITORY_OWNER="endless1233214")
+                        SOURCE=verify.TAPO_SOURCE, GITHUB_REPOSITORY_OWNER="endless1233214",
+                        ARTIFACT_ID=str(verify.TAPO_ARTIFACT))
         self.make_record("docker")
         self.write_decision()
         self.tapo = self.findings["CODEQL-23"]
@@ -443,3 +444,14 @@ class TapoConditionalTests(SecurityReviewTests):
         with mock.patch.object(verify, "github_json", side_effect=tampered):
             with self.assertRaisesRegex(ValueError, "differs from protected decision"):
                 self.read()
+
+
+    def test_tapo_release_input_artifact_must_match(self):
+        self.prepare_tapo()
+        for value in [None, "1"]:
+            if value is None:
+                self.env.pop("ARTIFACT_ID", None)
+            else:
+                self.env["ARTIFACT_ID"] = value
+            with self.assertRaisesRegex(ValueError, "selected hosted artifact ID"):
+                self.check_tapo()

@@ -335,6 +335,8 @@ def read_review(kind, env, root=Path("build/release/security-reviews"), now=None
         if conditional:
             verify_os_conditional_decision(root, path, expected, finding, reviewed, now, files)
         elif tapo_conditional:
+            require(env.get("ARTIFACT_ID") == str(TAPO_ARTIFACT),
+                    "Tapo conditional release requires the selected hosted artifact ID")
             verify_tapo_conditional_decision(root, path, expected, finding, reviewed, now, files)
         elif applicability == "uncertain-attribution":
             verify_uncertain_attribution(root, path, expected, finding, reviewed, now, files)
