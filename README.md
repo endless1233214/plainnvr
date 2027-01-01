@@ -366,13 +366,20 @@ Apple developer fees for the companion app, and continued development.
 
 ## Server Security And Deployment
 
-The go2rtc management API and RTSP relay bind to localhost by default. Native
+The go2rtc management API uses a private local Unix socket. The RTSP relay binds to localhost by default. Native
 and browser playback use authenticated PlainNVR routes; only the WebRTC media
 port needs external TCP/UDP access. Publishing the RTSP container port alone
 no longer exposes the relay. An administrator can explicitly set
 `NVR_GO2RTC_RTSP_HOST=0.0.0.0` for trusted-network RTSP integrations, but that
 relay has no authentication: restrict access with the network firewall.
-Keep `NVR_GO2RTC_API_HOST` on localhost.
+The former `NVR_GO2RTC_API_HOST` and `NVR_GO2RTC_API_PORT` settings no longer create a management listener.
+Use trusted camera URLs and protect the data volume and its restore inputs.
+
+For Tapo controls, enter the SHA-256 fingerprint of the individual camera's
+leaf certificate after checking it through an independently trusted setup
+channel. Repeat that check before replacing a pin after a certificate change.
+Any signed-in PlainNVR account can replace the pin. If you cannot authenticate
+the fingerprint, leave the field empty and use recording without Tapo control.
 
 Treat every PlainNVR account as an administrator. Camera credentials are stored
 in the data volume; restrict filesystem access and protect backups. For remote

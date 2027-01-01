@@ -43,7 +43,7 @@ class LiveHTTPTests(unittest.TestCase):
         headers["Content-Type"] = "text/plain"
         error = HTTPError("http://relay/playlist.m3u8", 404, "Not Found", headers,
                           io.BytesIO(b"404 page not found\n"))
-        with patch.object(server.urllib_request, "urlopen", side_effect=error):
+        with patch.object(server.go2rtc, "open_api", return_value=error):
             handler.proxy_go2rtc_live_hls("/api/hls/playlist.m3u8?id=expired", "abc")
         self.assertEqual(handler.status, 404)
         self.assertEqual(handler.response_headers["Content-Type"], "text/plain")
@@ -55,7 +55,7 @@ class LiveHTTPTests(unittest.TestCase):
             b'#EXTM3U\n#EXT-X-MAP:URI="init.mp4?id=session"\n'
             b'#EXTINF:0.5,\nsegment.m4s?id=session&n=4\n',
             "application/vnd.apple.mpegurl")
-        with patch.object(server.urllib_request, "urlopen", return_value=response):
+        with patch.object(server.go2rtc, "open_api", return_value=response):
             handler.proxy_go2rtc_live_hls("/api/hls/playlist.m3u8", "abc", "test-token")
         body = handler.wfile.getvalue().decode()
         self.assertEqual(handler.status, 200)
@@ -66,9 +66,9 @@ class LiveHTTPTests(unittest.TestCase):
     def test_head_preserves_real_segment_type_and_has_no_body(self):
         handler = CapturedHandler()
         response = UpstreamResponse(b"not-sent", "video/iso.segment", **{"Content-Length": "500"})
-        with patch.object(server.urllib_request, "urlopen", return_value=response) as request:
+        with patch.object(server.go2rtc, "open_api", return_value=response) as request:
             handler.proxy_go2rtc_live_hls("/api/hls/segment.m4s?id=a", "abc", head_only=True)
-        self.assertEqual(request.call_args.args[0].method, "HEAD")
+        self.assertEqual(request.call_args.kwargs["method"], "HEAD")
         self.assertEqual(handler.status, 200)
         self.assertEqual(handler.response_headers["Content-Type"], "video/iso.segment")
         self.assertEqual(handler.response_headers["Content-Length"], "500")
@@ -77,7 +77,7 @@ class LiveHTTPTests(unittest.TestCase):
     def test_head_missing_playlist_is_not_reported_as_success(self):
         handler = CapturedHandler()
         error = HTTPError("http://relay/playlist.m3u8", 404, "Not Found", {}, io.BytesIO())
-        with patch.object(server.urllib_request, "urlopen", side_effect=error):
+        with patch.object(server.go2rtc, "open_api", return_value=error):
             handler.proxy_go2rtc_live_hls("/api/hls/playlist.m3u8?id=missing", "abc", head_only=True)
         self.assertEqual(handler.status, 404)
         self.assertEqual(handler.wfile.getvalue(), b"")
@@ -86,9 +86,9 @@ class LiveHTTPTests(unittest.TestCase):
         handler = CapturedHandler({"Range": "bytes=10-19"})
         response = UpstreamResponse(b"0123456789", "video/mp4", 206,
                                     **{"Content-Range": "bytes 10-19/100"})
-        with patch.object(server.urllib_request, "urlopen", return_value=response) as request:
+        with patch.object(server.go2rtc, "open_api", return_value=response) as request:
             handler.proxy_go2rtc_live_hls("/api/hls/init.mp4", "abc")
-        self.assertEqual(request.call_args.args[0].get_header("Range"), "bytes=10-19")
+        self.assertEqual(request.call_args.kwargs["headers"]["Range"], "bytes=10-19")
         self.assertEqual(handler.status, 206)
         self.assertEqual(handler.response_headers["Content-Range"], "bytes 10-19/100")
         self.assertEqual(handler.wfile.getvalue(), b"0123456789")
@@ -102,8 +102,20 @@ class LiveHTTPTests(unittest.TestCase):
 
 
 class WebRTCConfigTests(unittest.TestCase):
+    def test_relay_management_is_socket_only_and_media_modules_are_scoped(self):
+        config = server.Go2RTCManager()._config("/private/api.sock")
+        self.assertEqual(config["api"]["listen"], "")
+        self.assertEqual(config["api"]["unix_listen"], "/private/api.sock")
+        self.assertEqual(set(config["api"]["allow_paths"]), {
+            "/api/streams", "/api/ws", "/api/stream.m3u8", "/api/hls/playlist.m3u8",
+            "/api/hls/segment.ts", "/api/hls/init.mp4", "/api/hls/segment.m4s",
+        })
+        self.assertEqual(set(config["app"]["modules"]), {
+            "api", "ws", "http", "rtsp", "webrtc", "mp4", "hls", "mjpeg", "mpegts", "srtp",
+        })
+
     def test_go2rtc_uses_selected_log_level(self):
-        config = server.Go2RTCManager()._config(log_level="debug")
+        config = server.Go2RTCManager()._config("/test/api.sock", log_level="debug")
         self.assertEqual(config["log"]["level"], "debug")
 
     def test_plainnvr_event_level_threshold(self):
@@ -117,7 +129,7 @@ class WebRTCConfigTests(unittest.TestCase):
 
     def test_default_avoids_ipv6_interface_binding_failure(self):
         with patch.dict(os.environ, {}, clear=True):
-            config = server.Go2RTCManager()._config()
+            config = server.Go2RTCManager()._config("/test/api.sock")
         self.assertEqual(config["webrtc"]["filters"]["networks"], ["udp4", "tcp4"])
 
     def test_dual_stack_can_be_enabled_without_losing_candidates(self):
@@ -125,7 +137,7 @@ class WebRTCConfigTests(unittest.TestCase):
             "NVR_GO2RTC_WEBRTC_NETWORKS": "udp4, tcp4, udp6, tcp6",
             "NVR_GO2RTC_WEBRTC_CANDIDATES": "192.0.2.1:8555",
         }):
-            config = server.Go2RTCManager()._config()
+            config = server.Go2RTCManager()._config("/test/api.sock")
         self.assertEqual(config["webrtc"]["filters"]["networks"],
                          ["udp4", "tcp4", "udp6", "tcp6"])
         self.assertEqual(config["webrtc"]["candidates"], ["192.0.2.1:8555"])
@@ -136,7 +148,7 @@ class WebRTCConfigTests(unittest.TestCase):
                 "NVR_GO2RTC_WEBRTC_NETWORKS": value,
             }):
                 with self.assertRaisesRegex(ValueError, "NVR_GO2RTC_WEBRTC_NETWORKS"):
-                    server.Go2RTCManager()._config()
+                    server.Go2RTCManager()._config("/test/api.sock")
 
 
 class MediaHealthTests(unittest.TestCase):
@@ -258,6 +270,7 @@ class MediaHealthTests(unittest.TestCase):
                  patch.object(manager, "_capture_logs"), \
                  patch.object(manager, "_request", return_value=b"{}"):
                 self.assertTrue(manager.start([]))
+                self.addCleanup(manager.runtime_dir.cleanup)
                 self.assertEqual(manager.status()["restart_count"], 0)
                 first.poll.return_value = 2
                 self.assertTrue(manager.start([]))

@@ -62,6 +62,7 @@ for try in $(seq 1 30); do
   if [ "$try" = 30 ]; then printf '%s\n' 'Container never became healthy' >&2; exit 1; fi
   sleep 1
 done
+docker exec -i "$nvr" python - < build/smoke/relay-isolation.py
 n() { docker exec "$nvr" "$@"; }
 for try in $(seq 1 12); do
   if n timeout 15 ffprobe -v error -rtsp_transport tcp -timeout 10000000 \

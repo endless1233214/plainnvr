@@ -1,14 +1,18 @@
+import http.client
 import json
 import os
 import re
 import shutil
+import socket
 import subprocess
+import tempfile
 import threading
 import time
 from collections import deque
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib import error as urllib_error, request as urllib_request
+from urllib import error as urllib_error
 from urllib.parse import urlencode
 
 
@@ -46,12 +50,9 @@ class Go2RTCManager:
         *,
         data_dir,
         binary,
-        api_host,
-        api_port,
         rtsp_host,
         rtsp_port,
         webrtc_port,
-        ffmpeg_bin,
         start_timeout_seconds,
         media_stale_seconds,
         stream_url_prefixes,
@@ -59,12 +60,10 @@ class Go2RTCManager:
     ):
         self.data_dir = Path(data_dir)
         self.binary = binary
-        self.api_host = api_host
-        self.api_port = int(api_port)
+        self.runtime_dir = None
         self.rtsp_host = rtsp_host
         self.rtsp_port = int(rtsp_port)
         self.webrtc_port = int(webrtc_port)
-        self.ffmpeg_bin = ffmpeg_bin
         self.start_timeout_seconds = float(start_timeout_seconds)
         self.media_stale_seconds = float(media_stale_seconds)
         self.stream_url_prefixes = tuple(stream_url_prefixes)
@@ -115,7 +114,7 @@ class Go2RTCManager:
             and not separate_audio
         )
 
-    def _config(self, log_level="info"):
+    def _config(self, socket_path, log_level="info"):
         networks = [
             item.strip()
             for item in os.environ.get(
@@ -135,9 +134,15 @@ class Go2RTCManager:
             if item.strip()
         ]
         config = {
+            "app": {"modules": ["api", "ws", "http", "rtsp", "webrtc", "mp4",
+                                "hls", "mjpeg", "mpegts", "srtp"]},
             "log": {"level": normalize_log_level(log_level)},
             "api": {
-                "listen": f"{self.api_host}:{self.api_port}",
+                "listen": "",
+                "unix_listen": str(socket_path),
+                "allow_paths": ["/api/streams", "/api/ws", "/api/stream.m3u8",
+                                "/api/hls/playlist.m3u8", "/api/hls/segment.ts",
+                                "/api/hls/init.mp4", "/api/hls/segment.m4s"],
                 "origin": "*",
             },
             "rtsp": {"listen": f"{self.rtsp_host}:{self.rtsp_port}"},
@@ -145,7 +150,6 @@ class Go2RTCManager:
                 "listen": f":{self.webrtc_port}",
                 "filters": {"networks": networks},
             },
-            "ffmpeg": {"bin": self.ffmpeg_bin},
             "streams": {},
         }
         if candidates:
@@ -162,17 +166,16 @@ class Go2RTCManager:
             return False
 
         self.data_dir.mkdir(parents=True, exist_ok=True)
-        self.config_path.write_text(
-            json.dumps(
-                self._config(log_level=self.log_level_provider()), indent=2
-            )
-            + "\n",
-            encoding="utf-8",
-        )
-
         with self.lock:
             if self.process and self.process.poll() is None:
                 return True
+            if self.runtime_dir is None:
+                self.runtime_dir = tempfile.TemporaryDirectory(prefix="plainnvr-relay-")
+            socket_path = Path(self.runtime_dir.name) / "api.sock"
+            self.config_path.write_text(
+                json.dumps(self._config(socket_path, self.log_level_provider()), indent=2)
+                + "\n", encoding="utf-8"
+            )
             self.process = subprocess.Popen(
                 [binary, "-config", str(self.config_path)],
                 stdout=subprocess.PIPE,
@@ -256,12 +259,36 @@ class Go2RTCManager:
             # Diagnostics must never disable live media or its watchdog.
             pass
 
+    def connect_api(self, timeout):
+        runtime_dir = self.runtime_dir
+        if runtime_dir is None:
+            raise OSError("Relay management is unavailable")
+        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            sock.settimeout(timeout)
+            sock.connect(str(Path(runtime_dir.name) / "api.sock"))
+        except OSError:
+            sock.close()
+            raise
+        return sock
+
+    @contextmanager
+    def open_api(self, path, method="GET", headers=None, timeout=3):
+        connection = http.client.HTTPConnection("localhost", timeout=timeout)
+        try:
+            connection.sock = self.connect_api(timeout)
+            connection.request(method, path, headers=headers or {})
+            with connection.getresponse() as response:
+                yield response
+        except http.client.HTTPException as exc:
+            raise OSError("Relay management HTTP failure") from exc
+        finally:
+            connection.close()
+
     def _request(self, path, method="GET", timeout=3):
-        request = urllib_request.Request(
-            f"http://{self.api_host}:{self.api_port}{path}",
-            method=method,
-        )
-        with urllib_request.urlopen(request, timeout=timeout) as response:
+        with self.open_api(path, method=method, timeout=timeout) as response:
+            if not 200 <= response.status < 300:
+                raise OSError(f"Relay management returned HTTP {response.status}")
             return response.read(1024 * 1024)
 
     def configure_camera(self, camera):
@@ -542,6 +569,8 @@ class Go2RTCManager:
             if process and process.poll() is None:
                 self._planned_stop_pids.add(process.pid)
                 self._record_incident("stop-requested", pid=process.pid)
+            runtime_dir = self.runtime_dir
+            self.runtime_dir = None
             self.process = None
             self.log_thread = None
 
@@ -555,6 +584,8 @@ class Go2RTCManager:
 
         if log_thread and log_thread.is_alive():
             log_thread.join(timeout=1)
+        if runtime_dir is not None:
+            runtime_dir.cleanup()
 
 
 class Go2RTCSourceManager:
