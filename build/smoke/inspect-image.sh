@@ -91,7 +91,7 @@ docker run --rm --entrypoint sh "$image" -ec '
   test "$(wc -l </etc/apk/repositories)" -eq 2
   grep -Ex ".*/v3\.24/main" /etc/apk/repositories
   grep -Ex ".*/v3\.24/community" /etc/apk/repositories
-  for entry in busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 libssl3=3.5.10-r0 libcrypto3=3.5.10-r0 zlib=1.4-r0 sqlite-libs=3.54.1-r1; do
+  for entry in busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.37.0-r35 libssl3=3.5.10-r0 libcrypto3=3.5.10-r0 zlib=1.4-r0 sqlite-libs=3.54.1-r2; do
     name=${entry%=*}
     minimum=${entry#*=}
     installed=$(apk info -v --exists "$name>=$minimum")
@@ -122,6 +122,11 @@ printf 'mjpeg_patch_sha256=%s\n' "$(sha256sum build/go2rtc/mjpeg-fragment-bounds
   grep -Fx -f - "$scratch/go2rtc-build.txt"
 printf 'regressions_patch_sha256=%s\n' "$(sha256sum build/go2rtc/rtsp-regressions.patch | cut -d ' ' -f 1)" |
   grep -Fx -f - "$scratch/go2rtc-build.txt"
+for lock in go.mod go.sum; do
+  key=${lock//./_}_sha256
+  printf '%s=%s\n' "$key" "$(sha256sum "build/go2rtc/$lock" | cut -d ' ' -f 1)" |
+    grep -Fx -f - "$scratch/go2rtc-build.txt"
+done
 docker run --rm --entrypoint /bin/cat "$image" /usr/share/plainnvr/python-http/provenance.txt |
   grep -Fx "patched_sha256=$(docker run --rm --entrypoint sha256sum "$image" /usr/local/lib/python3.14/http/client.py | cut -d ' ' -f 1)"
 docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \

@@ -9,6 +9,12 @@ on:
       - 'build/release/**'
       - 'docs/**'
   workflow_dispatch:
+    inputs:
+      architecture:
+        description: Native architecture to qualify
+        type: choice
+        options: [all, amd64, arm64]
+        default: all
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'workflow_dispatch' || inputs.architecture != 'arm64'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -92,7 +99,6 @@ jobs:
           sudo apt-get install -y --no-install-recommends skopeo
           skopeo copy --format oci docker-daemon:plainnvr-ci:latest oci-archive:plainnvr-image.tar:qualified
       - name: Verify candidate identity and bundled versions
-        if: github.event_name == 'pull_request'
         shell: bash
         run: bash build/smoke/inspect-image.sh plainnvr-ci plainnvr-image.tar | tee candidate-versions.txt
       - name: Scan the image
@@ -101,7 +107,7 @@ jobs:
         run: |
           mkdir scan-oci
           tar -xf plainnvr-image.tar -C scan-oci
-          docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969 \
+          docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image --input /scan/scan-oci --scanners vuln --exit-code 1 \
             --vex /scan/build/security/go2rtc.openvex.json | tee trivy-scan.txt
       - name: Smoke-test live view, recording, playback and seeking
@@ -112,7 +118,7 @@ jobs:
         if: "!cancelled() && github.event_name == 'pull_request' && steps.runtime.outcome == 'success'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: candidate-linux-amd64-${{ github.event.pull_request.head.sha }}
+          name: candidate-linux-amd64-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
             plainnvr-image.tar
             candidate-versions.txt
@@ -122,14 +128,17 @@ jobs:
           retention-days: 7
 
   arm64:
-    if: github.event_name == 'pull_request'
+    if: github.event_name != 'workflow_dispatch' || inputs.architecture != 'amd64'
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
     steps:
+      - name: Require native ARM64 execution
+        run: test "$(uname -m)" = aarch64
       - name: Check out exact candidate source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Measure native ARM64 Python base and patched runtime
         id: python_identity
         run: |
@@ -179,7 +188,7 @@ jobs:
         run: |
           mkdir scan-arm64-oci
           tar -xf plainnvr-arm64-image.tar -C scan-arm64-oci
-          docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969 \
+          docker run --rm -v "$PWD:/scan:ro" aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image --input /scan/scan-arm64-oci --scanners vuln --exit-code 1 \
             --vex /scan/build/security/go2rtc.openvex.json | tee trivy-arm64-scan.txt
       - name: Smoke-test ARM64 media and recovery
@@ -193,7 +202,7 @@ jobs:
         if: "always() && steps.python_identity.outcome == 'success'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: candidate-linux-arm64-${{ github.event.pull_request.head.sha }}
+          name: candidate-linux-arm64-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
             plainnvr-arm64-image.tar
             candidate-arm64-versions.txt

@@ -25,11 +25,13 @@ COPY build/go2rtc/rtsp-message-bounds.patch /rtsp-message-bounds.patch
 COPY build/go2rtc/rtsp-regressions.patch /rtsp-regressions.patch
 COPY build/go2rtc/mjpeg-fragment-bounds.patch /mjpeg-fragment-bounds.patch
 COPY build/go2rtc/write-provenance.sh /write-go2rtc-provenance.sh
+COPY build/go2rtc/expr-budget-regression_test.go /src/plainnvr_expr_budget_test.go
 RUN patch -p1 --batch --forward --fuzz=0 < /rtsp-message-bounds.patch \
     && patch -p1 --batch --forward --fuzz=0 < /rtsp-regressions.patch \
     && patch -p1 --batch --forward --fuzz=0 < /mjpeg-fragment-bounds.patch
 RUN go mod download && go mod verify \
     && go test -mod=readonly ./internal/webrtc ./internal/hls ./internal/rtsp ./pkg/webrtc ./pkg/rtsp ./pkg/tcp ./pkg/bubble ./pkg/multitrans ./pkg/mjpeg \
+    && CGO_ENABLED=0 go test -mod=readonly -run '^TestPlainNVRExpr' . \
     && go list -deps . > /compiled-packages.txt \
     && ! grep -q '^golang.org/x/crypto/openpgp' /compiled-packages.txt \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /go2rtc . \
@@ -84,7 +86,7 @@ COPY --from=python-expat-build /runtime/ /
 COPY --from=python-http-build /runtime/ /
 
 FROM python-runtime
-RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' 'sqlite-libs>=3.54.1-r1' ca-certificates tzdata \
+RUN apk add --no-cache 'busybox>=1.37.0-r35' 'busybox-binsh>=1.37.0-r35' 'ssl_client>=1.37.0-r35' 'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'zlib>=1.4-r0' 'sqlite-libs>=3.54.1-r2' ca-certificates tzdata \
     && python -m pip uninstall -y pip
 COPY --from=go2rtc-build /go2rtc /usr/local/bin/go2rtc
 COPY --from=go2rtc-build /go2rtc-build.txt /usr/share/plainnvr/go2rtc-build.txt
