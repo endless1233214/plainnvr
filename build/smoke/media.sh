@@ -22,7 +22,12 @@ trap 'cleanup "$?"' EXIT
 
 cp build/go2rtc/{go.mod,go.sum} "$scratch/"
 cp build/smoke/{go2rtc.yml,webrtc.go} "$scratch/"
-go_image=$(sed -n 's/^ARG GO_IMAGE=//p' Dockerfile | tr -d '\r')
+architecture=$(docker image inspect --format '{{.Architecture}}' "$image")
+case "$architecture" in
+  amd64) go_image=$(sed -n 's/^ARG GO_IMAGE=//p' Dockerfile | tr -d '\r') ;;
+  arm64) go_image=$(cat build/go-base-arm64.txt) ;;
+  *) printf 'Unsupported native media-test architecture: %s\n' "$architecture" >&2; exit 2 ;;
+esac
 docker run --rm --user "$(id -u):$(id -g)" -e GOCACHE=/tmp/go-build -e GOPATH=/tmp/gopath \
   -e GOTOOLCHAIN=local -v "$scratch:/test" -w /test "$go_image" \
   sh -ec 'CGO_ENABLED=0 go build -mod=readonly -trimpath -o smoke-client webrtc.go'
@@ -46,7 +51,7 @@ docker run -d --name "$fixture" --network "$net" --network-alias fixture \
       -tune zerolatency -g 15 -keyint_min 15 -sc_threshold 0 \
       -c:a libopus -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/fixture' >/dev/null
 
-docker run -d --name "$nvr" --platform linux/amd64 --network "$net" --network-alias nvr \
+docker run -d --name "$nvr" --platform "linux/$architecture" --network "$net" --network-alias nvr \
   -e NVR_AUTH_USERNAME=smoke-admin -e NVR_AUTH_PASSWORD=disposable-ci-fixture-only \
   -e PYTHONUNBUFFERED=1 \
   "$image" >/dev/null

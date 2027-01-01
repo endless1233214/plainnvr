@@ -9,6 +9,12 @@ on:
       - 'build/release/**'
       - 'docs/**'
   workflow_dispatch:
+    inputs:
+      architecture:
+        description: Native architecture to qualify
+        type: choice
+        options: [all, amd64, arm64]
+        default: all
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'workflow_dispatch' || inputs.architecture != 'arm64'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -122,9 +129,12 @@ jobs:
           retention-days: 7
 
   arm64:
+    if: github.event_name != 'workflow_dispatch' || inputs.architecture != 'amd64'
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04-arm
     steps:
+      - name: Require native ARM64 execution
+        run: test "$(uname -m)" = aarch64
       - name: Check out exact candidate source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
