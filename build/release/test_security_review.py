@@ -318,3 +318,140 @@ class SecurityReviewTests(unittest.TestCase):
         self.index["source_commit"] = "f" * 40
         with self.assertRaisesRegex(ValueError, "Security evidence describes different artifact bytes or source"):
             self.read()
+
+
+class TapoConditionalTests(SecurityReviewTests):
+    def prepare_tapo(self):
+        self.artifact = verify.TAPO_MANIFEST.split(":")[1]
+        self.env.update(MANIFEST_DIGEST=verify.TAPO_MANIFEST, VERSION="0.1.12",
+                        SOURCE=verify.TAPO_SOURCE, GITHUB_REPOSITORY_OWNER="endless1233214",
+                        ARTIFACT_ID=str(verify.TAPO_ARTIFACT))
+        self.make_record("docker")
+        self.write_decision()
+        self.tapo = self.findings["CODEQL-23"]
+        self.tapo.update(applicability="conditional", status="owner-accepted-conditional")
+        self.decision = {key: self.record[key] for key in
+                         ("product", "version", "source_commit", "artifacts", "reviewer")}
+        self.decision.update(
+            artifact_id=verify.TAPO_ARTIFACT, advisory="CODEQL-23",
+            decision="accept-conditional-tapo-mitigation",
+            supported_use_conditions={key: True for key in verify.TAPO_CONDITIONS},
+            remaining_risk="Trusted manual enrollment; any account can rotate; no hostname/expiry/revocation.",
+            evidence_ref=self.tapo["evidence"], evidence_file="scan.json",
+            evidence_sha256=self.index["files"]["scan.json"],
+            customer_guidance_file="scan.json", customer_guidance_sha256=self.index["files"]["scan.json"],
+            decided_at=self.now.isoformat(), owner_approval_pr=91)
+        self.pull = dict(merged_at=self.now.isoformat(), base={"ref": "main"},
+                         user={"login": "endless1233214"}, merged_by={"login": "endless1233214"},
+                         head={"sha": "c" * 40})
+        self.persist_tapo()
+
+    def persist_tapo(self):
+        self.decision_path = self.root / "decisions" / f"{self.artifact}-CODEQL-23.json"
+        self.decision_path.write_text(json.dumps(self.decision))
+        self.tapo["decision_sha256"] = verify.file_digest(self.decision_path)
+
+    def github(self, path):
+        if "/pulls/" in path:
+            return self.pull
+        return {"content": base64.b64encode(self.decision_path.read_bytes()).decode()}
+
+    def check_tapo(self):
+        with mock.patch.object(verify, "github_json", side_effect=self.github):
+            return self.read()
+
+    def test_tapo_current_exact_owner_approved_conditional_passes(self):
+        self.prepare_tapo()
+        self.assertEqual(self.check_tapo()["source_commit"], verify.TAPO_SOURCE)
+        self.assertEqual(self.tapo["applicability"], "conditional")
+
+    def test_tapo_missing_or_unauthenticated_approval_rejected(self):
+        self.prepare_tapo()
+        del self.decision["owner_approval_pr"]
+        self.persist_tapo()
+        with self.assertRaisesRegex(ValueError, "authenticated owner approval"):
+            self.check_tapo()
+        self.decision["owner_approval_pr"] = 91
+        self.persist_tapo()
+        for field in ["user", "merged_by"]:
+            with self.subTest(field=field):
+                original = self.pull[field]
+                self.pull[field] = {"login": "someone-else"}
+                with self.assertRaisesRegex(ValueError, "owner-authored and owner-merged"):
+                    self.check_tapo()
+                self.pull[field] = original
+        self.pull["merged_at"] = None
+        with self.assertRaisesRegex(ValueError, "owner-authored and owner-merged"):
+            self.check_tapo()
+
+    def test_tapo_each_missing_condition_and_guidance_rejected(self):
+        self.prepare_tapo()
+        for field in verify.TAPO_CONDITIONS:
+            self.decision["supported_use_conditions"][field] = False
+            self.persist_tapo()
+            with self.assertRaisesRegex(ValueError, "supported-use conditions"):
+                self.check_tapo()
+            self.decision["supported_use_conditions"][field] = True
+        del self.decision["customer_guidance_file"]
+        self.persist_tapo()
+        with self.assertRaisesRegex(ValueError, "customer guidance"):
+            self.check_tapo()
+
+    def test_tapo_stale_review_decision_and_approval_rejected(self):
+        self.prepare_tapo()
+        self.record["reviewed_at"] = (self.now - timedelta(days=8)).isoformat()
+        with self.assertRaisesRegex(ValueError, "within seven days"):
+            self.check_tapo()
+        self.record["reviewed_at"] = self.now.isoformat()
+        self.decision["decided_at"] = (self.now - timedelta(days=8)).isoformat()
+        self.persist_tapo()
+        with self.assertRaisesRegex(ValueError, "must be current"):
+            self.check_tapo()
+        self.decision["decided_at"] = self.now.isoformat()
+        self.persist_tapo()
+        self.pull["merged_at"] = (self.now - timedelta(days=8)).isoformat()
+        with self.assertRaisesRegex(ValueError, "approval must be current"):
+            self.check_tapo()
+
+    def test_tapo_other_source_manifest_artifact_or_advisory_rejected(self):
+        self.prepare_tapo()
+        for field, value in [("source_commit", "f"*40), ("artifacts", {"manifest":"sha256:"+"f"*64}),
+                             ("artifact_id", 1), ("advisory", "CODEQL-22")]:
+            with self.subTest(field=field):
+                original = self.decision[field]
+                self.decision[field] = value
+                self.persist_tapo()
+                with self.assertRaisesRegex(ValueError, "exact artifact and owner"):
+                    self.check_tapo()
+                self.decision[field] = original
+        self.persist_tapo()
+        self.tapo["id"] = "CODEQL-999"
+        with self.assertRaisesRegex(ValueError, "without clearance"):
+            self.check_tapo()
+
+    def test_tapo_tampered_evidence_decision_and_approved_blob_rejected(self):
+        self.prepare_tapo()
+        self.scan.write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            self.check_tapo()
+        self.scan.write_bytes(b'{"fixture": true}')
+        self.decision_path.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "decision digest mismatch"):
+            self.check_tapo()
+        self.persist_tapo()
+        def tampered(path):
+            return self.pull if "/pulls/" in path else {"content":base64.b64encode(b"{}").decode()}
+        with mock.patch.object(verify, "github_json", side_effect=tampered):
+            with self.assertRaisesRegex(ValueError, "differs from protected decision"):
+                self.read()
+
+
+    def test_tapo_release_input_artifact_must_match(self):
+        self.prepare_tapo()
+        for value in [None, "1"]:
+            if value is None:
+                self.env.pop("ARTIFACT_ID", None)
+            else:
+                self.env["ARTIFACT_ID"] = value
+            with self.assertRaisesRegex(ValueError, "selected hosted artifact ID"):
+                self.check_tapo()

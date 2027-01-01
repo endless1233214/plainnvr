@@ -1,0 +1,1849 @@
+{
+  "state": "Unapproved internal review workpaper; retain historical rows as references only. Owner must normalize dispositions, finalize the tracked advisory set and bind evidence in the protected format.",
+  "source": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c",
+  "manifest": "sha256:3a1ddcdd698f208b3ca12d6c321b0c18ba3e923ee88c79eedfe3e41c219ba0fa",
+  "protected_controls_base": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+  "required_id_coverage": 71,
+  "rows": {
+    "CODEQL-10": {
+      "prior_technical_row": {
+        "id": "CODEQL-10",
+        "applicability": "confirmed-applicable",
+        "status": "fixed",
+        "basis": "Mandatory exact leaf SHA-256 verification replaces unauthenticated TLS. All redirects rejected. See enrollment limits and #23.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/10",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "review.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-11": {
+      "prior_technical_row": {
+        "id": "CODEQL-11",
+        "applicability": "confirmed-applicable",
+        "status": "fixed",
+        "basis": "TLS 1.2 minimum on the shared camera transport. TLS 1.0 rejection fixture passed.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/11",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "review.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-12": {
+      "prior_technical_row": {
+        "id": "CODEQL-12",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "MD5 is a required legacy protocol transform inside pinned TLS. No local password verifier uses it. Treat as a credential.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/12",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "review.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-13": {
+      "prior_technical_row": {
+        "id": "CODEQL-13",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "SHA-256 participates in camera challenge and key derivation inside pinned TLS. No password database uses this primitive.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/13",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "review.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-14": {
+      "prior_technical_row": {
+        "id": "CODEQL-14",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/14",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-15": {
+      "prior_technical_row": {
+        "id": "CODEQL-15",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/server.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/15",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-16": {
+      "prior_technical_row": {
+        "id": "CODEQL-16",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/16",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-17": {
+      "prior_technical_row": {
+        "id": "CODEQL-17",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/17",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-18": {
+      "prior_technical_row": {
+        "id": "CODEQL-18",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/18",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-19": {
+      "prior_technical_row": {
+        "id": "CODEQL-19",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/19",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-20": {
+      "prior_technical_row": {
+        "id": "CODEQL-20",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/20",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-21": {
+      "prior_technical_row": {
+        "id": "CODEQL-21",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/tests/make_vm_fixtures.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/21",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-22": {
+      "prior_technical_row": {
+        "id": "CODEQL-22",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/22",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "inspection.json"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CODEQL-23": {
+      "prior_technical_row": {
+        "id": "CODEQL-23",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "The flagged Go default verifier is disabled, but the reported absence of peer authentication does not apply to this pinned client. Mandatory raw leaf SHA-256 comparison in VerifyConnection fails closed before either POST, including resumption. Proxy disabled, TLS >=1.2 and redirects rejected. Requires independently authenticated, device-specific enrollment. No CA, hostname, expiry or revocation guarantee. Reopen on any unpinned path, enrollment compromise or shared device keys. GitHub alert remains open.",
+        "evidence": "https://github.com/endless1233214/plainnvr/security/code-scanning/23",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "technical-delta.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2025-25468": {
+      "prior_technical_row": {
+        "id": "CVE-2025-25468",
+        "applicability": "confirmed-applicable",
+        "technical_status": "reported packet-queue error-close mechanism fixed",
+        "basis": "Unconditional c08d300 packet queue cleanup is present in exact source. Exact cached-library positive/negative regression isolates this cleanup. No claim of formal ticket 11415/11419 alias; original attachment not rerun. See technical report for limits.",
+        "evidence": "../ffmpeg-review/ticket11415-evidence-index.json",
+        "validation_state": "technical disposition proposed; protected reviewer approval pending; no risk acceptance"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "hosted_basis": "Exact AMD64 FFmpeg and profile hashes match the frozen artifact. Reported queue cleanup is corrected. Formal attribution between tickets remains unresolved. Owner reviews these bytes and this limited conclusion."
+    },
+    "CVE-2025-25469": {
+      "prior_technical_row": {
+        "id": "CVE-2025-25469",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. IAMF parameter error cleanup.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d5873be583ada9e1fb887e2fe8dcfd4b12e0efcd",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-103995": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+        "evidence": "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
+        "id": "CVE-2026-103995",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-107784": {
+      "prior_technical_row": {
+        "applicability": "not-applicable",
+        "basis": "The advisory is Windows-specific; this qualified image is Linux/amd64.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-107784",
+        "status": "not-applicable",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-113351": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-113351",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-114583": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+        "evidence": "https://www.python.org/downloads/release/python-31411/",
+        "id": "CVE-2026-114583",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-115506": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-115506",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-115557": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+        "evidence": "https://www.python.org/downloads/release/python-31411/",
+        "id": "CVE-2026-115557",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-115559": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-115559",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-115791": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-115791",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-116566": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+        "evidence": "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+        "id": "CVE-2026-116566",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-117610": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-117610",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-118370": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-118370",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-119170": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-119170",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-119586": {
+      "prior_technical_row": {
+        "id": "CVE-2026-119586",
+        "applicability": "confirmed-applicable",
+        "status": "fixed",
+        "basis": "Actual candidate sqlite-libs 3.54.1-r2 is measured in its OCI APK database; prior r1 text superseded.",
+        "evidence": "https://secdb.alpinelinux.org/v3.24/main.json",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "truenas.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-124249": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-124249",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-124317": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-124317",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-124851": {
+      "prior_technical_row": {
+        "applicability": "not-applicable",
+        "basis": "The Python bundled-zstd update concerns Android, iOS and Windows; this Linux Alpine image uses separate zstd-libs 1.6.0-r1.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-124851",
+        "status": "not-applicable",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-128241": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-128241",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-134703": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+        "evidence": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "id": "CVE-2026-134703",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135703": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135703",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. RTP/ASF depacketizer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/4c9bd59c1a3c2319c5596fcb11530a206a74b69a",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135704": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135704",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. MXG demuxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d0a9eb096da26d1f9530958b7a74d7c25174908a",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135705": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135705",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. H.264 RTP/SDP framesize parser.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/af44b31c245a5c51bf0c53b8538dd0d0cd1a2e34",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135706": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135706",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. libmodplug demuxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/70ab9ee88e712eb0ebc5dd99d816d886c6af1153",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135707": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135707",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. NIST Sphere demuxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/bb27aaf8ff2d94fb9b4b312c2712cd76c9bd3814",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135708": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135708",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. WHIP output muxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/81f0fec0b56ad4da482bdbaf95aa420e89f76c59",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135709": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135709",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Ogg output muxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d1f97282dbe658b94fa37546031fc2f236b1bf49",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135710": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135710",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Sierra VMD demuxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d8d06b6a1f25226a12a2faebf1818e15e5eaa5a4",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135711": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135711",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. TTML output muxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d15f403e765cf2a55793624fab091664a537ceee",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135712": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135712",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Image2 file muxer, split-plane write callback.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/c0c09132c97fbded10b42008cb01d129c0528927",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135713": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135713",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. MMS-over-TCP protocol.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/09df579efb69a9093287b44e3e2e62db25b0a1b4",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135714": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135714",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. RTMP AMF parser.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/3f4d8378c9bcc7ce1e2d7e2c8bd721c641874f8c",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135715": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135715",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. AVIF output mode.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/adf7381d68d7cd9f5040bed803c4d2741e181001",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135716": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135716",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. NUT output muxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/09870702f61ae61c65b473d9faf4896512da070e",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135717": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135717",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Opus RTP depacketizer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/8f1ad21722e6f334d037921e8f38cf7c5956e9b3",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135718": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135718",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. DVD-Video demuxer, menu path.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/7a00223e06c109b2af89f14d318db7c0df079c4f",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135719": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135719",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. DXA demuxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/681b900849dcfb64e64a726900703d0b0a52569f",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135721": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135721",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. VC-2 HQ RTP packetizer, data unit iteration.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/f517e1976928a1f72b0e7cfbf8cd2016e51b96a1",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135722": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135722",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. WAV output muxer, peak envelope writer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/b0bb904ff2548521706f8db9ca751425e4427067",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135723": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135723",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. IMF composition playlist reader.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/a8f30f808264910e56589fc15d7613aefdd428eb",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135724": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135724",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. libavformat stream-group allocation.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/63d3bf3f49290e25427ee1f5f3dcef582b2bbdb0",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135725": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135725",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. RTMP packet writer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/f1ac479425951067286065be5df3b19c3a2d153a",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135726": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135726",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Legacy Real/RDT packet parser.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/e3508c8913bafcdba316a5f6580a86a234ec436b",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135727": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135727",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. RFC 4175 raw-video RTP depacketizer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d2c0d9576b67cbcb678c09ed6b091878ffd55991",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135728": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135728",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. DASH input demuxer and manifest URL helper.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/5d6de6f5ddddebd771691f2eaf780851d75bcdaf",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135729": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135729",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. WebM DASH manifest muxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/21e06c80e7d40aeb7b571d0bc7010fa0c90e0c91",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135730": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135730",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. VPK demuxer.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/0dd458b6f6308b90c7d790fd468dd7b25711c995",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135731": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135731",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. VC-2 HQ RTP packetizer, picture bit reader.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/e77cdbd3e6062cfbf211b04df72fff89e12c1489",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135732": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135732",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. MXF D-10 audio muxing.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/8c4857517569344235095ab1b9c991ed183ff3ca",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135733": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135733",
+        "technical_status": "component-excluded",
+        "basis": "Upstream fix absent from 9.0.3; both ZMQ command filters are disabled.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d3f2940e0eac5288c040f5b04e264692b6c61cd4",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135734": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135734",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Deflicker filter histogram.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/d11d54a7e194d512c86b19cf948291081c7618a6",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135735": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135735",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Colorchannelmixer filter.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/b1fd4e0f341e4e31cd49f6a5f7534ffb887bd8f3",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135736": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135736",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Deband filter command handling.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/ce132eb0331f564634204ba2bbd6fffa2a6e67ad",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135737": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135737",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Tmidequalizer filter.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/61b0c9ada050cb961a3cc29762596dc3fb54993e",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135738": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135738",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Signalstats filter histograms.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/99e630b9ddebec6b981b383233d41fffea59f616",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135739": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135739",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Scale filter, runtime expression commands.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/0f08511b54308b7f2ac60a1369d9d498aa9936f9",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135740": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135740",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. ReadEIA608 filter histogram.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/ed677f9b0fa5235ece6306ec74c79f4efa45fe5d",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135741": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135741",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. LUT2 and TLUT2 filter input handling.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/6b7a8e8bcc2977420562690dbdb1df44b5513e1a",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135742": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135742",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. ZMQ and AZMQ command filters, message receive path.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/5bbce685fed6176d29b399a9867a2b7a6316557c",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135743": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135743",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Dynaudnorm filter.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/58a0ba5be9863ac9c35b4d1dcde040e7ba4039bd",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135744": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135744",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. LUT1D filter interpolation.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/b7699655751c75766d616920002f787bbcb555ee",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-135745": {
+      "prior_technical_row": {
+        "id": "CVE-2026-135745",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. Curves filter.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/adc700a5c6b8743f7395d1f0902a6efa1ad9f421",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-137908": {
+      "prior_technical_row": {
+        "id": "CVE-2026-137908",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. SVT-AV1 encoder and Dolby Vision input frame cleanup.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/7ec1c1f11180dc66888692c44e91ef1f0d98b01b",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-137909": {
+      "prior_technical_row": {
+        "id": "CVE-2026-137909",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. XSUB subtitle encoder.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/272ff75ff2baac7e5f0d9e98839692e08347d6b7",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-137910": {
+      "prior_technical_row": {
+        "id": "CVE-2026-137910",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. PCX encoder.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/2bfe507d89bce3f9fab1434d9d58224d2a6fc401",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-137911": {
+      "prior_technical_row": {
+        "id": "CVE-2026-137911",
+        "technical_status": "confirmed-fixed",
+        "basis": "Fix verified in signed 9.0.3 source. XWD encoder.",
+        "source_reference": "https://github.com/FFmpeg/FFmpeg/commit/86806ffac79df1ff8e5e1d07438b6acfbb1975cb",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-137951": {
+      "prior_technical_row": {
+        "applicability": "not-applicable",
+        "basis": "The actual Expat XML build flags exclude the vulnerable configuration.",
+        "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-137951",
+        "id": "CVE-2026-137951",
+        "status": "not-applicable",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-137992": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+        "evidence": "https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61",
+        "id": "CVE-2026-137992",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-139881": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+        "evidence": "https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4",
+        "id": "CVE-2026-139881",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-141595": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+        "evidence": "https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+        "id": "CVE-2026-141595",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-141596": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+        "evidence": "https://github.com/libexpat/libexpat/commit/c878885fe8fbee8b63ab2d7068be70c83cd7f1b4",
+        "id": "CVE-2026-141596",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-144455": {
+      "prior_technical_row": {
+        "applicability": "not-applicable",
+        "basis": "The finding concerns LoongArch code; the qualified manifest is Linux/amd64.",
+        "evidence": "https://www.cve.org/CVERecord?id=CVE-2026-144455",
+        "id": "CVE-2026-144455",
+        "status": "not-applicable",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-144456": {
+      "prior_technical_row": {
+        "id": "CVE-2026-144456",
+        "technical_status": "component-excluded",
+        "basis": "The CNA does not list 9.0.3 as affected and both exact profiles exclude the DASH demuxer.",
+        "source_reference": "https://www.cve.org/CVERecord?id=CVE-2026-144456",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-145314": {
+      "prior_technical_row": {
+        "id": "CVE-2026-145314",
+        "technical_status": "confirmed-fixed",
+        "basis": "The CNA 9.x affected range ends before 9.0.3. The signed 9.0.3 tarball contains the upstream extradata guard, and the exact Docker and OS profiles exclude both MPEG-1/2 video decoders.",
+        "source_reference": "https://www.cve.org/CVERecord?id=CVE-2026-145314",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-147483": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The qualified image applies the response-framing correction to CPython 3.14.11 http.client; exact shipped file SHA-256 3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a matches the hosted check and targeted conflicting-length tests passed.",
+        "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-147483",
+        "id": "CVE-2026-147483",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-150003": {
+      "prior_technical_row": {
+        "id": "CVE-2026-150003",
+        "technical_status": "confirmed-fixed",
+        "basis": "Exact 0.1.10 FFmpeg reproduces exit 139 on the retained hash-verified invalid-primaries fixture. Exact 0.1.11 AMD64 applies primaries descriptor validation; candidate rejects with Invalid argument. Retain this finding independently of incomplete NVD CPE indexing.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-150003",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-150646": {
+      "prior_technical_row": {
+        "id": "CVE-2026-150646",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "Supported command paths expose neither arbitrary bicubic parameters nor RGB4/BGR4 conversion. Generic scaler remains unpatched.",
+        "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-150646",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "review.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151018": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151018",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_TREMOLO_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151018",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151019": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151019",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_DRAWGRAPH_FILTER, CONFIG_ADRAWGRAPH_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151019",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151020": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151020",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_V360_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151020",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151021": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151021",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_V360_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151021",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151022": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151022",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_LADSPA_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151022",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151023": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151023",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_FLANGER_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151023",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151024": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151024",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_VIBRATO_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151024",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151025": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151025",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_STEREO3D_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151025",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151026": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151026",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_MCOMPAND_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151026",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151027": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151027",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_DRAWVG_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151027",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151028": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151028",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_VAGUEDENOISER_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151028",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151029": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151029",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_SHOWFREQS_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151029",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151030": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151030",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_HEADPHONE_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151030",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151031": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151031",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_DRAWTEXT_FILTER, CONFIG_QRENCODE_FILTER, CONFIG_QRENCODESRC_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151031",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151032": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151032",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_AECHO_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151032",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151033": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151033",
+        "technical_status": "confirmed-fixed",
+        "basis": "HFLIP enabled. Upstream 24f8e5d odd Bayer width correction applied and one-column regression passed.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151033",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151034": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151034",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_SHOWVOLUME_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151034",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151035": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151035",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_REMOVELOGO_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151035",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151036": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151036",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_WAVEFORM_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151036",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151037": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151037",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_SMARTBLUR_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151037",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151038": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151038",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_REMOVEGRAIN_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151038",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151039": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151039",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_SWAPUV_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151039",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151040": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151040",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_HEADPHONE_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151040",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151041": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151041",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_DCTDNOIZ_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151041",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151042": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151042",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_DCTDNOIZ_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151042",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151043": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151043",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_VIBRATO_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151043",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151044": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151044",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_HISTOGRAM_FILTER, CONFIG_THISTOGRAM_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151044",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-151045": {
+      "prior_technical_row": {
+        "id": "CVE-2026-151045",
+        "technical_status": "not-applicable",
+        "basis": "Shipped component header disables CONFIG_MOVIE_FILTER, CONFIG_AMOVIE_FILTER.",
+        "source_reference": "https://security-tracker.debian.org/tracker/CVE-2026-151045",
+        "source_sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+        "configuration_sha256": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+        "validation_state": "same pinned source and actual compiled component profile; protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-152923": {
+      "prior_technical_row": {
+        "id": "CVE-2026-152923",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "FTS5 is compiled in, but supported application inputs cannot supply SQL or construct the affected FTS5 queries. Reassess on SQL, import or FTS changes. Library correction unconfirmed.",
+        "evidence": "https://security-tracker.debian.org/tracker/CVE-2026-152923",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "technical-delta.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-160397": {
+      "prior_technical_row": {
+        "id": "CVE-2026-160397",
+        "aliases": [
+          "GHSA-3xjf-xpfw-crr5"
+        ],
+        "technical_status": "fixed",
+        "basis": "Explicit shipped go2rtc binary module inspection verifies Expr 1.18.2; bounded old/new allocation regression retained. Scanner silence was not treated as absence.",
+        "evidence": "../../ordinary-docker-candidate/expr-independent-check.txt",
+        "validation_state": "protected review pending"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-16052": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+        "evidence": "https://docs.python.org/3.14/whatsnew/changelog.html",
+        "id": "CVE-2026-16052",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-97044": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+        "evidence": "https://go.dev/doc/devel/release",
+        "id": "CVE-2026-97044",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-97047": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+        "evidence": "https://go.dev/doc/devel/release",
+        "id": "CVE-2026-97047",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-97048": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+        "evidence": "https://go.dev/doc/devel/release",
+        "id": "CVE-2026-97048",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-97049": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+        "evidence": "https://go.dev/doc/devel/release",
+        "id": "CVE-2026-97049",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-97050": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+        "evidence": "https://go.dev/doc/devel/release",
+        "id": "CVE-2026-97050",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2026-97053": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+        "evidence": "https://go.dev/doc/devel/release",
+        "id": "CVE-2026-97053",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "GHSA-4xp7-86rr-9758": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The shipped go2rtc 1.9.14 binary records the measured shared RTSP parser correction; focused regression coverage was preserved.",
+        "evidence": "https://github.com/blakeblackshear/frigate/security/advisories/GHSA-4xp7-86rr-9758",
+        "id": "GHSA-4xp7-86rr-9758",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "GHSA-9pr8-85xc-qhv7": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The WebRTC signaling path uses Pion WebRTC; the exact shipped binary embeds 4.2.29, after the advisory's first patched 4.2.28.",
+        "evidence": "https://github.com/pion/webrtc/security/advisories/GHSA-9pr8-85xc-qhv7",
+        "id": "GHSA-9pr8-85xc-qhv7",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "GHSA-cfpf-hrx2-8rv6": {
+      "prior_technical_row": {
+        "applicability": "not-applicable",
+        "basis": "Actual go2rtc binary embeds Expr 1.18.2, outside the older advisory range below 1.17.7. The distinct newer Expr issue is tracked separately.",
+        "evidence": "https://github.com/advisories/GHSA-cfpf-hrx2-8rv6",
+        "id": "GHSA-cfpf-hrx2-8rv6",
+        "status": "not-applicable",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "GO-2026-5932": {
+      "prior_technical_row": {
+        "id": "GO-2026-5932",
+        "applicability": "not-applicable",
+        "status": "not-applicable",
+        "basis": "x/crypto v0.60.0 is present but the Dockerfile compiled dependency check excludes the affected openpgp package. Tapo uses only the standard library.",
+        "evidence": "https://pkg.go.dev/vuln/GO-2026-5932",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "review.md"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "GO-2026-6278": {
+      "prior_technical_row": {
+        "applicability": "confirmed-applicable",
+        "basis": "The resolved Gorilla WebSocket correction is present in the shipped go2rtc build information and binary-mode scan found no vulnerability.",
+        "evidence": "https://pkg.go.dev/vuln/GO-2026-6278",
+        "id": "GO-2026-6278",
+        "status": "fixed",
+        "prior_artifact_reference": "sha256:a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad",
+        "validation_state": "legacy technical evidence retained; current protected review pending",
+        "legacy_evidence_file": "candidate-versions.txt"
+      },
+      "review_state": "awaiting exact hosted manifest owner disposition"
+    },
+    "CVE-2025-60876": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "busybox",
+        "fixed_revision": "1.37.0-r35",
+        "hosted_packages": {
+          "busybox": "1.37.0-r35",
+          "busybox-binsh": "1.37.0-r35",
+          "ssl_client": "1.37.0-r35"
+        }
+      }
+    },
+    "CVE-2026-124747": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "busybox",
+        "fixed_revision": "1.37.0-r35",
+        "hosted_packages": {
+          "busybox": "1.37.0-r35",
+          "busybox-binsh": "1.37.0-r35",
+          "ssl_client": "1.37.0-r35"
+        }
+      }
+    },
+    "CVE-2026-38755": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "busybox",
+        "fixed_revision": "1.37.0-r35",
+        "hosted_packages": {
+          "busybox": "1.37.0-r35",
+          "busybox-binsh": "1.37.0-r35",
+          "ssl_client": "1.37.0-r35"
+        }
+      }
+    },
+    "CVE-2026-154739": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "sqlite",
+        "fixed_revision": "3.54.1-r2",
+        "hosted_packages": {
+          "sqlite-libs": "3.54.1-r2"
+        }
+      }
+    },
+    "CVE-2026-154740": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "sqlite",
+        "fixed_revision": "3.54.1-r2",
+        "hosted_packages": {
+          "sqlite-libs": "3.54.1-r2"
+        }
+      }
+    },
+    "CVE-2026-84785": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "openssl",
+        "fixed_revision": "3.5.10-r0",
+        "hosted_packages": {
+          "libcrypto3": "3.5.10-r0",
+          "libssl3": "3.5.10-r0"
+        }
+      }
+    },
+    "CVE-2026-84786": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "openssl",
+        "fixed_revision": "3.5.10-r0",
+        "hosted_packages": {
+          "libcrypto3": "3.5.10-r0",
+          "libssl3": "3.5.10-r0"
+        }
+      }
+    },
+    "CVE-2026-107494": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "openssl",
+        "fixed_revision": "3.5.10-r0",
+        "hosted_packages": {
+          "libcrypto3": "3.5.10-r0",
+          "libssl3": "3.5.10-r0"
+        }
+      }
+    },
+    "CVE-2026-120666": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "openssl",
+        "fixed_revision": "3.5.10-r0",
+        "hosted_packages": {
+          "libcrypto3": "3.5.10-r0",
+          "libssl3": "3.5.10-r0"
+        }
+      }
+    },
+    "CVE-2026-121482": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "vendor_fix": {
+        "origin": "openssl",
+        "fixed_revision": "3.5.10-r0",
+        "hosted_packages": {
+          "libcrypto3": "3.5.10-r0",
+          "libssl3": "3.5.10-r0"
+        }
+      }
+    },
+    "GHSA-cqhp-ggp7-58qj": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "dependabot": {
+        "affected": "< 3.1.14",
+        "id": "GHSA-cqhp-ggp7-58qj",
+        "number": 6,
+        "package": "github.com/pion/dtls/v3",
+        "state": "fixed",
+        "measured_version": "3.1.16"
+      }
+    },
+    "GHSA-hhpj-h56m-9f2p": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "dependabot": {
+        "affected": "< 3.1.14",
+        "id": "GHSA-hhpj-h56m-9f2p",
+        "number": 5,
+        "package": "github.com/pion/dtls/v3",
+        "state": "fixed",
+        "measured_version": "3.1.16"
+      }
+    },
+    "GHSA-qpgj-64qg-5m4r": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "dependabot": {
+        "affected": ">= 3.0.0, < 3.1.13",
+        "id": "GHSA-qpgj-64qg-5m4r",
+        "number": 4,
+        "package": "github.com/pion/dtls/v3",
+        "state": "fixed",
+        "measured_version": "3.1.16"
+      }
+    },
+    "GHSA-jp25-wc3w-p9xp": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "dependabot": {
+        "affected": ">= 3.0.0, < 3.1.13",
+        "id": "GHSA-jp25-wc3w-p9xp",
+        "number": 3,
+        "package": "github.com/pion/dtls/v3",
+        "state": "fixed",
+        "measured_version": "3.1.16"
+      }
+    },
+    "GHSA-jm57-r6vj-mwg9": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "dependabot": {
+        "affected": ">= 3.0.0, < 3.1.13",
+        "id": "GHSA-jm57-r6vj-mwg9",
+        "number": 2,
+        "package": "github.com/pion/dtls/v3",
+        "state": "fixed",
+        "measured_version": "3.1.16"
+      }
+    },
+    "GHSA-7c2r-jhm9-43vf": {
+      "review_state": "awaiting exact hosted manifest owner disposition",
+      "dependabot": {
+        "affected": ">= 3.0.0, < 3.1.13",
+        "id": "GHSA-7c2r-jhm9-43vf",
+        "number": 1,
+        "package": "github.com/pion/dtls/v3",
+        "state": "fixed",
+        "measured_version": "3.1.16"
+      }
+    }
+  },
+  "evidence_sha256": {
+    "53144863195/attempt-1/18404525757/qualification-metadata.json": "3d86b5db8662f53386148f5842783686fed0a45c564321ea24830e90734ade0c",
+    "53144863195/attempt-1/18404525757/oci-comparison.json": "4f4eeee9d3ab73c0190790abb15922de46e00c8f7f3fbab2f94d155025e75553",
+    "53144863195/attempt-1/18404525757/runtime-delta-review.json": "7ada4421b8e2e8e4f854f92802cc94d437fb7434edfc578421dabe01e041b3ef",
+    "53144863195/attempt-1/18404525757/receipt-preflight.json": "e67235a5c3ec614676ed8cbe8f3392820c0e5f521e1c5542c5ddb6d2bb576282",
+    "53144863195/attempt-1/18404525757/contents/media-smoke.txt": "cdcd6c2f01601556805af705d377359cb363df80c4486430f03215b5bce7ae97",
+    "53144863195/attempt-1/18404525757/contents/candidate-versions.txt": "f819977b11f860ea47c81a745f93c589a1f9def2e34ed4edf81c7be29cd415c4",
+    "53144863195/attempt-1/18404525757/contents/trivy-scan.txt": "22f5479e571975881ac4ee02ae53b26ebfbaa87291afbac061ed3d3a17c76f73",
+    "../amd64-review/technical-findings-proposal.json": "2d3a0534784a7c2532cd367b708dd83d7e2d5f0b0ac3c74f69d5213902c08458",
+    "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json": "3e7147816e3a10f9a0d89b4b0fc3070a23a30844b670380620dfb77aaaa6dbb6",
+    "../ffmpeg-review/ticket11415-evidence-index.json": "595ba82333dda6e7bb7ff0fed20130502e21759d8df8c1eab0e6a2b3b52fc4e2"
+  },
+  "owner_approval": null
+}

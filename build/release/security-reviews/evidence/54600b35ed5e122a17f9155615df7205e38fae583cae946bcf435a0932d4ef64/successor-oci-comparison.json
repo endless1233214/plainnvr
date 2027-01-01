@@ -1,0 +1,20 @@
+{
+  "old_artifact": 18404525757,
+  "successor_artifact": 18412949691,
+  "old_regular_files": 2325,
+  "new_regular_files": 2325,
+  "changed_regular_files": [
+    "app/app/http_api.py",
+    "app/app/media_relay.py",
+    "app/app/server.py",
+    "var/log/apk.log"
+  ],
+  "unchanged_binaries": {
+    "usr/local/bin/go2rtc": "8a226a88e6bfc4ba7aada13a22db2fdbf8e04c08d1810288ad7f6003482c6d02",
+    "usr/local/bin/ffmpeg": "3b84c1e6edba62b488747d07c7656e2fbba3edb0b22091e8986dfcf5924befc8",
+    "usr/local/bin/ffprobe": "2b883a22e10d29e69f30ceaa927ef2d65f07012c40f41dab459659ded07800d1",
+    "usr/local/bin/plainnvr-tapoctl": "c489c9b83ef85ee1936dd923d0c5a5ce210d5147feb004c9bf9977e76dba6e41",
+    "usr/lib/libsqlite3.so.3.54.1": "e11d05713874376efe356ff056679d86ef27ed04a527e08e65ec6ff5e0396cae"
+  },
+  "source_matches": true
+}

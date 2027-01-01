@@ -1,0 +1,28 @@
+{
+  "product": "docker",
+  "version": "0.1.12",
+  "source_commit": "c21d37fac81a0838b2fc09bd5478062fd88cbc6d",
+  "artifacts": {
+    "manifest": "sha256:54600b35ed5e122a17f9155615df7205e38fae583cae946bcf435a0932d4ef64"
+  },
+  "reviewer": "endless1233214",
+  "advisory": "CODEQL-23",
+  "artifact_id": 18412949691,
+  "decision": "accept-conditional-tapo-mitigation",
+  "decided_at": "2027-01-01T17:40:51.986100+00:00",
+  "supported_use_conditions": {
+    "independent_device_fingerprint_at_enrollment": true,
+    "independent_device_fingerprint_at_replacement": true,
+    "trusted_management_accounts": true,
+    "protected_management_access": true,
+    "restricted_database_and_backup_writes": true,
+    "disable_controls_without_verified_identity": true
+  },
+  "remaining_risk": "Any signed-in NVR account can replace the pin. The application does not independently authenticate enrollment identity. Misleading pin sources or compromised accounts/storage can substitute identity. Pinning does not establish hostname, expiry or revocation guarantees.",
+  "evidence_ref": "https://github.com/endless1233214/plainnvr/security/code-scanning/23",
+  "evidence_file": "successor-assessment.md",
+  "evidence_sha256": "sha256:0b71c1404091fe79c56b0df01c813ccf09fbda0b3d764f2bb37915bbfcea80b2",
+  "customer_guidance_file": "customer-guidance.md",
+  "customer_guidance_sha256": "sha256:9a1db31d4ded8a1be15ecba043af1622175b7a972a9a432354ff8a3e2d48cbcb",
+  "owner_approval_pr": 91
+}

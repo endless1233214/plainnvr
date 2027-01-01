@@ -222,6 +222,72 @@ def verify_os_conditional_decision(root, path, expected, finding, reviewed, now,
         verify_live_independent_review(expected, independent, advisory)
 
 
+
+TAPO_SOURCE = "c21d37fac81a0838b2fc09bd5478062fd88cbc6d"
+TAPO_MANIFEST = "sha256:54600b35ed5e122a17f9155615df7205e38fae583cae946bcf435a0932d4ef64"
+TAPO_ARTIFACT = 18412949691
+TAPO_CONDITIONS = {
+    "independent_device_fingerprint_at_enrollment",
+    "independent_device_fingerprint_at_replacement",
+    "trusted_management_accounts",
+    "protected_management_access",
+    "restricted_database_and_backup_writes",
+    "disable_controls_without_verified_identity",
+}
+
+
+def verify_tapo_conditional_decision(root, path, expected, finding, reviewed, now, files):
+    """One owner-approved conditional mitigation for the selected AMD64 artifact."""
+    require(expected["product"] == "docker" and expected["version"] == "0.1.12"
+            and expected["source_commit"] == TAPO_SOURCE
+            and expected["artifacts"] == {"manifest": TAPO_MANIFEST}
+            and expected["reviewer"] == "endless1233214"
+            and finding["id"] == "CODEQL-23",
+            "Tapo conditional decision is limited to the selected source and manifest")
+    relative = f"build/release/security-reviews/decisions/{path.stem}-CODEQL-23.json"
+    decision_path = root / "decisions" / f"{path.stem}-CODEQL-23.json"
+    data_digest = file_digest(decision_path)
+    require(finding.get("decision_sha256") == data_digest, "Tapo decision digest mismatch")
+    decision = json.loads(decision_path.read_bytes())
+    require(all(decision.get(key) == value for key, value in expected.items())
+            and decision.get("artifact_id") == TAPO_ARTIFACT
+            and decision.get("advisory") == "CODEQL-23"
+            and decision.get("decision") == "accept-conditional-tapo-mitigation",
+            "Tapo decision does not match the exact artifact and owner")
+    conditions = decision.get("supported_use_conditions", {})
+    require(isinstance(conditions, dict) and set(conditions) == TAPO_CONDITIONS
+            and all(value is True for value in conditions.values()),
+            "Tapo decision lacks approved supported-use conditions")
+    require(isinstance(decision.get("remaining_risk"), str) and decision["remaining_risk"].strip(),
+            "Tapo decision lacks residual risk")
+    require(decision.get("evidence_ref") == finding["evidence"]
+            and decision.get("evidence_file") == finding["evidence_file"]
+            and decision.get("evidence_sha256") == files[finding["evidence_file"]],
+            "Tapo decision lacks matching immutable evidence")
+    guidance = decision.get("customer_guidance_file")
+    require(guidance in files and decision.get("customer_guidance_sha256") == files[guidance],
+            "Tapo decision lacks verified customer guidance")
+    decided = datetime.fromisoformat(decision["decided_at"])
+    require(decided.utcoffset() is not None and now - MAX_AGE <= decided <= reviewed,
+            "Tapo decision must be current and precede the review")
+    number = decision.get("owner_approval_pr")
+    require(type(number) is int and number > 0, "Tapo decision needs authenticated owner approval")
+    repo = "repos/endless1233214/plainnvr"
+    pull = github_json(f"{repo}/pulls/{number}")
+    require(pull.get("merged_at") and pull.get("base", {}).get("ref") == "main"
+            and pull.get("user", {}).get("login") == expected["reviewer"]
+            and pull.get("merged_by", {}).get("login") == expected["reviewer"],
+            "Tapo approval PR must be owner-authored and owner-merged into protected main")
+    merged = datetime.fromisoformat(pull["merged_at"].replace("Z", "+00:00"))
+    require(now - MAX_AGE <= merged <= now, "Tapo owner approval must be current")
+    head = pull.get("head", {}).get("sha", "")
+    require(re.fullmatch(r"[a-f0-9]{40}", head), "Invalid Tapo approval PR head")
+    content = github_json(f"{repo}/contents/{relative}?ref={head}")
+    approved = base64.b64decode(content["content"])
+    require("sha256:" + hashlib.sha256(approved).hexdigest() == data_digest,
+            "Owner-approved Tapo decision differs from protected decision")
+
+
 def read_review(kind, env, root=Path("build/release/security-reviews"), now=None):
     require(kind in COVERAGE, "Unknown security review product")
     if kind == "docker":
@@ -259,12 +325,19 @@ def read_review(kind, env, root=Path("build/release/security-reviews"), now=None
         conditional = (kind == "os" and advisory in OS_CONDITIONAL_ADVISORIES
                        and applicability == "confirmed-applicable"
                        and finding["status"] == "owner-accepted-conditional")
-        require(conditional or (applicability in DISPOSITIONS and DISPOSITIONS[applicability] == finding["status"]),
+        tapo_conditional = (kind == "docker" and advisory == "CODEQL-23"
+                            and applicability == "conditional"
+                            and finding["status"] == "owner-accepted-conditional")
+        require(conditional or tapo_conditional or (applicability in DISPOSITIONS and DISPOSITIONS[applicability] == finding["status"]),
                 f"{advisory} has an applicable finding without clearance")
         require(finding["basis"].strip() and re.fullmatch(r"https://\S+", finding["evidence"])
                 and finding["evidence_file"] in files, f"{advisory} is missing verified review evidence")
         if conditional:
             verify_os_conditional_decision(root, path, expected, finding, reviewed, now, files)
+        elif tapo_conditional:
+            require(env.get("ARTIFACT_ID") == str(TAPO_ARTIFACT),
+                    "Tapo conditional release requires the selected hosted artifact ID")
+            verify_tapo_conditional_decision(root, path, expected, finding, reviewed, now, files)
         elif applicability == "uncertain-attribution":
             verify_uncertain_attribution(root, path, expected, finding, reviewed, now, files)
         else:

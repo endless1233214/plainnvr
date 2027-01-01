@@ -1,0 +1,1111 @@
+{
+  "captured_at": "2027-01-01T13:19:43.114753+00:00",
+  "scope": "Unapproved frozen AMD64 screening supplement. APK records include historical vendor rows and do not imply applicability. Go top-level module version is from the build source tag. Alerts describe the repository, not necessarily shipped bytes.",
+  "manifest": "sha256:a3fc8e98b67c191fda5a5bf27e981ee1eec1c7897ed69481debaf0bb81cefb4b",
+  "source": "005d0500aa2e8b76904510262b2a754ae7edb1ce",
+  "supporting_sha256": {
+    "ordinary-docker-candidate/plainnvr-image.tar": "2ce976eee6c10c0c4ecce0270ed2a8ecb48e9c83744c109b57093ffd2d711e22",
+    "release-gates-2027-01-01/arm64-github/candidate-linux-arm64-22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c/plainnvr-arm64-image.tar": "7cbcdb477821c340716d7fc7a6ad749d5315dd8ceb142ad1486dceb6cc7be87d",
+    "release-gates-2027-01-01/arm64-github/candidate-linux-arm64-22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c.zip": "bfc66baa8a392eedc4bc7266ff5cf53d7137ea4104df0e5648c842ea9c69de90",
+    "upstream/alpine-3.24-main-secdb.json": "64d004c8d0bf13f35601d19dcf5784c285c5a78aee0d5f36f15cf40c05cdc916",
+    "ordinary-docker-candidate/go2rtc.buildinfo": "88d6943f953e0a4213a420f8f42736a38973f995a1c7e5880056b7d5f6a13b0e",
+    "ordinary-docker-candidate/payload/lib/apk/db/installed": "5f5894ac0d6d3d5e5c2b4056e5f71e2bb426468fb290a16ac5f03fce875ce165",
+    "release-gates-2027-01-01/ffmpeg-review/ticket11415-evidence-index.json": "595ba82333dda6e7bb7ff0fed20130502e21759d8df8c1eab0e6a2b3b52fc4e2",
+    "release-gates-2027-01-01/amd64-review/technical-findings-proposal.json": "2d3a0534784a7c2532cd367b708dd83d7e2d5f0b0ac3c74f69d5213902c08458"
+  },
+  "alpine_v3.24_main": {
+    ".python-rundeps": {
+      "installed": {
+        ".python-rundeps": "20261208.221353"
+      },
+      "secfixes": {}
+    },
+    "alpine-baselayout": {
+      "installed": {
+        "alpine-baselayout": "3.7.2-r1",
+        "alpine-baselayout-data": "3.7.2-r1"
+      },
+      "secfixes": {}
+    },
+    "alpine-keys": {
+      "installed": {
+        "alpine-keys": "2.6-r0"
+      },
+      "secfixes": {}
+    },
+    "alpine-base": {
+      "installed": {
+        "alpine-release": "3.24.4-r0"
+      },
+      "secfixes": {}
+    },
+    "apk-tools": {
+      "installed": {
+        "apk-tools": "3.0.9-r0",
+        "libapk": "3.0.9-r0"
+      },
+      "secfixes": {
+        "2.12.5-r0": [
+          "CVE-2021-30139"
+        ],
+        "2.12.6-r0": [
+          "CVE-2021-36159"
+        ]
+      }
+    },
+    "busybox": {
+      "installed": {
+        "busybox": "1.37.0-r35",
+        "busybox-binsh": "1.37.0-r35",
+        "ssl_client": "1.37.0-r35"
+      },
+      "secfixes": {
+        "0": [
+          "CVE-2021-42373",
+          "CVE-2021-42376",
+          "CVE-2021-42377"
+        ],
+        "1.27.2-r4": [
+          "CVE-2017-16544",
+          "CVE-2017-15873",
+          "CVE-2017-15874"
+        ],
+        "1.28.3-r2": [
+          "CVE-2018-1000500"
+        ],
+        "1.29.3-r10": [
+          "CVE-2018-20679"
+        ],
+        "1.30.1-r2": [
+          "CVE-2019-5747"
+        ],
+        "1.33.0-r5": [
+          "CVE-2021-28831"
+        ],
+        "1.34.0-r0": [
+          "CVE-2021-42374",
+          "CVE-2021-42375",
+          "CVE-2021-42378",
+          "CVE-2021-42379",
+          "CVE-2021-42380",
+          "CVE-2021-42381",
+          "CVE-2021-42382",
+          "CVE-2021-42383",
+          "CVE-2021-42384",
+          "CVE-2021-42385",
+          "CVE-2021-42386"
+        ],
+        "1.35.0-r17": [
+          "CVE-2022-30065"
+        ],
+        "1.35.0-r7": [
+          "ALPINE-13661",
+          "CVE-2022-28391"
+        ],
+        "1.36.1-r2": [
+          "CVE-2022-48174"
+        ],
+        "1.36.1-r25": [
+          "CVE-2023-42366"
+        ],
+        "1.36.1-r27": [
+          "CVE-2023-42363"
+        ],
+        "1.36.1-r30": [
+          "CVE-2023-42364",
+          "CVE-2023-42365"
+        ],
+        "1.37.0-r24": [
+          "CVE-2024-58251"
+        ],
+        "1.37.0-r27": [
+          "CVE-2025-46394"
+        ],
+        "1.37.0-r32": [
+          "CVE-2026-140044"
+        ],
+        "1.37.0-r33": [
+          "CVE-2026-38754"
+        ],
+        "1.37.0-r34": [
+          "CVE-2026-38753"
+        ],
+        "1.37.0-r35": [
+          "CVE-2025-60876",
+          "CVE-2026-124747",
+          "CVE-2026-38755"
+        ]
+      }
+    },
+    "ca-certificates": {
+      "installed": {
+        "ca-certificates": "20261020-r0",
+        "ca-certificates-bundle": "20261020-r0"
+      },
+      "secfixes": {}
+    },
+    "gdbm": {
+      "installed": {
+        "gdbm": "1.26-r0"
+      },
+      "secfixes": {}
+    },
+    "bzip2": {
+      "installed": {
+        "libbz2": "1.0.8-r6"
+      },
+      "secfixes": {
+        "1.0.6-r5": [
+          "CVE-2016-3189"
+        ],
+        "1.0.6-r7": [
+          "CVE-2019-12900"
+        ]
+      }
+    },
+    "openssl": {
+      "installed": {
+        "libcrypto3": "3.5.10-r0",
+        "libssl3": "3.5.10-r0"
+      },
+      "secfixes": {
+        "0": [
+          "CVE-2022-1292",
+          "CVE-2022-2068",
+          "CVE-2022-2274",
+          "CVE-2023-0466",
+          "CVE-2023-4807"
+        ],
+        "1.1.1a-r0": [
+          "CVE-2018-0734",
+          "CVE-2018-0735"
+        ],
+        "1.1.1b-r1": [
+          "CVE-2019-1543"
+        ],
+        "1.1.1d-r1": [
+          "CVE-2019-1547",
+          "CVE-2019-1549",
+          "CVE-2019-1563"
+        ],
+        "1.1.1d-r3": [
+          "CVE-2019-1551"
+        ],
+        "1.1.1g-r0": [
+          "CVE-2020-1967"
+        ],
+        "1.1.1i-r0": [
+          "CVE-2020-1971"
+        ],
+        "1.1.1j-r0": [
+          "CVE-2021-23841",
+          "CVE-2021-23840",
+          "CVE-2021-23839"
+        ],
+        "1.1.1k-r0": [
+          "CVE-2021-3449",
+          "CVE-2021-3450"
+        ],
+        "1.1.1l-r0": [
+          "CVE-2021-3711",
+          "CVE-2021-3712"
+        ],
+        "3.0.1-r0": [
+          "CVE-2021-4044"
+        ],
+        "3.0.2-r0": [
+          "CVE-2022-0778"
+        ],
+        "3.0.3-r0": [
+          "CVE-2022-1343",
+          "CVE-2022-1434",
+          "CVE-2022-1473"
+        ],
+        "3.0.5-r0": [
+          "CVE-2022-2097"
+        ],
+        "3.0.6-r0": [
+          "CVE-2022-3358"
+        ],
+        "3.0.7-r0": [
+          "CVE-2022-3786",
+          "CVE-2022-3602"
+        ],
+        "3.0.7-r2": [
+          "CVE-2022-3996"
+        ],
+        "3.0.8-r0": [
+          "CVE-2022-4203",
+          "CVE-2022-4304",
+          "CVE-2022-4450",
+          "CVE-2023-0215",
+          "CVE-2023-0216",
+          "CVE-2023-0217",
+          "CVE-2023-0286",
+          "CVE-2023-0401"
+        ],
+        "3.1.0-r1": [
+          "CVE-2023-0464"
+        ],
+        "3.1.0-r2": [
+          "CVE-2023-0465"
+        ],
+        "3.1.0-r4": [
+          "CVE-2023-1255"
+        ],
+        "3.1.1-r0": [
+          "CVE-2023-2650"
+        ],
+        "3.1.1-r2": [
+          "CVE-2023-2975"
+        ],
+        "3.1.1-r3": [
+          "CVE-2023-3446"
+        ],
+        "3.1.2-r0": [
+          "CVE-2023-3817"
+        ],
+        "3.1.4-r0": [
+          "CVE-2023-5363"
+        ],
+        "3.1.4-r1": [
+          "CVE-2023-5678"
+        ],
+        "3.1.4-r3": [
+          "CVE-2023-6129"
+        ],
+        "3.1.4-r4": [
+          "CVE-2023-6237"
+        ],
+        "3.1.4-r5": [
+          "CVE-2024-0727"
+        ],
+        "3.2.1-r2": [
+          "CVE-2024-2511"
+        ],
+        "3.3.0-r2": [
+          "CVE-2024-4603"
+        ],
+        "3.3.0-r3": [
+          "CVE-2024-4741"
+        ],
+        "3.3.1-r1": [
+          "CVE-2024-5535"
+        ],
+        "3.3.2-r0": [
+          "CVE-2024-6119"
+        ],
+        "3.3.2-r3": [
+          "CVE-2024-9143"
+        ],
+        "3.3.2-r5": [
+          "CVE-2024-13176"
+        ],
+        "3.3.3-r0": [
+          "CVE-2024-12797"
+        ],
+        "3.5.1-r0": [
+          "CVE-2025-4575"
+        ],
+        "3.5.10-r0": [
+          "CVE-2026-84785",
+          "CVE-2026-84786",
+          "CVE-2026-107494",
+          "CVE-2026-120666",
+          "CVE-2026-121482"
+        ],
+        "3.5.4-r0": [
+          "CVE-2025-9230",
+          "CVE-2025-9231",
+          "CVE-2025-9232"
+        ],
+        "3.5.5-r0": [
+          "CVE-2025-11187",
+          "CVE-2025-15467",
+          "CVE-2025-15468",
+          "CVE-2025-15469",
+          "CVE-2025-66199",
+          "CVE-2025-68160",
+          "CVE-2025-69418",
+          "CVE-2025-69419",
+          "CVE-2025-69420",
+          "CVE-2025-69421",
+          "CVE-2026-22795",
+          "CVE-2026-22796"
+        ],
+        "3.5.6-r0": [
+          "CVE-2026-2673",
+          "CVE-2026-28387",
+          "CVE-2026-28388",
+          "CVE-2026-28389",
+          "CVE-2026-28390",
+          "CVE-2026-31789",
+          "CVE-2026-31790"
+        ],
+        "3.5.7-r0": [
+          "CVE-2026-34180",
+          "CVE-2026-34181",
+          "CVE-2026-34182",
+          "CVE-2026-34183",
+          "CVE-2026-42764",
+          "CVE-2026-42766",
+          "CVE-2026-42767",
+          "CVE-2026-42768",
+          "CVE-2026-42769",
+          "CVE-2026-42770",
+          "CVE-2026-45445",
+          "CVE-2026-45446",
+          "CVE-2026-45447",
+          "CVE-2026-7383",
+          "CVE-2026-9076"
+        ],
+        "3.5.8-r0": [
+          "CVE-2026-14456",
+          "CVE-2026-14457",
+          "CVE-2026-18798",
+          "CVE-2026-54874",
+          "CVE-2026-63072",
+          "CVE-2026-63073",
+          "CVE-2026-63074",
+          "CVE-2026-63075",
+          "CVE-2026-63076",
+          "CVE-2026-75803"
+        ],
+        "3.5.9-r1": [
+          "CVE-2026-88822",
+          "CVE-2026-88823",
+          "CVE-2026-95691",
+          "CVE-2026-95692",
+          "CVE-2026-107496"
+        ],
+        "3.5.9-r2": [
+          "CVE-2026-107493",
+          "CVE-2026-124709"
+        ]
+      }
+    },
+    "libffi": {
+      "installed": {
+        "libffi": "3.8.2-r0"
+      },
+      "secfixes": {}
+    },
+    "ncurses": {
+      "installed": {
+        "libncursesw": "6.6_p20260516-r0",
+        "libpanelw": "6.6_p20260516-r0",
+        "ncurses-terminfo-base": "6.6_p20260516-r0"
+      },
+      "secfixes": {
+        "6.0_p20170701-r0": [
+          "CVE-2017-10684"
+        ],
+        "6.0_p20171125-r0": [
+          "CVE-2017-16879"
+        ],
+        "6.1_p20180414-r0": [
+          "CVE-2018-10754"
+        ],
+        "6.2_p20200530-r0": [
+          "CVE-2021-39537"
+        ],
+        "6.3_p20220416-r0": [
+          "CVE-2022-29458"
+        ],
+        "6.4_p20230424-r0": [
+          "CVE-2023-29491"
+        ]
+      }
+    },
+    "util-linux": {
+      "installed": {
+        "libuuid": "2.42.3-r1"
+      },
+      "secfixes": {
+        "2.37.2-r0": [
+          "CVE-2021-37600"
+        ],
+        "2.37.3-r0": [
+          "CVE-2021-3995",
+          "CVE-2021-3996"
+        ],
+        "2.37.4-r0": [
+          "CVE-2022-0563"
+        ],
+        "2.40-r0": [
+          "CVE-2024-28085"
+        ],
+        "2.41.4-r0": [
+          "CVE-2026-27456"
+        ],
+        "2.42.3-r0": [
+          "CVE-2026-27456",
+          "CVE-2026-53612",
+          "CVE-2026-53613",
+          "CVE-2026-53614",
+          "CVE-2026-76642",
+          "CVE-2026-78409",
+          "CVE-2026-78410"
+        ],
+        "2.42.3-r1": [
+          "CVE-2026-78408"
+        ]
+      }
+    },
+    "musl": {
+      "installed": {
+        "musl": "1.2.6-r3",
+        "musl-utils": "1.2.6-r3"
+      },
+      "secfixes": {
+        "1.1.15-r4": [
+          "CVE-2016-8859"
+        ],
+        "1.1.23-r2": [
+          "CVE-2019-14697"
+        ],
+        "1.2.2_pre2-r0": [
+          "CVE-2020-28928"
+        ],
+        "1.2.5-r10": [
+          "CVE-2025-26519"
+        ],
+        "1.2.6-r1": [
+          "CVE-2026-6042"
+        ],
+        "1.2.6-r2": [
+          "CVE-2026-40200"
+        ],
+        "1.2.6-r3": [
+          "CVE-2026-107891"
+        ],
+        "1.2.6-r5": [
+          "OVE-20261229-0001"
+        ]
+      }
+    },
+    "readline": {
+      "installed": {
+        "readline": "8.3.3-r1"
+      },
+      "secfixes": {}
+    },
+    "pax-utils": {
+      "installed": {
+        "scanelf": "1.3.9-r1"
+      },
+      "secfixes": {}
+    },
+    "sqlite": {
+      "installed": {
+        "sqlite-libs": "3.54.1-r2"
+      },
+      "secfixes": {
+        "0": [
+          "CVE-2022-35737"
+        ],
+        "3.28.0-r0": [
+          "CVE-2019-5018",
+          "CVE-2019-8457"
+        ],
+        "3.30.1-r1": [
+          "CVE-2019-19242",
+          "CVE-2019-19244"
+        ],
+        "3.30.1-r3": [
+          "CVE-2020-11655"
+        ],
+        "3.32.1-r0": [
+          "CVE-2020-13434",
+          "CVE-2020-13435"
+        ],
+        "3.34.1-r0": [
+          "CVE-2021-20227"
+        ],
+        "3.54.1-r0": [
+          "CVE-2026-119371",
+          "CVE-2026-119372",
+          "CVE-2026-119373",
+          "CVE-2026-119374",
+          "CVE-2026-119375",
+          "CVE-2026-119376",
+          "CVE-2026-119377",
+          "CVE-2026-119378",
+          "CVE-2026-119379",
+          "CVE-2026-119591"
+        ],
+        "3.54.1-r1": [
+          "CVE-2026-119586"
+        ],
+        "3.54.1-r2": [
+          "CVE-2026-154739",
+          "CVE-2026-154740"
+        ]
+      }
+    },
+    "tzdata": {
+      "installed": {
+        "tzdata": "2026f-r0"
+      },
+      "secfixes": {}
+    },
+    "xz": {
+      "installed": {
+        "xz-libs": "5.8.5-r0"
+      },
+      "secfixes": {
+        "5.2.5-r1": [
+          "CVE-2022-1271"
+        ],
+        "5.6.1-r2": [
+          "CVE-2024-3094"
+        ],
+        "5.8.1-r0": [
+          "CVE-2025-31115"
+        ],
+        "5.8.3-r0": [
+          "CVE-2026-34743"
+        ]
+      }
+    },
+    "zlib": {
+      "installed": {
+        "zlib": "1.4-r0"
+      },
+      "secfixes": {
+        "0": [
+          "CVE-2023-45853",
+          "CVE-2023-6992",
+          "CVE-2026-22184"
+        ],
+        "1.2.11-r4": [
+          "CVE-2018-25032"
+        ],
+        "1.2.12-r2": [
+          "CVE-2022-37434"
+        ],
+        "1.3.2-r0": [
+          "CVE-2026-22184",
+          "CVE-2026-27171"
+        ],
+        "1.3.2-r1": [
+          "CVE-2026-85091"
+        ],
+        "1.4-r0": [
+          "CVE-2026-4738"
+        ]
+      }
+    },
+    "zstd": {
+      "installed": {
+        "zstd-libs": "1.6.0-r1"
+      },
+      "secfixes": {
+        "1.3.8-r0": [
+          "CVE-2019-11922"
+        ],
+        "1.4.1-r0": [
+          "CVE-2021-24031"
+        ],
+        "1.4.9-r0": [
+          "CVE-2021-24032"
+        ]
+      }
+    }
+  },
+  "osv_querybatch": [
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/eclipse/paho.mqtt.golang"
+        },
+        "version": "v1.5.2"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/expr-lang/expr"
+        },
+        "version": "v1.18.2"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/google/uuid"
+        },
+        "version": "v1.6.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/gorilla/websocket"
+        },
+        "version": "v1.5.4-0.20240701034025-d67f41855da4"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/mattn/go-colorable"
+        },
+        "version": "v0.1.14"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/mattn/go-isatty"
+        },
+        "version": "v0.0.20"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/miekg/dns"
+        },
+        "version": "v1.1.70"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/datachannel"
+        },
+        "version": "v1.6.4"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/dtls/v3"
+        },
+        "version": "v3.1.16"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/ice/v4"
+        },
+        "version": "v4.4.9"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/interceptor"
+        },
+        "version": "v0.1.51"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/logging"
+        },
+        "version": "v0.2.4"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/mdns/v2"
+        },
+        "version": "v2.2.2"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/randutil"
+        },
+        "version": "v0.1.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/rtcp"
+        },
+        "version": "v1.2.20"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/rtp"
+        },
+        "version": "v1.10.6"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/sctp"
+        },
+        "version": "v1.12.1"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/sdp/v3"
+        },
+        "version": "v3.0.20"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/srtp/v3"
+        },
+        "version": "v3.1.3"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/stun/v3"
+        },
+        "version": "v3.1.7"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/stun/v4"
+        },
+        "version": "v4.0.1"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/transport/v4"
+        },
+        "version": "v4.1.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/transport/v5"
+        },
+        "version": "v5.1.5"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/turn/v5"
+        },
+        "version": "v5.1.3"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/pion/webrtc/v4"
+        },
+        "version": "v4.2.29"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/rs/zerolog"
+        },
+        "version": "v1.34.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/sigurn/crc16"
+        },
+        "version": "v0.0.0-20240131213347-83fcde1e29d1"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/sigurn/crc8"
+        },
+        "version": "v0.0.0-20220107193325-2243fe600f9f"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/tadglines/go-pkgs"
+        },
+        "version": "v0.0.0-20210623144937-b983b20f54f9"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/wlynxg/anet"
+        },
+        "version": "v0.0.5"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/crypto"
+        },
+        "version": "v0.60.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/net"
+        },
+        "version": "v0.64.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/sync"
+        },
+        "version": "v0.22.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/sys"
+        },
+        "version": "v0.50.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/time"
+        },
+        "version": "v0.14.0"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "gopkg.in/yaml.v3"
+        },
+        "version": "v3.0.1"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "stdlib"
+        },
+        "version": "1.27.5"
+      },
+      {}
+    ],
+    [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/AlexxIT/go2rtc"
+        },
+        "version": "v1.9.14"
+      },
+      {}
+    ]
+  ],
+  "dependabot": [
+    {
+      "affected": "< 3.1.14",
+      "id": "GHSA-cqhp-ggp7-58qj",
+      "number": 6,
+      "package": "github.com/pion/dtls/v3",
+      "state": "fixed"
+    },
+    {
+      "affected": "< 3.1.14",
+      "id": "GHSA-hhpj-h56m-9f2p",
+      "number": 5,
+      "package": "github.com/pion/dtls/v3",
+      "state": "fixed"
+    },
+    {
+      "affected": ">= 3.0.0, < 3.1.13",
+      "id": "GHSA-qpgj-64qg-5m4r",
+      "number": 4,
+      "package": "github.com/pion/dtls/v3",
+      "state": "fixed"
+    },
+    {
+      "affected": ">= 3.0.0, < 3.1.13",
+      "id": "GHSA-jp25-wc3w-p9xp",
+      "number": 3,
+      "package": "github.com/pion/dtls/v3",
+      "state": "fixed"
+    },
+    {
+      "affected": ">= 3.0.0, < 3.1.13",
+      "id": "GHSA-jm57-r6vj-mwg9",
+      "number": 2,
+      "package": "github.com/pion/dtls/v3",
+      "state": "fixed"
+    },
+    {
+      "affected": ">= 3.0.0, < 3.1.13",
+      "id": "GHSA-7c2r-jhm9-43vf",
+      "number": 1,
+      "package": "github.com/pion/dtls/v3",
+      "state": "fixed"
+    }
+  ],
+  "code_scanning_open": [
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 23,
+      "path": "build/tapoctl/protocol.go",
+      "rule": "go/disabled-certificate-check"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 21,
+      "path": "appliance/tests/make_vm_fixtures.py",
+      "rule": "py/clear-text-storage-sensitive-data"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 20,
+      "path": "appliance/setup/storage.py",
+      "rule": "py/path-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 19,
+      "path": "appliance/setup/storage.py",
+      "rule": "py/path-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 18,
+      "path": "appliance/setup/storage.py",
+      "rule": "py/path-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 17,
+      "path": "appliance/setup/storage.py",
+      "rule": "py/path-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 16,
+      "path": "appliance/setup/storage.py",
+      "rule": "py/path-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 15,
+      "path": "appliance/setup/server.py",
+      "rule": "py/path-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 14,
+      "path": "appliance/setup/storage.py",
+      "rule": "py/command-line-injection"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 13,
+      "path": "build/tapoctl/crypto.go",
+      "rule": "go/weak-sensitive-data-hashing"
+    },
+    {
+      "commit": "b4c04393a412ce5621249f79d6cdb61db2024d4f",
+      "number": 12,
+      "path": "build/tapoctl/crypto.go",
+      "rule": "go/weak-sensitive-data-hashing"
+    }
+  ],
+  "secret_scanning_open_count": 0
+}

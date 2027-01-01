@@ -1,0 +1,26 @@
+{
+  "candidate_manifest": "sha256:a3fc8e98b67c191fda5a5bf27e981ee1eec1c7897ed69481debaf0bb81cefb4b",
+  "review_status": "technical evidence prepared; protected reviewer approval pending",
+  "files": [
+    {
+      "path": "TICKET-11415-TECHNICAL-REPORT.md",
+      "sha256": "0489777b84549a06dc6281d69f2ca7f713a516a2d360f7619d1127b82c7c35ff"
+    },
+    {
+      "path": "ticket11415-technical-disposition.json",
+      "sha256": "57fdea96ce14c02b4d4cb4b4683c699b31fa509ff4b623b8aed3c879338be9e5"
+    },
+    {
+      "path": "packet-queue-regression.log",
+      "sha256": "5f6b39f7803aed5050e6d1c1127a19caab7e028093310183b66d7d33fb61dea0"
+    },
+    {
+      "path": "test-packet-queue-cleanup.c",
+      "sha256": "693916afd1e3756271ee90a46792b89d853641b71b302b38bbe21232ca953a0f"
+    },
+    {
+      "path": "run-queue-regression.sh",
+      "sha256": "db0909f73e749e5cfa1dee6ef5a7f826afd387b87f03428b799f8f9ad554a10d"
+    }
+  ]
+}

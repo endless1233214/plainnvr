@@ -1,0 +1,2115 @@
+{
+  "product": "PlainNVR Docker 0.1.12 linux/amd64",
+  "source": "22e8380e6bf33e99cd9f2bb1d884dd06eb3f6a5c",
+  "manifest": "sha256:3a1ddcdd698f208b3ca12d6c321b0c18ba3e923ee88c79eedfe3e41c219ba0fa",
+  "selected_artifact": 18404525757,
+  "qualification_run": 53144863195,
+  "attempt": 1,
+  "prepared_at": "2027-01-01T14:23:08.369699+00:00",
+  "owner_decision": null,
+  "scope": "Technical review of tracked exact-artifact findings. Historical evidence is used only with the documented source, configuration and binary bindings. Mitigated rows need owner confirmation of supported caller scope. A mitigation alone cannot clear an applicable unpatched advisory in the protected verifier.",
+  "counts": {
+    "fixed": 99,
+    "not applicable": 48,
+    "mitigated": 3,
+    "unresolved": 1
+  },
+  "distinct_findings": 151,
+  "alias_labels": 70,
+  "alias_policy": "One row per explicitly linked identifier family. Retain protected required IDs as row keys. CodeQL alert numbers are repository findings. Shared patches, ticket links and similar descriptions do not establish aliases.",
+  "findings": [
+    {
+      "id": "CODEQL-10",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Mandatory exact leaf SHA-256 verification replaces unauthenticated TLS. All redirects rejected. See enrollment limits and #23.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/10",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-11",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "TLS 1.2 minimum on the shared camera transport. TLS 1.0 rejection fixture passed.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/11",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-12",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "MD5 is a required legacy protocol transform inside pinned TLS. No local password verifier uses it. Treat as a credential.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/12",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-13",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "SHA-256 participates in camera challenge and key derivation inside pinned TLS. No password database uses this primitive.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/13",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-14",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/14",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-15",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/server.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/15",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-16",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/16",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-17",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/17",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-18",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/18",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-19",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/19",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-20",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/20",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-21",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/tests/make_vm_fixtures.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/21",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-22",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The flagged appliance/setup/storage.py is absent from every Docker image layer. OS review remains separate.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/22",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CODEQL-23",
+      "aliases": [],
+      "technical_disposition": "mitigated",
+      "basis": "The flagged Go default verifier is disabled, but the reported absence of peer authentication does not apply to this pinned client. Mandatory raw leaf SHA-256 comparison in VerifyConnection fails closed before either POST, including resumption. Proxy disabled, TLS >=1.2 and redirects rejected. Requires independently authenticated, device-specific enrollment. No CA, hostname, expiry or revocation guarantee. Reopen on any unpinned path, enrollment compromise or shared device keys. GitHub alert remains open.",
+      "source": "https://github.com/endless1233214/plainnvr/security/code-scanning/23",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/technical-delta.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2025-25468",
+      "aliases": [],
+      "technical_disposition": "unresolved",
+      "basis": "Formal CVE attribution remains unresolved. The reported ticket 11415 mux queue error-close mechanism is corrected on this artifact. The measured FFmpeg binary matches the tested AMD64 build. The retained positive and negative controls isolate cleanup. Original attachment not rerun; an alias with ticket 11419 is unestablished. The separately referenced IAMF patch does not establish that alias.",
+      "source": "https://ffmpeg.org/pipermail/ffmpeg-trac/2025-January/072373.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../ffmpeg-review/TICKET-11415-TECHNICAL-REPORT.md",
+        "../ffmpeg-review/ticket11415-evidence-index.json",
+        "../ffmpeg-review/packet-queue-regression.log"
+      ]
+    },
+    {
+      "id": "CVE-2025-25469",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. IAMF parameter error cleanup.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d5873be583ada9e1fb887e2fe8dcfd4b12e0efcd",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2025-60876",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in busybox 1.37.0-r35. The hosted inventory measures busybox, busybox-binsh, ssl_client at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-103995",
+      "aliases": [
+        "BIT-libpython-2026-103995",
+        "BIT-python-2026-103995",
+        "BIT-python-min-2026-103995",
+        "PSF-2026-47"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "source": "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-107494",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in openssl 3.5.10-r0. The hosted inventory measures libcrypto3, libssl3 at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-107784",
+      "aliases": [
+        "BIT-libpython-2026-107784",
+        "BIT-python-2026-107784",
+        "BIT-python-min-2026-107784",
+        "PSF-2026-49"
+      ],
+      "technical_disposition": "not applicable",
+      "basis": "The advisory is Windows-specific; this qualified image is Linux/amd64.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-113351",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-114583",
+      "aliases": [
+        "BIT-libpython-2026-114583",
+        "BIT-python-2026-114583",
+        "BIT-python-min-2026-114583",
+        "PSF-2026-45"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "source": "https://www.python.org/downloads/release/python-31411/",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-115506",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-115557",
+      "aliases": [
+        "BIT-libpython-2026-115557",
+        "BIT-python-2026-115557",
+        "BIT-python-min-2026-115557",
+        "PSF-2026-46"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "source": "https://www.python.org/downloads/release/python-31411/",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-115559",
+      "aliases": [
+        "BIT-libpython-2026-115559",
+        "BIT-python-2026-115559",
+        "BIT-python-min-2026-115559",
+        "PSF-2026-50"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-115791",
+      "aliases": [
+        "BIT-libpython-2026-115791",
+        "BIT-python-2026-115791",
+        "BIT-python-min-2026-115791",
+        "PSF-2026-51"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-116566",
+      "aliases": [
+        "BIT-libpython-2026-116566",
+        "BIT-python-2026-116566",
+        "BIT-python-min-2026-116566",
+        "PSF-2026-48"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The official CPython 3.14.11 source includes the reviewed correction; the hosted image measures the actual interpreter and loaded library identity.",
+      "source": "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-117610",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-118370",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-119170",
+      "aliases": [
+        "BIT-libpython-2026-119170",
+        "BIT-python-2026-119170",
+        "BIT-python-min-2026-119170",
+        "PSF-2026-52"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-119586",
+      "aliases": [
+        "BIT-sqlite-2026-119586"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Actual candidate sqlite-libs 3.54.1-r2 is measured in its OCI APK database; prior r1 text superseded.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/truenas.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-120666",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in openssl 3.5.10-r0. The hosted inventory measures libcrypto3, libssl3 at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-121482",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in openssl 3.5.10-r0. The hosted inventory measures libcrypto3, libssl3 at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-124249",
+      "aliases": [
+        "BIT-libpython-2026-124249",
+        "BIT-python-2026-124249",
+        "BIT-python-min-2026-124249",
+        "PSF-2026-53"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-124317",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-124747",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in busybox 1.37.0-r35. The hosted inventory measures busybox, busybox-binsh, ssl_client at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-124851",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The Python bundled-zstd update concerns Android, iOS and Windows; this Linux Alpine image uses separate zstd-libs 1.6.0-r1.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-128241",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-134703",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The runtime loads the measured Expat 2.11.0 library, which contains the upstream correction for this earlier advisory.",
+      "source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-135703",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. RTP/ASF depacketizer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/4c9bd59c1a3c2319c5596fcb11530a206a74b69a",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135704",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. MXG demuxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d0a9eb096da26d1f9530958b7a74d7c25174908a",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135705",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. H.264 RTP/SDP framesize parser.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/af44b31c245a5c51bf0c53b8538dd0d0cd1a2e34",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135706",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. libmodplug demuxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/70ab9ee88e712eb0ebc5dd99d816d886c6af1153",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135707",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. NIST Sphere demuxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/bb27aaf8ff2d94fb9b4b312c2712cd76c9bd3814",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135708",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. WHIP output muxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/81f0fec0b56ad4da482bdbaf95aa420e89f76c59",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135709",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Ogg output muxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d1f97282dbe658b94fa37546031fc2f236b1bf49",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135710",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Sierra VMD demuxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d8d06b6a1f25226a12a2faebf1818e15e5eaa5a4",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135711",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. TTML output muxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d15f403e765cf2a55793624fab091664a537ceee",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135712",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Image2 file muxer, split-plane write callback.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/c0c09132c97fbded10b42008cb01d129c0528927",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135713",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. MMS-over-TCP protocol.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/09df579efb69a9093287b44e3e2e62db25b0a1b4",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135714",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. RTMP AMF parser.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/3f4d8378c9bcc7ce1e2d7e2c8bd721c641874f8c",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135715",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. AVIF output mode.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/adf7381d68d7cd9f5040bed803c4d2741e181001",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135716",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. NUT output muxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/09870702f61ae61c65b473d9faf4896512da070e",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135717",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Opus RTP depacketizer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/8f1ad21722e6f334d037921e8f38cf7c5956e9b3",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135718",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. DVD-Video demuxer, menu path.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/7a00223e06c109b2af89f14d318db7c0df079c4f",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135719",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. DXA demuxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/681b900849dcfb64e64a726900703d0b0a52569f",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135721",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. VC-2 HQ RTP packetizer, data unit iteration.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/f517e1976928a1f72b0e7cfbf8cd2016e51b96a1",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135722",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. WAV output muxer, peak envelope writer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/b0bb904ff2548521706f8db9ca751425e4427067",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135723",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. IMF composition playlist reader.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/a8f30f808264910e56589fc15d7613aefdd428eb",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135724",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. libavformat stream-group allocation.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/63d3bf3f49290e25427ee1f5f3dcef582b2bbdb0",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135725",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. RTMP packet writer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/f1ac479425951067286065be5df3b19c3a2d153a",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135726",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Legacy Real/RDT packet parser.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/e3508c8913bafcdba316a5f6580a86a234ec436b",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135727",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. RFC 4175 raw-video RTP depacketizer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d2c0d9576b67cbcb678c09ed6b091878ffd55991",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135728",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. DASH input demuxer and manifest URL helper.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/5d6de6f5ddddebd771691f2eaf780851d75bcdaf",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135729",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. WebM DASH manifest muxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/21e06c80e7d40aeb7b571d0bc7010fa0c90e0c91",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135730",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. VPK demuxer.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/0dd458b6f6308b90c7d790fd468dd7b25711c995",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135731",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. VC-2 HQ RTP packetizer, picture bit reader.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/e77cdbd3e6062cfbf211b04df72fff89e12c1489",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135732",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. MXF D-10 audio muxing.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/8c4857517569344235095ab1b9c991ed183ff3ca",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135733",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Upstream fix absent from 9.0.3; both ZMQ command filters are disabled.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d3f2940e0eac5288c040f5b04e264692b6c61cd4",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135734",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Deflicker filter histogram.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/d11d54a7e194d512c86b19cf948291081c7618a6",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135735",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Colorchannelmixer filter.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/b1fd4e0f341e4e31cd49f6a5f7534ffb887bd8f3",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135736",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Deband filter command handling.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/ce132eb0331f564634204ba2bbd6fffa2a6e67ad",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135737",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Tmidequalizer filter.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/61b0c9ada050cb961a3cc29762596dc3fb54993e",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135738",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Signalstats filter histograms.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/99e630b9ddebec6b981b383233d41fffea59f616",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135739",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Scale filter, runtime expression commands.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/0f08511b54308b7f2ac60a1369d9d498aa9936f9",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135740",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. ReadEIA608 filter histogram.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/ed677f9b0fa5235ece6306ec74c79f4efa45fe5d",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135741",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. LUT2 and TLUT2 filter input handling.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/6b7a8e8bcc2977420562690dbdb1df44b5513e1a",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135742",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. ZMQ and AZMQ command filters, message receive path.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/5bbce685fed6176d29b399a9867a2b7a6316557c",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135743",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Dynaudnorm filter.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/58a0ba5be9863ac9c35b4d1dcde040e7ba4039bd",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135744",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. LUT1D filter interpolation.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/b7699655751c75766d616920002f787bbcb555ee",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-135745",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. Curves filter.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/adc700a5c6b8743f7395d1f0902a6efa1ad9f421",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-137908",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. SVT-AV1 encoder and Dolby Vision input frame cleanup.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/7ec1c1f11180dc66888692c44e91ef1f0d98b01b",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-137909",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. XSUB subtitle encoder.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/272ff75ff2baac7e5f0d9e98839692e08347d6b7",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-137910",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. PCX encoder.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/2bfe507d89bce3f9fab1434d9d58224d2a6fc401",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-137911",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Fix verified in signed 9.0.3 source. XWD encoder.",
+      "source": "https://github.com/FFmpeg/FFmpeg/commit/86806ffac79df1ff8e5e1d07438b6acfbb1975cb",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-137951",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The actual Expat XML build flags exclude the vulnerable configuration.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-137951",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-137992",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "source": "https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-139881",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "source": "https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-141595",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "source": "https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-141596",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The authenticated correction is in the exact four-patch lock applied to the source-built library that pyexpat actually loads.",
+      "source": "https://github.com/libexpat/libexpat/commit/c878885fe8fbee8b63ab2d7068be70c83cd7f1b4",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-144455",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The finding concerns LoongArch code; the qualified manifest is Linux/amd64.",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2026-144455",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-144456",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The CNA does not list 9.0.3 as affected and both exact profiles exclude the DASH demuxer.",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2026-144456",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-145314",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The CNA 9.x affected range ends before 9.0.3. The signed 9.0.3 tarball contains the upstream extradata guard, and the exact Docker and OS profiles exclude both MPEG-1/2 video decoders.",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2026-145314",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-147483",
+      "aliases": [
+        "BIT-libpython-2026-147483",
+        "BIT-python-2026-147483",
+        "BIT-python-min-2026-147483",
+        "PSF-2026-54"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The qualified image applies the response-framing correction to CPython 3.14.11 http.client; exact shipped file SHA-256 3b84db73b3554288c19dde9d73df2fb92803e68af6b4357e99c70ed4097aa44a matches the hosted check and targeted conflicting-length tests passed.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-147483",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-150003",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Exact 0.1.10 FFmpeg reproduces exit 139 on the retained hash-verified invalid-primaries fixture. Exact 0.1.11 AMD64 applies primaries descriptor validation; candidate rejects with Invalid argument. Retain this finding independently of incomplete NVD CPE indexing.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-150003",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-150646",
+      "aliases": [],
+      "technical_disposition": "mitigated",
+      "basis": "Supported command paths expose neither arbitrary bicubic parameters nor RGB4/BGR4 conversion. Generic scaler remains unpatched.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-150646",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-151018",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_TREMOLO_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151018",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151019",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_DRAWGRAPH_FILTER, CONFIG_ADRAWGRAPH_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151019",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151020",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_V360_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151020",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151021",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_V360_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151021",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151022",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_LADSPA_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151022",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151023",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_FLANGER_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151023",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151024",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_VIBRATO_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151024",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151025",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_STEREO3D_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151025",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151026",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_MCOMPAND_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151026",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151027",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_DRAWVG_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151027",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151028",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_VAGUEDENOISER_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151028",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151029",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_SHOWFREQS_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151029",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151030",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_HEADPHONE_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151030",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151031",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_DRAWTEXT_FILTER, CONFIG_QRENCODE_FILTER, CONFIG_QRENCODESRC_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151031",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151032",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_AECHO_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151032",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151033",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "HFLIP enabled. Upstream 24f8e5d odd Bayer width correction applied and one-column regression passed.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151033",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151034",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_SHOWVOLUME_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151034",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151035",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_REMOVELOGO_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151035",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151036",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_WAVEFORM_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151036",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151037",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_SMARTBLUR_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151037",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151038",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_REMOVEGRAIN_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151038",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151039",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_SWAPUV_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151039",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151040",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_HEADPHONE_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151040",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151041",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_DCTDNOIZ_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151041",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151042",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_DCTDNOIZ_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151042",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151043",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_VIBRATO_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151043",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151044",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_HISTOGRAM_FILTER, CONFIG_THISTOGRAM_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151044",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-151045",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "Shipped component header disables CONFIG_MOVIE_FILTER, CONFIG_AMOVIE_FILTER.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151045",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-152923",
+      "aliases": [
+        "BIT-sqlite-2026-152923"
+      ],
+      "technical_disposition": "mitigated",
+      "basis": "FTS5 is compiled in, but supported application inputs cannot supply SQL or construct the affected FTS5 queries. Reassess on SQL, import or FTS changes. Library correction unconfirmed.",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-152923",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/technical-delta.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-154739",
+      "aliases": [
+        "BIT-sqlite-2026-154739"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in sqlite 3.54.1-r2. The hosted inventory measures sqlite-libs at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-154740",
+      "aliases": [
+        "BIT-sqlite-2026-154740"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in sqlite 3.54.1-r2. The hosted inventory measures sqlite-libs at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-160397",
+      "aliases": [
+        "GHSA-3xjf-xpfw-crr5"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Explicit shipped go2rtc binary module inspection verifies Expr 1.18.2; bounded old/new allocation regression retained. Scanner silence was not treated as absence.",
+      "source": "https://api.osv.dev/v1/vulns/CVE-2026-160397",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../ordinary-docker-candidate/expr-independent-check.txt"
+      ]
+    },
+    {
+      "id": "CVE-2026-16052",
+      "aliases": [
+        "BIT-libpython-2026-16052",
+        "BIT-python-2026-16052",
+        "BIT-python-min-2026-16052",
+        "PSF-2026-55"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "The CPython 3.14.11 changelog includes the correction, and the hosted runtime reports the exact released interpreter.",
+      "source": "https://docs.python.org/3.14/whatsnew/changelog.html",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-161863",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "The exact compiled FFmpeg component header disables CONFIG_TINTERLACE_FILTER.",
+      "source": "https://cveawg.mitre.org/api/cve/CVE-2026-161863",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h"
+      ]
+    },
+    {
+      "id": "CVE-2026-38755",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in busybox 1.37.0-r35. The hosted inventory measures busybox, busybox-binsh, ssl_client at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-77214",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The CNA fix is an ancestor of upstream Expat 2.11.0. Hosted pyexpat loads the measured 2.11.0 build.",
+      "source": "https://cveawg.mitre.org/api/cve/CVE-2026-77214",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "expat-77214-ancestry.json",
+        "../../monitoring-fixtures/build/security/python-advisory-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-84785",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in openssl 3.5.10-r0. The hosted inventory measures libcrypto3, libssl3 at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-84786",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "Alpine v3.24 main records the fix in openssl 3.5.10-r0. The hosted inventory measures libcrypto3, libssl3 at that revision.",
+      "source": "https://secdb.alpinelinux.org/v3.24/main.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../upstream/alpine-3.24-main-secdb.json",
+        "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-97044",
+      "aliases": [
+        "GO-2026-7051"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability. The relay also embeds x/net v0.64.0, the separate corrected module version.",
+      "source": "https://go.dev/doc/devel/release",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-97047",
+      "aliases": [
+        "GO-2026-7052"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability. The relay also embeds x/net v0.64.0, the separate corrected module version.",
+      "source": "https://go.dev/doc/devel/release",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-97048",
+      "aliases": [
+        "GO-2026-7037"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "source": "https://go.dev/doc/devel/release",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-97049",
+      "aliases": [
+        "GO-2026-7039"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "source": "https://go.dev/doc/devel/release",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-97050",
+      "aliases": [
+        "GO-2026-7038"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "source": "https://go.dev/doc/devel/release",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "CVE-2026-97053",
+      "aliases": [
+        "GO-2026-7049"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Both shipped Go binaries report Go 1.27.5, the security release containing this correction; binary-mode govulncheck found no vulnerability.",
+      "source": "https://go.dev/doc/devel/release",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "GHSA-4xp7-86rr-9758",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The shipped go2rtc 1.9.14 binary records the measured shared RTSP parser correction; focused regression coverage was preserved.",
+      "source": "https://github.com/blakeblackshear/frigate/security/advisories/GHSA-4xp7-86rr-9758",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "GHSA-7c2r-jhm9-43vf",
+      "aliases": [
+        "CVE-2026-135388",
+        "GO-2026-7040"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Repository alert 1 records vulnerable Pion DTLS range >= 3.0.0, < 3.1.13. The selected relay embeds 3.1.16.",
+      "source": "https://api.osv.dev/v1/vulns/GHSA-7c2r-jhm9-43vf",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "github-dependabot-identifiers.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "GHSA-9pr8-85xc-qhv7",
+      "aliases": [],
+      "technical_disposition": "fixed",
+      "basis": "The WebRTC signaling path uses Pion WebRTC; the exact shipped binary embeds 4.2.29, after the advisory's first patched 4.2.28.",
+      "source": "https://github.com/pion/webrtc/security/advisories/GHSA-9pr8-85xc-qhv7",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "GHSA-cfpf-hrx2-8rv6",
+      "aliases": [
+        "CVE-2025-68156",
+        "GO-2025-4245"
+      ],
+      "technical_disposition": "not applicable",
+      "basis": "Actual go2rtc binary embeds Expr 1.18.2, outside the older advisory range below 1.17.7. The distinct newer Expr issue is tracked separately.",
+      "source": "https://github.com/advisories/GHSA-cfpf-hrx2-8rv6",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "GHSA-cqhp-ggp7-58qj",
+      "aliases": [
+        "CVE-2026-135390",
+        "GO-2026-7068"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Repository alert 6 records vulnerable Pion DTLS range < 3.1.14. The selected relay embeds 3.1.16.",
+      "source": "https://api.osv.dev/v1/vulns/GHSA-cqhp-ggp7-58qj",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "github-dependabot-identifiers.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "GHSA-hhpj-h56m-9f2p",
+      "aliases": [
+        "CVE-2026-135389",
+        "GO-2026-7069"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Repository alert 5 records vulnerable Pion DTLS range < 3.1.14. The selected relay embeds 3.1.16.",
+      "source": "https://api.osv.dev/v1/vulns/GHSA-hhpj-h56m-9f2p",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "github-dependabot-identifiers.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "GHSA-jm57-r6vj-mwg9",
+      "aliases": [
+        "CVE-2026-135392",
+        "GO-2026-7056"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Repository alert 2 records vulnerable Pion DTLS range >= 3.0.0, < 3.1.13. The selected relay embeds 3.1.16.",
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jm57-r6vj-mwg9",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "github-dependabot-identifiers.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "GHSA-jp25-wc3w-p9xp",
+      "aliases": [
+        "CVE-2026-135391",
+        "GO-2026-7057"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Repository alert 3 records vulnerable Pion DTLS range >= 3.0.0, < 3.1.13. The selected relay embeds 3.1.16.",
+      "source": "https://api.osv.dev/v1/vulns/GHSA-jp25-wc3w-p9xp",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "github-dependabot-identifiers.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "GHSA-qpgj-64qg-5m4r",
+      "aliases": [
+        "CVE-2026-135393",
+        "GO-2026-7066"
+      ],
+      "technical_disposition": "fixed",
+      "basis": "Repository alert 4 records vulnerable Pion DTLS range >= 3.0.0, < 3.1.13. The selected relay embeds 3.1.16.",
+      "source": "https://api.osv.dev/v1/vulns/GHSA-qpgj-64qg-5m4r",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "github-dependabot-identifiers.json",
+        "go-advisory-ranges.json"
+      ]
+    },
+    {
+      "id": "GO-2026-5932",
+      "aliases": [],
+      "technical_disposition": "not applicable",
+      "basis": "x/crypto v0.60.0 is present but the Dockerfile compiled dependency check excludes the affected openpgp package. Tapo uses only the standard library.",
+      "source": "https://pkg.go.dev/vuln/GO-2026-5932",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json"
+      ]
+    },
+    {
+      "id": "GO-2026-6278",
+      "aliases": [
+        "GHSA-w67g-5rqw-f597"
+      ],
+      "technical_disposition": "not applicable",
+      "basis": "Go withdrew this advisory on 2026-12-09. Retain its protected identifier and the GHSA alias. The hosted relay also contains Gorilla revision d67f41855da4.",
+      "source": "https://vuln.go.dev/ID/GO-2026-6278.json",
+      "evidence": [
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt",
+        "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json",
+        "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt",
+        "../hosted-pr-88/hosted-amd64-dispositions-for-review.json",
+        "go-advisory-ranges.json"
+      ]
+    }
+  ],
+  "evidence_sha256_relative_to_this_file": {
+    "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/candidate-versions.txt": "f819977b11f860ea47c81a745f93c589a1f9def2e34ed4edf81c7be29cd415c4",
+    "../hosted-pr-88/53144863195/attempt-1/18404525757/oci-comparison.json": "4f4eeee9d3ab73c0190790abb15922de46e00c8f7f3fbab2f94d155025e75553",
+    "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/review.md": "9aceb86b37dedc53b06d1d2ee664d0d20ff194b98cf92856044d326ae4fad28d",
+    "../hosted-pr-88/hosted-amd64-dispositions-for-review.json": "5901cd1d7d20ed63f8289d07e42b4f5b28ea607bafb5d6a220d8e4cae5d23977",
+    "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/inspection.json": "4788dafbeb43ff5956a55942bacbbc3c2d83de5145ee4397bf15efacaba6631a",
+    "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/technical-delta.md": "8a8c85f3c13f6dae49e2b6e77889a99029aaeb2a97b951efeea4a40206efd22e",
+    "../ffmpeg-review/TICKET-11415-TECHNICAL-REPORT.md": "0489777b84549a06dc6281d69f2ca7f713a516a2d360f7619d1127b82c7c35ff",
+    "../ffmpeg-review/ticket11415-evidence-index.json": "595ba82333dda6e7bb7ff0fed20130502e21759d8df8c1eab0e6a2b3b52fc4e2",
+    "../ffmpeg-review/packet-queue-regression.log": "5f6b39f7803aed5050e6d1c1127a19caab7e028093310183b66d7d33fb61dea0",
+    "../../monitoring-fixtures/build/security/ffmpeg-0.1.11-decisions.json": "cd9e6394e9e3528326c044bf66cfe5bb419906434365be38f16c4e9d1604aeb2",
+    "../../ordinary-docker-candidate/payload/usr/share/plainnvr/ffmpeg-config-components.h": "76e2459f2654d19400a6a7d882f9e14a8bf4be38caec06b5fc5509e266052149",
+    "../../upstream/alpine-3.24-main-secdb.json": "64d004c8d0bf13f35601d19dcf5784c285c5a78aee0d5f36f15cf40c05cdc916",
+    "../amd64-review/frozen-amd64-watch-reconciliation-20270101.json": "3e7147816e3a10f9a0d89b4b0fc3070a23a30844b670380620dfb77aaaa6dbb6",
+    "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/candidate-versions.txt": "483948497145c4793b9bd7ecccec1d9b309fd4d7f62b609d6decb87aba4b4dac",
+    "../../../plainnvr-019-release/repo/build/release/security-reviews/evidence/a8b66e984138f29d6aabb945f6e890d0cef6c5d2b2720bd22a9993f526a67dad/truenas.txt": "fc601a4334c2849770b563b9b9e7e978c786268ebd322097edc5aff1c0c86035",
+    "../../ordinary-docker-candidate/expr-independent-check.txt": "bbf51e311bc4c4b42dcfc2146b98218b60dfae8911804c9833a43e08e9b8d704",
+    "expat-77214-ancestry.json": "8e897c979b3de0e37f162c7aab7f3bbe0ab109b5fa2a9842d62fb336ad5ca8ea",
+    "../../monitoring-fixtures/build/security/python-advisory-review.json": "ef78840d3d2e36eb46e47a1a13c2ce8f22d07afbf719632d6c7eb66ebfe931de",
+    "go-advisory-ranges.json": "2dadf8ca202c653a94d8b48833277457571e55d1358949641784e60e3cf4fac3",
+    "github-dependabot-identifiers.json": "280877f65db17bc42e850d54d1d599aca276c4868250c42862b8e337795c80f5",
+    "alias-sources-final.json": "7fb24fa6d5d914abc9d6c4e1ee1e5d0e67724ae30a0cbac0b1e9a67df9c09910",
+    "go-alias-index-extract.json": "6cc1f3265facda29b81ab6a3d0efd239ccd37d6bb2ed1d3cf40849b609034474",
+    "../hosted-pr-88/53144863195/attempt-1/18404525757/receipt-preflight.json": "e67235a5c3ec614676ed8cbe8f3392820c0e5f521e1c5542c5ddb6d2bb576282",
+    "../hosted-pr-88/53144863195/attempt-1/18404525757/runtime-delta-review.json": "7ada4421b8e2e8e4f854f92802cc94d437fb7434edfc578421dabe01e041b3ef",
+    "../hosted-pr-88/53144863195/attempt-1/18404525757/qualification-metadata.json": "3d86b5db8662f53386148f5842783686fed0a45c564321ea24830e90734ade0c",
+    "../hosted-pr-88/53144863195/attempt-1/18404525757/contents/trivy-scan.txt": "22f5479e571975881ac4ee02ae53b26ebfbaa87291afbac061ed3d3a17c76f73"
+  }
+}
